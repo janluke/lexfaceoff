@@ -11,6 +11,8 @@ import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from
 import { GameScreen } from './screens/GameScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
+import { OnlineScreen } from './screens/OnlineScreen';
+import { serverUrl } from './game/online';
 import { Button, ui } from './components/ui';
 import { colors } from './theme';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
@@ -19,6 +21,7 @@ type Screen =
   | { kind: 'loading' }
   | { kind: 'home' }
   | { kind: 'challengeIntro'; challenge: Challenge }
+  | { kind: 'online'; code?: string }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean };
 
@@ -43,8 +46,12 @@ export default function App() {
     void (async () => {
       setSettings(await loadSettings());
       setBests(await loadBests());
-      const ch = Platform.OS === 'web' && typeof location !== 'undefined' ? parseChallenge(location.search) : null;
-      setScreen(ch ? { kind: 'challengeIntro', challenge: ch } : { kind: 'home' });
+      const search = Platform.OS === 'web' && typeof location !== 'undefined' ? location.search : '';
+      const ch = parseChallenge(search);
+      const room = new URLSearchParams(search).get('stanza');
+      if (ch) setScreen({ kind: 'challengeIntro', challenge: ch });
+      else if (room && serverUrl()) setScreen({ kind: 'online', code: room.toUpperCase() });
+      else setScreen({ kind: 'home' });
     })();
   }, []);
 
@@ -112,7 +119,7 @@ export default function App() {
   else if (screen.kind === 'home') {
     body = (
       <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}
-        onHotseat={startHotseat} onOnline={() => {}} onlineAvailable={false} />
+        onHotseat={startHotseat} onOnline={() => setScreen({ kind: 'online' })} onlineAvailable={!!serverUrl()} />
     );
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
@@ -123,6 +130,11 @@ export default function App() {
         <Button label={t('challenge.accept')} primary onPress={() => void startSolo(c)} />
         <Button label={t('results.home')} onPress={goHome} />
       </View>
+    );
+  } else if (screen.kind === 'online') {
+    body = (
+      <OnlineScreen name={settings.names[0]} curve={settings.curve} voice={settings.voice} initialCode={screen.code}
+        onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onExit={goHome} />
     );
   } else if (screen.kind === 'local') {
     body = <LocalGame key={screen.game.key} game={screen.game} voice={settings.voice} onFinished={finished} onQuit={goHome} />;

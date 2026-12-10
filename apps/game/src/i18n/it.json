@@ -1,5 +1,8 @@
 {
-  "app": { "name": "LexFaceOff", "tagline": "Indovina la parola prima che il tempo finisca" },
+  "app": {
+    "name": "LexFaceOff",
+    "tagline": "Indovina la parola prima che il tempo finisca"
+  },
   "home": {
     "solo": "Gioca da solo",
     "start": "Inizia",
@@ -9,13 +12,23 @@
     "best": "Record: {{solved}} parole",
     "noBest": "Nessun record ancora",
     "difficulty": "Difficoltà",
-    "curve": { "facile": "Facile", "progressiva": "Progressiva", "difficile": "Difficile" },
+    "curve": {
+      "facile": "Facile",
+      "progressiva": "Progressiva",
+      "difficile": "Difficile"
+    },
     "voice": "Risposte a voce",
     "voiceHint": "Puoi sempre scrivere la risposta con la tastiera.",
     "rules": "Come si gioca",
     "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: all'inizio vedi solo la prima lettera, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre. Puoi passare a un'altra parola."
   },
-  "players": { "p1": "Giocatore 1", "p2": "Giocatore 2", "name": "Nome", "you": "Tu" },
+  "players": {
+    "p1": "Giocatore 1",
+    "p2": "Giocatore 2",
+    "name": "Nome",
+    "you": "Tu",
+    "guest": "Ospite {{n}}"
+  },
   "game": {
     "ready": "Pronti…",
     "turnOf": "Tocca a {{name}}",
@@ -66,7 +79,16 @@
     "error": "Errore di connessione: {{error}}",
     "opponentLeft": "L'avversario si è scollegato",
     "rematch": "Rivincita",
-    "unavailable": "Server dei duelli non configurato"
+    "unavailable": "Server dei duelli non configurato",
+    "share": "Copia il link per l'amico",
+    "offline": "scollegato",
+    "ready": "Pronto",
+    "notReady": "non ancora pronto",
+    "imReady": "Sono pronto",
+    "or": "oppure"
   },
-  "common": { "back": "Indietro", "seconds": "{{s}} s" }
+  "common": {
+    "back": "Indietro",
+    "seconds": "{{s}} s"
+  }
 }

@@ -40,3 +40,13 @@ export async function addSeen(ids: string[]) {
   const next = [...seen.filter((x) => !ids.includes(x)), ...ids].slice(-SEEN_LIMIT);
   await AsyncStorage.setItem(KEYS.seen, JSON.stringify(next));
 }
+
+/** Id anonimo e stabile di questo dispositivo, per rientrare nelle stanze online. */
+export async function devicePlayerId(): Promise<string> {
+  let id = await AsyncStorage.getItem('lfo.pid');
+  if (!id) {
+    id = Array.from({ length: 16 }, () => Math.floor(Math.random() * 36).toString(36)).join('');
+    await AsyncStorage.setItem('lfo.pid', id);
+  }
+  return id;
+}

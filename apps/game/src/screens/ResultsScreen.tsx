@@ -8,7 +8,7 @@ import { PLAYER_COLORS } from './GameScreen';
 
 const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
 
-export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel }: {
+export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel, footer }: {
   state: MatchState;
   newBest?: boolean;
   /** Sfida asincrona: punteggio di chi ha sfidato. */
@@ -17,6 +17,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
   onHome: () => void;
   shareUrl?: string;
   againLabel?: string;
+  footer?: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
@@ -66,6 +67,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
         )}
       </View>
 
+      {footer}
       {onAgain && <Button label={againLabel ?? t('results.again')} primary onPress={onAgain} />}
       {shareUrl && <Button label={copied ? t('results.copied') : t('results.share')} onPress={share} />}
       <Button label={t('results.home')} onPress={onHome} />
