@@ -1,0 +1,30 @@
+# Usato dal dev container (.devcontainer/devcontainer.json), non da avviare a mano.
+# Per la prova rapida del gioco resta il docker-compose.yml nella radice.
+services:
+  dev:
+    image: mcr.microsoft.com/devcontainers/javascript-node:22-bookworm
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/lexfaceoff:cached
+    environment:
+      DATABASE_URL: postgres://lfo:lfo@localhost:5432/lexfaceoff
+      WRANGLER_SEND_METRICS: "false"
+
+  db:
+    image: postgres:16
+    # Stessa rete del container di sviluppo: Postgres risponde su localhost:5432,
+    # come si aspetta wrangler.jsonc (localConnectionString).
+    network_mode: service:dev
+    environment:
+      POSTGRES_USER: lfo
+      POSTGRES_PASSWORD: lfo
+      POSTGRES_DB: lexfaceoff
+    volumes:
+      - devdb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lfo -d lexfaceoff"]
+      interval: 2s
+      retries: 30
+
+volumes:
+  devdb:
