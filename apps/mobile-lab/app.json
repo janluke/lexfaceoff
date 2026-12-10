@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "LexFaceOff Lab",
+    "slug": "lexfaceoff-lab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lexfaceoff.lab"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.lexfaceoff.lab"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "LexFaceOff usa il microfono per ascoltare le tue risposte.",
+          "speechRecognitionPermission": "LexFaceOff usa il riconoscimento vocale per capire le tue risposte."
+        }
+      ]
+    ]
+  }
+}

@@ -3,11 +3,12 @@ import {
   DEFAULT_RULES, findAnswerInTranscript, findCandidates, isCorrect, maskWord, normalizeWord,
   planReveal, visiblePositions, type LexiconEntry, type RevealPlan,
 } from '@lexfaceoff/game-core';
-import quizzes from './data/sample-quizzes.json';
+import quizzes from '@lexfaceoff/lab-data/sample-quizzes.json';
+import lexiconUrl from '@lexfaceoff/lab-data/lexicon-it.json?url';
 import { openMic, type MicSession } from './audio';
 import type { RecognitionRound, VoiceEngine } from './engine';
 import { loadVoskEngine } from './vosk-engine';
-import { summarize, toCsv, type Attempt, type Mode, type Outcome } from './metrics';
+import { summarize, toCsv, type Attempt, type Mode, type Outcome } from '@lexfaceoff/lab-data';
 
 const BASE = import.meta.env.BASE_URL;
 const STORAGE_KEY = 'lexfaceoff.voicelab.attempts';
@@ -262,7 +263,7 @@ function escapeHtml(s: string) {
 renderHome('Scarico il lessico e il modello vocale (circa 50 MB la prima volta)…');
 (async () => {
   try {
-    const raw: [string, number][] = await (await fetch(`${BASE}lexicon-it.json`)).json();
+    const raw: [string, number][] = await (await fetch(lexiconUrl)).json();
     lexicon = raw.map(([word, freq]) => ({ word, freq }));
     const t = performance.now();
     engine = await loadVoskEngine(`${BASE}models/vosk-small-it.tar.gz`);

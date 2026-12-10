@@ -1,5 +1,5 @@
 // Costruisce il lessico dei candidati: parole italiane comuni (FrequencyWords, CC BY-SA 4.0)
-// che il modello Vosk conosce. Output: apps/voice-lab/public/lexicon-it.json
+// che il modello Vosk conosce. Output: packages/lab-data/lexicon-it.json
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,5 +21,5 @@ for (const line of lines) {
   if (!vocab.has(word)) continue;
   entries.push([word, Number(count)]);
 }
-writeFileSync(join(root, 'apps/voice-lab/public/lexicon-it.json'), JSON.stringify(entries));
+writeFileSync(join(root, 'packages/lab-data/lexicon-it.json'), JSON.stringify(entries));
 console.log(`Lessico: ${entries.length} parole`);

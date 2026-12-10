@@ -59,7 +59,29 @@ su un telefono di fascia media.
 
 - Modello vocale: [Vosk small-it 0.22](https://alphacephei.com/vosk/models), Apache 2.0 (non incluso, scaricato da `pnpm model`).
 - Motore nel browser: [@lichess-org/vosk-browser](https://github.com/lichess-org/vosk-browser), Apache 2.0.
-- Lessico `apps/voice-lab/public/lexicon-it.json`: derivato da
+- Lessico `packages/lab-data/lexicon-it.json`: derivato da
   [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0), filtrato sulle parole note al modello.
-- I 200 quiz di prova in `apps/voice-lab/src/data` vengono da definizioni di cruciverba senza licenza commerciale:
+- I 200 quiz di prova in `packages/lab-data` vengono da definizioni di cruciverba senza licenza commerciale:
   servono solo per questo test interno e non andranno nel gioco.
+
+## Laboratorio voce nell'app Android (riconoscimento del sistema)
+
+`apps/mobile-lab` è una piccola app Expo che usa il riconoscitore vocale di Android
+([expo-speech-recognition](https://github.com/jamsch/expo-speech-recognition)), con le parole candidate passate come suggerimenti.
+Serve Android 13 o superiore per la modalità offline e i suggerimenti.
+
+Non funziona in Expo Go: serve una *development build*.
+
+**Build locale (consigliata):**
+
+1. Installa Android Studio (porta con sé l'SDK Android) e imposta `ANDROID_HOME`.
+2. Sul telefono attiva le Opzioni sviluppatore e il Debug USB, poi collegalo al PC.
+3. `cd apps/mobile-lab && npx expo run:android`
+
+L'app si installa sul telefono e si aggiorna da sola quando cambi il codice.
+Per i lanci successivi basta `pnpm --filter mobile-lab start` con il telefono sulla stessa Wi-Fi.
+
+**Build nel cloud:** `npx eas-cli@latest build --profile development --platform android` genera un APK da installare con un link.
+
+Nell'app, se "Solo sul dispositivo" dà errore, premi **Scarica il modello italiano offline** oppure disattiva l'opzione.
+**Condividi CSV** invia i risultati (per esempio a te stesso via email o Drive).
