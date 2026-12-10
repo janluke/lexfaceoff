@@ -36,6 +36,13 @@
           "microphonePermission": "LexFaceOff usa il microfono per ascoltare le tue risposte.",
           "speechRecognitionPermission": "LexFaceOff usa il riconoscimento vocale per capire le tue risposte."
         }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "LexFaceOff usa la fotocamera per il video nei duelli con gli amici.",
+          "microphonePermission": "LexFaceOff usa il microfono per ascoltare le tue risposte e per il video nei duelli."
+        }
       ]
     ]
   }

@@ -1,8 +1,9 @@
-// Nell'app nativa il video richiede react-native-webrtc (build personalizzata): per ora non disponibile.
-import type { CallCallbacks, VideoCall } from './types';
+// Video nell'app Android: react-native-webrtc fornisce le stesse API del browser
+// (RTCPeerConnection, MediaStream, navigator.mediaDevices), poi si usa lo stesso codice.
+// Serve una build nativa (expo run:android o EAS), non Expo Go.
+import { registerGlobals } from 'react-native-webrtc';
 
-export const videoSupported = false;
+registerGlobals();
 
-export async function startCall(_opts: { polite: boolean; iceServers: unknown[] } & CallCallbacks): Promise<VideoCall> {
-  throw new Error('video non disponibile nell\'app per ora');
-}
+export { startCall } from './call';
+export const videoSupported = true;

@@ -173,7 +173,7 @@
     "waitingOther": "Il video parte quando lo accende anche l'altro giocatore.",
     "connecting": "Collego il video…",
     "failed": "Video non riuscito: {{error}}",
-    "unsupported": "Il video per ora funziona solo nel browser.",
+    "unsupported": "Il video non è disponibile su questo dispositivo.",
     "hidePip": "Nascondi",
     "showPip": "Mostra l'avversario",
     "denied": {
