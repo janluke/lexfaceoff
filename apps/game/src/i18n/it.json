@@ -47,6 +47,7 @@
     "voiceOff": "Voce spenta",
     "voiceLoading": "Carico il riconoscimento vocale…",
     "voiceError": "Voce non disponibile: {{error}}",
+    "micDenied": "Microfono non autorizzato: rispondi con la tastiera (puoi attivarlo nelle impostazioni del browser o del telefono)",
     "score": "{{count}} parole",
     "score_one": "{{count}} parola",
     "score_other": "{{count}} parole",
