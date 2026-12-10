@@ -17,5 +17,5 @@ copyFileSync(join(vosk, 'dist/vosk.wasm'), join(pub, 'vosk/vosk.wasm'));
 copyFileSync(join(root, 'packages/lab-data/lexicon-it.json'), join(pub, 'lexicon-it.json'));
 const model = join(root, 'apps/voice-lab/public/models/vosk-small-it.tar.gz');
 if (existsSync(model)) copyFileSync(model, join(pub, 'models/vosk-small-it.tar.gz'));
-else console.warn('Modello Vosk assente: esegui `pnpm model` dalla radice per avere la voce nel browser.');
+// Il modello di default si scarica da Hugging Face; la copia locale serve solo con EXPO_PUBLIC_VOSK_MODEL_URL=/models/vosk-small-it.tar.gz.
 console.log('public/ pronta');

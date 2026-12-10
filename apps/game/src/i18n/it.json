@@ -183,5 +183,19 @@
       "blocked": "Video non disponibile con questo giocatore.",
       "other": "Video non disponibile."
     }
+  },
+  "share": {
+    "other": "Altre app",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "challengeTitle": "Sfida qualcuno con le stesse parole",
+    "challengeMsg_one": "{{name}} ti sfida a LexFaceOff: {{count}} parola indovinata in 60 secondi. Stesse parole per te: riesci a fare meglio? Si gioca nel browser, niente da installare.",
+    "challengeMsg_other": "{{name}} ti sfida a LexFaceOff: {{count}} parole indovinate in 60 secondi. Stesse parole per te: riesci a fare meglio? Si gioca nel browser, niente da installare.",
+    "challengeOpenMsg": "{{name}} ti sfida a LexFaceOff, il gioco delle parole contro il tempo. Stesse parole per tutti: vediamo chi ne indovina di più! Si gioca nel browser.",
+    "friendTitle": "Invita amici, anche chi non ha l'app",
+    "friendMsg": "Giochiamo a LexFaceOff? È un gioco di parole contro il tempo: con questo link diventiamo amici e possiamo sfidarci. Si gioca nel browser, niente da installare.",
+    "duelTitle": "Invita l'avversario",
+    "duelMsg": "Duello a LexFaceOff, adesso! Entra con questo link (codice {{code}}). Si gioca nel browser, niente da installare.",
+    "someone": "Un amico"
   }
 }

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --port 8787 --ip 0.0.0.0",
+    "dev": "mkdir -p ../game/dist && wrangler dev --port 8787 --ip 0.0.0.0",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "migrate": "node scripts/migrate.ts"

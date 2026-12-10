@@ -11,6 +11,16 @@
 L'app usa un token bearer (header `Authorization`), niente cookie, così funziona uguale sul web e nell'app nativa.
 Chi gioca da ospite e poi crea l'account si porta dietro sfide, amici e codice amico.
 
+## App web e anteprime dei link
+
+Il Worker serve anche l'app web (`apps/game/dist`, cartella `assets` in `wrangler.jsonc`): un solo indirizzo per app e API.
+Per i link d'invito (`?sfida=`, `?amico=`, `?stanza=`, sfide via link) riscrive i meta Open Graph, così su WhatsApp e
+Telegram l'anteprima dice per esempio "Anna ti sfida a LexFaceOff · Record da battere: 7 parole", con l'immagine `og.png`.
+Compila l'app con `EXPO_PUBLIC_SERVER_URL=/` per usare lo stesso indirizzo.
+
+Il modello Vosk (48 MB) supera il limite di 25 MB per file degli asset di Workers ed è escluso (`.assetsignore`):
+l'app lo scarica dal mirror su Hugging Face (`janluke/vosk-models`). `EXPO_PUBLIC_VOSK_MODEL_URL` lo cambia.
+
 ## In locale
 
 ```sh
@@ -19,6 +29,7 @@ createdb lexfaceoff   # o un Postgres qualsiasi; aggiorna localConnectionString 
 DATABASE_URL=postgres://lfo:lfo@localhost:5432/lexfaceoff pnpm --filter server migrate
 cp apps/server/.dev.vars.example apps/server/.dev.vars
 
+pnpm game:build   # facoltativo: così il server locale serve anche l'app (con anteprime dei link)
 pnpm server    # http://localhost:8787 (workerd locale, niente account Cloudflare)
 pnpm game      # l'app web in sviluppo usa da sola il server su :8787
 ```
@@ -30,8 +41,8 @@ I duelli online funzionano anche senza Postgres; account e sfide no.
 1. Neon: crea il progetto e lancia la migrazione con la sua `DATABASE_URL`.
 2. Cloudflare: `wrangler hyperdrive create lexfaceoff-db --connection-string=<Neon>` e metti l'id in `wrangler.jsonc`.
 3. `wrangler secret put BETTER_AUTH_SECRET` (una stringa casuale lunga), imposta `PUBLIC_URL` e `ALLOWED_ORIGINS` (dominio dell'app web).
-4. `pnpm --filter server deploy`, poi compila l'app con `EXPO_PUBLIC_SERVER_URL=https://<worker>.workers.dev`
-   e `EXPO_PUBLIC_WEB_URL=<dominio dell'app web>` (per i link condivisi dall'app Android).
+4. Compila l'app web con `EXPO_PUBLIC_SERVER_URL=/`, poi `pnpm --filter server deploy`
+   (app e API sullo stesso Worker). Per l'app Android: `EXPO_PUBLIC_SERVER_URL` e `EXPO_PUBLIC_WEB_URL` = indirizzo del Worker.
 5. Video: crea una chiave TURN in Cloudflare Realtime e `wrangler secret put TURN_KEY_ID` / `TURN_KEY_API_TOKEN`
    (senza, solo STUN: funziona per la maggior parte delle reti ma non tutte).
 6. Facoltativo: `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` per l'accesso con Google (lato app non è ancora collegato).

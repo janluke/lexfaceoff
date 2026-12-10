@@ -1,0 +1,3 @@
+# Il modello Vosk (48 MB) supera il limite di 25 MB dei file di Workers: va su R2 (EXPO_PUBLIC_VOSK_MODEL_URL).
+models/
+.assetsignore

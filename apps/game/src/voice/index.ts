@@ -6,6 +6,13 @@ import { hintsFor, toLexicon } from './hints';
 import type { VoiceCallbacks, VoiceSession } from './types';
 
 const MAX_HINTS = 800;
+/**
+ * Modello Vosk italiano (48 MB): mirror su Hugging Face, che permette il download da altri siti.
+ * Non sta tra i file dell'app perché supera il limite di 25 MB per file di Cloudflare Workers.
+ * EXPO_PUBLIC_VOSK_MODEL_URL lo cambia (es. "/models/vosk-small-it.tar.gz" per la copia locale di `pnpm model`).
+ */
+const MODEL_URL = process.env.EXPO_PUBLIC_VOSK_MODEL_URL
+  ?? 'https://huggingface.co/janluke/vosk-models/resolve/main/vosk-small-it.tar.gz';
 let lexicon: LexiconEntry[] = [];
 let client: VoskClient | null = null;
 
@@ -20,7 +27,7 @@ export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   try {
     if (!lexicon.length) lexicon = toLexicon(await (await fetch(`${base()}lexicon-it.json`)).json());
     client ??= await createVoskClient({
-      modelUrl: `${base()}models/vosk-small-it.tar.gz`,
+      modelUrl: MODEL_URL,
       workerUrl: `${base()}vosk/vosk.worker.js`,
       wasmUrl: `${base()}vosk/vosk.wasm`,
       logLevel: -1,

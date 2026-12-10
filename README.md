@@ -9,7 +9,6 @@ Stato: **single player e multiplayer giocabili in locale** (fase 2 e prima parte
 
 ```bash
 pnpm install
-pnpm model     # una volta: modello Vosk per la voce nel browser
 pnpm game      # app web su http://localhost:8081 (single player e stesso dispositivo)
 pnpm server    # facoltativo: server locale su :8787 per duelli online, sfide e account (vedi apps/server)
 ```

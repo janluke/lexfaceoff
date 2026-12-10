@@ -8,6 +8,7 @@ import { createChallenge, getChallenge, myChallenges, submitEntry, type User } f
 import { ageOn } from '@lexfaceoff/game-core';
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
+import { ogFor, rewriteOg } from './og';
 import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
 
 export { DuelRoom } from './duel-room';
@@ -34,6 +35,21 @@ export default {
     const path = url.pathname;
 
     if (path === '/api/health') return json({ ok: true }, {}, h);
+
+    // App web (se il Worker la serve: assets in wrangler.jsonc). La pagina principale
+    // riceve l'anteprima del link d'invito; tutto il resto sono file statici.
+    if (!path.startsWith('/api/') && env.ASSETS) {
+      const res = await env.ASSETS.fetch(req);
+      const isPage = (res.headers.get('Content-Type') ?? '').includes('text/html');
+      if (!isPage || req.method !== 'GET') return res;
+      let pool: Pool | null = null;
+      try {
+        const og = await ogFor(url, () => (pool ??= new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 })));
+        return rewriteOg(res, url, og);
+      } finally {
+        if (pool) ctx.waitUntil((pool as Pool).end());
+      }
+    }
 
     // ---- Duelli online (Durable Objects, nessun database) ----
     if (path === '/api/rooms' && req.method === 'POST') {

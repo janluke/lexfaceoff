@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, ScrollView, Share, Text, TextInput, View } from 'react-native';
+import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { isCorrect, type Curve, type RoomSnapshot, type SubmitResult } from '@lexfaceoff/game-core';
 import { Button, ui } from '../components/ui';
@@ -10,6 +10,7 @@ import { devicePlayerId } from '../storage';
 import { GameScreen, PLAYER_COLORS } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { webBaseUrl } from '../game/challenge';
+import { ShareButtons } from '../components/ShareButtons';
 import { getToken } from '../game/api';
 import { useDuelVideo } from '../video/useDuelVideo';
 import { VideoBar } from '../video/VideoBar';
@@ -32,7 +33,6 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const conn = useRef<Connection | null>(null);
-  const [copied, setCopied] = useState(false);
   const video = useDuelVideo(conn, room, you);
   const onSignal = useRef(video.onSignal);
   onSignal.current = video.onSignal;
@@ -95,10 +95,6 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
   }, [match, you]);
 
   const link = joined ? `${webBaseUrl()}?stanza=${joined}` : '';
-  const shareLink = async () => {
-    if (Platform.OS === 'web') { await navigator.clipboard.writeText(link); setCopied(true); }
-    else await Share.share({ message: link });
-  };
 
   const leave = () => {
     conn.current?.close();
@@ -134,7 +130,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
         <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
         <Text style={ui.muted}>{t('online.code')}</Text>
         <Text style={[ui.title, { letterSpacing: 6, color: colors.accent }]}>{joined}</Text>
-        <Button label={copied ? t('results.copied') : t('online.share')} onPress={shareLink} />
+        {room.players.length < 2 && <ShareButtons url={link} title={t('share.duelTitle')} message={t('share.duelMsg', { code: joined })} />}
         {room.players.map((p, i) => (
           <View key={p.pid} style={ui.row}>
             <Text style={[ui.text, { color: PLAYER_COLORS[i] }]}>{p.name}{i === you ? ` (${t('players.you')})` : ''}</Text>
