@@ -23,6 +23,9 @@ l'app lo scarica dal mirror su Hugging Face (`janluke/vosk-models`). `EXPO_PUBLI
 
 ## In locale
 
+Il modo più semplice è `docker compose up --build` dalla radice della repo: avvia Postgres, applica le
+migrazioni e lancia questo server (con l'app web) su http://localhost:8787. A mano, senza Docker:
+
 ```sh
 # Postgres locale (una volta)
 createdb lexfaceoff   # o un Postgres qualsiasi; aggiorna localConnectionString in wrangler.jsonc

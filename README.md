@@ -7,15 +7,35 @@ Stato: **single player e multiplayer giocabili in locale** (fase 2 e prima parte
 
 ## Provare il gioco
 
+### Tutto insieme con Docker (consigliato)
+
+Serve solo Docker. Avvia Postgres (con le tabelle già create), il server dei duelli/account/sfide/amici
+e l'app web, tutto su un indirizzo:
+
 ```bash
-pnpm install
-pnpm game      # app web su http://localhost:8081 (single player e stesso dispositivo)
-pnpm server    # facoltativo: server locale su :8787 per duelli online, sfide e account (vedi apps/server)
+docker compose up --build   # la prima volta qualche minuto; poi basta `docker compose up`
 ```
 
-Sul telefono il microfono del browser vuole HTTPS: usa `pnpm game:build` e servi `apps/game/dist` in HTTPS,
-oppure un tunnel (`cloudflared tunnel --url http://localhost:8081`). Con un tunnel imposta anche
-`EXPO_PUBLIC_SERVER_URL` sull'indirizzo pubblico del server, altrimenti l'app nasconde le modalità online.
+Apri **http://localhost:8787**. Per provare un duello o una sfida tra due giocatori usa due browser diversi
+(o una finestra in incognito). `docker compose down` ferma tutto; i dati restano nel volume `db`
+(`docker compose down -v` li cancella). Dopo aver cambiato il codice rilancia con `--build`.
+
+**Dal telefono sulla stessa Wi-Fi:** apri `http://<indirizzo-del-PC>:8787` (es. `http://192.168.1.20:8787`;
+l'indirizzo lo trovi con `ipconfig` su Windows o `ip addr`/`ifconfig` su Linux/Mac). Si gioca con la tastiera
+a schermo; il microfono nel browser invece vuole HTTPS, quindi per provare la voce dal telefono usa un tunnel:
+`cloudflared tunnel --url http://localhost:8787` e apri l'indirizzo `https://….trycloudflare.com` che stampa.
+Se il telefono non si collega, controlla che il firewall del PC lasci passare la porta 8787.
+
+### Sviluppo dell'app con ricarica automatica
+
+```bash
+pnpm install
+docker compose up -d   # server e database (oppure `pnpm server` con un Postgres tuo, vedi apps/server)
+pnpm game              # app su http://localhost:8081, usa il server su :8787
+```
+
+Senza server l'app funziona lo stesso per il gioco da solo e sullo stesso dispositivo: le modalità online
+semplicemente non compaiono.
 
 ## Struttura
 
@@ -33,6 +53,7 @@ oppure un tunnel (`cloudflared tunnel --url http://localhost:8081`). Con un tunn
 
 - Node.js 22 o superiore
 - pnpm (`corepack enable` lo attiva)
+- Docker, per avviare server e database in locale con `docker compose`
 
 ## Avvio del laboratorio voce
 
