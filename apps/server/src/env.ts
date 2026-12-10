@@ -1,5 +1,7 @@
 export interface Env {
   DUEL_ROOM: DurableObjectNamespace;
+  /** File dell'app web (apps/game/dist), se il Worker la serve. */
+  ASSETS?: Fetcher;
   /** Postgres (Neon in produzione, locale in sviluppo) tramite Hyperdrive. */
   HYPERDRIVE: Hyperdrive;
   /** Origini web ammesse, separate da virgola, o "*". */

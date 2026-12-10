@@ -20,7 +20,8 @@ export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   try {
     if (!lexicon.length) lexicon = toLexicon(await (await fetch(`${base()}lexicon-it.json`)).json());
     client ??= await createVoskClient({
-      modelUrl: `${base()}models/vosk-small-it.tar.gz`,
+      // Il modello può stare altrove (es. R2): i file statici dei Worker hanno un limite di 25 MB.
+      modelUrl: process.env.EXPO_PUBLIC_VOSK_MODEL_URL ?? `${base()}models/vosk-small-it.tar.gz`,
       workerUrl: `${base()}vosk/vosk.worker.js`,
       wasmUrl: `${base()}vosk/vosk.wasm`,
       logLevel: -1,

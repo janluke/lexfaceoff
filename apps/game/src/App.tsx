@@ -222,7 +222,9 @@ export default function App() {
     body = (
       <ResultsScreen state={state} newBest={screen.newBest}
         opponent={game.challenge && { name: game.challenge.name, score: game.challenge.score }}
-        shareUrl={game.server ? challengeLink(game.server.id) : solo ? challengeUrl(challengeFromMatch(state, game.curve)) : undefined}
+        shareUrl={game.server ? challengeLink(game.server.id)
+          : solo && state.players[0]!.results.length
+            ? challengeUrl({ ...challengeFromMatch(state, game.curve), name: settings.names[0] || t('share.someone') }) : undefined}
         leaderboard={screen.leaderboard}
         onAgain={game.server ? undefined : () => (solo ? void startSolo() : startHotseat())} onHome={goHome} />
     );

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, Share, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Curve } from '@lexfaceoff/game-core';
 import { Button, ui } from '../components/ui';
@@ -7,19 +7,9 @@ import { Leaderboard } from '../components/Leaderboard';
 import { colors } from '../theme';
 import { createChallenge, ensureMe, getChallenge, myChallenges, type ChallengeSummary, type ServerChallenge } from '../game/api';
 import { webBaseUrl } from '../game/challenge';
+import { ShareButtons } from '../components/ShareButtons';
 
 export const challengeLink = (id: string) => `${webBaseUrl()}?sfida=${id}`;
-
-export async function shareLink(url: string): Promise<boolean> {
-  if (Platform.OS === 'web') {
-    const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
-    if (nav.share && /Android|iPhone|iPad/.test(navigator.userAgent)) { await nav.share({ url }).catch(() => {}); return false; }
-    await navigator.clipboard.writeText(url);
-    return true;
-  }
-  await Share.share({ message: url });
-  return false;
-}
 
 /** Elenco delle sfide create o giocate, e creazione di una nuova. */
 export function ChallengesScreen({ curve, onOpen, onPlay, onBack }: {
@@ -79,7 +69,6 @@ export function ChallengeDetail({ id, onPlay, onBack }: { id: string; onPlay: (c
   const { t } = useTranslation();
   const [c, setC] = useState<ServerChallenge | null>(null);
   const [error, setError] = useState('');
-  const [copied, setCopied] = useState(false);
   useEffect(() => {
     ensureMe().then(() => getChallenge(id)).then(setC).catch((e) => setError(String(e.message)));
   }, [id]);
@@ -92,6 +81,7 @@ export function ChallengeDetail({ id, onPlay, onBack }: { id: string; onPlay: (c
     );
   }
   const leader = c.entries[0];
+  const myEntry = c.entries.find((e) => e.me);
   return (
     <ScrollView contentContainerStyle={ui.screen}>
       <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>
@@ -101,7 +91,8 @@ export function ChallengeDetail({ id, onPlay, onBack }: { id: string; onPlay: (c
         {t(`home.curve.${c.curve}`)}{leader && !c.played ? ` · ${t('challenges.leader', { name: leader.name, count: leader.solved })}` : ''}
       </Text>
       {!c.played && <Button label={t('challenge.accept')} primary onPress={() => onPlay(c)} />}
-      <Button label={copied ? t('results.copied') : t('results.share')} onPress={async () => setCopied(await shareLink(challengeLink(c.id)))} />
+      <ShareButtons url={challengeLink(c.id)} title={t('share.challengeTitle')}
+        message={myEntry ? t('share.challengeMsg', { name: myEntry.name, count: myEntry.solved }) : t('share.challengeOpenMsg', { name: c.creator.name })} />
       <Text style={ui.h2}>{t('challenges.ranking')}</Text>
       {c.played ? <Leaderboard entries={c.entries} /> : <Text style={ui.muted}>{t('challenges.hidden', { count: c.entries.length })}</Text>}
       <Button label={t('common.back')} onPress={onBack} />

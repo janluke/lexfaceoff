@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Platform, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { compareScores, playerScore, type MatchState, type Score } from '@lexfaceoff/game-core';
 import { Button, ui } from '../components/ui';
 import { colors } from '../theme';
 import { PLAYER_COLORS } from './GameScreen';
 import { Leaderboard } from '../components/Leaderboard';
+import { ShareButtons } from '../components/ShareButtons';
 import type { ChallengeEntry } from '../game/api';
 
 const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
@@ -24,18 +24,9 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
   leaderboard?: ChallengeEntry[] | null | string;
 }) {
   const { t } = useTranslation();
-  const [copied, setCopied] = useState(false);
   const duel = state.players.length === 2;
   const me = playerScore(state.players[0]!);
 
-  const share = async () => {
-    if (!shareUrl) return;
-    if (Platform.OS === 'web') {
-      const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
-      if (nav.share && /Android|iPhone|iPad/.test(navigator.userAgent)) await nav.share({ url: shareUrl }).catch(() => {});
-      else { await navigator.clipboard.writeText(shareUrl); setCopied(true); }
-    } else await Share.share({ message: shareUrl });
-  };
 
   let headline = t('results.title');
   if (duel && state.winner !== null) headline = t('results.winner', { name: state.players[state.winner]!.name });
@@ -81,7 +72,13 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
       )}
       {footer}
       {onAgain && <Button label={againLabel ?? t('results.again')} primary onPress={onAgain} />}
-      {shareUrl && <Button label={copied ? t('results.copied') : t('results.share')} onPress={share} />}
+      {shareUrl && (
+        <ShareButtons url={shareUrl} title={t('share.challengeTitle')}
+          message={(() => {
+            const name = state.players[0]!.name === t('players.you') ? t('share.someone') : state.players[0]!.name;
+            return me.solved ? t('share.challengeMsg', { name, count: me.solved }) : t('share.challengeOpenMsg', { name });
+          })()} />
+      )}
       <Button label={t('results.home')} onPress={onHome} />
 
       <Text style={ui.h2}>{t('results.words')}</Text>

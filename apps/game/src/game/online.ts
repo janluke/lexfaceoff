@@ -4,6 +4,8 @@ import type { ClientMsg, Curve, ServerMsg } from '@lexfaceoff/game-core';
 /** Indirizzo del server dei duelli: EXPO_PUBLIC_SERVER_URL, o il server locale in sviluppo. */
 export function serverUrl(): string | null {
   const env = process.env.EXPO_PUBLIC_SERVER_URL;
+  // "/" = stesso indirizzo dell'app web (il Worker serve sia l'app sia le API).
+  if (env === '/' && Platform.OS === 'web' && typeof location !== 'undefined') return location.origin;
   if (env) return env.replace(/\/$/, '');
   if (Platform.OS === 'web' && typeof location !== 'undefined' && /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) {
     return `${location.protocol}//${location.hostname}:8787`;

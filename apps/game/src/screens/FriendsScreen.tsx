@@ -8,7 +8,7 @@ import {
   type Friend, type FriendsOverview, type Invite,
 } from '../game/api';
 import { webBaseUrl } from '../game/challenge';
-import { shareLink } from './ChallengesScreen';
+import { ShareButtons } from '../components/ShareButtons';
 
 export const friendLink = (code: string) => `${webBaseUrl()}?amico=${code}`;
 
@@ -30,7 +30,6 @@ export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, 
   const [code, setCode] = useState(initialCode ?? '');
   const [myName, setMyName] = useState(name);
   const [msg, setMsg] = useState('');
-  const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -85,7 +84,7 @@ export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, 
         <View style={{ backgroundColor: colors.panel, borderRadius: 12, padding: 14, gap: 8 }}>
           <Text style={ui.muted}>{t('friends.yourCode')}</Text>
           <Text style={[ui.title, { letterSpacing: 4, color: colors.accent, fontSize: 28 }]}>{data.code}</Text>
-          <Button label={copied ? t('results.copied') : t('friends.shareLink')} onPress={async () => setCopied(await shareLink(friendLink(data.code)))} />
+          <ShareButtons url={friendLink(data.code)} title={t('share.friendTitle')} message={t('share.friendMsg')} />
         </View>
       )}
 
