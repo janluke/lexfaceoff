@@ -6,11 +6,11 @@
   "service": "dev",
   "workspaceFolder": "/workspaces/lexfaceoff",
   "shutdownAction": "stopCompose",
-  // 8081 = app (pnpm game), 8787 = server (pnpm server)
+  // 8081 = app (pnpm game), 8787 = server (pnpm run server)
   "forwardPorts": [8081, 8787],
   "portsAttributes": {
     "8081": { "label": "app (pnpm game)", "onAutoForward": "notify" },
-    "8787": { "label": "server (pnpm server)", "onAutoForward": "silent" }
+    "8787": { "label": "server (pnpm run server)", "onAutoForward": "silent" }
   },
   // Dipendenze, segreti locali del Worker e migrazioni (si possono ripetere: non toccano i dati).
   "postCreateCommand": "bash .devcontainer/setup.sh"
