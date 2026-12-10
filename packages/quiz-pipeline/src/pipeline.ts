@@ -25,8 +25,11 @@ export function lexicalLevel(e: LexiconEntry): number {
 }
 
 /**
- * Sceglie le parole del lotto: lo stesso numero per ogni livello richiesto (target 1–5).
- * Per il target t si usano parole di livello lessicale t o t-1: la definizione fa il resto.
+ * Sceglie le parole del lotto e assegna a ciascuna il livello richiesto per la definizione (target 1–5),
+ * cercando lo stesso numero di parole per livello.
+ * Per il target t vanno bene parole di difficoltà lessicale t-1, t o t+1 (prima quelle di livello t):
+ * la difficoltà la fa soprattutto la definizione. I target bassi scelgono per primi, perché le parole
+ * facili sono poche. Se una quota non si riempie, le parole avanzate prendono come target il proprio livello lessicale.
  */
 export function selectWords(
   lexicon: LexiconEntry[],
@@ -42,21 +45,29 @@ export function selectWords(
     const lvl = lexicalLevel(e);
     (byLevel.get(lvl) ?? byLevel.set(lvl, []).get(lvl)!).push(e);
   }
+  const next = new Map<number, number>();
+  const take = (lvl: number): LexiconEntry | undefined => {
+    const pool = byLevel.get(lvl) ?? [];
+    const i = next.get(lvl) ?? 0;
+    if (i >= pool.length) return undefined;
+    next.set(lvl, i + 1);
+    return pool[i];
+  };
   const per = Math.ceil(count / levels.length);
-  const seen = new Set<string>();
   const out: WordTask[] = [];
-  for (const target of [...levels].sort((a, b) => b - a)) {
-    const pools = [byLevel.get(target) ?? [], byLevel.get(target - 1) ?? []];
-    let n = 0;
-    for (let i = 0; n < per && out.length < count; i++) {
-      // Alterna: due parole del livello t, una del livello t-1.
-      const pool = target > 1 && i % 3 === 2 ? pools[1]! : pools[0]!;
-      const e = pool.find((x) => !seen.has(x.norm)) ?? [...pools[0]!, ...pools[1]!].find((x) => !seen.has(x.norm));
+  for (const target of [...levels].sort((a, b) => a - b)) {
+    for (let n = 0; n < per && out.length < count; n++) {
+      // Due parole su tre dal livello t, la terza dai livelli vicini.
+      const order = n % 3 === 2 ? [target - 1, target + 1, target] : [target, target - 1, target + 1];
+      let e: LexiconEntry | undefined;
+      for (const l of order) if ((e = take(l))) break;
       if (!e) break;
-      seen.add(e.norm);
       out.push({ entry: e, target });
-      n++;
     }
+  }
+  // Quote non piene (mancano parole facili): il resto con il proprio livello lessicale.
+  for (const lvl of levels) {
+    for (let e = take(lvl); e && out.length < count; e = take(lvl)) out.push({ entry: e, target: lvl });
   }
   return shuffle(out, rnd);
 }
