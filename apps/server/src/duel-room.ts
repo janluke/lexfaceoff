@@ -1,12 +1,14 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Room, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
 import { getQuizzes } from '@lexfaceoff/quiz-data';
+import { Pool } from 'pg';
 import type { Env } from './env';
+import { videoAllowed } from './safety';
 
 /** Una stanza resta viva al massimo questo tempo dall'ultima attività. */
 const IDLE_TTL_MS = 2 * 60 * 60 * 1000;
 
-interface Attachment { pid: string }
+interface Attachment { pid: string; userId?: string }
 
 /**
  * Durable Object di una stanza di duello. Tiene la partita (logica in game-core/room.ts),
@@ -37,6 +39,9 @@ export class DuelRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
     this.ctx.acceptWebSocket(server);
+    // Utente verificato dal Worker (se il client ha mandato il token): serve per il video.
+    const userId = req.headers.get('X-User-Id') ?? undefined;
+    server.serializeAttachment({ pid: '', userId } satisfies Attachment);
     if (!this.room) {
       this.send(server, { t: 'error', code: 'not-found' });
       server.close(4004, 'not-found');
@@ -58,7 +63,8 @@ export class DuelRoom extends DurableObject<Env> {
 
     if (msg.t === 'hello') {
       const pid = String(msg.pid).slice(0, 64);
-      if (room.join(pid, String(msg.name ?? '')) === null) {
+      const prevAtt = ws.deserializeAttachment() as Attachment | null;
+      if (room.join(pid, String(msg.name ?? ''), prevAtt?.userId) === null) {
         this.send(ws, { t: 'error', code: 'full' });
         ws.close(4009, 'full');
         return;
@@ -67,7 +73,26 @@ export class DuelRoom extends DurableObject<Env> {
       for (const other of this.ctx.getWebSockets()) {
         if (other !== ws && (other.deserializeAttachment() as Attachment | null)?.pid === pid) other.close(4000, 'replaced');
       }
-      ws.serializeAttachment({ pid } satisfies Attachment);
+      const prev = ws.deserializeAttachment() as Attachment | null;
+      ws.serializeAttachment({ pid, userId: prev?.userId } satisfies Attachment);
+    } else if (msg.t === 'rtc') {
+      // Segnalazione WebRTC: si gira all'altro giocatore solo se il video è stato permesso.
+      const me = ws.deserializeAttachment() as Attachment | null;
+      if (!me?.pid || !room.snap.videoActive) return;
+      for (const other of this.ctx.getWebSockets()) {
+        const a = other.deserializeAttachment() as Attachment | null;
+        if (other !== ws && a?.pid && a.pid !== me.pid) this.send(other, { t: 'rtc', data: msg.data });
+      }
+      return;
+    } else if (msg.t === 'video') {
+      const me = ws.deserializeAttachment() as Attachment | null;
+      if (!me?.pid) return;
+      if (room.setVideo(me.pid, !!msg.on)) {
+        const ids = room.snap.players.map((p) => this.userIdOf(p.pid));
+        const verdict = ids.every(Boolean) ? await this.checkVideo(ids[0]!, ids[1]!) : { ok: false as const, reason: 'guest' };
+        room.snap.videoActive = verdict.ok;
+        room.snap.videoDenied = verdict.ok ? null : verdict.reason;
+      }
     } else {
       const pid = (ws.deserializeAttachment() as Attachment | null)?.pid;
       if (!pid) return this.send(ws, { t: 'error', code: 'bad-request' });
@@ -112,6 +137,25 @@ export class DuelRoom extends DurableObject<Env> {
     }
     if (room.tick(now)) this.broadcast();
     await this.save(false);
+  }
+
+  private userIdOf(pid: string): string | undefined {
+    for (const ws of this.ctx.getWebSockets()) {
+      const a = ws.deserializeAttachment() as Attachment | null;
+      if (a?.pid === pid && a.userId) return a.userId;
+    }
+    return undefined;
+  }
+
+  private async checkVideo(a: string, b: string) {
+    const pool = new Pool({ connectionString: this.env.HYPERDRIVE.connectionString, max: 1 });
+    try {
+      return await videoAllowed(pool, a, b);
+    } catch {
+      return { ok: false as const, reason: 'error' };
+    } finally {
+      this.ctx.waitUntil(pool.end());
+    }
   }
 
   private async save(touch = true) {

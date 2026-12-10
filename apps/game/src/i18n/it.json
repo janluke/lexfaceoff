@@ -124,7 +124,9 @@
     "signOut": "Esci dall'account",
     "signedIn": "Accesso fatto come {{email}}",
     "saveName": "Salva il nome",
-    "error": "Errore: {{error}}"
+    "error": "Errore: {{error}}",
+    "birth": "Data di nascita (GG/MM/AAAA)",
+    "birthWhy": "Serve per il video nei duelli, riservato ai maggiorenni. Non si può cambiare dopo."
   },
   "friends": {
     "title": "Amici",
@@ -152,5 +154,34 @@
     "duel": "Duello ora",
     "pending": "Richieste in attesa",
     "cancel": "Annulla"
+  },
+  "video": {
+    "off": "Video spento",
+    "on": "Video acceso",
+    "mic": "Microfono",
+    "micOff": "Microfono spento",
+    "camera": "Camera",
+    "cameraOff": "Camera spenta",
+    "report": "Segnala e blocca",
+    "reported": "Segnalazione inviata: il giocatore è bloccato.",
+    "reasons": {
+      "inappropriate": "Contenuti inappropriati",
+      "minor": "Sembra minorenne",
+      "harassment": "Molestie",
+      "other": "Altro"
+    },
+    "waitingOther": "Il video parte quando lo accende anche l'altro giocatore.",
+    "connecting": "Collego il video…",
+    "failed": "Video non riuscito: {{error}}",
+    "unsupported": "Il video per ora funziona solo nel browser.",
+    "hidePip": "Nascondi",
+    "showPip": "Mostra l'avversario",
+    "denied": {
+      "guest": "Il video è solo per account registrati: tutti e due dovete avere un account.",
+      "age": "Il video è riservato ai maggiorenni.",
+      "not-friends": "Il video è solo tra amici: aggiungetevi prima.",
+      "blocked": "Video non disponibile con questo giocatore.",
+      "other": "Video non disponibile."
+    }
   }
 }

@@ -8,6 +8,9 @@ export interface Env {
   BETTER_AUTH_SECRET: string;
   /** URL pubblico del Worker (per Better Auth). */
   PUBLIC_URL: string;
+  /** TURN di Cloudflare Realtime (facoltativo: senza, solo STUN). */
+  TURN_KEY_ID?: string;
+  TURN_KEY_API_TOKEN?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
 }

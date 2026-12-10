@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { VideoView } from '../video/VideoView';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -16,8 +17,12 @@ import type { VoiceSession, VoiceStatus } from '../voice/types';
 
 export const PLAYER_COLORS = [colors.accent, colors.p2];
 
-export function GameScreen({ ctl, voice, onFinished, header }: {
+export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
   ctl: MatchController;
+  /** Video del duello: stream locale e dell'avversario, indice di questo giocatore. */
+  video?: { local: unknown; remote: unknown; you: number } | null;
+  /** Comandi aggiuntivi sotto gli orologi (es. video). */
+  extra?: React.ReactNode;
   voice: boolean;
   onFinished: (s: MatchState) => void;
   header?: React.ReactNode;
@@ -158,8 +163,15 @@ export function GameScreen({ ctl, voice, onFinished, header }: {
     else if (voiceStatus === 'listening') voiceLine = t('game.listening');
   }
 
-  return (
-    <View style={styles.screen}>
+  const { width } = useWindowDimensions();
+  const wide = width >= 900;
+  const [pipHidden, setPipHidden] = useState(false);
+  const streamOf = (i: number) => (video ? (i === video.you ? video.local : video.remote) : null);
+  const hasVideo = !!video && (!!video.local || !!video.remote);
+  const other = video ? 1 - video.you : 0;
+
+  const content = (
+    <View style={[styles.screen, hasVideo && wide && { maxWidth: 900 }]}>
       <View style={styles.topRow}>
         {header ?? <View />}
         <Pressable onPress={ctl.quit} hitSlop={10}><Text style={styles.muted}>{t('game.quit')}</Text></Pressable>
@@ -174,7 +186,8 @@ export function GameScreen({ ctl, voice, onFinished, header }: {
         <Text style={[styles.turn, { color: PLAYER_COLORS[s.active] }]}>{t('game.turnOf', { name: activeName })}</Text>
       )}
 
-      <View style={styles.center}>
+      {extra}
+      <View style={[styles.center, hasVideo && styles.centerVideo]}>
         {countdown !== null ? (
           <Text style={styles.countdown}>{countdown > 0 ? countdown : t('game.ready')}</Text>
         ) : s.phase === 'feedback' && last ? (
@@ -206,6 +219,37 @@ export function GameScreen({ ctl, voice, onFinished, header }: {
       </View>
     </View>
   );
+
+  if (!hasVideo || !video) return content;
+  // Con il video: su schermi larghi i due giocatori affiancati (come in TV), su quelli stretti
+  // chi sta giocando a tutto schermo e l'altro in un riquadro piccolo che si può nascondere.
+  return (
+    <View style={{ flex: 1 }}>
+      {wide ? (
+        <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
+          {[0, 1].map((i) => (
+            <VideoView key={i} stream={streamOf(i)} mirror={i === video.you} muted={i === video.you}
+              style={{ flex: 1, borderWidth: 3, borderColor: i === s.active && s.phase !== 'over' ? PLAYER_COLORS[i] : 'transparent' }} />
+          ))}
+        </View>
+      ) : (
+        <>
+          <VideoView stream={streamOf(s.active)} mirror={s.active === video.you} muted={s.active === video.you} style={StyleSheet.absoluteFill} />
+          {!pipHidden && (
+            <Pressable onPress={() => setPipHidden(true)} style={styles.pip}>
+              <VideoView stream={streamOf(s.active === video.you ? other : video.you)} mirror={s.active !== video.you}
+                muted={s.active !== video.you} style={{ flex: 1 }} />
+            </Pressable>
+          )}
+          {pipHidden && (
+            <Pressable onPress={() => setPipHidden(false)} style={styles.pipShow}><Text style={styles.muted}>▣</Text></Pressable>
+          )}
+        </>
+      )}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,12,16,0.25)' }]} pointerEvents="none" />
+      {content}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -214,7 +258,10 @@ const styles = StyleSheet.create({
   clocks: { flexDirection: 'row', gap: 10 },
   turn: { textAlign: 'center', fontSize: 16, fontWeight: '600' },
   center: { flex: 1, justifyContent: 'center', gap: 16 },
-  block: { gap: 20, alignItems: 'center' },
+  centerVideo: { justifyContent: 'flex-end', backgroundColor: 'transparent' },
+  pip: { position: 'absolute', top: 230, right: 12, width: 96, height: 128, borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#fff', zIndex: 5 },
+  pipShow: { position: 'absolute', top: 230, right: 12, padding: 8, borderRadius: 8, backgroundColor: 'rgba(20,22,28,0.8)', zIndex: 5 },
+  block: { gap: 20, alignItems: 'center', backgroundColor: 'rgba(14,16,22,0.78)', borderRadius: 16, padding: 14 },
   clue: { color: colors.text, fontSize: 24, textAlign: 'center', lineHeight: 32 },
   countdown: { color: colors.accent, fontSize: 64, fontWeight: '700', textAlign: 'center' },
   outcome: { fontSize: 22, fontWeight: '700' },

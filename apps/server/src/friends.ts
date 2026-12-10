@@ -62,6 +62,9 @@ export async function addFriend(db: Pool, user: User, code: unknown) {
   const other = rows[0]?.user_id as string | undefined;
   if (!other) return { status: 404, body: { error: 'not-found' } };
   if (other === user.id) return { status: 400, body: { error: 'self' } };
+  // Con un blocco di mezzo il codice risulta inesistente (non si rivela il blocco).
+  const blocked = await db.query('SELECT 1 FROM block WHERE (blocker = $1 AND blocked = $2) OR (blocker = $2 AND blocked = $1)', [user.id, other]);
+  if (blocked.rowCount) return { status: 404, body: { error: 'not-found' } };
   const [a, b] = pair(user.id, other);
   const r = await db.query(
     `INSERT INTO friendship (user_a, user_b, requested_by, status) VALUES ($1, $2, $3, 'pending')

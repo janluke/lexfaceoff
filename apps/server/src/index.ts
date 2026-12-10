@@ -5,6 +5,9 @@ import type { Env } from './env';
 import { cors, json } from './http';
 import { authOptions } from './auth-config';
 import { createChallenge, getChallenge, myChallenges, submitEntry, type User } from './challenges';
+import { ageOn } from '@lexfaceoff/game-core';
+import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
+import { iceServers } from './turn';
 import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
 
 export { DuelRoom } from './duel-room';
@@ -45,10 +48,27 @@ export default {
       return json({ error: 'busy' }, { status: 503 }, h);
     }
     const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
-    if (room) return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(req);
+    if (room) {
+      // Il browser non può mandare header sul WebSocket: il token (facoltativo) arriva nella query.
+      // Serve solo per il video: la stanza deve sapere chi sono i giocatori per controllare amicizia ed età.
+      const headers = new Headers(req.headers);
+      headers.delete('X-User-Id');
+      const token = url.searchParams.get('token');
+      if (token) {
+        const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
+        try {
+          const session = await makeAuth(env, pool, req).api.getSession({ headers: new Headers({ Authorization: `Bearer ${token}` }) });
+          if (session) headers.set('X-User-Id', session.user.id);
+        } catch { /* senza database il duello funziona lo stesso, senza video */ } finally {
+          ctx.waitUntil(pool.end());
+        }
+      }
+      return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
+    }
 
     // ---- Account e sfide asincrone (Postgres) ----
     if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && !path.startsWith('/api/friends')
+      && !path.startsWith('/api/users/') && path !== '/api/me/blocked' && path !== '/api/me/video' && path !== '/api/turn'
       && path !== '/api/me/challenges' && !path.startsWith('/api/invites')) {
       return json({ error: 'not-found' }, { status: 404 }, h);
     }
@@ -56,6 +76,14 @@ export default {
     try {
       const auth = makeAuth(env, pool, req);
       if (path.startsWith('/api/auth/')) {
+        // Data di nascita: valida all'iscrizione, poi non si cambia più (il video è solo per maggiorenni).
+        if (req.method === 'POST' && (path === '/api/auth/sign-up/email' || path === '/api/auth/update-user')) {
+          const body = await req.clone().json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+          if ('birthDate' in body) {
+            if (path === '/api/auth/update-user') return json({ error: 'birthdate-locked' }, { status: 400 }, h);
+            if (ageOn(String(body.birthDate)) === null) return json({ error: 'birthdate-invalid' }, { status: 400 }, h);
+          }
+        }
         const res = await auth.handler(req);
         const out = new Response(res.body, res);
         for (const [k, v] of Object.entries(h)) out.headers.set(k, v);
@@ -65,6 +93,25 @@ export default {
       const session = await auth.api.getSession({ headers: req.headers });
       const user: User | null = session ? { id: session.user.id, name: session.user.name } : null;
       const needUser = () => json({ error: 'unauthorized' }, { status: 401 }, h);
+
+      // ---- Sicurezza e video ----
+      if (path.startsWith('/api/users/') || path === '/api/me/blocked' || path === '/api/me/video' || path === '/api/turn') {
+        if (!user) return needUser();
+        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+        if (path === '/api/me/blocked') return json(await listBlocked(pool, user), {}, h);
+        if (path === '/api/me/video') return json(await myVideoStatus(pool, user), {}, h);
+        if (path === '/api/turn') {
+          const st = await myVideoStatus(pool, user);
+          return st.ok ? json(await iceServers(env), {}, h) : json({ error: st.reason }, { status: 403 }, h);
+        }
+        const u = path.match(/^\/api\/users\/([A-Za-z0-9_-]{8,64})\/(block|unblock|report)$/);
+        if (u && req.method === 'POST') {
+          if (u[2] === 'block') return send(await blockUser(pool, user, u[1]!));
+          if (u[2] === 'unblock') return send(await unblockUser(pool, user, u[1]!));
+          return send(await reportUser(pool, user, u[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
 
       // ---- Amici ----
       if (path.startsWith('/api/friends') || path.startsWith('/api/invites')) {

@@ -13,6 +13,10 @@ export interface RoomPlayer {
   name: string;
   connected: boolean;
   ready: boolean;
+  /** Il giocatore vuole il video (spento di default). */
+  wantsVideo?: boolean;
+  /** Id dell'account, se il giocatore è entrato con l'account (verificato dal server). Serve per segnalare o bloccare. */
+  uid?: string;
 }
 
 export interface RoomSnapshot {
@@ -23,6 +27,10 @@ export interface RoomSnapshot {
   /** Parametri del mazzo della partita in corso. */
   deckSeed: number;
   games: number;
+  /** Video attivo: entrambi lo vogliono e il server l'ha permesso (amici, maggiorenni, nessun blocco). */
+  videoActive?: boolean;
+  /** Perché il server non permette il video, se l'ha negato. */
+  videoDenied?: string | null;
 }
 
 /** Messaggi dal client al server. */
@@ -32,13 +40,17 @@ export type ClientMsg =
   | { t: 'submit'; text: string }
   | { t: 'pass' }
   | { t: 'quit' }
-  | { t: 'ping'; c: number };
+  | { t: 'ping'; c: number }
+  | { t: 'video'; on: boolean }
+  /** Messaggi WebRTC (offerta, risposta, candidati) da girare all'altro giocatore. */
+  | { t: 'rtc'; data: unknown };
 
 /** Messaggi dal server al client. */
 export type ServerMsg =
   | { t: 'room'; room: RoomSnapshot; you: number; serverNow: number }
   | { t: 'answer'; result: SubmitResult; serverNow: number }
   | { t: 'pong'; c: number; s: number }
+  | { t: 'rtc'; data: unknown }
   | { t: 'error'; code: 'full' | 'bad-request' | 'not-found' };
 
 export const MAX_NAME = 20;
@@ -63,21 +75,34 @@ export class Room {
   }
 
   /** Entra (o rientra) nella stanza. Restituisce l'indice del giocatore o null se piena. */
-  join(pid: string, name: string): number | null {
+  join(pid: string, name: string, uid?: string): number | null {
     const clean = name.trim().slice(0, MAX_NAME) || 'Giocatore';
     const i = this.indexOf(pid);
     if (i >= 0) {
-      this.snap.players[i] = { ...this.snap.players[i]!, name: this.snap.match ? this.snap.players[i]!.name : clean, connected: true };
+      this.snap.players[i] = { ...this.snap.players[i]!, name: this.snap.match ? this.snap.players[i]!.name : clean, connected: true, uid };
       return i;
     }
     if (this.snap.players.length >= 2) return null;
-    this.snap.players.push({ pid, name: clean, connected: true, ready: false });
+    this.snap.players.push({ pid, name: clean, connected: true, ready: false, ...(uid ? { uid } : {}) });
     return this.snap.players.length - 1;
   }
 
   disconnect(pid: string) {
     const i = this.indexOf(pid);
-    if (i >= 0) this.snap.players[i]!.connected = false;
+    if (i >= 0) {
+      this.snap.players[i]!.connected = false;
+      this.snap.videoActive = false;
+    }
+  }
+
+  /** Accende o spegne il video per un giocatore; true se entrambi ora lo vogliono (serve il controllo del server). */
+  setVideo(pid: string, on: boolean): boolean {
+    const i = this.indexOf(pid);
+    if (i < 0) return false;
+    this.snap.players[i]!.wantsVideo = on;
+    if (!on) this.snap.videoActive = false;
+    this.snap.videoDenied = null;
+    return this.snap.players.length === 2 && this.snap.players.every((p) => p.wantsVideo && p.connected);
   }
 
   /** Il giocatore è pronto: quando lo sono entrambi parte la partita (o la rivincita). */

@@ -25,7 +25,7 @@ export interface Connection {
 }
 
 /** Connessione WebSocket alla stanza, con riconnessione automatica e stima dello scarto di orologio. */
-export function connectRoom(code: string, pid: string, name: string, handlers: {
+export function connectRoom(code: string, pid: string, name: string, token: string | null, handlers: {
   onMessage(msg: ServerMsg): void;
   onStatus(s: 'connecting' | 'open' | 'closed' | 'error', detail?: string): void;
 }): Connection {
@@ -39,7 +39,7 @@ export function connectRoom(code: string, pid: string, name: string, handlers: {
 
   const open = () => {
     handlers.onStatus('connecting');
-    ws = new WebSocket(`${base}/api/rooms/${code}/ws`);
+    ws = new WebSocket(`${base}/api/rooms/${code}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`);
     ws.onopen = () => {
       retries = 0;
       handlers.onStatus('open');

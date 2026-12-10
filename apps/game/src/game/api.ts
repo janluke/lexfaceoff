@@ -9,7 +9,7 @@ let loaded = false;
 
 export interface Me { id: string; name: string; email: string; isAnonymous: boolean }
 
-async function getToken() {
+export async function getToken() {
   if (!loaded) { token = await AsyncStorage.getItem(TOKEN_KEY); loaded = true; }
   return token;
 }
@@ -54,8 +54,8 @@ export async function ensureMe(): Promise<Me> {
   return r.user;
 }
 
-export const signUp = (email: string, password: string, name: string) =>
-  call<{ user: Me }>('/api/auth/sign-up/email', { method: 'POST', body: { email, password, name } });
+export const signUp = (email: string, password: string, name: string, birthDate: string) =>
+  call<{ user: Me }>('/api/auth/sign-up/email', { method: 'POST', body: { email, password, name, birthDate } });
 export const signIn = (email: string, password: string) =>
   call<{ user: Me }>('/api/auth/sign-in/email', { method: 'POST', body: { email, password } });
 export async function signOut() {
@@ -92,3 +92,12 @@ export const removeFriend = (id: string) => call(`/api/friends/${id}/remove`, { 
 export const sendInvites = (to: string[], kind: Invite['kind'], ref: string) =>
   call<{ sent: number }>('/api/invites', { method: 'POST', body: { to, kind, ref } });
 export const markInviteSeen = (id: number) => call(`/api/invites/${id}/seen`, { method: 'POST', body: {} });
+
+// ---- Sicurezza e video ----
+export const videoStatus = () => call<{ ok: boolean; reason?: 'guest' | 'age' }>('/api/me/video');
+export const turnServers = () => call<{ iceServers: RTCIceServer[] }>('/api/turn');
+export const blockUser = (id: string) => call(`/api/users/${id}/block`, { method: 'POST', body: {} });
+export const unblockUser = (id: string) => call(`/api/users/${id}/unblock`, { method: 'POST', body: {} });
+export const reportUser = (id: string, reason: string, context?: string) =>
+  call(`/api/users/${id}/report`, { method: 'POST', body: { reason, context } });
+export const listBlocked = () => call<Friend[]>('/api/me/blocked');
