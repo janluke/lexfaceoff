@@ -11,33 +11,45 @@ import {
   generationUser,
   solverUser,
   type GeneratedItem,
+  type WordTask,
   type SolverInput,
   type SolverItem,
 } from './prompts';
 import { mulberry32, shuffle } from './random';
 import type { StyleExample } from './style';
 import type { LexiconEntry, Quiz, Verification } from './types';
-import { judgeSolver, passes } from './verify';
+import { judgeSolver, passes, solverPattern } from './verify';
 
-/** Sceglie le parole del lotto, lo stesso numero per ogni livello di difficoltà lessicale. */
-export function selectWords(lexicon: LexiconEntry[], count: number, seed: number, exclude: Set<string>): LexiconEntry[] {
+export function lexicalLevel(e: LexiconEntry): number {
+  return levelFromScore(lexicalDifficulty(e.zipf, e.norm.length, e.deMauro));
+}
+
+/**
+ * Sceglie le parole del lotto: lo stesso numero per ogni livello richiesto (target 1–5).
+ * Per il target t si usano parole di livello lessicale t o t-1: la definizione fa il resto.
+ */
+export function selectWords(lexicon: LexiconEntry[], count: number, seed: number, exclude: Set<string>): WordTask[] {
   const rnd = mulberry32(seed);
   const byLevel = new Map<number, LexiconEntry[]>();
-  for (const e of lexicon) {
+  for (const e of shuffle(lexicon, rnd)) {
     if (exclude.has(e.norm)) continue;
-    const lvl = levelFromScore(lexicalDifficulty(e.zipf, e.norm.length, e.deMauro));
+    const lvl = lexicalLevel(e);
     (byLevel.get(lvl) ?? byLevel.set(lvl, []).get(lvl)!).push(e);
   }
-  const levels = [1, 2, 3, 4, 5];
-  const per = Math.ceil(count / levels.length);
+  const per = Math.ceil(count / 5);
   const seen = new Set<string>();
-  const out: LexiconEntry[] = [];
-  for (const lvl of levels) {
-    for (const e of shuffle(byLevel.get(lvl) ?? [], rnd)) {
-      if (out.length >= count || seen.has(e.norm)) continue;
-      if (out.filter((x) => levelFromScore(lexicalDifficulty(x.zipf, x.norm.length, x.deMauro)) === lvl).length >= per) break;
+  const out: WordTask[] = [];
+  for (const target of [5, 4, 3, 2, 1]) {
+    const pools = [byLevel.get(target) ?? [], byLevel.get(target - 1) ?? []];
+    let n = 0;
+    for (let i = 0; n < per && out.length < count; i++) {
+      // Alterna: due parole del livello t, una del livello t-1.
+      const pool = target > 1 && i % 3 === 2 ? pools[1]! : pools[0]!;
+      const e = pool.find((x) => !seen.has(x.norm)) ?? [...pools[0]!, ...pools[1]!].find((x) => !seen.has(x.norm));
+      if (!e) break;
       seen.add(e.norm);
-      out.push(e);
+      out.push({ entry: e, target });
+      n++;
     }
   }
   return shuffle(out, rnd);
@@ -78,7 +90,7 @@ export interface PipelineResult {
   usage: { generation: Usage; solver: Usage };
 }
 
-export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Promise<PipelineResult> {
+export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promise<PipelineResult> {
   const genUsage = new Usage();
   const solverUsage = new Usage();
   const system = generationSystem(o.examples, o.clues);
@@ -94,7 +106,8 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
   });
 
   // 1. Generazione: gruppi di 20 parole per richiesta.
-  const groups = chunk(words, 20);
+  const words = tasks.map((t) => t.entry);
+  const groups = chunk(tasks, 20);
   const genRes = await runJsonRequests<{ items: GeneratedItem[] }>(
     groups.map((g, i) => ({ id: `g${i}`, system, user: generationUser(g), schema: GENERATION_SCHEMA })),
     runner(o.model, o.effort, genUsage, 'generazione'),
@@ -103,21 +116,24 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
   const failedWords: string[] = [];
   groups.forEach((g, i) => {
     const r = genRes.get(`g${i}`);
-    if (!r) failedWords.push(...g.map((w) => w.word));
+    if (!r) failedWords.push(...g.map((t) => t.entry.word));
     else for (const it of r.items) generated.set(it.word, it);
   });
 
   // 2. Controlli automatici e risolutore alla cieca.
   const solverInputs: SolverInput[] = [];
   const ruleIssues = new Map<string, string[]>();
+  const patterns = new Map<number, string>();
   words.forEach((w, wi) => {
     const g = generated.get(w.word);
     if (!g || g.skip) return;
+    const pattern = solverPattern(w.norm, wi + 1);
+    patterns.set(wi, pattern);
     g.clues.slice(0, o.clues).forEach((clue, ci) => {
       const id = `${wi}-${ci}`;
       const issues = checkClue(clue, w.word);
       ruleIssues.set(id, issues);
-      if (issues.length === 0) solverInputs.push({ id, clue, letters: w.norm.length });
+      if (issues.length === 0) solverInputs.push({ id, clue, pattern });
     });
   });
   const sgroups = chunk(solverInputs, 40);
@@ -146,7 +162,9 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
       const id = `${wi}-${ci}`;
       const issues = ruleIssues.get(id) ?? [];
       const s = solved.get(id);
-      const verification = issues.length === 0 && !s ? { ...judgeSolver(w.word, s, issues), ruleIssues: ['non verificata'] } : judgeSolver(w.word, s, issues);
+      const pattern = patterns.get(wi) ?? '';
+      const verification =
+        issues.length === 0 && !s ? { ...judgeSolver(w.word, pattern, s, issues), ruleIssues: ['non verificata'] } : judgeSolver(w.word, pattern, s, issues);
       return { clue, verification };
     });
     const ok = cands.filter((c) => passes(c.verification));
@@ -164,6 +182,7 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
       length: w.norm.length,
       pos: w.pos,
       clue: best.clue,
+      targetLevel: tasks[wi]!.target,
       sense: g.sense,
       difficulty: quizDifficulty({
         zipf: w.zipf,

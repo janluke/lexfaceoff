@@ -24,7 +24,8 @@ export function levelFromScore(score: number): number {
 }
 
 /**
- * Difficoltà iniziale del quiz: 70% lessicale, 30% giudizio di Claude sulla definizione.
+ * Difficoltà iniziale del quiz: 40% lessicale, 60% giudizio di Claude sulla definizione
+ * (la definizione conta più della parola: anche una parola comune può essere difficile da trovare).
  * Se il risolutore alla cieca non ha dato la parola come prima risposta, +0,05.
  */
 export function quizDifficulty(opts: {
@@ -36,7 +37,7 @@ export function quizDifficulty(opts: {
 }): Difficulty {
   const lexical = lexicalDifficulty(opts.zipf, opts.length, opts.deMauro);
   let score = lexical;
-  if (opts.clueRating !== undefined) score = 0.7 * lexical + 0.3 * clamp((opts.clueRating - 1) / 4);
+  if (opts.clueRating !== undefined) score = 0.4 * lexical + 0.6 * clamp((opts.clueRating - 1) / 4);
   if (opts.solvedFirst === false) score = clamp(score + 0.05);
   const round = (x: number) => Math.round(x * 1000) / 1000;
   return {

@@ -45,6 +45,8 @@ export interface Quiz {
   length: number;
   pos: Pos[];
   clue: string;
+  /** Livello richiesto a Claude per la definizione (1–5). */
+  targetLevel: number;
   /** Il significato a cui si riferisce la definizione, in breve. */
   sense: string;
   difficulty: Difficulty;
@@ -59,7 +61,9 @@ export interface Quiz {
 }
 
 export interface Verification {
-  /** Il risolutore alla cieca ha dato la parola come prima risposta. */
+  /** Lo schema con le lettere scoperte mostrato al risolutore (es. "p _ s _ a"). */
+  pattern: string;
+  /** Il risolutore ha dato la parola come prima risposta. */
   solvedFirst: boolean;
   /** Il risolutore ha trovato la parola tra le sue risposte. */
   solved: boolean;

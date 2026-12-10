@@ -1,12 +1,12 @@
 // Costruisce il lessico candidato: lemmi del Wikizionario e di Wikidata filtrati per forma e frequenza.
-// Uso: pnpm prepare-lexicon [--datasets <cartella>] [--min-zipf 2.5]
+// Uso: pnpm prepare-lexicon [--datasets <cartella>] [--min-zipf 1.5]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { DATA_DIR, LEXICON_PATH, datasetsDir, parseArgs } from '../config';
 import { buildLexicon } from '../lexicon';
 
 const args = parseArgs(process.argv.slice(2));
 const datasets = datasetsDir(typeof args.datasets === 'string' ? args.datasets : undefined);
-const minZipf = Number(args['min-zipf'] ?? 2.5);
+const minZipf = Number(args['min-zipf'] ?? 1.5);
 
 const t0 = Date.now();
 const { entries, stats } = await buildLexicon({ datasets, minZipf });
