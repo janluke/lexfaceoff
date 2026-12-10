@@ -24,17 +24,17 @@ l'app lo scarica dal mirror su Hugging Face (`janluke/vosk-models`). `EXPO_PUBLI
 ## In locale
 
 Il modo più semplice è `docker compose up --build` dalla radice della repo: avvia Postgres, applica le
-migrazioni e lancia questo server (con l'app web) su http://localhost:8787. A mano, senza Docker:
+migrazioni e lancia questo server (con l'app web) su http://localhost:8787. Per sviluppare con ricarica
+automatica, dal dev container o con il solo Postgres del compose (vedi il README principale):
 
 ```sh
-# Postgres locale (una volta)
-createdb lexfaceoff   # o un Postgres qualsiasi; aggiorna localConnectionString in wrangler.jsonc
-DATABASE_URL=postgres://lfo:lfo@localhost:5432/lexfaceoff pnpm --filter server migrate
+docker compose up -d db   # o un Postgres qualsiasi: imposta DATABASE_URL e localConnectionString in wrangler.jsonc
+pnpm --filter server migrate   # di default usa postgres://lfo:lfo@localhost:5432/lexfaceoff
 cp apps/server/.dev.vars.example apps/server/.dev.vars
 
 pnpm game:build   # facoltativo: così il server locale serve anche l'app (con anteprime dei link)
-pnpm server    # http://localhost:8787 (workerd locale, niente account Cloudflare)
-pnpm game      # l'app web in sviluppo usa da sola il server su :8787
+pnpm run server   # http://localhost:8787 (workerd locale, niente account Cloudflare)
+pnpm game         # l'app web in sviluppo usa da sola il server su :8787
 ```
 
 I duelli online funzionano anche senza Postgres; account e sfide no.

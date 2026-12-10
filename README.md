@@ -37,8 +37,8 @@ sul PC non si installa altro.
 2. In due terminali di VS Code:
 
    ```bash
-   pnpm server   # server (duelli, account, sfide, amici) su http://localhost:8787
-   pnpm game     # app su http://localhost:8081
+   pnpm run server   # server (duelli, account, sfide, amici) su http://localhost:8787
+   pnpm game         # app su http://localhost:8081
    ```
 
 Le porte 8081 e 8787 vengono inoltrate al PC; app e server si ricaricano da soli quando cambi il codice.
@@ -48,11 +48,21 @@ I dati restano nel volume del dev container anche quando lo chiudi; *Rebuild Con
 
 ### Sviluppo senza dev container
 
+Servono Node e pnpm sul PC (vedi Requisiti) e Docker solo per Postgres. Dal compose principale si avvia
+solo il database: server e app girano sul PC, con ricarica automatica.
+
 ```bash
 pnpm install
-docker compose up -d   # server e database (oppure `pnpm server` con un Postgres tuo, vedi apps/server)
-pnpm game              # app su http://localhost:8081, usa il server su :8787
+docker compose up -d db                                     # solo Postgres, su localhost:5432
+pnpm --filter server migrate                                # crea/aggiorna le tabelle
+cp apps/server/.dev.vars.example apps/server/.dev.vars      # una volta: segreti locali del server
+pnpm run server                                             # server su http://localhost:8787
+pnpm game                                                   # app su http://localhost:8081
 ```
+
+Non serve impostare variabili d'ambiente: migrazioni e server puntano già di default a questo Postgres
+(`postgres://lfo:lfo@localhost:5432/lexfaceoff`; per un Postgres diverso imposta `DATABASE_URL` per le migrazioni
+e `localConnectionString` in `apps/server/wrangler.jsonc`). `docker compose stop db` lo ferma, i dati restano nel volume.
 
 Senza server l'app funziona lo stesso per il gioco da solo e sullo stesso dispositivo: le modalità online
 semplicemente non compaiono.
