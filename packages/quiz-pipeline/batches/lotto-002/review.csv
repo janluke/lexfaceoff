@@ -1,0 +1,1720 @@
+livello,parola,lettere,definizione,significato,zipf,de_mauro,prima_risposta_giusta,id
+1,uomo,4,Adulto di sesso maschile,essere umano maschio adulto,5.94,true,true,it-uomo-e032c7
+1,giro,4,Lo d'Italia ha la maglia rosa,movimento circolare; gara ciclistica,5.5,true,true,it-giro-89152a
+1,oggi,4,Viene dopo ieri e prima di domani,in questo giorno,5.73,true,true,it-oggi-99c4ec
+1,vita,4,Va dalla nascita alla morte,esistenza,6,true,true,it-vita-2230af
+1,vero,4,Il contrario di falso,corrispondente a verità,6.14,true,true,it-vero-2f9116
+1,capo,4,Chi comanda in ufficio,chi comanda,5.53,true,true,it-capo-65aef6
+1,sera,4,"Le ore dopo il tramonto, prima di andare a dormire",parte finale del giorno,5.5,true,true,it-sera-c00165
+1,anno,4,Dura dodici mesi,periodo di dodici mesi,5.49,true,true,it-anno-4f4538
+1,papa,4,"Il vescovo di Roma, capo della Chiesa cattolica",capo della Chiesa cattolica,5.46,true,true,it-papa-bf034b
+1,ieri,4,Il giorno che precede oggi,il giorno prima di oggi,5.4,true,true,it-ieri-c700ed
+1,tutti,5,Nessuno escluso,tutte le persone,6.25,false,true,it-tutti-fc736e
+1,tempo,5,Lo misurano orologi e calendari,dimensione del passare degli eventi,6.02,true,true,it-tempo-be3c1a
+1,bello,5,Il contrario di brutto,piacevole a vedersi,5.6,true,true,it-bello-c2c5cf
+1,morte,5,La fine della vita,fine della vita,5.5,true,true,it-morte-6b7e60
+1,amico,5,"Chi lo trova, trova un tesoro",persona legata da affetto,5.92,true,true,it-amico-3ebf7d
+1,sotto,5,Il contrario di sopra,nella parte inferiore,5.63,true,true,it-sotto-1b33dc
+1,prima,5,Il contrario di dopo,in precedenza / debutto di uno spettacolo,6.19,true,true,it-prima-eb7b24
+1,porta,5,Si bussa prima di aprirla,apertura per entrare in un ambiente,5.6,true,true,it-porta-718d28
+1,notte,5,Va dal tramonto all'alba,periodo tra tramonto e alba,5.64,true,true,it-notte-5b0e17
+1,padre,5,Il genitore che si festeggia il 19 marzo,genitore maschio,5.93,true,true,it-padre-c8312b
+1,piano,5,Si sale con l'ascensore per raggiungerne uno,livello di un edificio / strumento,5.53,true,true,it-piano-70f61c
+1,forse,5,"Né sì né no, ma chissà",avverbio di dubbio,6.04,true,true,it-forse-fe7653
+1,scusa,5,Si chiede dopo aver pestato un piede a qualcuno,richiesta di perdono; pretesto,5.62,true,true,it-scusa-49c424
+1,fuori,5,Il contrario di dentro,all'esterno,6,true,true,it-fuori-390529
+1,posto,5,Lo si prenota a teatro o in treno,"luogo, sedile riservato",5.91,true,true,it-posto-fe9029
+1,testa,5,Contiene il cervello e sta sul collo,capo,5.63,true,true,it-testa-b645d9
+1,amore,5,Lo rappresenta un cuore trafitto da Cupido,sentimento di affetto e attrazione,5.53,true,true,it-amore-9f4a3b
+1,foto,4,Si scatta con lo smartphone,fotografia,5.36,true,true,it-foto-978d63
+1,poco,4,Il contrario di molto,in scarsa quantità,5.36,true,true,it-poco-7c6747
+1,punto,5,Si mette alla fine di una frase,segno di interpunzione,5.47,true,true,it-punto-5705f4
+1,film,4,Si guarda al cinema con i popcorn,opera cinematografica,5.33,true,true,it-film-78d17f
+1,faro,4,Guida le navi di notte dalla costa,torre luminosa per navi,5.28,true,true,it-faro-20f8d3
+1,serio,5,Il contrario di faceto,non scherzoso,5.38,true,true,it-serio-a48f3a
+1,grazie,6,Lo si dice a chi ci fa un favore,formula di ringraziamento,6.25,true,true,it-grazie-621fb0
+1,storia,6,Materia scolastica che studia il passato,studio del passato,5.6,true,true,it-storia-7d561b
+1,faccia,6,"Ci si mettono naso, occhi e bocca",parte anteriore della testa,5.67,true,true,it-faccia-e41f0f
+1,figlio,6,Il maschio nato da una coppia,discendente maschio,5.72,true,true,it-figlio-f63616
+1,sicuro,6,Privo di pericoli,senza pericolo,5.72,true,true,it-sicuro-d483a5
+1,essere,6,O questo o non questo: il dubbio di Amleto,verbo esistere / creatura,6.37,true,true,it-essere-4d8a18
+1,tesoro,6,Lo cercano i pirati seguendo la mappa,insieme di ricchezze nascoste,5.63,true,true,it-tesoro-55478c
+1,andare,6,Il contrario di venire,muoversi verso un luogo,6.07,true,true,it-andare-922115
+1,perché,6,La domanda preferita dei bambini curiosi,per quale motivo,6.23,true,true,it-perche-401bc3
+1,niente,6,"Nessuna cosa, proprio zero",nessuna cosa,6.18,true,true,it-niente-523203
+1,quando,6,Si chiede per sapere in che momento,in quale momento,6.36,true,true,it-quando-de845c
+1,domani,6,Il giorno che segue oggi,il giorno dopo oggi,5.54,true,true,it-domani-5405c5
+1,sempre,6,Il contrario di mai,in ogni tempo,6.07,true,true,it-sempre-54d61f
+1,avanti,6,Lo si dice a chi bussa alla porta,in direzione frontale,5.57,true,true,it-avanti-05e27c
+1,vivo,4,Il contrario di morto,in vita,5.21,true,true,it-vivo-c6919f
+1,sacco,5,Lo usa Babbo Natale per i regali,contenitore di tela o plastica,5.35,true,true,it-sacco-12480e
+1,bere,4,Lo si fa per togliersi la sete,ingerire liquidi,5.2,true,true,it-bere-34fcce
+1,felice,6,Lo è chi sprizza gioia da tutti i pori,pieno di gioia,5.47,true,true,it-felice-8e54d2
+1,pace,4,La simboleggia la colomba con il ramoscello d'ulivo,assenza di guerra,5.18,true,true,it-pace-d88208
+1,vista,5,Il senso che l'oculista mette alla prova,senso del vedere,5.31,true,true,it-vista-071643
+1,strada,6,"La percorrono auto e pedoni, ha la segnaletica",via di comunicazione,5.44,true,true,it-strada-fdec46
+1,conto,5,Lo si chiede al cameriere a fine cena,importo da pagare al ristorante,5.3,true,true,it-conto-f0ab93
+1,aria,4,La respiriamo per vivere,miscuglio di gas che respiriamo,5.15,true,true,it-aria-8579b4
+1,cane,4,Il migliore amico dell'uomo,animale domestico,5.14,true,true,it-cane-cd02ae
+1,resto,5,Te lo dà il cassiere se paghi con una banconota grossa,denaro restituito dopo il pagamento,5.26,true,true,it-resto-ab93ff
+1,alto,4,Il contrario di basso,di statura elevata,5.12,true,true,it-alto-a5c0fe
+1,cibo,4,Ciò che si mangia per nutrirsi,alimento,5.11,true,true,it-cibo-301854
+1,fuoco,5,Prometeo lo rubò agli dèi per darlo agli uomini,fiamma,5.22,true,true,it-fuoco-5e04b5
+1,ragazzo,7,"Il fidanzato, per un'adolescente",giovane maschio,5.66,true,true,it-ragazzo-a29dff
+1,insieme,7,"In compagnia, uniti",in compagnia,5.67,true,true,it-insieme-f39f27
+1,signore,7,Così ci si rivolge con rispetto a un uomo sconosciuto,titolo di rispetto per un uomo,5.89,true,true,it-signore-5015c2
+1,accordo,7,Lo si raggiunge dopo una lunga trattativa,"intesa, patto",5.72,true,true,it-accordo-c63927
+1,capire,6,Afferrare il senso di un discorso,comprendere,5.35,true,true,it-capire-ed039e
+1,piacere,7,Si dice stringendo la mano a chi ci viene presentato,saluto di presentazione / gradimento,5.48,true,true,it-piacere-8b593a
+1,pero,4,L'albero che dà le williams e le abate,albero da frutto,5.06,true,true,it-pero-3b355a
+1,guerra,6,Il contrario della pace,conflitto armato,5.32,true,true,it-guerra-568214
+1,paese,5,Centro abitato più piccolo di una città,piccolo centro abitato,5.18,true,true,it-paese-7ee104
+1,sole,4,La stella al centro del nostro sistema planetario,la stella del sistema solare,5.03,true,true,it-sole-53893c
+1,buono,5,Il contrario di cattivo,"gentile, gustoso",5.16,true,true,it-buono-8bf619
+1,cielo,5,È azzurro nelle belle giornate,volta celeste,5.15,true,true,it-cielo-7a46ea
+1,dieci,5,Il voto più alto a scuola,numero,5.15,true,true,it-dieci-ab16fe
+1,cavolo,6,Ortaggio da cui si fanno i crauti,ortaggio delle crucifere,5.27,true,true,it-cavolo-e73961
+1,passo,5,Lo si fa mettendo un piede davanti all'altro,movimento del camminare,5.12,true,true,it-passo-bd7b5a
+1,pensare,7,"Lo fa la mente, ragionando",elaborare pensieri,5.39,true,true,it-pensare-70ad46
+1,arma,4,"Il pugnale o la pistola, per esempio",strumento per offendere o difendersi,4.98,true,true,it-arma-fb38eb
+1,base,4,Moltiplicata per l'altezza dà l'area del rettangolo,parte su cui poggia qualcosa,4.97,true,true,it-base-26ce13
+1,sala,4,Locale ampio per ricevimenti o proiezioni,ampio locale per riunioni,4.97,true,true,it-sala-54b776
+1,successo,8,Il contrario di fallimento,esito positivo,5.8,true,true,it-successo-c507bf
+1,fratello,8,Il figlio maschio dei tuoi stessi genitori,figlio degli stessi genitori,5.54,true,true,it-fratello-a439c2
+1,facile,6,Il contrario di difficile,semplice,5.23,true,true,it-facile-ac6ca1
+1,macchina,8,Si parcheggia e si porta dal meccanico,automobile,5.52,true,true,it-macchina-d81b56
+1,famiglia,8,Genitori e figli sotto lo stesso tetto,nucleo di genitori e figli,5.66,true,true,it-famiglia-176314
+1,problema,8,"Houston ne aveva uno, secondo l'Apollo 13",difficoltà da risolvere,5.68,true,true,it-problema-9164ba
+1,bocca,5,"Ci serve per mangiare, parlare e baciare",organo per mangiare e parlare,5.09,true,true,it-bocca-9c8583
+1,voglia,6,Quella di gelato può venire d'estate,desiderio,5.21,true,true,it-voglia-9dbee3
+1,ufficio,7,Ci lavora l'impiegato dietro la scrivania,luogo di lavoro impiegatizio,5.33,true,true,it-ufficio-388ece
+1,sorella,7,"Figlia degli stessi genitori, rispetto ai fratelli",figlia degli stessi genitori,5.33,true,true,it-sorella-a4f996
+1,pezzo,5,Una parte del puzzle,"parte, frammento",5.05,true,true,it-pezzo-118af5
+1,fino,4,Si dice di sale non grosso,"sottile, raffinato",5.55,true,true,it-fino-dcde66
+1,così,4,In questo modo,in questo modo,6.15,true,true,it-cosi-9fccd2
+1,porto,5,Vi attraccano le navi,luogo d'attracco delle navi,5.05,true,true,it-porto-abd9ac
+1,modo,4,"Maniera di fare qualcosa, ma anche l'indicativo per i verbi",maniera,5.86,true,true,it-modo-f6e781
+1,dove,4,Si chiede per sapere in quale luogo,in quale luogo,6.14,true,true,it-dove-decb2a
+1,ottimo,6,Il superlativo di buono,superlativo di buono,5.19,true,true,it-ottimo-d95ddb
+1,vecchio,7,Il contrario di nuovo,di lunga età,5.32,true,true,it-vecchio-5b5d0f
+1,lista,5,Quella della spesa si scrive prima di uscire,elenco,5.04,true,true,it-lista-be6c5a
+1,duro,4,Il contrario di morbido,che resiste alla pressione,4.9,true,true,it-duro-de5f2b
+1,perdere,7,Il contrario di vincere,"subire una sconfitta, smarrire",5.3,true,true,it-perdere-b2f505
+1,ricordo,7,Il souvenir comprato in vacanza,cosa che riporta alla mente,5.3,true,true,it-ricordo-0b15b3
+1,sogno,5,"Lo si fa dormendo, a volte è un incubo",visione durante il sonno,5.03,true,true,it-sogno-7eb000
+1,mille,5,Dieci volte cento,numero 1000,5.03,true,true,it-mille-a1000f
+1,zitto,5,Lo è chi sta in silenzio,che non parla,5.02,true,true,it-zitto-b0d917
+1,addio,5,Il saluto di chi parte per non tornare più,saluto di separazione,5.01,true,true,it-addio-7c14c1
+1,pieno,5,Il contrario di vuoto,"colmo, che non può contenere altro",5.01,true,true,it-pieno-4afe4a
+1,nonna,5,La mamma della mamma,madre di un genitore,5,true,true,it-nonna-5214b2
+1,minuto,6,Dura sessanta secondi,sessanta secondi,5.13,true,true,it-minuto-94b062
+1,star,4,"Celebrità di Hollywood, in inglese",celebrità dello spettacolo,4.85,true,true,it-star-923131
+1,verità,6,Il contrario della menzogna,ciò che corrisponde alla realtà,5.12,true,true,it-verita-4adb91
+1,futuro,6,Il tempo che deve ancora venire,tempo che verrà,5.12,true,true,it-futuro-5bbefe
+1,vino,4,Si ottiene dalla fermentazione del mosto,bevanda da uva fermentata,4.84,true,true,it-vino-8f0e1b
+1,video,5,Filmato da caricare su YouTube,filmato,4.98,true,true,it-video-9a8141
+1,credere,7,Avere fede in Dio,"ritenere vero, avere fede",5.25,true,true,it-credere-f210ca
+1,luna,4,Armstrong vi mise piede nel 1969,satellite della Terra,4.84,true,true,it-luna-6c5b06
+1,dolce,5,Il sapore del miele e dello zucchero,sapore dello zucchero,4.97,true,true,it-dolce-f0155f
+1,camera,6,Quella da letto ha l'armadio e il comodino,stanza della casa,5.1,true,true,it-camera-9bde44
+1,carta,5,Si ricava dalla cellulosa e ci si scrive sopra,materiale ottenuto dalla cellulosa,4.96,true,true,it-carta-fcca40
+1,pistola,7,Arma da fuoco che si impugna con una mano,arma da fuoco corta,5.22,true,true,it-pistola-ee6634
+1,natale,6,Si festeggia il 25 dicembre,festa della nascita di Gesù; luogo di nascita,5.08,true,true,it-natale-451d36
+1,vite,4,La pianta che dà l'uva,pianta dell'uva / elemento filettato,4.8,true,true,it-vite-82d5da
+1,calma,5,La perde chi si arrabbia,tranquillità,4.93,true,true,it-calma-217c0c
+1,santo,5,Lo diventa chi viene canonizzato dalla Chiesa,persona canonizzata dalla Chiesa,4.93,true,true,it-santo-f20bfd
+1,nove,4,Il quadrato di tre,numero 9,4.77,true,true,it-nove-53f11f
+1,libero,6,Lo è il detenuto che ha scontato la pena,"non prigioniero, non occupato",5.05,true,true,it-libero-feb75f
+1,volta,5,"Copertura ad arco, come quella della Cappella Sistina",copertura curva di un edificio,5.96,true,true,it-volta-6d2593
+1,stato,5,"Ha un territorio, un popolo e un governo sovrano",entità politica sovrana,6.27,true,true,it-stato-e1fbd0
+1,arte,4,La pittura e la scultura ne sono forme,espressione creativa,4.77,true,true,it-arte-9b35b1
+1,fatto,5,Un avvenimento accaduto davvero,evento realmente accaduto,6.38,true,true,it-fatto-bbbfd4
+1,parte,5,Porzione di un tutto,porzione; ruolo,5.98,true,true,it-parte-5590de
+1,centro,6,Il punto equidistante da tutti quelli della circonferenza,punto mediano; parte centrale città,5.04,true,true,it-centro-0774b3
+1,spesso,6,"Di frequente, molte volte",di frequente,5.03,true,true,it-spesso-50d51c
+1,errore,6,La maestra lo segna con la penna rossa,sbaglio,5.02,true,true,it-errore-3586e2
+1,nonno,5,Il papà della mamma,padre di un genitore,4.89,true,true,it-nonno-09b237
+1,eroe,4,Achille lo era nell'Iliade,persona di grande coraggio,4.75,true,true,it-eroe-a1f7ee
+1,naso,4,Quello di Pinocchio si allunga con le bugie,organo dell'olfatto,4.74,true,true,it-naso-b9c4db
+1,realtà,6,Il contrario della finzione,ciò che esiste davvero,5.01,true,true,it-realta-e6148d
+1,hotel,5,"Albergo, all'inglese",albergo,4.86,true,true,it-hotel-abfc9a
+1,rotto,5,Così è il vaso caduto dal tavolo,"danneggiato, non funzionante",4.86,true,true,it-rotto-62eb7b
+1,fallo,5,L'arbitro lo fischia e assegna la punizione,infrazione nel gioco,4.99,false,true,it-fallo-661c3d
+1,capitano,8,Indossa la fascia al braccio in campo,comandante di nave o di squadra,5.27,true,true,it-capitano-000d8e
+1,lontano,7,Il contrario di vicino,a grande distanza,5.13,true,true,it-lontano-613ef8
+1,pelle,5,Riveste tutto il nostro corpo,rivestimento esterno del corpo,4.85,true,true,it-pelle-306c45
+1,carne,5,La rifiutano i vegetariani,alimento di origine animale,4.85,true,true,it-carne-48064c
+1,paio,4,Ce n'è uno nelle scarpe e uno nei guanti,coppia di oggetti,5.3,true,true,it-paio-466dbc
+1,mangiare,8,Lo si fa a tavola con forchetta e coltello,nutrirsi,5.26,true,true,it-mangiare-463319
+1,perso,5,"Smarrito, che non si ritrova più",smarrito,5.43,true,true,it-perso-617b90
+1,entrambi,8,"Tutti e due, l'uno e l'altro",tutti e due,5.25,true,true,it-entrambi-d3ea8b
+1,peso,4,Lo si controlla salendo sulla bilancia,misura di quanto pesa un corpo,4.7,true,true,it-peso-c590c5
+1,barca,5,Si spinge a remi o a vela,piccolo natante,4.84,true,true,it-barca-e6ce62
+1,pranzo,6,Il pasto che si consuma a mezzogiorno,pasto di mezzogiorno,4.96,true,true,it-pranzo-ba0df8
+1,denaro,6,"Non fa la felicità, ma ci si compra tutto",soldi,4.96,true,true,it-denaro-7b9b59
+1,viaggio,7,Si augura buono a chi parte con la valigia,spostamento verso un luogo,5.1,true,true,it-viaggio-b2be1a
+1,fede,4,L'anello che gli sposi si scambiano,anello nuziale,4.69,true,true,it-fede-7e7d0c
+1,giocare,7,Lo fanno i bambini con le bambole e i soldatini,divertirsi con un gioco,5.09,true,true,it-giocare-4b8cdd
+1,paga,4,La si riceve a fine mese per il lavoro svolto,compenso del lavoratore,4.68,true,true,it-paga-4bdcf4
+1,treno,5,Si prende in stazione e corre sui binari,veicolo su rotaie,4.82,true,true,it-treno-9ad71d
+1,spazio,6,Lo esplorano gli astronauti oltre l'atmosfera,universo oltre l'atmosfera,4.95,true,true,it-spazio-0c7087
+1,taxi,4,Auto pubblica col tassametro,auto pubblica,4.68,true,true,it-taxi-a5c542
+1,mattina,7,Le ore tra l'alba e il mezzogiorno,parte del giorno tra alba e mezzogiorno,5.08,true,true,it-mattina-532ee5
+1,ospedale,8,Vi si ricoverano i malati,struttura per la cura dei malati,5.2,true,true,it-ospedale-0bf9c4
+1,messa,5,Il rito domenicale celebrato dal prete,rito cattolico,4.79,true,true,it-messa-640190
+1,simile,6,"Non identico, ma quasi",che somiglia,4.93,true,true,it-simile-1a8c7d
+1,serie,5,Si guarda in streaming un episodio dopo l'altro,successione ordinata o telefilm a episodi,4.79,true,true,it-serie-3930aa
+1,salute,6,Si augura a chi starnutisce,benessere fisico,4.92,true,true,it-salute-32625e
+1,regalo,6,Si scarta sotto l'albero di Natale,dono,4.92,true,true,it-regalo-327f71
+1,area,4,Si calcola moltiplicando base per altezza in un rettangolo,"superficie, zona",4.64,true,true,it-area-190e9d
+1,danno,5,Si chiede di risarcirlo dopo un incidente,"conseguenza negativa, guasto",4.78,true,true,it-danno-a87e2b
+1,ancora,6,Lo grida il pubblico per chiedere il bis,un'altra volta,6.16,true,true,it-ancora-d5a9cd
+1,subito,6,Senza perdere neanche un attimo,senza ritardo,5.66,true,true,it-subito-990a4a
+1,quanto,6,Lo si chiede al negoziante per sapere il prezzo,interrogativo di quantità/prezzo,6,true,true,it-quanto-8fe310
+1,venire,6,Spostarsi verso chi parla,dirigersi verso chi parla,5.56,true,true,it-venire-1a1a78
+1,favore,6,"Lo si chiede a un amico, sperando di non doverlo ricambiare subito",cortesia fatta a qualcuno,5.8,true,true,it-favore-3813ea
+1,triste,6,Il contrario di allegro,che prova tristezza,4.91,true,true,it-triste-140f3a
+1,odore,5,"Lo si sente col naso, buono o cattivo che sia",emanazione percepita col naso,4.76,true,true,it-odore-87afb7
+1,terzo,5,"Sul podio, il gradino del bronzo",numero ordinale tre,4.76,true,true,it-terzo-3ddcfd
+1,senso,5,"L'udito o la vista, per esempio",facoltà di percepire / significato,5.34,true,true,it-senso-53aed6
+1,torta,5,Si taglia a fette e si spengono le candeline,dolce da tagliare a fette,4.75,true,true,it-torta-08568b
+1,regina,6,Elisabetta II lo fu del Regno Unito,sovrana,4.89,true,true,it-regina-fce525
+1,avvocato,8,Difende l'imputato in tribunale,legale difensore,5.16,true,true,it-avvocato-17225c
+1,gara,4,Competizione sportiva con un vincitore e dei vinti,competizione,4.61,true,true,it-gara-a57ea4
+1,arrivare,8,Giungere a destinazione,giungere a destinazione,5.16,true,true,it-arrivare-f1be0d
+1,visita,6,Ci si va dal medico per farne una,esame medico; il visitare,4.88,true,true,it-visita-fc71be
+1,rosa,4,Il fiore con le spine regalato a San Valentino,fiore,4.61,true,true,it-rosa-755b4d
+1,diverso,7,Il contrario di uguale,non uguale,5.01,true,true,it-diverso-785c43
+1,fuga,4,La tenta il detenuto per tornare libero,allontanamento rapido,4.6,true,true,it-fuga-5072f0
+1,chiamare,8,Lo si fa a voce alta per farsi sentire,attirare con la voce o telefonare,5.14,true,true,it-chiamare-1b6302
+1,almeno,6,Se non altro,se non altro,5.45,true,true,it-almeno-193e82
+1,bianco,6,Il colore della neve e del latte,colore,4.87,true,true,it-bianco-7db41a
+1,codice,6,Quello fiscale identifica ogni contribuente,raccolta di norme; sequenza identificativa,4.86,true,true,it-codice-115824
+1,ritardo,7,Lo accumulano spesso i treni,l'arrivare dopo l'orario previsto,4.99,true,true,it-ritardo-827a63
+1,spia,4,James Bond lo è al servizio di Sua Maestà,agente segreto,4.58,true,true,it-spia-a00b5e
+1,destra,6,La mano con cui scrive la maggior parte delle persone,lato opposto alla sinistra; schieramento politico,4.84,true,true,it-destra-c18036
+1,unico,5,"Senza eguali, il solo nel suo genere",il solo del suo genere,5.29,true,true,it-unico-5b690c
+1,fantastico,10,"Meraviglioso, straordinario",meraviglioso / frutto della fantasia,5.39,true,true,it-fantastico-16896d
+1,breve,5,"Il contrario di lungo, parlando di un discorso",di poca durata,4.71,true,true,it-breve-50e997
+1,cambiare,8,Lo si fa con l'olio dell'auto o con l'idea,sostituire,5.1,true,true,it-cambiare-28c5cb
+1,vestito,7,Quello da sposa è spesso bianco,abito,4.96,true,true,it-vestito-8bf30c
+1,gatto,5,Fa le fusa e dà la caccia ai topi,felino domestico,4.68,true,true,it-gatto-fb2b78
+1,comune,6,Vi si va per la carta d'identità e vi lavora il sindaco,ente locale / condiviso,4.82,true,true,it-comune-90c9d2
+1,lupo,4,Ulula alla luna e vive in branco,canide selvatico,4.55,true,true,it-lupo-3221bf
+1,fiume,5,Corso d'acqua che sfocia nel mare,corso d'acqua,4.68,true,true,it-fiume-4b6531
+1,pane,4,Si sforna ogni mattina dal fornaio,alimento di farina cotto,4.55,true,true,it-pane-c7853e
+1,rete,4,La getta in mare il pescatore,attrezzo da pesca / gol,4.54,true,true,it-rete-91a51d
+1,negozio,7,Ha la vetrina e il commesso,esercizio commerciale,4.95,true,true,it-negozio-037ee9
+1,gola,4,Fa male con il mal di tonsille,parte del collo / vizio capitale,4.54,true,true,it-gola-0b6925
+1,notizia,7,"La dà il telegiornale, a volte bomba",informazione su un fatto,4.95,true,true,it-notizia-a30ddd
+1,lettera,7,Si mette nella busta e si affida al postino,comunicazione scritta spedita,4.93,true,true,it-lettera-68a7df
+1,sedia,5,"Ha quattro gambe e uno schienale, ma non cammina",mobile per sedersi,4.65,true,true,it-sedia-03f890
+1,prezzo,6,Si legge sul cartellino prima di comprare,costo di un prodotto,4.79,true,true,it-prezzo-40f57b
+1,file,4,Si salva sul computer e si allega alle email,documento informatico,4.51,true,true,it-file-c988b2
+1,agente,6,Il 007 lo è al servizio di Sua Maestà,poliziotto o rappresentante,5.37,true,true,it-agente-84820c
+1,sito,4,Lo si visita digitando un indirizzo internet,spazio web,4.5,true,true,it-sito-31be73
+1,parco,5,Grande giardino pubblico con alberi e panchine,grande giardino pubblico,4.64,true,true,it-parco-c31f0b
+1,nessuno,7,Il falso nome con cui Ulisse ingannò Polifemo,neanche una persona,5.9,true,true,it-nessuno-beda7e
+1,bisogno,7,Lo ha chi sente la mancanza di qualcosa di necessario,necessità,5.92,true,true,it-bisogno-08e6e4
+1,governo,7,Lo guida il presidente del Consiglio,potere esecutivo,4.9,true,true,it-governo-56c64f
+1,genio,5,Esce dalla lampada di Aladino,persona di straordinario ingegno,4.63,true,true,it-genio-29957d
+1,tetto,5,"Ci camminano i gatti, sopra la casa",copertura di un edificio,4.63,true,true,it-tetto-325b8a
+1,pista,5,Vi decollano e atterrano gli aerei,percorso di gara o indizio,4.63,true,true,it-pista-6dec65
+1,spada,5,"L'arma di D'Artagnan, ma anche un seme delle carte",arma bianca a lama lunga,4.62,true,true,it-spada-065974
+1,vuoto,5,Il contrario di pieno,che non contiene nulla,4.62,true,true,it-vuoto-539983
+1,media,5,Si calcola sommando i voti e dividendo per il loro numero,valore medio,4.62,true,true,it-media-443c25
+1,miss,4,La vincitrice di un concorso di bellezza,vincitrice di un concorso di bellezza,4.69,false,true,it-miss-f90f11
+1,suono,5,Lo produce una campana quando la si colpisce,vibrazione udibile,4.62,true,true,it-suono-de2a7b
+1,dono,4,Lo porta l'ospite generoso,regalo,4.48,true,true,it-dono-079690
+1,inferno,7,La prima cantica della Divina Commedia,luogo di dannazione eterna,4.89,true,true,it-inferno-b548bf
+1,liceo,5,Scuola superiore classica o scientifica,scuola superiore,4.61,true,true,it-liceo-2bb83e
+1,rumore,6,Suono fastidioso che disturba il sonno,suono forte e fastidioso,4.75,true,true,it-rumore-44c20a
+1,esame,5,Lo studente lo sostiene per superare una materia,prova di valutazione,4.61,true,true,it-esame-ea1f74
+1,neve,4,Cade a fiocchi in inverno,precipitazione in fiocchi,4.48,true,true,it-neve-0ae26e
+1,lingua,6,Ci fa sentire i sapori in bocca,organo del gusto,4.75,true,true,it-lingua-0293b4
+1,nota,4,"Do, re o mi sul pentagramma",segno musicale,4.47,true,true,it-nota-7959f0
+1,messaggio,9,Si manda col cellulare o in una bottiglia,comunicazione inviata,5.15,true,true,it-messaggio-4faff2
+1,ridere,6,Lo si fa ascoltando una buona barzelletta,manifestare allegria con la voce,4.74,true,true,it-ridere-c68428
+1,nemico,6,Il contrario di amico,avversario ostile,4.74,true,true,it-nemico-b5f307
+1,attimo,6,"Un brevissimo istante da cogliere, secondo il carpe diem",brevissimo tempo,5.33,true,true,it-attimo-2f666f
+1,pari,4,"Lo sono il due, il quattro e il sei",numero divisibile per due,4.47,true,true,it-pari-ed6da3
+1,sorpresa,8,Si trova dentro l'uovo di Pasqua,"evento inatteso, anche regalo",5.01,true,true,it-sorpresa-942779
+1,cavallo,7,"Nitrisce e galoppa, negli scacchi salta",animale equino,4.86,true,true,it-cavallo-5e8fb3
+1,sale,4,Si getta nell'acqua della pasta quando bolle,cloruro di sodio,4.45,true,true,it-sale-2a7eee
+1,ferita,6,Si disinfetta e si fascia dopo un taglio,lacerazione della pelle,4.73,true,true,it-ferita-489778
+1,colore,6,"Il rosso, il verde o il blu",aspetto cromatico,4.73,true,true,it-colore-7771dd
+1,incinta,7,Lo è la donna che aspetta un bambino,in gravidanza,4.86,true,true,it-incinta-71d1e3
+1,inglese,7,La lingua parlata a Londra,lingua d'Inghilterra,4.86,true,true,it-inglese-190654
+1,leggere,7,Lo si fa con un libro o un giornale,decifrare un testo scritto,4.85,true,true,it-leggere-49caa9
+1,voto,4,Si mette nell'urna il giorno delle elezioni,preferenza elettorale / giudizio scolastico,4.44,true,true,it-voto-ba398e
+1,rock,4,Il genere musicale dei Rolling Stones,genere musicale,4.44,true,true,it-rock-fbf980
+1,povero,6,Il contrario di ricco,senza soldi,4.71,true,true,it-povero-c79b80
+1,usare,5,Servirsi di uno strumento,adoperare,5.15,true,true,it-usare-189e08
+1,partire,7,Mettersi in viaggio,mettersi in viaggio,4.83,true,true,it-partire-c7fbcb
+1,esatto,6,Si dice di un calcolo senza errori,"corretto, preciso",5.28,true,true,it-esatto-3a14f9
+1,lezione,7,La tiene il professore in aula,ora di insegnamento,4.83,true,true,it-lezione-9d32ee
+1,nipote,6,Per il nonno è il figlio del figlio,figlio di figlio o fratello,4.69,true,true,it-nipote-6b5ff0
+1,incidente,9,Tamponamento o scontro sulla strada,evento dannoso imprevisto,5.1,true,true,it-incidente-ee301f
+1,motivo,6,La ragione per cui si fa qualcosa,"causa, ragione",5.27,true,true,it-motivo-835d04
+1,debole,6,Il contrario di forte,privo di forza,4.69,true,true,it-debole-96f13d
+1,energia,7,Quella solare viene captata dai pannelli,capacità di compiere lavoro; vigore,4.82,true,true,it-energia-086352
+1,cattivo,7,Il contrario di buono,malvagio,4.82,true,true,it-cattivo-4f5d98
+1,matrimonio,10,Si celebra con il fatidico sì,unione nuziale,5.23,true,true,it-matrimonio-bb35f0
+1,estate,6,La stagione dei bagni al mare,stagione calda,4.68,true,true,it-estate-c3c388
+1,sposato,7,Lo è chi ha detto sì all'altare,coniugato,4.82,true,true,it-sposato-53e965
+1,gioia,5,Grande contentezza che fa sorridere,sentimento di grande contentezza,4.54,true,true,it-gioia-6e698a
+1,onore,5,Lo difendeva il cavaliere col duello,"dignità morale, reputazione",5.12,true,true,it-onore-29e856
+1,scappare,8,Darsela a gambe,fuggire,4.94,true,true,it-scappare-efdf4d
+1,sentire,7,"Percepire con l'orecchio, anche senza prestare attenzione",percepire suoni,5.36,true,true,it-sentire-5d02d4
+1,qualcosa,8,Una cosa non meglio precisata,una cosa indeterminata,6.18,true,true,it-qualcosa-3048b0
+1,ritorno,7,Il viaggio che riporta a casa,il tornare,4.78,true,true,it-ritorno-1c6f0c
+1,volto,5,Il viso di una persona,viso,4.49,true,true,it-volto-747e60
+1,sparo,5,Il colpo esploso da una pistola,colpo d'arma da fuoco,4.49,true,true,it-sparo-cd97b5
+1,copia,5,Riproduzione fedele di un originale,riproduzione di un originale,4.48,true,true,it-copia-13aefb
+1,pena,4,La infligge il giudice al colpevole,punizione inflitta dal giudice,4.93,true,true,it-pena-4e885a
+1,mostra,6,Esposizione di quadri da visitare in un museo,esposizione d'arte,4.61,true,true,it-mostra-5a9f5b
+1,fermo,5,Lo resta chi non si muove,immobile,5.06,true,true,it-fermo-204d2c
+1,doppio,6,Due volte tanto,due volte tanto,4.6,true,true,it-doppio-88c275
+1,rabbia,6,Fa vedere rosso a chi è furioso,forte collera,4.6,true,true,it-rabbia-7dedcd
+1,nudo,4,Senza alcun vestito addosso,senza vestiti,4.32,true,true,it-nudo-134590
+1,patto,5,Accordo solenne tra due parti,accordo tra parti,4.45,true,true,it-patto-10fb3e
+1,ovest,5,Il punto cardinale dove tramonta il sole,punto cardinale,4.45,true,true,it-ovest-f70b3c
+1,mica,4,Rafforza la negazione in «non sono stato io»,per niente (rafforzativo negativo),4.88,true,true,it-mica-4b80eb
+1,deciso,6,Lo è chi non esita mai a scegliere,"risoluto, sicuro",5.15,true,true,it-deciso-565ab5
+1,sveglia,7,Suona al mattino per farci alzare,orologio con suoneria,4.7,true,true,it-sveglia-da08be
+1,aula,4,Vi si tengono le lezioni a scuola,sala per lezioni o udienze,4.27,true,true,it-aula-9769a4
+1,volo,4,Si prenota per andare in vacanza in aereo,il muoversi in aria,4.86,true,true,it-volo-d20f01
+1,minimo,6,Il contrario di massimo,il più piccolo,4.54,true,true,it-minimo-3a43a5
+1,volare,6,Lo fanno gli uccelli battendo le ali,muoversi in aria,4.53,true,true,it-volare-c1f2f4
+1,topo,4,"Quando il gatto non c'è, balla",piccolo roditore,4.26,true,true,it-topo-3c0a32
+1,cinese,6,La lingua parlata a Pechino,della Cina,4.52,true,true,it-cinese-6f2816
+1,ordine,6,Lo si mette nella stanza riponendo tutto al suo posto,disposizione corretta delle cose,5.09,true,true,it-ordine-d8a865
+1,russo,5,La lingua di Tolstoj e Dostoevskij,della Russia,4.37,true,true,it-russo-1c03f6
+1,ferro,5,Il metallo con simbolo chimico Fe,"metallo, simbolo Fe",4.37,true,true,it-ferro-daf672
+1,pratica,7,Il contrario della teoria,"esperienza concreta, contrapposta alla teoria",4.64,true,true,it-pratica-551b13
+1,linea,5,Chi è a dieta cerca di mantenerla,segno geometrico; forma fisica,4.95,true,true,it-linea-2a5ec4
+1,caos,4,"Confusione totale, disordine assoluto",disordine estremo,4.23,true,true,it-caos-60e221
+1,prigione,8,Vi sconta la pena il condannato,luogo di detenzione,5.16,true,false,it-prigione-9f75ab
+1,carriera,8,La fa chi sale di grado nel lavoro,percorso professionale,4.76,true,true,it-carriera-02966e
+1,potere,6,Lo detiene chi governa,facoltà di comandare,5.07,true,true,it-potere-884bc1
+1,vetro,5,Materiale trasparente delle finestre e delle bottiglie,materiale trasparente,4.35,true,true,it-vetro-c0a265
+1,stazione,8,Ci si va per prendere il treno,luogo di sosta dei treni,4.76,true,true,it-stazione-7a6591
+1,stare,5,"Lo si fa in piedi, zitti o fermi",trovarsi in una condizione,5.67,true,true,it-stare-7e25e8
+1,detto,5,Frase proverbiale tramandata dalla saggezza popolare,"proverbio, motto",6.33,false,true,it-detto-d68955
+1,collega,7,Chi lavora nel nostro stesso ufficio,compagno di lavoro,4.6,true,true,it-collega-b32b8a
+1,meta,4,Nel rugby vale cinque punti,punto d'arrivo; segnatura nel rugby,4.77,true,true,it-meta-153d24
+1,forma,5,Il contorno esteriore di un oggetto,"aspetto esteriore, sagoma",4.9,true,true,it-forma-e5c0ea
+1,specie,6,Quelle in via d'estinzione vanno protette,categoria biologica,5.04,true,true,it-specie-479fd4
+1,carino,6,"Grazioso e gradevole, come un cucciolo",grazioso,5.03,true,true,it-carino-18ba31
+1,museo,5,Il Louvre è il più visitato al mondo,luogo di esposizione di opere,4.3,true,true,it-museo-8e30b2
+1,cassa,5,Al supermercato ci si mette in fila per pagare,punto dove si paga al supermercato,4.3,true,true,it-cassa-4ca3f0
+1,coltello,8,A tavola sta alla destra del piatto e taglia,utensile per tagliare,4.7,true,true,it-coltello-713895
+1,mosca,5,Insetto fastidioso che ronza in cucina,insetto dittero,4.29,true,true,it-mosca-6774f9
+1,schifo,6,Lo fanno gli scarafaggi a molte persone,ripugnanza,5.01,true,true,it-schifo-08b19c
+1,restare,7,"Non andarsene, rimanere dove si è",rimanere in un luogo,5.14,true,true,it-restare-56877f
+1,peggiore,8,Il contrario di migliore,più cattivo di altri,4.68,true,true,it-peggiore-a7d841
+1,provare,7,Lo si fa con un abito in camerino,"tentare, sperimentare",5.13,true,true,it-provare-776e27
+1,weekend,7,"Sabato e domenica, all'inglese",fine settimana,4.54,true,true,it-weekend-4c2bd8
+1,pressione,9,Il medico la misura col bracciale,forza su superficie; quella del sangue,4.81,true,true,it-pressione-819024
+1,garage,6,Ci si mette l'auto la sera,locale per auto,4.4,true,true,it-garage-0eaf4b
+1,show,4,"Spettacolo televisivo, all'inglese",spettacolo,4.71,true,true,it-show-f17d3f
+1,credito,7,Lo vanta chi deve riscuotere del denaro,diritto a riscuotere / fiducia,4.53,true,true,it-credito-a76fd3
+1,testimone,9,Giura in tribunale di dire la verità,chi attesta un fatto,4.8,true,true,it-testimone-e463b8
+1,qualsiasi,9,"Uno vale l'altro, sinonimo di qualunque",qualunque,5.38,true,true,it-qualsiasi-8c0dce
+1,fico,4,Le sue foglie coprivano Adamo ed Eva,albero e frutto,4.39,false,true,it-fico-7c80d2
+1,fiore,5,Lo si regala in mazzi a San Valentino,organo della pianta,4.24,true,true,it-fiore-a07b50
+1,stamattina,10,"Oggi, prima di mezzogiorno",questa mattina,4.92,true,true,it-stamattina-b1e4f8
+1,vinto,5,"Guai a lui, secondo Brenno",chi ha perso,4.94,false,true,it-vinto-de2cc0
+1,febbre,6,La misura il termometro quando si sta male,temperatura corporea elevata,4.35,true,true,it-febbre-472b32
+1,coro,4,Canta insieme durante la messa,gruppo di cantori,4.08,true,true,it-coro-769fc1
+1,battaglia,9,Lo scontro tra eserciti a Waterloo,combattimento fra eserciti,4.76,true,true,it-battaglia-8df900
+1,messo,5,Il comunale notifica gli atti,chi porta comunicazioni ufficiali,5.41,false,true,it-messo-647dec
+1,politica,8,"Se ne occupano partiti, deputati e senatori",arte di governare lo Stato,4.62,true,true,it-politica-6c87ca
+1,spiaggia,8,"Ci si stende l'asciugamano d'estate, in riva al mare",riva sabbiosa del mare,4.62,true,true,it-spiaggia-168e67
+1,internet,8,La rete mondiale dei computer,rete informatica mondiale,4.62,true,true,it-internet-0f3239
+1,cima,4,La raggiunge l'alpinista dopo la scalata,vetta di un monte,4.45,true,false,it-cima-0629f4
+1,appena,6,Da pochissimo: lo si dice del pane uscito ora dal forno,poco tempo fa,5.74,true,true,it-appena-8ca1b2
+1,andato,6,Si dice di un cibo ormai avariato o di un oggetto rotto,"rovinato, guasto",5.51,false,true,it-andato-cb30a0
+1,raro,4,"Difficile da trovare, come un francobollo prezioso",poco frequente,4.05,true,true,it-raro-10b893
+1,invitato,8,Partecipa al matrimonio con il biglietto ricevuto,ospite di una festa,4.59,true,true,it-invitato-434473
+1,fidanzato,9,Il ragazzo che si presenta ai genitori prima delle nozze,ragazzo con cui si ha una relazione,4.72,true,true,it-fidanzato-9defc1
+1,pomeriggio,10,Le ore tra il pranzo e la sera,parte del giorno dopo mezzogiorno,4.85,true,true,it-pomeriggio-b13cbe
+1,costume,7,Lo si indossa in spiaggia o a Carnevale,abito da bagno o da maschera,4.43,true,true,it-costume-0199b8
+1,giornata,8,Nel campionato di calcio comprende tutte le partite di un turno,arco di un giorno,5.16,true,true,it-giornata-1f2632
+1,pianto,6,Sfogo fatto di lacrime e singhiozzi,il piangere,4.29,true,true,it-pianto-733ae5
+1,addosso,7,Come si portano i vestiti indossati,sulla propria persona,5.01,true,true,it-addosso-8c7b5f
+1,grave,5,Si dice di una malattia seria o di un errore pesante,"serio, di grande importanza",4.74,true,true,it-grave-cfaeab
+1,ovvio,5,Talmente evidente che non serve dirlo,"evidente, scontato",4.74,true,true,it-ovvio-09c38f
+1,cambio,6,Si usa con la frizione per passare da una marcia all'altra,dispositivo dell'auto per variare le marce,4.87,true,true,it-cambio-0fee75
+1,bibbia,6,Contiene l'Antico e il Nuovo Testamento,testi sacri,4.27,true,true,it-bibbia-ea4084
+1,utile,5,Il contrario di inservibile,che serve,4.72,true,true,it-utile-d6d981
+1,incendio,8,Lo spengono i vigili del fuoco,fuoco distruttivo,4.54,true,true,it-incendio-9657f1
+1,catena,6,Anelli metallici uniti l'uno nell'altro,serie di anelli,4.26,true,true,it-catena-cb1d5f
+1,affare,6,Lo fa chi compra a ottimo prezzo,operazione vantaggiosa,4.84,true,true,it-affare-60e20a
+1,corte,5,Ci vivevano nobili e giullari attorno al re,seguito del re,4.71,true,true,it-corte-a6deca
+1,urlo,4,Il celebre quadro di Munch,grido forte,3.98,true,true,it-urlo-863574
+1,tesi,4,Si discute davanti alla commissione per laurearsi,elaborato di laurea,3.98,true,true,it-tesi-951c41
+1,stile,5,Il libero lo è nel nuoto,modo caratteristico di fare o vestire,4.7,true,true,it-stile-ca36ba
+1,scopo,5,L'obiettivo per cui si agisce,"fine, obiettivo",4.7,true,true,it-scopo-eae722
+1,segnale,7,Quello stradale indica divieti e pericoli,indicazione convenzionale,4.77,true,false,it-segnale-a40b40
+1,camminare,9,"Spostarsi a piedi, un passo dopo l'altro",andare a piedi,4.65,true,true,it-camminare-9fc6ea
+1,speciale,8,"Fuori dal comune, eccezionale","particolare, fuori dal comune",5.1,true,true,it-speciale-eeda82
+1,seconda,7,Si innesta dopo la prima,marcia del cambio,4.96,true,true,it-seconda-66637a
+1,permesso,8,Si chiede entrando in casa d'altri,autorizzazione,5.09,true,true,it-permesso-31e9c1
+1,medio,5,Il dito più lungo della mano,il terzo dito della mano,4.09,true,true,it-medio-053c93
+1,pozzo,5,Ci si cala il secchio per tirare su l'acqua,scavo per attingere acqua,4.08,true,true,it-pozzo-d6ebd3
+1,scoperto,8,Lo è l'assegno senza fondi,non coperto; conto in rosso,5.16,false,true,it-scoperto-b7dbde
+2,spento,6,Così è il fuoco quando non brucia più,che non è acceso,4.21,true,true,it-spento-bda221
+2,ricerca,7,Quella scientifica si fa in laboratorio,attività scientifica di indagine,4.93,true,true,it-ricerca-f4483d
+2,baby,4,Il bambino piccolo per gli inglesi,bambino in inglese,4.52,true,true,it-baby-05548c
+2,canna,5,Pianta dal fusto cavo che cresce vicino all'acqua,pianta dal fusto cavo; tubo del fucile,4.07,true,true,it-canna-069429
+2,jack,4,Lo spinotto delle cuffie,connettore audio,5.18,false,true,it-jack-f3a910
+2,soltanto,8,"Né più né meno di così, unicamente",solamente,5.06,true,true,it-soltanto-1aecae
+2,valigia,7,Si prepara prima di partire per le vacanze,bagaglio,4.34,true,true,it-valigia-4cde7d
+2,castello,8,"Ha torri, mura e ponte levatoio",edificio fortificato,4.47,true,true,it-castello-457780
+2,revisione,9,Il controllo periodico obbligatorio dell'auto,"controllo, verifica",5.19,true,true,it-revisione-d2a333
+2,seta,4,La produce il baco,tessuto prodotto dal baco,3.92,true,true,it-seta-56f71c
+2,pazienza,8,La virtù di chi sa aspettare senza innervosirsi,virtù del saper sopportare,4.47,true,true,it-pazienza-c601f3
+2,guardia,7,Sta di sentinella davanti al palazzo reale,chi vigila e custodisce,4.91,true,true,it-guardia-541688
+2,alibi,5,Lo cerca l'indiziato per dimostrare di essere altrove,prova di essere altrove durante un reato,4.34,false,true,it-alibi-a12462
+2,undici,6,Tanti sono i giocatori di una squadra di calcio,numero 11,4.17,true,true,it-undici-29f9d9
+2,genere,6,"Il giallo lo è in letteratura, il rock in musica","categoria, tipo",5.34,true,true,it-genere-f3bf15
+2,cognome,7,Sulla carta d'identità si scrive accanto al nome,nome di famiglia,4.31,true,true,it-cognome-237ac0
+2,record,6,Lo batte l'atleta che fa meglio di tutti,primato sportivo,4.17,true,true,it-record-ef904e
+2,rispetto,8,Lo si deve agli anziani,considerazione per altri,5.02,true,true,it-rispetto-8facfc
+2,incontro,8,Si fissa con un appuntamento,il trovarsi di persone,5.02,true,true,it-incontro-b4e23f
+2,attacco,7,Si sferra contro le linee nemiche,azione offensiva,4.89,true,true,it-attacco-cb947e
+2,rotta,5,La segue il timoniere verso il porto,percorso di nave o aereo,4.61,true,true,it-rotta-cc799f
+2,laggiù,6,"Là, in basso o lontano",là in basso o lontano,4.74,true,true,it-laggiu-b07138
+2,vergine,7,Segno zodiacale tra Leone e Bilancia,"segno zodiacale / puro, intatto",4.29,true,true,it-vergine-529a2c
+2,luglio,6,Il mese che viene dopo giugno,settimo mese,4.16,true,true,it-luglio-78a33a
+2,servizio,8,Nel tennis apre ogni scambio,prestazione / battuta nel tennis,5.01,true,true,it-servizio-41282a
+2,occhiata,8,Uno sguardo veloce e furtivo,sguardo rapido,5.01,true,true,it-occhiata-0999b0
+2,stadio,6,Ci giocano le squadre di calcio davanti ai tifosi,impianto sportivo,4.15,true,true,it-stadio-0ed8db
+2,ruolo,5,La parte assegnata a un attore in un film,parte interpretata da un attore,4.59,true,true,it-ruolo-4d52a2
+2,maggio,6,Il mese che si apre con la festa dei lavoratori,quinto mese dell'anno,4.13,true,true,it-maggio-7ecfea
+2,curva,5,"Da affrontare rallentando in auto, specie se a gomito",svolta della strada,3.99,true,true,it-curva-0ae81f
+2,scimmia,7,Mangia banane e salta tra gli alberi,primate,4.26,true,true,it-scimmia-57274b
+2,femmina,7,Il contrario di maschio,di sesso femminile,4.26,true,true,it-femmina-545dca
+2,prato,5,Distesa d'erba dove si fanno i picnic,terreno erboso,3.98,true,true,it-prato-1f5f6d
+2,scudo,5,Il guerriero lo imbraccia per parare i colpi,arma difensiva imbracciata,3.98,true,true,it-scudo-206eec
+2,hobby,5,"Passatempo coltivato con passione nel tempo libero, in inglese",passatempo preferito,3.97,true,true,it-hobby-e937d3
+2,sordo,5,Lo è chi non sente nulla,privo dell'udito,3.97,true,true,it-sordo-ce22ed
+2,lotta,5,Quella greco-romana è disciplina olimpica,combattimento corpo a corpo,4.55,true,true,it-lotta-9983b3
+2,stampa,6,Quella libera è il quarto potere,insieme dei giornali,4.69,true,true,it-stampa-b85d4c
+2,periodo,7,Arco di tempo più o meno lungo,intervallo di tempo,4.82,true,true,it-periodo-3a35e5
+2,rana,4,Gracida nello stagno e salta tra le ninfee,anfibio che gracida,3.81,true,true,it-rana-e5d146
+2,fonte,5,Il giornalista non la rivela mai,sorgente d'acqua o origine,4.52,true,true,it-fonte-3d3071
+2,cuori,5,Seme rosso delle carte da poker,seme delle carte francesi,4.24,false,true,it-cuori-b64ebf
+2,arrabbiato,10,Lo è chi ha perso le staffe,in collera,4.79,false,true,it-arrabbiato-5a97ea
+2,contatto,8,Avviene quando due corpi si toccano,il toccarsi di due corpi,4.92,true,true,it-contatto-0a8145
+2,missione,8,Quella impossibile dà il titolo a film con Tom Cruise,incarico da compiere,4.92,true,true,it-missione-f8734a
+2,oltre,5,"Più in là, al di là",più in là,5.1,true,true,it-oltre-5c0e94
+2,velocità,8,Si misura in chilometri orari,rapporto spazio/tempo,4.33,true,true,it-velocita-4f2de1
+2,romanzo,7,Lo sono I promessi sposi di Manzoni,opera narrativa in prosa,4.18,true,true,it-romanzo-a9130c
+2,bersaglio,9,Il tiratore cerca di centrarlo,punto da colpire,4.45,true,true,it-bersaglio-0e883f
+2,sasso,5,Lo lancia Davide contro Golia con la fionda,frammento di pietra,3.9,true,true,it-sasso-dbbb11
+2,merito,6,Lo si riconosce a chi ha lavorato bene,ciò che rende degni di lode,4.62,true,true,it-merito-9a468c
+2,sorso,5,Quanto si beve in una volta sola,piccola quantità bevuta,3.89,true,true,it-sorso-37bdc7
+2,lady,4,Titolo della nobildonna inglese,signora inglese di rango,4.57,false,true,it-lady-20c270
+2,foglio,6,Si infila nella stampante per stampare,pezzo di carta,4.02,true,true,it-foglio-821e5d
+2,infanzia,8,"L'età dei giochi, prima dell'adolescenza",prima età della vita,4.29,true,true,it-infanzia-ab7faf
+2,tratta,6,Il turpe commercio degli schiavi,commercio illecito di persone; cambiale,5.25,false,true,it-tratta-7009df
+2,quindici,8,Tre volte cinque,numero 15,4.29,true,true,it-quindici-6e2d08
+2,cancello,8,Si apre col telecomando per entrare in giardino,chiusura a sbarre d'ingresso,4.28,true,true,it-cancello-ebbca3
+2,ormai,5,"A questo punto, quando non c'è più rimedio","a questo punto, troppo tardi",5.04,true,true,it-ormai-cd92af
+2,sergente,8,Sottufficiale che urla ordini alle reclute,grado militare,4.86,true,true,it-sergente-dbd4fa
+2,scavare,7,Lo fa il cane per nascondere l'osso,fare buche nel terreno,4.14,true,true,it-scavare-fe0823
+2,italiano,8,La lingua di Dante e Manzoni,lingua e abitante d'Italia,4.27,true,true,it-italiano-e4673d
+2,drink,5,"Bevanda alcolica ordinata al bar, all'inglese",bevanda alcolica,4.66,false,true,it-drink-dbcbc4
+2,rame,4,"Il metallo dei fili elettrici, di colore rossastro",metallo,3.72,true,true,it-rame-db84e0
+2,sconto,6,Riduzione del prezzo che si chiede al negoziante,riduzione di prezzo,3.99,true,true,it-sconto-e16108
+2,caduta,6,Si subisce scivolando sul ghiaccio,il cadere,4.57,true,true,it-caduta-6886d4
+2,unità,5,Quella d'Italia fu proclamata nel 1861,l'essere uno; misura campione,4.43,true,true,it-unita-973eba
+2,finalmente,10,Si esclama quando arriva chi si aspettava da tanto,"alla fine, dopo lunga attesa",5.11,true,true,it-finalmente-5e7fae
+2,barista,7,Ci prepara il caffè dietro il bancone,chi lavora al bar,4.11,true,true,it-barista-a4ea69
+2,risata,6,La si fa sentire dopo una barzelletta riuscita,atto del ridere,3.97,true,true,it-risata-812f30
+2,proiettile,10,Esce dalla canna quando si spara,colpo d'arma da fuoco,4.51,true,true,it-proiettile-38d660
+2,retta,5,Linea infinita che non cambia mai direzione,linea geometrica infinita,4.41,true,true,it-retta-661c74
+2,fiero,5,Lo è un padre del figlio appena laureato,orgoglioso,4.41,true,true,it-fiero-90da5d
+2,agenda,6,Ci si annotano appuntamenti e impegni del giorno,taccuino degli impegni,3.95,true,true,it-agenda-cb8dd9
+2,suora,5,Religiosa che indossa il velo in convento,religiosa,3.81,true,true,it-suora-4b5bcb
+2,torcia,6,La lampada portatile a pile per illuminare al buio,lampada portatile o fiaccola,3.94,true,true,it-torcia-d2afb0
+2,registro,8,Il professore vi segna voti e assenze,libro scolastico di voti e assenze,4.2,true,true,it-registro-a76506
+2,giungla,7,La foresta tropicale fittissima dove viveva Mowgli,foresta tropicale fitta,4.07,true,true,it-giungla-81c92a
+2,limone,6,Agrume giallo dal sapore molto acido,agrume giallo e acido,3.92,true,true,it-limone-d6de4c
+2,cenere,6,Resta nel camino quando il fuoco si spegne,residuo della combustione,3.92,true,true,it-cenere-b38980
+2,discorso,8,Lo tiene il presidente a fine anno,orazione pubblica,4.77,true,true,it-discorso-a50e3a
+2,puro,4,Si dice dell'oro a ventiquattro carati,privo di contaminazione,4.23,true,true,it-puro-3557ae
+2,autunno,7,La stagione in cui cadono le foglie,stagione dell'anno,4.04,true,true,it-autunno-f66cbf
+2,università,10,Vi si studia per conseguire la laurea,istituto di studi superiori,4.45,true,true,it-universita-01747b
+2,genitore,8,Può essere il padre o la madre,padre o madre,4.18,true,true,it-genitore-ed4dd6
+2,visitare,8,Lo fa il turista con musei e monumenti,andare a vedere un luogo,4.17,true,true,it-visitare-2ce668
+2,martedì,7,Il giorno che segue il lunedì,giorno della settimana,4.03,true,true,it-martedi-138ad2
+2,football,8,"Il calcio, per gli inglesi",calcio in inglese,4.43,false,true,it-football-e7afe3
+2,vela,4,"Gonfiata dal vento, spinge la barca",tela che spinge la barca col vento,3.62,true,true,it-vela-c15f35
+2,carica,6,Quella di sindaco dura cinque anni,ufficio ricoperto,4.48,true,true,it-carica-d76f5a
+2,manica,6,La parte della camicia che copre il braccio,parte dell'abito che copre il braccio,3.88,true,true,it-manica-84f248
+2,buffo,5,"Strano e divertente, fa sorridere chi lo guarda",che fa ridere,4.33,true,true,it-buffo-01e032
+2,marco,5,La moneta tedesca prima dell'euro,vecchia moneta tedesca,4.33,true,true,it-marco-4f4928
+2,dappertutto,11,"In ogni luogo, senza eccezione",in ogni luogo,4.56,true,true,it-dappertutto-976d7e
+2,cowboy,6,"Con cappello e lazo, protagonista dei film western",mandriano del West,4.2,false,true,it-cowboy-c5cc39
+2,viaggiare,9,Lo fa il turista che gira il mondo,spostarsi in luoghi lontani,4.28,true,true,it-viaggiare-2f892b
+2,elmo,4,Proteggeva la testa del cavaliere in battaglia,copricapo protettivo del guerriero,3.59,true,true,it-elmo-276d38
+2,sveglio,7,Lo è un bambino pronto e intelligente,"intelligente, pronto",4.59,true,true,it-sveglio-2cd42e
+2,sognare,7,"Lo si fa dormendo, a occhi chiusi",fare sogni,4,true,true,it-sognare-36106d
+2,snack,5,Lo spuntino all'inglese preso dal distributore,spuntino confezionato,3.72,true,true,it-snack-2fcba8
+2,recitare,8,Lo fa l'attore sul palcoscenico,interpretare una parte,4.13,true,true,it-recitare-255b87
+2,fritto,6,Cotto in padella nell'olio bollente,cotto nell'olio bollente,3.86,true,true,it-fritto-69b462
+2,amaro,5,Il sapore del caffè senza zucchero,sapore opposto al dolce,3.71,true,true,it-amaro-21b8c3
+2,yogurt,6,"Latte fermentato che si mangia col cucchiaino, magari alla frutta",latte fermentato,3.84,true,true,it-yogurt-eaab60
+2,diritto,7,"Si dice di strada senza curve, o di persona ben eretta",che va in linea retta,4.96,true,false,it-diritto-3a8dd6
+2,biblioteca,10,Vi si prendono libri in prestito,luogo dove si conservano e prestano libri,4.38,true,true,it-biblioteca-3792d0
+2,palo,4,Quello della luce illumina la strada,lungo sostegno verticale,3.95,true,false,it-palo-f54173
+2,tatuaggio,9,Disegno indelebile inciso sulla pelle con l'inchiostro,disegno indelebile sulla pelle,4.24,true,true,it-tatuaggio-608bbb
+2,diretto,7,Il treno o volo senza fermate intermedie,senza tappe intermedie,4.55,true,true,it-diretto-90bf61
+2,caduto,6,"Soldato morto in battaglia, ricordato dai monumenti",soldato morto in guerra,4.63,false,true,it-caduto-3eef3b
+2,motel,5,Albergo per automobilisti lungo le grandi strade,albergo lungo le strade,4.28,true,true,it-motel-0ab6ed
+2,west,4,"Il selvaggio Ovest dei cowboy, in inglese",Ovest americano,4.41,false,true,it-west-fa6c8a
+2,canto,5,Quello degli uccelli si sente al mattino,emissione musicale della voce,4.28,true,true,it-canto-7dbeac
+2,conosciuto,10,Noto a molti,noto,4.95,true,true,it-conosciuto-c25303
+2,tacchino,8,Si mangia negli Stati Uniti per il Ringraziamento,grosso uccello da cortile,4.09,true,true,it-tacchino-d97463
+2,puzzle,6,Gioco di pazienza fatto di tasselli da incastrare,gioco a incastri,3.82,true,true,it-puzzle-fe2c18
+2,sentiero,8,Lo si percorre in montagna seguendo i segnavia,stretta via in terra battuta,4.09,true,true,it-sentiero-d1daa3
+2,settembre,9,Il mese in cui riaprono le scuole,nono mese,4.23,true,true,it-settembre-1b1dda
+2,bussare,7,Lo si fa alla porta prima di entrare,battere alla porta,3.96,true,true,it-bussare-7d2c01
+2,nato,4,"Il bebè appena venuto al mondo, detto anche neo",chi è venuto al mondo,4.71,true,true,it-nato-7c8312
+2,cacciare,8,Lo fa chi va nel bosco col fucile e il cane,inseguire e uccidere selvaggina,4.07,true,true,it-cacciare-8d829a
+2,legato,6,Lo è il prigioniero stretto con le corde,stretto con una corda,4.38,true,true,it-legato-d50200
+2,civile,6,"Non militare, come il servizio alternativo alla leva",non militare,4.38,true,true,it-civile-81a08a
+2,novembre,8,Il mese che si apre con Ognissanti,mese,4.06,true,true,it-novembre-f1f74d
+2,passaggio,9,Lo chiede l'autostoppista,strappo in auto; varco,4.78,true,true,it-passaggio-29f67c
+2,hamburger,9,Polpetta di carne nel panino dei fast food,panino con polpetta,4.19,true,true,it-hamburger-ad2984
+2,religione,9,Insieme di credenze e riti verso il divino,fede e culto di una divinità,4.18,true,true,it-religione-ded5c6
+2,chiodo,6,Si pianta col martello,barretta metallica appuntita,3.77,true,true,it-chiodo-d2200d
+2,incredibile,11,Tanto sorprendente da sembrare impossibile,che non si può credere,5.03,true,true,it-incredibile-d944ed
+2,infezione,9,La causano batteri o virus penetrati nel corpo,invasione di germi nell'organismo,4.17,true,true,it-infezione-5d51a9
+2,cestino,7,Ci si buttano le cartacce in ufficio,contenitore per rifiuti,3.89,true,true,it-cestino-a132d9
+2,matita,6,Si tempera quando la punta si consuma,strumento per scrivere con mina di grafite,3.74,true,true,it-matita-a11aac
+2,cobra,5,Serpente velenoso che danza per l'incantatore,serpente velenoso,3.6,true,true,it-cobra-55b799
+2,applauso,8,Lo riceve l'artista dal pubblico soddisfatto,battimani,4.01,true,true,it-applauso-68e714
+2,commedia,8,Opera teatrale a lieto fine che fa ridere,opera teatrale che fa ridere,4,true,true,it-commedia-f54a00
+2,buffet,6,Tavola imbandita dove ci si serve da soli,rinfresco a self-service,3.73,true,true,it-buffet-f7336d
+2,remo,4,Lo impugna chi va in barca a forza di braccia,attrezzo per vogare,3.45,true,true,it-remo-a4c627
+2,meteo,5,Lo si guarda in tv prima di partire per una gita,previsioni del tempo,3.59,true,true,it-meteo-2832d7
+2,graffio,7,Lo lascia il gatto con le unghie,lieve ferita da unghie,3.86,true,true,it-graffio-519ce2
+2,gang,4,"Banda di malviventi, all'americana",banda di delinquenti,4.33,false,true,it-gang-94e2c8
+2,espresso,8,Si ordina al bancone del bar in tazzina,caffè fatto al momento,3.99,true,true,it-espresso-a3127f
+2,clan,4,Gruppo scozzese legato da un antenato comune,gruppo familiare o di interessi,4.03,true,true,it-clan-ca8b1d
+2,budino,6,Dolce al cucchiaio che trema nel piatto,dolce al cucchiaio,3.71,true,true,it-budino-306c80
+2,gemelli,7,Fratelli nati dallo stesso parto,fratelli nati dallo stesso parto; segno zodiacale,4.18,false,true,it-gemelli-200045
+2,scienza,7,Conoscenza fondata sul metodo sperimentale di Galileo,conoscenza sistematica e rigorosa,4.43,true,true,it-scienza-73c4be
+2,confuso,7,Lo è chi non capisce più nulla,"poco chiaro, disorientato",4.42,true,true,it-confuso-ed1fe2
+2,soffitto,8,Michelangelo affrescò quello della Sistina,parte alta di una stanza,3.97,true,true,it-soffitto-5220a7
+2,partecipare,11,Prendere parte a una gara o a un evento,prendere parte,4.37,true,true,it-partecipare-e7f821
+2,sciopero,8,Lo proclamano i sindacati per protesta,astensione dal lavoro,3.96,true,true,it-sciopero-5e5f04
+2,penny,5,La centesima parte della sterlina,centesimo di sterlina,4.41,false,true,it-penny-57fa06
+2,surf,4,Si cavalcano le onde in piedi sulla tavola,sport sulle onde con la tavola,3.83,false,true,it-surf-ce8a0b
+2,acuto,5,Un angolo che misura meno di novanta gradi,angolo minore di 90 gradi,3.54,true,true,it-acuto-716a62
+2,cassaforte,10,Custodisce gioielli e contanti dietro una combinazione,contenitore blindato,4.23,true,true,it-cassaforte-fef039
+2,sociale,7,Lo è l'assistente che aiuta le famiglie in difficoltà,relativo alla società,4.4,true,true,it-sociale-fe02c3
+2,norma,5,"Regola da rispettare, anche di legge",regola,4.12,true,true,it-norma-5bb9ca
+2,intorno,7,"Avverbio: da ogni parte, tutt'attorno",tutt'attorno,4.98,true,true,it-intorno-f0d8ec
+2,indice,6,Il dito che sta tra pollice e medio,dito della mano / sommario di un libro,3.67,true,true,it-indice-510785
+2,dogana,6,Vi si dichiarano le merci passando il confine,ufficio di controllo merci al confine,3.67,true,true,it-dogana-7a2c04
+2,riguardo,8,Attenzione rispettosa che si usa verso gli ospiti di rango,"rispetto, considerazione",5.1,true,true,it-riguardo-4c7ffd
+2,look,4,"L'immagine studiata con abiti e acconciatura, all'inglese","aspetto, stile nel vestire",3.97,true,true,it-look-68f3bd
+2,esperienza,10,Si chiede nei curriculum a chi cerca lavoro,conoscenza acquisita col tempo,4.79,true,true,it-esperienza-70cdfc
+2,capello,7,Lo si spacca in quattro per pignoleria,pelo della testa,3.79,true,true,it-capello-8b9313
+2,settore,7,"Ramo di un'attività economica, come il terziario",ramo di attività,4.38,true,true,it-settore-d1cb1f
+2,decina,6,Un gruppo di dieci unità,gruppo di dieci,3.66,true,true,it-decina-15be51
+2,vigile,6,Dirige il traffico all'incrocio con il fischietto,agente di polizia locale,3.65,true,true,it-vigile-47c6f8
+2,ingresso,8,Si paga il biglietto per averlo al museo,entrata,4.51,true,true,it-ingresso-25c371
+2,armato,6,Il cemento rinforzato con barre d'acciaio,provvisto di armi,4.23,true,true,it-armato-683666
+2,accanto,7,"Di fianco, a lato: come il vicino di banco",di fianco,4.75,true,false,it-accanto-b73984
+2,mistero,7,Un fatto che nessuno riesce a spiegare,cosa inspiegabile,4.35,true,true,it-mistero-108ae8
+2,farmacia,8,Si riconosce dalla croce verde luminosa,negozio dei medicinali,3.9,true,true,it-farmacia-6f477c
+2,urgente,7,Si dice di una questione che non può aspettare,che non può aspettare,4.34,true,true,it-urgente-2ef8da
+2,super,5,"Benzina che si chiedeva al distributore, opposta alla normale",tipo di benzina,4.65,true,true,it-super-6cd820
+2,arbitro,7,Fischia il calcio di rigore,direttore di gara,3.75,true,true,it-arbitro-8712a3
+2,colonnello,10,Ufficiale che comanda un reggimento,ufficiale a capo di un reggimento,4.74,true,true,it-colonnello-ed32fe
+2,scelto,6,"Selezionato tra i migliori, come un reparto d'élite","selezionato, di qualità",4.92,false,true,it-scelto-546544
+2,igiene,6,Quella orale prevede spazzolino e filo interdentale,pulizia per la salute,3.6,true,true,it-igiene-b18a4b
+2,discesa,7,Il contrario della salita,percorso in pendenza verso il basso,3.74,true,true,it-discesa-a3ac65
+2,geniale,7,"Si dice di un'idea brillante e originale, degna di Leonardo","ingegnoso, brillante",4.32,true,true,it-geniale-858f98
+2,traditore,9,Lo fu Giuda nei confronti di Gesù,chi tradisce,4.3,false,true,it-traditore-316f3b
+2,water,5,Ci si tira lo sciacquone,vaso sanitario,3.86,false,true,it-water-560a96
+2,gravidanza,10,Nella donna dura circa nove mesi,stato della donna incinta,4.13,true,true,it-gravidanza-cf246f
+2,coca,4,Pianta andina le cui foglie vengono masticate,pianta sudamericana da cui si ricava la cocaina,4.22,false,true,it-coca-fdd262
+2,crudo,5,Il prosciutto che non è cotto,non cotto,3.45,true,true,it-crudo-a76359
+2,udienza,7,Seduta del processo davanti al giudice,seduta processuale o incontro ufficiale,4.31,true,true,it-udienza-85ee76
+2,potenza,7,In fisica si misura in watt,"capacità, forza; in fisica si misura in watt",4.31,true,true,it-potenza-0490e6
+2,hockey,6,Sport con mazze ricurve e disco sul ghiaccio,sport con mazza e disco,3.97,false,true,it-hockey-62abc4
+2,pessimo,7,Il superlativo di cattivo,cattivissimo,4.3,true,true,it-pessimo-db2ada
+2,reso,4,Il prodotto riportato al negozio per un rimborso,merce restituita al negozio,4.68,false,true,it-reso-6d5ac1
+2,mentale,7,Si dice del calcolo fatto senza carta né penna,relativo alla mente,4.3,true,true,it-mentale-c743c4
+2,mulino,6,Ci si porta il grano a macinare,edificio dove si macina,3.58,true,true,it-mulino-763101
+2,udito,5,Il senso che ci fa sentire i suoni,senso che percepisce i suoni,3.85,false,true,it-udito-ea8d22
+2,terrorista,10,Semina paura con bombe e attentati,autore di attentati,4.11,true,true,it-terrorista-14d1bd
+2,messicano,9,Abitante del Paese dei tacos e del sombrero,del Messico,3.97,true,true,it-messicano-fd804d
+2,maya,4,Il popolo delle piramidi dello Yucatán,relativo al popolo precolombiano,4.2,false,true,it-maya-57457c
+2,trattato,8,Accordo firmato tra stati,accordo tra stati,4.42,true,true,it-trattato-09d616
+2,assistente,10,Il braccio destro del professore o del regista,chi aiuta qualcuno nel lavoro,4.69,true,true,it-assistente-de1010
+2,apposta,7,"Volutamente, non certo per sbaglio",di proposito,4.28,true,true,it-apposta-58d01a
+2,costruire,9,Lo fa il muratore tirando su una casa,"edificare, fabbricare",4.54,true,true,it-costruire-cc5538
+2,centinaio,9,Un gruppo di cento unità,gruppo di cento,3.96,true,true,it-centinaio-5e0651
+2,reazione,8,Risposta istintiva a uno stimolo o a un'offesa,risposta a uno stimolo,4.41,true,true,it-reazione-40d5cb
+2,soprattutto,11,"In particolar modo, più di ogni altra cosa",principalmente,4.81,true,true,it-soprattutto-3a73a5
+2,giudizio,8,Il dente che spunta per ultimo,"valutazione, parere",4.4,true,true,it-giudizio-05d24f
+2,scorsa,6,Si dà al giornale leggendolo in fretta,lettura rapida,4.87,false,true,it-scorsa-92e95c
+2,disordine,9,Regna in una cameretta con tutto buttato in giro,mancanza di ordine,3.94,true,true,it-disordine-755a0e
+2,salame,6,"Insaccato da affettare, come il Milano o il Felino",insaccato di maiale,3.53,true,true,it-salame-7db0ea
+2,modulo,6,Lo si compila agli sportelli degli uffici,documento da compilare,4.12,true,true,it-modulo-38b32f
+2,affetto,7,Il bene che si vuole a una persona cara,sentimento di benevolenza,4.25,true,true,it-affetto-927dac
+2,battito,7,Lo misura il medico tastando il polso,pulsazione del cuore,4.25,true,true,it-battito-7590e6
+2,licenziare,10,Mandare via un dipendente,mandar via un dipendente,4.07,true,true,it-licenziare-e0f65f
+2,rifiuto,7,Un secco no a una proposta,risposta negativa,4.25,true,true,it-rifiuto-58738d
+2,mancia,6,Si lascia al cameriere oltre al conto,denaro extra per un servizio,3.92,false,true,it-mancia-fd77e8
+2,filosofia,9,"La disciplina di Socrate, Platone e Aristotele",disciplina del pensiero,3.93,true,true,it-filosofia-0ed63f
+2,ovale,5,"Ha la forma di un uovo, come il pallone da rugby",a forma d'uovo,3.38,true,true,it-ovale-a1e601
+2,cultura,7,Se ne fa una persona che ha letto molto,insieme di conoscenze di una persona o di un popolo,4.24,true,true,it-cultura-6cc07e
+2,pera,4,Frutto con varietà Williams e Abate,frutto del pero,3.24,true,true,it-pera-fe7619
+2,rivoluzione,11,Quella francese scoppiò nel 1789,sovvertimento radicale dell'ordine politico,4.19,true,true,it-rivoluzione-937346
+2,aumento,7,Lo chiede il dipendente al capo per la busta paga,crescita di stipendio o prezzi,4.23,true,true,it-aumento-81f3dc
+2,schiaffo,8,Colpo dato sulla guancia a mano aperta,colpo a mano aperta,3.78,true,true,it-schiaffo-b05da5
+2,siringa,7,"Con ago e stantuffo, serve per le iniezioni",strumento per iniezioni,3.64,true,true,it-siringa-108e81
+2,sbagliare,9,Commettere un errore,commettere un errore,3.91,true,true,it-sbagliare-d92a8c
+2,operaio,7,Lavora in fabbrica con la tuta blu,lavoratore manuale in fabbrica,3.64,true,true,it-operaio-33480a
+2,tasso,5,Animale notturno col muso a strisce bianche e nere,mammifero / percentuale,3.95,true,true,it-tasso-39cf9f
+2,patria,6,"La terra dei padri, da amare e difendere",terra a cui si appartiene,4.08,true,true,it-patria-4b69f6
+2,preoccupare,11,"Mettere in ansia, dare pensiero",mettere in ansia,4.76,true,true,it-preoccupare-6acc82
+2,percorso,8,Il tracciato che segue una gara ciclistica,itinerario,4.34,true,true,it-percorso-3034df
+2,quinta,6,Dietro di essa l'attore aspetta di entrare in scena,elemento laterale della scenografia,4.07,true,true,it-quinta-dead33
+2,tecnica,7,Il modo di eseguire un lavoro secondo le regole del mestiere,insieme di regole pratiche di un'attività,4.21,true,true,it-tecnica-1bf0c3
+2,spaventato,10,Lo è chi ha appena visto un fantasma,preso dalla paura,4.6,true,true,it-spaventato-b25f5b
+2,rottura,7,Quella di un fidanzamento mette fine alla coppia,interruzione di rapporti o integrità,4.19,true,true,it-rottura-bec155
+2,cristiano,9,Lo è chi crede nel Vangelo,seguace di Cristo,3.88,true,true,it-cristiano-395542
+2,cocktail,8,Lo prepara il barman agitando lo shaker,bevanda alcolica miscelata,4.09,false,true,it-cocktail-667b8e
+2,staff,5,"La squadra di collaboratori, detta all'inglese",gruppo di collaboratori,4.23,false,true,it-staff-66dd1d
+2,tartaruga,9,Nella favola batte la lepre in velocità,rettile con carapace,3.87,true,true,it-tartaruga-2c3b45
+2,argomento,9,Il tema di cui si parla in una conversazione,tema di un discorso,4.46,true,true,it-argomento-176606
+2,indossare,9,Mettersi addosso un abito o una giacca,mettersi un capo d'abbigliamento,4.45,true,true,it-indossare-afc529
+2,corrotto,8,Lo è il funzionario che intasca tangenti,che si lascia comprare,4.08,false,true,it-corrotto-378316
+2,soggetto,8,"Nell'analisi logica, compie l'azione del verbo",elemento della frase cui si riferisce il predicato,4.3,true,true,it-soggetto-eee2ab
+2,limonata,8,"Bibita dissetante fatta con agrumi gialli, acqua e zucchero",bevanda al limone,3.71,true,true,it-limonata-519363
+2,calzino,7,Si infila nella scarpa e spesso sparisce in lavatrice,indumento per il piede,3.57,true,true,it-calzino-e7dd7c
+2,possesso,8,Il fatto di avere una cosa a propria disposizione,il detenere qualcosa,4.29,true,true,it-possesso-0ae4c1
+2,origine,7,Il punto da cui tutto ha inizio,"inizio, provenienza",4.15,true,true,it-origine-b3e9bc
+2,telefilm,8,Film a episodi girato apposta per il piccolo schermo,film per la televisione,4.28,true,true,it-telefilm-b1f847
+2,responsabile,12,Chi deve rispondere di ciò che accade,che risponde delle proprie azioni,4.82,true,true,it-responsabile-970900
+2,valido,6,Lo è un documento non ancora scaduto,"che ha valore, efficace",4,true,true,it-valido-89a762
+2,materia,7,"Storia o geografia, per uno studente",disciplina scolastica,4.14,true,true,it-materia-4e80aa
+2,insegna,7,La si accende sopra la vetrina del negozio,cartello con il nome di un negozio,4.13,true,true,it-insegna-522edb
+2,materasso,9,"Si stende sulla rete del letto, a molle o in lattice",imbottitura del letto,3.82,true,true,it-materasso-ea8b5d
+2,lepre,5,Nella favola di Esopo perde la gara con la tartaruga,animale selvatico dalle lunghe orecchie,3.27,true,true,it-lepre-d0f88e
+2,pietà,5,La invoca chi chiede di essere risparmiato,compassione,4.24,true,false,it-pieta-b7463c
+2,facilmente,10,Senza alcuna fatica né difficoltà,senza difficoltà,4.52,true,true,it-facilmente-c5c65b
+2,arrestato,9,Chi viene portato in carcere dalle forze dell'ordine con le manette,persona messa in arresto,4.61,false,true,it-arrestato-ef3e17
+2,piacevole,9,Così è una serata che si ricorda volentieri,che dà piacere,4.39,true,true,it-piacevole-541696
+2,negare,6,Lo fa l'imputato che si dichiara innocente,dire che non è vero,3.97,true,true,it-negare-fe4418
+2,dramma,6,Opera teatrale dai toni seri e dolorosi,opera teatrale seria o fatto doloroso,3.97,true,true,it-dramma-d4ae15
+2,sire,4,Così i sudditi si rivolgevano al re,titolo per rivolgersi a un re,4.05,false,true,it-sire-546ed3
+2,baita,5,Casetta di legno in alta montagna,casetta di montagna,3.69,false,true,it-baita-ed36b3
+2,valere,6,"Avere un certo prezzo, costare",avere un certo prezzo o pregio,3.96,true,true,it-valere-a880de
+2,sostegno,8,Appoggio morale o materiale,"appoggio, aiuto",4.23,true,true,it-sostegno-5c4002
+2,social,6,"Instagram e TikTok, per esempio",piattaforme online,3.79,false,true,it-social-e6cee1
+2,gemella,7,Sorella nata nello stesso parto,sorella nata dallo stesso parto,3.9,false,true,it-gemella-77bac5
+2,flotta,6,L'insieme delle navi di una marina,insieme di navi,4.25,false,true,it-flotta-120d96
+2,scheda,6,Si infila nell'urna dopo aver votato,foglio per votare,3.94,true,true,it-scheda-ebe29c
+2,calendario,10,Si appende al muro e si sfoglia mese per mese,elenco di giorni e mesi,3.89,true,true,it-calendario-c1c07b
+2,semaforo,8,Quando diventa rosso bisogna fermarsi,segnale luminoso stradale,3.61,true,true,it-semaforo-a0a8bd
+2,grata,5,Inferriata a maglie incrociate davanti a una finestra,inferriata,4.13,false,true,it-grata-11ba9d
+2,logo,4,Il simbolo grafico che identifica un'azienda,marchio grafico di un'azienda,3.55,false,true,it-logo-f1a66b
+2,marchio,7,Segno registrato che distingue i prodotti di un'azienda,segno distintivo di un prodotto,4.05,true,true,it-marchio-201ff3
+2,abile,5,Capace e destro nel proprio mestiere,"capace, esperto",3.78,true,true,it-abile-a6c98b
+2,peluche,7,L'orsetto morbido che il bambino si porta a letto,pupazzo di stoffa morbida,3.46,true,true,it-peluche-545c46
+2,vivente,7,Che è ancora in vita,che è in vita,4.04,true,true,it-vivente-80c2d0
+2,distruggere,11,"Radere al suolo, ridurre in macerie",ridurre in rovina,4.59,true,true,it-distruggere-ca3076
+2,bevuta,6,Quella in compagnia si fa al bar,atto del bere abbondantemente,3.91,true,true,it-bevuta-0c5707
+2,binari,6,Le rotaie su cui corrono i treni,rotaie dei treni,3.75,false,true,it-binari-a3fb51
+2,riccio,6,Piccolo animale spinoso che si appallottola,mammifero coperto di aculei,3.31,true,true,it-riccio-8c6c26
+2,eccellente,10,"Di qualità superiore, ottimo sotto ogni aspetto",di qualità altissima,4.44,true,true,it-eccellente-b7907c
+2,procedura,9,Serie di passaggi da seguire secondo le regole,sequenza di atti prescritti,4.3,true,true,it-procedura-8cd103
+2,baule,5,Grande cassa da viaggio con maniglie e coperchio,cassa da viaggio,3.75,true,true,it-baule-6b6167
+2,puntare,7,Mettere la posta sul rosso alla roulette,scommettere / mirare,4.02,true,true,it-puntare-63bb71
+2,ingiusto,8,Il contrario di equo,non equo,3.96,true,false,it-ingiusto-c2573f
+2,sollievo,8,Lo si prova quando passa un dolore o una paura,alleggerimento da una pena,4.15,true,true,it-sollievo-54f870
+2,automatico,10,Si dice di un meccanismo che funziona da solo,che funziona da sé,3.83,true,true,it-automatico-a45821
+2,psicologia,10,Scienza che studia la mente e il comportamento,scienza della mente,3.83,true,true,it-psicologia-f38f0e
+2,assoluto,8,Il potere del monarca che non rende conto a nessuno,"totale, senza limiti",4.14,true,true,it-assoluto-3a5fc6
+2,sviluppo,8,Lo vive il corpo durante la pubertà,"crescita, progresso",4.13,true,true,it-sviluppo-2f7f71
+2,cesto,5,"Contenitore di vimini, per il pane o la frutta",contenitore intrecciato,3.72,true,true,it-cesto-a308e4
+2,suola,5,La parte della scarpa che tocca terra,parte inferiore della scarpa,3.13,true,true,it-suola-317d86
+2,supermercato,12,Ci si fa la spesa spingendo il carrello,negozio self-service di alimentari,4.08,true,true,it-supermercato-5c40e3
+2,curry,5,Miscela di spezie tipica della cucina indiana,miscela di spezie indiana,3.6,false,true,it-curry-1087e0
+2,cardiaco,8,"Tale è l'infarto, o il battito misurato dal medico",relativo al cuore,4.12,true,true,it-cardiaco-ffe0f6
+2,raffreddore,11,Fa starnutire e colare il naso,infezione delle vie nasali,3.93,true,true,it-raffreddore-addd36
+2,palmo,5,Lo legge la chiromante,parte interna della mano,3.58,false,true,it-palmo-c61902
+2,ridurre,7,"Rendere più piccolo o minore, come le spese in tempo di crisi",diminuire,3.96,true,true,it-ridurre-bf7165
+2,umorismo,8,Lo ha chi sa ridere anche di sé,senso del comico,4.09,true,true,it-umorismo-24848e
+2,genero,6,"Il marito della figlia, per i suoceri",marito della figlia,3.68,false,true,it-genero-3a2f28
+2,aurora,6,Quella boreale colora i cieli del Nord,chiarore prima dell'alba,3.68,false,true,it-aurora-d6ccb1
+2,triplo,6,Tre volte tanto,tre volte tanto,3.68,false,true,it-triplo-b29858
+2,ente,4,L'INPS lo è di previdenza,istituzione pubblica,3.53,true,true,it-ente-4d2f62
+2,reagire,7,Non restare passivi davanti a un'offesa,rispondere a un'azione,3.94,true,true,it-reagire-e15e82
+2,gettare,7,"Buttare via qualcosa, per esempio la spugna","scagliare, buttare",3.94,true,true,it-gettare-2e9a3d
+2,procedere,9,"Andare avanti, proseguire il cammino",andare avanti,4.21,true,true,it-procedere-e61037
+2,regia,5,Il lavoro di Fellini dietro la macchina da presa,direzione di un film o spettacolo,3.66,true,true,it-regia-403093
+2,chiarire,8,Fare luce su un equivoco,rendere comprensibile,4.06,true,true,it-chiarire-760cd9
+2,continente,10,"L'Africa o l'Asia, per esempio",grande massa di terre emerse,3.75,true,true,it-continente-c1332e
+2,condotta,8,Il voto che giudica il comportamento a scuola,"comportamento, specie a scuola",4.06,true,true,it-condotta-40bd46
+2,interessato,11,Lo è chi agisce solo per tornaconto,che agisce per tornaconto,4.46,true,true,it-interessato-bf7408
+2,coyote,6,Ulula nelle praterie e insegue Beep Beep,canide nordamericano,3.64,false,true,it-coyote-1f9ed0
+2,musicale,8,Lo è un orecchio che riconosce ogni nota,della musica,4.02,true,true,it-musicale-07dda5
+2,equipaggio,10,Il personale di bordo di una nave o di un aereo,personale di bordo,4.3,true,true,it-equipaggio-2353e3
+2,insolito,8,"Fuori dal comune, diverso dal solito",non usuale,4.02,true,true,it-insolito-d30290
+2,astuto,6,Furbo come la volpe delle favole,furbo,3.74,true,true,it-astuto-41a094
+2,rinunciare,10,Fare a meno di qualcosa per propria scelta,fare a meno di qualcosa,4.29,true,true,it-rinunciare-1d0a3a
+2,cimice,6,"Insetto che puzza, ma anche microspia",insetto puzzolente / microspia,3.74,true,true,it-cimice-4c6983
+2,sagra,5,Festa paesana dedicata alla polenta o alla castagna,festa popolare dedicata a un prodotto,3.01,true,true,it-sagra-f49f45
+2,prugna,6,"Frutto viola che, secco, aiuta l'intestino",frutto,3.15,true,true,it-prugna-82c5da
+2,volentieri,10,"Con piacere, di buon grado",con piacere,4.28,true,true,it-volentieri-5b2c27
+2,tessera,7,Si mostra all'ingresso della palestra o del club,documento di iscrizione,3.87,true,true,it-tessera-672da3
+2,riprendere,10,Ricominciare dopo una pausa,"ricominciare, rimproverare",4.28,true,true,it-riprendere-353c7f
+2,sospettato,10,Il primo della lista nelle indagini del commissario,ritenuto possibile colpevole,4.52,false,true,it-sospettato-b1c061
+2,business,8,"Il mondo degli affari, detto all'inglese",affari,4,true,true,it-business-223ad1
+2,tirato,6,Si dice di un volto teso e stanco,teso; stanco in volto,4.55,false,true,it-tirato-f8afae
+2,spiegazione,11,La chiede chi non ha capito qualcosa,chiarimento,4.4,true,true,it-spiegazione-1e61ca
+2,escluso,7,Lo è chi viene lasciato fuori dal gruppo,lasciato fuori,3.85,true,true,it-escluso-71179a
+2,decollo,7,Il momento in cui l'aereo si stacca dalla pista,partenza in volo di un aereo,3.7,false,true,it-decollo-3ed007
+2,sciame,6,Nuvola ronzante di api in volo,gruppo di api o insetti in volo,3.12,true,true,it-sciame-982797
+2,alleanza,8,"Patto di reciproco aiuto tra stati, come la NATO",patto tra stati o partiti,3.98,true,true,it-alleanza-97a653
+2,cerebrale,9,Relativo al cervello,relativo al cervello,4.11,true,true,it-cerebrale-1af7d2
+2,nascondiglio,12,Lo si cerca giocando a rimpiattino,posto dove nascondersi,3.92,true,true,it-nascondiglio-6304ac
+2,ondata,6,Quella di caldo arriva d'estate,grande afflusso improvviso,3.69,true,true,it-ondata-acc990
+2,promosso,8,Lo è lo studente che passa alla classe successiva,che ha superato l'anno scolastico,3.8,false,true,it-promosso-f9b510
+2,canguro,7,Salta per l'Australia col piccolo nel marsupio,marsupiale australiano,3.24,true,true,it-canguro-4d5540
+2,casuale,7,"Accaduto per puro accidente, non voluto",avvenuto per caso,3.82,true,true,it-casuale-34a64f
+2,strato,6,Ogni livello sovrapposto di una torta o di una roccia,livello sovrapposto,3.68,true,true,it-strato-bd5ed2
+2,industria,9,Il settore secondario dell'economia,settore produttivo manifatturiero,4.09,true,true,it-industria-d41a83
+2,reggere,7,Sostenere un peso senza cedere,"sostenere, governare",3.81,true,true,it-reggere-83d4dc
+2,essenza,7,La natura più profonda di una cosa,natura profonda; estratto profumato,3.8,true,true,it-essenza-370358
+2,macellaio,9,"Dietro il bancone, taglia bistecche e fettine",chi vende carne,3.89,false,true,it-macellaio-92692c
+2,aggressione,11,Attacco violento contro una persona,attacco violento,4.35,true,true,it-aggressione-469e0f
+2,lucertola,9,Piccolo rettile che prende il sole sui muretti,piccolo rettile,3.49,true,true,it-lucertola-9091f1
+2,conflitto,9,Scontro armato tra nazioni,"guerra, scontro",4.07,true,true,it-conflitto-c64cce
+2,nomina,6,Atto con cui si conferisce un incarico,attribuzione di un incarico,3.66,true,true,it-nomina-8ff867
+2,sofferenza,10,Dolore patito nel corpo o nell'animo,dolore fisico o morale,4.2,true,true,it-sofferenza-59281c
+2,bloccare,8,"Fermare del tutto, come una ruota o un conto corrente","fermare, impedire il movimento",3.93,true,true,it-bloccare-186cb6
+2,severo,6,Lo è il professore che non perdona nulla e boccia volentieri,rigido nel pretendere,3.65,true,true,it-severo-eff549
+2,norvegese,9,Abitante del paese dei fiordi con capitale Oslo,della Norvegia,3.47,true,true,it-norvegese-5216d7
+2,educazione,10,Manca a chi non saluta e non dice grazie,buone maniere,4.19,true,true,it-educazione-0635b0
+2,impiego,7,"Posto di lavoro fisso, magari in ufficio",posto di lavoro,3.78,true,true,it-impiego-937f3e
+2,rifiutato,9,"Respinto, non accettato",respinto,4.34,false,true,it-rifiutato-18ab43
+2,scampo,6,"Crostaceo pregiato, ottimo con gli spaghetti; ma anche via di salvezza",crostaceo / via di salvezza,3.64,true,true,it-scampo-71e3fb
+2,diarrea,7,Disturbo intestinale che costringe a correre in bagno,disturbo intestinale,3.65,false,true,it-diarrea-169a43
+2,etico,5,Conforme ai principi morali,conforme alla morale,3.5,true,true,it-etico-32d2cd
+2,bidello,7,Suona la campanella e pulisce le aule,custode della scuola,3.18,true,true,it-bidello-b51d54
+2,comunicare,10,"Rendere noto, trasmettere un messaggio","far conoscere, trasmettere informazioni",4.18,true,true,it-comunicare-d2868f
+2,vigna,5,Vi si vendemmia in autunno,terreno coltivato a vite,2.91,true,true,it-vigna-fdbd4d
+2,burattino,9,Pinocchio lo era prima di diventare bambino,pupazzo animato a mano,3.46,true,true,it-burattino-7ced69
+2,modesto,7,Lo è chi non si vanta dei propri meriti,privo di presunzione,3.77,true,true,it-modesto-79edbf
+2,cavia,5,Il porcellino d'India usato negli esperimenti,porcellino d'India da laboratorio,3.42,false,true,it-cavia-4ace89
+2,commerciale,11,Si dice di un centro con tanti negozi,relativo agli scambi di merci,4.31,true,true,it-commerciale-e75927
+2,formato,7,L'A4 lo è per i fogli di carta,dimensione di foglio o foto,3.76,true,true,it-formato-f89abb
+2,cetriolo,8,"Ortaggio verde e allungato, ottimo nell'insalata estiva",ortaggio allungato e verde,3.3,true,true,it-cetriolo-6db5a8
+2,rimettere,9,"Vomitare, detto in modo più delicato",vomitare,4.02,true,true,it-rimettere-4870ee
+2,palloncino,10,"Gonfio di elio, vola via se si lascia il filo",pallone gonfiabile da festa,3.57,true,true,it-palloncino-7a883d
+2,produttore,10,Mette i soldi per realizzare un film,finanziatore di un film,4.16,true,true,it-produttore-03dcb3
+2,cast,4,Gli attori scelti per un film,attori di un film,3.77,false,true,it-cast-0f69f1
+2,ruga,4,"Segno del tempo sul viso, combattuto dalle creme",piega della pelle,2.75,true,true,it-ruga-ddda92
+2,sinceramente,12,"In tutta franchezza, senza mentire",in modo sincero,4.42,true,true,it-sinceramente-0a3f93
+2,centralino,10,Smista le telefonate di un ufficio,apparecchio che smista le telefonate,3.56,true,true,it-centralino-b3eaf5
+2,scaricare,9,Svuotare il camion della merce trasportata,togliere il carico / fare download,4.01,true,true,it-scaricare-e54e79
+2,manovra,7,Quella per parcheggiare può richiedere più tentativi,movimento di un veicolo per parcheggiare,3.74,true,true,it-manovra-efefde
+2,fermato,7,Persona trattenuta dalla polizia per accertamenti,persona sottoposta a fermo di polizia,4.56,false,true,it-fermato-a9f419
+2,rovinato,8,"Ridotto in pessimo stato, guastato","danneggiato, in rovina",4.67,false,true,it-rovinato-e3aadc
+2,tassista,8,Ci porta a destinazione col tassametro acceso,conducente di taxi,3.72,false,true,it-tassista-a66bbd
+2,sondaggio,9,Si fa prima delle elezioni per prevedere il voto,rilevazione delle opinioni,3.41,true,true,it-sondaggio-1e7a31
+2,sparato,7,Il davanti inamidato della camicia da frac,parte inamidata della camicia da frac,5.01,false,true,it-sparato-a60b39
+2,negato,6,Lo è chi non ha alcuna attitudine per la matematica,"incapace, non portato",3.96,false,true,it-negato-c61c0c
+2,arancione,9,Il colore della carota,colore tra rosso e giallo,3.81,false,true,it-arancione-ddef8a
+2,tesa,4,Il bordo sporgente del cappello,falda del cappello,3.72,false,true,it-tesa-ddda40
+2,hacker,6,Pirata informatico che viola le reti,esperto che viola sistemi informatici,3.94,false,true,it-hacker-4d836f
+2,infine,6,"Da ultimo, per concludere",alla fine,4.13,true,true,it-infine-741973
+2,bivio,5,Dove la strada si divide e bisogna scegliere,punto in cui la strada si divide in due,3.35,false,true,it-bivio-3f866f
+2,innocuo,7,Del tutto incapace di far male,che non fa danno,3.66,true,true,it-innocuo-7e036c
+2,cozza,5,"Mollusco dal guscio nero, ottimo con gli spaghetti",mitilo,2.8,true,true,it-cozza-d0efdb
+2,solamente,9,"Né più né meno di, e nient'altro",soltanto,4.51,true,true,it-solamente-66f667
+2,paraggi,7,"Le vicinanze, nell'espressione «da queste parti»",vicinanze,4.02,false,true,it-paraggi-7a2822
+2,serbatoio,9,Si riempie dal benzinaio,contenitore per carburante,3.77,false,true,it-serbatoio-ee43d4
+2,richiamo,8,Rimprovero formale per un comportamento scorretto,"ammonimento, invito a tornare",4.37,true,true,it-richiamo-b94a09
+2,infantile,9,Si dice di un adulto che si comporta da bambino,"puerile, da bambino",3.91,true,true,it-infantile-6c0cfe
+2,oroscopo,8,Si legge per sapere cosa dicono le stelle,previsione astrologica,3.18,true,true,it-oroscopo-90d5a5
+2,avversario,10,Chi ti sta di fronte in una partita,rivale in una gara,4.04,true,true,it-avversario-644598
+2,giovanotto,10,"Ragazzo ormai fatto, detto con bonarietà",giovane uomo,4.33,false,true,it-giovanotto-97bfb4
+2,giretto,7,Una breve passeggiata per sgranchirsi,breve passeggiata,3.63,true,true,it-giretto-2b304c
+2,storta,6,Ce la si prende alla caviglia mettendo male il piede,distorsione della caviglia,3.48,true,true,it-storta-8a10da
+2,rubino,6,Pietra preziosa di colore rosso vivo,pietra preziosa rossa,3.41,false,true,it-rubino-990032
+2,spiga,5,Quella di grano è dorata e piena di chicchi,infiorescenza del grano,2.75,true,true,it-spiga-9adc43
+2,cannella,8,Spezia in stecche arrotolate che profuma lo strudel,spezia,3.62,false,true,it-cannella-888f0f
+2,successivo,10,"Che viene subito dopo, come il giorno di domani",che viene dopo,4,true,true,it-successivo-23f7d0
+2,riunire,7,Far ritrovare insieme persone che erano separate,radunare persone o cose,3.58,true,true,it-riunire-b92af1
+2,kebab,5,Carne allo spiedo girevole servita nella piadina,carne arrostita mediorientale,3.28,false,true,it-kebab-2be771
+2,sponda,6,Il bordo di un fiume o del tavolo da biliardo,margine di un fiume,3.44,true,true,it-sponda-3da269
+2,orientale,9,Situato verso dove sorge il sole,situato a est,3.85,true,true,it-orientale-d954ac
+2,albanese,8,Abitante di Tirana,dell'Albania,3.1,true,true,it-albanese-33ef1d
+2,urina,5,Liquido prodotto dai reni e raccolto nella vescica,liquido espulso dai reni,3.72,false,true,it-urina-c19881
+2,dentiera,8,La protesi che il nonno mette nel bicchiere la sera,protesi dentaria,3.1,true,true,it-dentiera-f25e38
+2,erica,5,Arbusto dai fiorellini rosa tipico della brughiera,arbusto di brughiera,4.19,false,true,it-erica-fb1436
+2,direttrice,10,"Guida la scuola o il giornale, se è una donna",donna che dirige,3.95,true,true,it-direttrice-e8c16c
+2,ricorso,7,Lo si presenta al TAR contro un provvedimento,impugnazione legale,3.54,true,true,it-ricorso-bb2775
+2,carovana,8,Fila di cammelli che attraversa il deserto,gruppo che viaggia in fila,3.09,true,true,it-carovana-931efa
+2,difensore,9,"Nel calcio marca l'attaccante, in tribunale assiste l'imputato","chi difende, anche avvocato o calciatore",3.82,true,true,it-difensore-51c7b6
+2,complotto,9,Accordo segreto per rovesciare qualcuno,accordo segreto per nuocere,3.81,true,true,it-complotto-c2b24b
+2,iceberg,7,Ne emerge solo la punta,massa di ghiaccio galleggiante,3.46,false,true,it-iceberg-f99e03
+2,equo,4,"Giusto e imparziale, come dev'essere un compenso","giusto, imparziale",3.6,false,true,it-equo-741efa
+2,napoleone,9,L'imperatore sconfitto a Waterloo,imperatore francese / moneta,3.68,false,true,it-napoleone-4ef2dd
+2,pannello,8,Quello solare si monta sul tetto,"lastra piana, anche solare",3.67,true,true,it-pannello-b9a19f
+2,circolare,9,Lo è la pista che riporta al punto di partenza,a forma di cerchio,3.79,true,true,it-circolare-e14f7f
+2,grillo,6,Insetto che canta nelle notti d'estate,insetto saltatore,3.34,false,true,it-grillo-68b777
+2,focaccia,8,"Pane basso e unto d'olio, vanto di Genova",pane schiacciato all'olio,3.06,true,true,it-focaccia-5fc6a2
+2,infilare,8,Far passare il filo nella cruna dell'ago,far passare attraverso,3.65,true,true,it-infilare-dc81a4
+2,polenta,7,Si prepara con farina gialla e si rimesta nel paiolo,piatto di farina di mais,2.92,true,true,it-polenta-e5a61b
+2,critica,7,Il giudizio sfavorevole che non si vorrebbe ricevere,"giudizio, valutazione",3.88,true,false,it-critica-11a023
+2,sdraiato,8,Disteso sul lettino a prendere il sole,"disteso, coricato",3.62,true,true,it-sdraiato-44a9dc
+2,trattare,8,Affrontare un argomento in un libro o in un saggio,parlare di un argomento; negoziare,4.2,true,true,it-trattare-ef1db4
+2,privilegio,10,Vantaggio concesso solo a pochi,vantaggio riservato a pochi,3.88,true,true,it-privilegio-49f9c7
+2,associazione,12,"Gruppo organizzato di persone con un fine comune, come quelle di volontariato",unione di persone con scopo comune,4.16,true,true,it-associazione-533bbc
+2,poema,5,"L'Iliade lo è, in versi",lunga opera in versi,3.18,true,true,it-poema-97d5f7
+2,denso,5,Lo è il miele rispetto all'acqua,"fitto, spesso",3.18,true,true,it-denso-bf34b2
+2,utilizzare,10,Servirsi di qualcosa per uno scopo pratico,servirsi di qualcosa,3.87,true,true,it-utilizzare-fd293b
+2,puzzolente,10,Lo è un calzino usato troppo a lungo,che emana cattivo odore,3.72,false,true,it-puzzolente-a71d6c
+2,serial,6,Telefilm a puntate con gli stessi protagonisti,telefilm a puntate,4.21,false,true,it-serial-6c1191
+2,assicurare,10,Proteggere l'auto con una polizza contro i danni,stipulare una polizza,3.85,true,true,it-assicurare-a906e4
+2,sequestro,9,Lo dispone il giudice sui beni contesi,provvedimento giudiziario o rapimento,3.71,true,true,it-sequestro-3df39d
+2,trincea,7,Fossato scavato dai soldati nella Grande Guerra,fossato di difesa militare,3.43,true,true,it-trincea-2ee691
+2,gangster,8,"Il malavitoso dei film su Chicago, come Al Capone",malavitoso,3.95,false,true,it-gangster-478007
+2,sardo,5,Lo è chi nasce a Cagliari o a Sassari,della Sardegna,2.57,true,true,it-sardo-680e44
+2,fondamentale,12,"Di importanza essenziale, è la base di tutto","essenziale, di base",4.1,true,true,it-fondamentale-f220c8
+2,cornuto,7,"Lo è il bue, ma anche il marito tradito",munito di corna,3.42,true,true,it-cornuto-9556ff
+2,attrezzatura,12,L'insieme degli strumenti necessari per un lavoro,insieme di attrezzi,4.09,true,true,it-attrezzatura-b841cf
+2,mastro,6,Il titolo di Geppetto e di Ciliegia in Pinocchio,maestro artigiano,3.72,false,true,it-mastro-cfcac9
+2,spam,4,Posta elettronica indesiderata che intasa la casella,posta elettronica indesiderata,3,true,true,it-spam-014b48
+2,adolescenza,11,L'età dei brufoli e delle prime cotte,età tra infanzia ed età adulta,3.37,true,true,it-adolescenza-e89893
+2,baco,4,Quello da seta si nutre di foglie di gelso,larva del lepidottero che produce la seta,2.41,true,true,it-baco-bbbbc7
+2,apprezzare,10,Tenere in grande considerazione,"stimare, gradire",3.81,true,true,it-apprezzare-303a08
+2,fenice,6,Uccello mitico che rinasce dalle proprie ceneri,uccello mitologico,3.24,false,true,it-fenice-90d8ee
+2,emozionato,10,"Lo è lo sposo davanti all'altare, con il cuore in gola",turbato da un'emozione,3.8,true,true,it-emozionato-7be3a7
+2,solenne,7,Celebrato con grande pompa e gravità,celebrato con grande pompa,3.38,true,true,it-solenne-434f90
+2,apostolo,8,Uno dei dodici scelti da Gesù,discepolo di Gesù,2.93,true,true,it-apostolo-754149
+2,ereditare,9,Ricevere i beni di un parente scomparso,ricevere beni da un defunto,3.07,true,true,it-ereditare-4386f3
+2,battuto,7,"Trito di lardo, cipolla e aromi per il soffritto",trito di lardo e aromi per sughi,4.27,false,true,it-battuto-ca84b2
+2,recentemente,12,"Non molto tempo fa, di questi tempi",da poco tempo,4.06,true,true,it-recentemente-c51063
+2,brillare,8,Lo fanno le stelle nel cielo sereno,splendere di luce,3.51,true,true,it-brillare-79968d
+2,rogo,4,Vi finì Giordano Bruno,fuoco dei condannati,3.47,false,true,it-rogo-cfb1a7
+2,infedele,8,Così è il coniuge che tradisce,che tradisce il partner,3.51,true,true,it-infedele-f6636e
+3,cloud,5,La nuvola informatica dove salvare i file online,archivio informatico online,3.57,false,true,it-cloud-29de28
+3,colera,6,Grave epidemia intestinale che colpì Napoli nel 1973,malattia infettiva intestinale,3.23,true,true,it-colera-cc9c14
+3,interrogare,11,Lo fa il professore chiamando lo studente alla cattedra,porre domande per verificare o indagare,3.9,true,true,it-interrogare-38a82a
+3,distrarre,9,Distogliere qualcuno da ciò che sta facendo,distogliere l'attenzione,3.63,true,true,it-distrarre-f43a6b
+3,mise,4,L'abbigliamento sfoggiato per un'occasione,abbigliamento,3.92,false,true,it-mise-f31c96
+3,gestore,7,Chi manda avanti un bar o un distributore,chi gestisce un'attività,3.34,true,true,it-gestore-f7adb9
+3,britannico,10,Lo è il passaporto di un londinese,della Gran Bretagna,3.75,true,true,it-britannico-5c4f55
+3,doppia,6,Si scrive in «gatto» ma non in «gato»,consonante raddoppiata nella scrittura,4.13,false,true,it-doppia-fa3edb
+3,stiva,5,Il vano della nave dove si caricano le merci,parte bassa della nave per le merci,3.55,false,true,it-stiva-e5e0ff
+3,fissa,5,Mania di cui non ci si libera,fissazione,4.01,false,true,it-fissa-2c4901
+3,guardiano,9,Sorveglia il faro o lo zoo,custode,3.98,false,true,it-guardiano-6fd574
+3,azzardare,9,"Osare un tentativo rischioso, magari un'ipotesi",tentare qualcosa di rischioso,3.6,true,true,it-azzardare-77ce6c
+3,presepe,7,Con bue e asinello si allestisce a Natale,rappresentazione della Natività,2.74,true,true,it-presepe-6e3ad1
+3,innocenza,9,L'imputato la proclama in tribunale,"non colpevolezza, purezza",3.97,false,true,it-innocenza-987f68
+3,cinquemila,10,Cinque volte mille,numero 5000,3.61,false,true,it-cinquemila-ea5362
+3,antibiotici,11,Farmaci che combattono le infezioni batteriche,farmaci contro i batteri,3.72,false,true,it-antibiotici-976d34
+3,allattare,9,Lo fa la mamma col neonato al seno,nutrire col latte,3,true,true,it-allattare-297164
+3,frugare,7,Cercare rovistando nelle tasche o nei cassetti,cercare rovistando,3.3,true,true,it-frugare-ad2ab0
+3,comunismo,9,Ideologia ispirata a Marx ed Engels,ideologia politica marxista,3.37,true,false,it-comunismo-c9a7ec
+3,cavità,6,"Spazio vuoto all'interno di un corpo, come quello orale",spazio vuoto,3.16,true,true,it-cavita-d67837
+3,liberamente,11,Senza costrizioni né impedimenti,senza vincoli,3.83,true,true,it-liberamente-1ceb7b
+3,zitella,7,"Donna rimasta nubile, in senso un po' malizioso",donna non sposata,3.28,true,true,it-zitella-385da4
+3,calciatore,10,Gioca a pallone in Serie A,chi gioca a calcio,3.1,true,true,it-calciatore-a3debd
+3,bancarella,10,Il banco del venditore al mercato,banco di ambulante,3.09,true,true,it-bancarella-098bcc
+3,accurato,8,Eseguito con cura e precisione,fatto con cura,3.41,true,true,it-accurato-c0c4fc
+3,cala,4,Piccola insenatura della costa rocciosa,piccola insenatura,3.39,false,true,it-cala-64b133
+3,magnetico,9,Tale è il campo che orienta l'ago della bussola,relativo alla calamita / affascinante,3.54,true,true,it-magnetico-8b1f64
+3,regolamento,11,L'insieme delle norme di un gioco o di un condominio,insieme di norme,3.82,true,true,it-regolamento-cfd647
+3,credente,8,Chi professa una fede religiosa,persona di fede,3.41,true,true,it-credente-2fe83b
+3,intuizione,10,"Comprensione improvvisa, senza ragionamento",comprensione immediata,3.67,true,true,it-intuizione-5a1850
+3,samba,5,La danza simbolo del carnevale di Rio,danza brasiliana,3.02,false,true,it-samba-ceb9c9
+3,emergere,8,Lo fa il sottomarino tornando in superficie,"venire in superficie, distinguersi",3.4,true,true,it-emergere-487127
+3,tendine,7,Quello d'Achille si trova sopra il tallone,struttura che lega muscolo e osso,3.24,false,true,it-tendine-7b686a
+3,rimessa,7,Vi si ricoverano autobus e tram,locale per veicoli,3.7,false,true,it-rimessa-ab98b1
+3,incassare,9,"Riscuotere denaro, come fa il negoziante",riscuotere denaro,3.52,true,true,it-incassare-f211a0
+3,roulette,8,Al casinò si punta sul rosso o sul nero,gioco d'azzardo,3.34,false,true,it-roulette-eb9708
+3,lavata,6,Una passata d'acqua e sapone,atto del lavare,3.58,false,true,it-lavata-891938
+3,videocamera,11,Apparecchio portatile per filmare le vacanze in famiglia,apparecchio portatile per riprese,4.12,false,true,it-videocamera-bbf835
+3,randagio,8,Così è il cane abbandonato che vaga per le strade,animale senza padrone,3.32,false,true,it-randagio-8373d9
+3,premiare,8,Consegnare la coppa al vincitore,dare un riconoscimento,2.77,true,true,it-premiare-bb2e6d
+3,pozione,7,La prepara la strega nel calderone,bevanda magica,3.67,false,true,it-pozione-d10e2c
+3,mercatino,9,Quello delle pulci vende oggetti usati,piccolo mercato all'aperto,3.42,false,true,it-mercatino-fdbd05
+3,comma,5,Ogni capoverso di un articolo di legge,parte di un articolo di legge,2.94,true,true,it-comma-1b9d79
+3,informatore,11,Passa soffiate alla polizia in cambio di favori,chi passa notizie alla polizia,4.1,false,true,it-informatore-18cb44
+3,analista,8,Lo strizzacervelli da cui ci si sdraia sul lettino,psicoanalista / esperto di analisi,3.76,false,true,it-analista-a8037b
+3,confondere,10,Scambiare un gemello per l'altro,scambiare una cosa per un'altra,3.59,true,true,it-confondere-a16f2e
+3,sofà,4,Divano dal nome francese,divano,2.77,true,true,it-sofa-75b051
+3,passera,7,"Pesce piatto simile alla sogliola, detto anche pianuzza",pesce piatto simile alla sogliola,4.11,false,true,it-passera-a80496
+3,provenire,9,Avere origine da un luogo,venire da un luogo,3.45,true,true,it-provenire-59d138
+3,macho,5,Uomo che ostenta in modo vistoso la propria virilità,uomo dalla virilità ostentata,3.42,false,true,it-macho-350010
+3,composto,8,Seduto in modo ordinato e dignitoso,"contegnoso, ordinato nel comportamento",3.9,true,true,it-composto-b9242d
+3,ranger,6,Guardia dei parchi nazionali americani,guardia forestale anglosassone,4,false,true,it-ranger-11ef5b
+3,suggerimento,12,Lo dà il compagno di banco durante l'interrogazione,"consiglio, imbeccata",3.86,true,true,it-suggerimento-dc419a
+3,vario,5,"Assortito, non monotono",diversificato,2.89,true,true,it-vario-f7fafb
+3,aldilà,6,Il mondo che ci attende dopo la morte,mondo dopo la morte,3.51,false,true,it-aldila-4fd717
+3,slot,4,Le macchinette mangiasoldi dei bar,slot machine,3.28,false,true,it-slot-97d370
+3,pellerossa,10,Nei western combatte contro i cowboy,nativo nordamericano,2.96,true,true,it-pellerossa-a75f6b
+3,indosso,7,Così si portano i vestiti che si hanno addosso,"addosso, sulla persona",4.07,false,true,it-indosso-d2d2b0
+3,lebbra,6,Malattia contro cui lottò Raoul Follereau,malattia di Hansen,2.99,true,true,it-lebbra-f824fe
+3,splendente,10,"Che brilla di luce viva, come il sole d'agosto",che brilla,3.54,true,true,it-splendente-a67d35
+3,blackout,8,Improvvisa mancanza di corrente in tutta la città,interruzione della corrente elettrica,3.71,false,true,it-blackout-224e4d
+3,lozione,7,"Liquido cosmetico, per esempio dopobarba",preparato cosmetico liquido,3.13,true,true,it-lozione-b2ec1a
+3,canoa,5,Barca stretta e leggera spinta con la pagaia,imbarcazione a pagaia,3.38,false,true,it-canoa-2cc629
+3,bollito,7,Carne lessa servita con la salsa verde,piatto di carne lessata,3.12,true,true,it-bollito-b654a8
+3,dispiacere,10,Lo dà un figlio che si comporta male,"amarezza, rammarico",3.52,true,true,it-dispiacere-957073
+3,massiccio,9,"Gruppo montuoso compatto, come quello del Monte Bianco",gruppo montuoso compatto,3.38,true,true,it-massiccio-248fe2
+3,agguato,7,Lo tende chi attacca a sorpresa,imboscata,3.58,false,true,it-agguato-1b420c
+3,benedire,8,Lo fa il sacerdote col segno della croce,impartire la benedizione,3.22,false,true,it-benedire-4d1816
+3,trattamento,11,Quello di bellezza si fa all'estetista,"modo di trattare, cura",4.23,true,true,it-trattamento-624e29
+3,lampione,8,Illumina la strada di notte,lampada stradale,3.22,false,true,it-lampione-a27f3f
+3,mascella,8,"Osso superiore della bocca, sotto il naso",osso della bocca,3.68,false,true,it-mascella-3c814f
+3,batterio,8,Microrganismo che si combatte con gli antibiotici,microrganismo unicellulare,3.22,true,true,it-batterio-c63a2e
+3,simulare,8,"Fingere, come il calciatore che si tuffa in area",fingere,3.22,true,true,it-simulare-ca1c05
+3,mozzo,5,Il ragazzo che lava il ponte della nave,giovane marinaio,3.34,false,true,it-mozzo-f4dda2
+3,scialle,7,Lo mette la nonna sulle spalle quando ha freddo,indumento sulle spalle,3.07,true,true,it-scialle-18b06f
+3,merluzzo,8,Pesce dei mari freddi da cui si ricava il baccalà,pesce dei mari del nord,3.2,true,true,it-merluzzo-2e066f
+3,calligrafia,11,L'arte di scrivere a mano con eleganza,arte della bella scrittura,3.61,true,true,it-calligrafia-9a086a
+3,vischio,7,Sotto i suoi rametti ci si bacia a Capodanno,pianta natalizia,3.08,false,true,it-vischio-dd7cf1
+3,abitante,8,Si conta nel censimento di una città,chi vive in un luogo,3.18,true,true,it-abitante-b7df2a
+3,bollo,5,La tassa annuale da pagare per l'automobile,tassa e attestazione di pagamento,2.76,true,true,it-bollo-5c0cea
+3,fodera,6,Il tessuto che riveste l'interno di una giacca,rivestimento interno di un abito,2.9,true,true,it-fodera-04ae27
+3,rinfresco,9,Lo si offre agli invitati dopo la cerimonia,buffet offerto agli invitati,3.31,true,true,it-rinfresco-b1687e
+3,segnalazione,12,Avviso inviato alle autorità su un'irregolarità,"avviso, comunicazione di un fatto",3.72,true,true,it-segnalazione-85f247
+3,generosità,10,La virtù di chi dona volentieri,disponibilità a dare,3.44,true,true,it-generosita-52a55a
+3,spagnola,8,La terribile influenza del 1918-1919,pandemia influenzale del 1918,3.63,false,true,it-spagnola-1e6f69
+3,risoluzione,11,Si misura in pixel e indica la nitidezza di uno schermo,qualità di un'immagine,3.57,true,true,it-risoluzione-cabd05
+3,frontale,8,Lo è lo scontro tra due auto che si vengono incontro,relativo alla parte anteriore,3.62,false,true,it-frontale-3cdc04
+3,spessore,8,Si misura tra le due facce di una lastra,dimensione minore di un oggetto,3.15,true,true,it-spessore-ab129b
+3,scarica,7,Una raffica di colpi sparati tutti insieme,raffica di colpi,3.98,false,true,it-scarica-ae1da2
+3,cartina,7,La si consulta per orientarsi in una città sconosciuta,piccola mappa,3.51,false,true,it-cartina-c1ad7c
+3,aggiornato,10,Lo è chi conosce le ultime novità,al passo con le novità,3.83,false,true,it-aggiornato-d52326
+3,adattare,8,Modificare qualcosa perché si presti a un nuovo uso,rendere adatto a un uso,3.14,true,true,it-adattare-05f79d
+3,marocchino,10,Abitante di Casablanca o di Marrakech,del Marocco,2.83,true,true,it-marocchino-818a0f
+3,parabola,8,Il racconto di Gesù sul figliol prodigo,racconto evangelico; antenna; curva,3.13,true,true,it-parabola-9fc7d5
+3,flessibile,10,"Si piega senza spezzarsi, come un giunco","pieghevole, adattabile",3.41,true,true,it-flessibile-7019bb
+3,gustare,7,Assaporare un buon piatto con piacere,assaporare,3,true,true,it-gustare-a9b294
+3,libraio,7,Vende romanzi e saggi nel suo negozio,venditore di libri,2.39,true,true,it-libraio-55b086
+3,totem,5,Palo scolpito sacro ai nativi americani,emblema sacro tribale,3.26,false,true,it-totem-141ce1
+3,fidato,6,Si dice dell'amico su cui contare sempre,affidabile,3.84,false,true,it-fidato-ae2557
+3,sbloccare,9,Rimettere in funzione lo smartphone con il codice,liberare da un blocco,3.25,true,true,it-sbloccare-455d47
+3,carezza,7,Gesto tenero fatto con la mano sul viso,gesto affettuoso con la mano,3.01,false,true,it-carezza-d24fbf
+3,costringere,11,Obbligare qualcuno a fare qualcosa contro la sua volontà,obbligare,3.52,true,true,it-costringere-781866
+3,bancarotta,10,Il crac dell'imprenditore che non paga i debiti,fallimento per debiti,3.8,false,true,it-bancarotta-2c337d
+3,congelare,9,Mettere il cibo nel freezer per conservarlo,rendere solido col freddo,3.23,true,true,it-congelare-2979cf
+3,sviluppato,10,"Si dice di paese ricco e industrializzato, opposto a quelli del Terzo Mondo",di paese economicamente avanzato,3.94,true,true,it-sviluppato-9c460b
+3,tonfo,5,Il rumore sordo di un corpo che cade,rumore sordo di una caduta,3.23,false,true,it-tonfo-026f14
+3,incolpare,9,Additare qualcuno come responsabile di un misfatto,attribuire una responsabilità,3.98,false,false,it-incolpare-35a294
+3,maresciallo,11,Il grado più alto tra i sottufficiali dei carabinieri,grado di sottufficiale,3.86,true,false,it-maresciallo-b61487
+3,commosso,8,Lo è chi ha le lacrime agli occhi per l'emozione,toccato nei sentimenti,3.55,false,true,it-commosso-b3a710
+3,estintore,9,Bombola rossa che si usa contro le fiamme,apparecchio antincendio,3.19,false,true,it-estintore-f8de49
+3,albo,4,Vi si iscrivono medici e avvocati per esercitare,registro professionale,3.11,false,true,it-albo-a81d86
+3,requisito,9,Condizione richiesta per partecipare a un concorso,qualità richiesta,3.2,true,true,it-requisito-178743
+3,watt,4,Unità di misura della potenza,unità di potenza,3.11,false,true,it-watt-2d3e8b
+3,manciata,8,"Quanto si stringe nel pugno, ad esempio di riso",quantità che sta in una mano,3.54,false,true,it-manciata-1d39d1
+3,jogging,7,Corsa leggera all'aria aperta per tenersi in forma,corsa leggera,3.42,false,true,it-jogging-7fd4a9
+3,sbocciare,9,Lo fanno le rose in primavera,aprirsi di un fiore,2.98,true,false,it-sbocciare-9dc8b6
+3,sgradevole,10,Lo è un odore che dà fastidio,che non piace,3.75,false,true,it-sgradevole-5b5967
+3,repubblicano,12,Negli USA è l'avversario del democratico,favorevole alla repubblica,3.58,true,true,it-repubblicano-414d03
+3,bestiale,8,Feroce e brutale come un animale,"da bestia, brutale",3.02,true,true,it-bestiale-12357e
+3,pilotare,8,Guidare un aereo in volo,guidare un aereo o un veicolo,3.52,false,true,it-pilotare-a5f74a
+3,ippodromo,9,Vi si corrono le gare di trotto e galoppo,impianto per corse di cavalli,3.16,false,true,it-ippodromo-d9c015
+3,trasfusione,11,Si fa in ospedale col sangue dei donatori,immissione di sangue in un paziente,3.43,true,true,it-trasfusione-a9da43
+3,imbianchino,11,Con rullo e pennello rinfresca le pareti di casa,chi tinteggia le pareti,2.85,true,true,it-imbianchino-ef25e0
+3,ceto,4,Quello medio sta tra ricchi e poveri,classe sociale,3.08,false,true,it-ceto-5579ba
+3,pettirosso,10,Uccellino invernale dal petto color arancio,uccellino dal petto arancione,2.7,true,true,it-pettirosso-a98dd4
+3,quadrante,9,Ci girano sopra le lancette dell'orologio,superficie graduata dell'orologio,3.62,false,true,it-quadrante-c70033
+3,banjo,5,Strumento a corde tipico del country americano,strumento a corde,3.18,false,true,it-banjo-e40e05
+3,culturale,9,Lo è un'associazione che organizza mostre e conferenze,relativo alla cultura,3.72,true,true,it-culturale-2355d9
+3,comunione,9,Sacramento in cui si riceve l'ostia,sacramento dell'eucaristia; condivisione dei beni,3.53,true,false,it-comunione-e0980a
+3,membrana,8,Sottile involucro che avvolge la cellula,sottile strato di tessuto,3,true,true,it-membrana-8a7d79
+3,interiore,9,"Lo è la vita dello spirito, contrapposta all'apparenza",relativo all'animo,3.72,true,true,it-interiore-0257cf
+3,inventario,10,Lo fa il negoziante contando la merce in magazzino,elenco dei beni posseduti,3.71,false,true,it-inventario-56bf49
+3,successione,11,Quella al trono passa di re in re,subentrare in una carica o eredità,3.4,true,true,it-successione-2c4a3a
+3,cercatore,9,Quello d'oro setacciava i fiumi del Klondike,chi cerca,3.6,false,true,it-cercatore-965624
+3,confetto,8,"Mandorla ricoperta di zucchero, regalata alle nozze",mandorla zuccherata,2.41,true,true,it-confetto-5e685c
+3,capannone,9,Grande edificio industriale nella zona artigianale,edificio industriale,3.12,true,true,it-capannone-3bbb03
+3,gassosa,7,"Bibita frizzante e trasparente, al gusto di limone",bibita frizzante incolore,2.85,true,true,it-gassosa-973962
+3,prassi,6,"La procedura abituale, quella che si segue sempre",modo di procedere abituale,3.3,true,true,it-prassi-8ab4ec
+3,omelette,8,"Frittata alla francese, ripiegata su se stessa",frittata ripiegata,3.49,false,true,it-omelette-5de198
+3,esigente,8,Lo è chi è difficile da accontentare,difficile da accontentare,3.49,false,true,it-esigente-95e2d7
+3,immunità,8,La garantiscono i vaccini,protezione da malattie o da procedimenti,3.48,false,true,it-immunita-aa8884
+3,rally,5,"Gara d'auto su sterrati, con pilota e navigatore",gara automobilistica su strada,3.15,false,true,it-rally-2292a8
+3,crauti,6,Cavolo fermentato servito con wurstel,cavolo fermentato,2.79,false,true,it-crauti-87999c
+3,corea,5,Malattia nota come ballo di San Vito,malattia neurologica (ballo di San Vito),4.08,false,true,it-corea-ab4caf
+3,commovente,10,Lo è un film che fa scendere la lacrimuccia,che fa piangere di emozione,3.69,false,true,it-commovente-029071
+3,giustamente,11,"A ragione, com'è sacrosanto che sia","a ragione, con giustizia",3.36,true,true,it-giustamente-a64d61
+3,pupo,4,La marionetta siciliana dei paladini di Francia,marionetta del teatro siciliano,2.99,true,true,it-pupo-a12119
+3,tiepido,7,Né caldo né freddo,poco caldo,2.88,false,true,it-tiepido-baf95a
+3,carabinieri,11,Gli uomini dell'Arma nella fedeltà,militari dell'Arma,3.31,false,true,it-carabinieri-bc3584
+3,ipoteca,7,Garanzia sulla casa a favore della banca,garanzia su un immobile,3.34,false,true,it-ipoteca-357cad
+3,riscaldare,10,Rimettere sul fuoco la minestra avanzata,scaldare di nuovo,3.21,true,true,it-riscaldare-e4e337
+3,offensiva,9,Operazione militare di attacco su larga scala,attacco militare,3.56,false,true,it-offensiva-bcd233
+3,anarchico,9,"Rifiuta ogni Stato e ogni autorità, come Bakunin",seguace dell'anarchia,3.07,true,true,it-anarchico-3b91dd
+3,brigante,8,Fuorilegge che assaltava le diligenze nei boschi del Sud,bandito del brigantaggio,2.93,true,true,it-brigante-abe57f
+3,sottrarre,9,Togliere un numero da un altro,"togliere, fare la sottrazione",3.07,true,true,it-sottrarre-e14e1f
+3,realizzato,10,Si sente così chi ha raggiunto i suoi obiettivi di vita,appagato nella vita,4.13,false,true,it-realizzato-abc563
+3,finanziario,11,Lo è il mercato dove si scambiano azioni e titoli,relativo alla finanza,3.92,true,true,it-finanziario-d0041f
+3,violinista,10,Paganini lo fu in modo leggendario,suonatore di violino,3.19,false,true,it-violinista-7f64af
+3,firewall,8,Protegge il computer dagli attacchi provenienti dalla rete,difesa informatica di rete,3.44,false,true,it-firewall-866b51
+3,boccaccia,9,Smorfia dispettosa che i bambini fanno per sfottere,smorfia fatta con la bocca,3.54,false,true,it-boccaccia-05afae
+3,poro,4,Minuscolo forellino della pelle da cui esce il sudore,forellino della pelle,2.52,false,true,it-poro-2e567a
+3,antichità,9,L'epoca di Greci e Romani,epoca prima del medioevo,3.04,true,true,it-antichita-716589
+3,viveri,6,Le provviste di cibo per una spedizione,provviste alimentari,3.2,false,true,it-viveri-bb3844
+3,protettore,10,Il santo patrono di una città,"chi difende, santo patrono",3.64,false,true,it-protettore-68f84a
+3,bile,4,Liquido amaro prodotto dal fegato,secrezione del fegato,2.97,false,true,it-bile-1565a1
+3,grafica,7,"Disciplina che progetta loghi, manifesti e impaginazioni",arte della comunicazione visiva,3.3,false,true,it-grafica-6a6ea0
+3,servitù,7,"L'insieme di maggiordomi, cuochi e cameriere di una villa",personale domestico,3.3,false,true,it-servitu-bd2a8e
+3,sagoma,6,Un tipo buffo e originale,persona originale e spiritosa,3.19,false,true,it-sagoma-3c7889
+3,tank,4,"Il carro armato, all'inglese",carro armato,3.43,false,true,it-tank-b7cd6c
+3,pendere,7,Lo fa la torre di Pisa,essere inclinato o appeso,2.74,true,true,it-pendere-8de9f9
+3,eliminazione,12,Uscire dal torneo dopo una sconfitta decisiva,esclusione da una competizione,3.42,true,true,it-eliminazione-c36ebc
+3,sound,5,"Lo stile sonoro inconfondibile di una band, in inglese",stile sonoro di un gruppo musicale,3.54,false,true,it-sound-621f31
+3,geologia,8,La scienza che studia rocce e strati della Terra,scienza della Terra,2.93,false,true,it-geologia-d582b3
+3,archiviare,10,Riporre una pratica chiusa tra le carte d'ufficio,riporre documenti in archivio,3.15,true,true,it-archiviare-4b4096
+3,emendamento,11,Proposta di modifica a un testo di legge in Parlamento,proposta di modifica a un disegno di legge,3.72,false,true,it-emendamento-c20db7
+3,identikit,9,Ritratto del ricercato fatto sulle indicazioni dei testimoni,ritratto ricostruito di un sospetto,3.5,false,true,it-identikit-0a5347
+3,rilassante,10,Lo è un bagno caldo dopo una giornata faticosa,che distende,3.61,false,true,it-rilassante-0a4b17
+3,lodare,6,Tessere l'elogio di qualcuno,elogiare,2.7,false,true,it-lodare-21ea3d
+3,superbia,8,Il primo dei sette vizi capitali,vizio capitale dell'orgoglio smodato,2.86,true,true,it-superbia-392a6d
+3,filtrare,8,Far passare il caffè attraverso la carta apposita,far passare attraverso un filtro,2.85,true,true,it-filtrare-7f8886
+3,bozzolo,7,L'involucro che il baco da seta tesse attorno a sé,involucro del baco da seta,3.27,false,true,it-bozzolo-b334f8
+3,corazzata,9,La Potëmkin di Ėjzenštejn era una nave così,nave da guerra corazzata,2.99,true,true,it-corazzata-115c9b
+3,tecnologico,11,Si dice di un gadget pieno di elettronica avanzata,relativo alla tecnologia,3.26,true,true,it-tecnologico-556ec4
+3,ricoverato,10,Il paziente che occupa un letto d'ospedale,degente in ospedale,3.6,false,true,it-ricoverato-10ff23
+3,elisir,6,Quello d'amore dà il titolo a un'opera di Donizetti,bevanda dalle virtù prodigiose,3.15,false,true,it-elisir-d3e3e6
+3,ghiande,7,"I frutti della quercia, cibo dei maiali",frutti della quercia,2.79,false,true,it-ghiande-1c9e43
+3,timbrare,8,Lo si fa col cartellino entrando in ufficio,marcare con un timbro,2.9,false,true,it-timbrare-bc3b8e
+3,parzialmente,12,"Solo in parte, non del tutto",in modo incompleto,3.38,true,true,it-parzialmente-47e8fa
+3,maltese,7,Abitante dell'isola dei Cavalieri di La Valletta,di Malta,2.7,true,true,it-maltese-24b2f6
+3,quark,5,Particella elementare che compone protoni e neutroni,particella subatomica,3.5,false,true,it-quark-1c1634
+3,abbinare,8,Scegliere la cravatta giusta per la camicia,accoppiare cose affini,2.83,true,true,it-abbinare-e6a2b2
+3,diabolico,9,"Degno di Satana, per astuzia e malvagità","degno del demonio, malvagio",3.47,false,true,it-diabolico-739c2a
+3,comprensione,12,Indulgenza di chi sa mettersi nei panni altrui,"indulgenza, capacità di capire",3.95,true,true,it-comprensione-905339
+3,agganciare,10,Unire il rimorchio alla motrice,unire con un gancio,3.09,true,true,it-agganciare-c8b79f
+3,trasparenza,11,Qualità del vetro che lascia vedere attraverso,qualità di lasciar passare la luce,3.22,true,true,it-trasparenza-99eab1
+3,panne,5,Restarci in autostrada vuol dire chiamare il carro attrezzi,guasto di un veicolo,3.01,false,true,it-panne-0801e4
+3,euforia,7,"Gioia incontenibile, quasi esaltazione",stato di esaltazione gioiosa,3.23,false,true,it-euforia-17464a
+3,olmo,4,Albero a cui un tempo si legava la vite,albero,2.9,false,true,it-olmo-5d4499
+3,equatore,8,Divide la Terra in due emisferi,linea che divide la Terra in emisferi,2.87,false,true,it-equatore-d710e3
+3,sequel,6,Il film che continua la storia di uno precedente,seguito di un film,3.12,false,true,it-sequel-d3e1b9
+3,frenata,7,Lascia segni neri sull'asfalto quando è brusca,azione di frenare,3.22,false,true,it-frenata-b647ae
+3,rimpiangere,11,Ricordare con nostalgia ciò che non c'è più,provare nostalgia o rammarico,3.2,true,true,it-rimpiangere-16da09
+3,trotto,6,Andatura del cavallo tra passo e galoppo,andatura del cavallo,2.64,false,true,it-trotto-c485e7
+3,semina,6,Il contadino la fa prima del raccolto,il deporre i semi nel terreno,3.1,false,true,it-semina-c59d66
+3,tegame,6,Recipiente basso con due manici per cuocere le uova,recipiente da cucina basso,2.49,true,true,it-tegame-c49059
+3,bungalow,8,Casetta a un piano nei villaggi vacanze e nei campeggi,casetta a un piano nei villaggi turistici,3.31,false,true,it-bungalow-b99be6
+3,rapinatori,10,Assaltano le banche con il passamontagna,chi rapina,3.53,false,true,it-rapinatori-80adaa
+3,carestia,8,Grave mancanza di cibo che affama un popolo,grave scarsità di cibo,3.31,false,true,it-carestia-e62d9b
+3,distacco,8,Il vantaggio del vincitore sul secondo arrivato,"separazione, freddezza",3.34,true,true,it-distacco-a5970c
+3,alpino,6,Soldato con la penna nera sul cappello,soldato delle truppe di montagna,2.62,false,true,it-alpino-9a6ee6
+3,spuntare,8,Lo fa il sole all'orizzonte al mattino,"apparire, sorgere",3.34,true,true,it-spuntare-f8a11f
+3,pixel,5,Il puntino più piccolo di un'immagine sullo schermo,punto minimo di un'immagine digitale,2.97,false,true,it-pixel-72b4b8
+3,fitness,7,"Attività in palestra per tenersi in forma, all'inglese",attività per la forma fisica,3.18,false,true,it-fitness-48d1d2
+3,nirvana,7,La pace suprema a cui aspira il buddhista,stato di liberazione buddhista,3.17,false,true,it-nirvana-7e40b3
+3,autodifesa,10,Se ne seguono corsi per sapersi proteggere da un'aggressione,difesa personale,3.5,false,true,it-autodifesa-7f326b
+3,guastafeste,11,Arriva e rovina il divertimento a tutti,chi rovina il divertimento,3.61,false,true,it-guastafeste-ffff60
+3,autorizzare,11,Dare il permesso ufficiale di fare qualcosa,dare il permesso,3.13,true,true,it-autorizzare-470ff3
+3,wireless,8,"In inglese, collegamento senza fili",senza fili,3.27,false,true,it-wireless-aed346
+3,strip,5,"Breve sequenza di vignette a fumetti, in inglese",breve striscia di fumetto,3.87,false,true,it-strip-dec0bc
+3,grattacielo,11,"Edificio altissimo, tipico dello skyline di New York",edificio altissimo,3.12,false,true,it-grattacielo-8c135d
+3,oscillare,9,"Lo fa il pendolo, avanti e indietro",muoversi avanti e indietro,2.83,true,true,it-oscillare-56d067
+3,esile,5,"Sottile e fragile, come un giunco",magro e gracile,2.92,false,true,it-esile-27a668
+3,suspense,8,Hitchcock ne era il maestro indiscusso,tensione d'attesa,3.25,false,true,it-suspense-14cf8a
+3,elevato,7,Si dice di un prezzo molto alto,"alto, notevole",3.53,true,false,it-elevato-37b2d6
+3,bronchite,9,Infiammazione che fa tossire e colpisce le vie respiratorie,infiammazione dei bronchi,2.82,true,true,it-bronchite-c50f0e
+3,lager,5,Campo di concentramento nazista,campo di concentramento nazista,2.9,false,true,it-lager-3498fb
+3,targhetta,9,"Piccola placca col nome, accanto al campanello",piccola targa con un nome,3.34,false,true,it-targhetta-561ed9
+3,diviso,6,"Spezzato in parti, come una torta da spartire","separato, non più unito",3.78,false,false,it-diviso-068a41
+3,combaciare,10,Lo fanno due pezzi di puzzle che si incastrano perfettamente,aderire perfettamente,2.92,true,true,it-combaciare-e2ed1f
+3,riconoscente,12,Lo è chi non dimentica un favore ricevuto,pieno di gratitudine,3.65,false,true,it-riconoscente-0af484
+3,vetrata,7,Quella colorata illumina le cattedrali gotiche,parete di vetri,3.1,false,true,it-vetrata-c6750d
+3,fosforo,7,Ha per simbolo P,elemento chimico P,3.1,false,true,it-fosforo-911150
+3,esibire,7,Mostrare i documenti a chi li richiede,mostrare documenti o ostentare,3.08,true,true,it-esibire-506cd3
+3,comò,4,Mobile a cassetti della camera da letto,mobile a cassetti,2.77,false,true,it-como-00e445
+3,invidiare,9,Desiderare con rancore ciò che appartiene ad altri,provare invidia,2.77,true,true,it-invidiare-ae46dc
+3,aneddoto,8,"Episodio curioso e poco noto, raccontato per divertire",episodio curioso e poco noto,3.2,false,true,it-aneddoto-6ca21f
+3,mietere,7,Tagliare il grano maturo con la falce,tagliare il grano,2.49,true,true,it-mietere-54ae37
+3,robotica,8,La scienza che progetta gli androidi,scienza dei robot,3.19,false,true,it-robotica-2fd7cd
+3,gotta,5,Malattia delle articolazioni causata dall'acido urico,malattia da acido urico,3.33,false,true,it-gotta-0b538f
+3,carpa,5,"Grosso pesce d'acqua dolce, allevato anche negli stagni",pesce d'acqua dolce,2.86,false,true,it-carpa-72d7fe
+3,pignolo,7,Lo è chi cerca il pelo nell'uovo,preciso in modo esasperato,3.07,false,true,it-pignolo-579c61
+3,milizia,7,"Esercito di combattenti volontari, non professionisti",forza armata non professionale,3.54,false,true,it-milizia-34d564
+3,tenacia,7,La dote di chi non molla mai,fermezza nel perseguire,3.07,false,true,it-tenacia-59627c
+3,ignaro,6,Lo è chi non sa nulla di ciò che accade,all'oscuro di qualcosa,2.96,false,true,it-ignaro-695749
+3,lineare,7,"Si dice di un ragionamento chiaro, senza deviazioni",semplice e coerente,3.05,true,true,it-lineare-1eee2e
+3,groppa,6,Ci si sale per cavalcare un asino,dorso dei quadrupedi,2.95,false,true,it-groppa-1d23ef
+3,premessa,8,Si fa prima di entrare nel vivo del discorso,introduzione a un discorso,2.98,true,false,it-premessa-620475
+3,accidentale,11,"Avvenuto per caso, senza volerlo",che accade per caso,3.5,false,true,it-accidentale-abdc6f
+3,spinacio,8,Ortaggio che dava forza a Braccio di Ferro,ortaggio a foglia verde,1.56,true,true,it-spinacio-2af8ac
+3,strutto,7,Grasso di maiale usato in cucina per friggere,grasso di maiale fuso,2.45,true,true,it-strutto-6bc152
+3,decima,6,Nel Medioevo era il tributo dovuto alla Chiesa,tassa medievale alla Chiesa,3.42,false,true,it-decima-04c321
+3,pretesa,7,Richiesta avanzata come se fosse un diritto,richiesta perentoria,3.03,true,true,it-pretesa-4097dc
+3,bosniaco,8,Abitante di Sarajevo,della Bosnia,2.56,true,true,it-bosniaco-f35658
+3,magma,5,Roccia fusa che ribolle sotto i vulcani,roccia fusa,2.82,false,true,it-magma-2cb3bd
+3,consolazione,12,Il conforto offerto a chi soffre,conforto dato nel dolore,3.58,false,true,it-consolazione-eb085d
+3,isterico,8,Lo è chi urla e si agita per ogni sciocchezza,preda di crisi di nervi,3.13,false,true,it-isterico-18e6c1
+3,giocata,7,La puntata fatta al lotto o alla schedina,"puntata al gioco (lotto, schedina)",3.49,false,true,it-giocata-a63abd
+3,solidale,8,Lo è chi si schiera dalla parte di chi è in difficoltà,che sostiene e condivide la causa altrui,3.13,false,true,it-solidale-8b117d
+3,cheddar,7,"Formaggio inglese arancione, tipico negli hamburger",formaggio inglese,3.02,false,true,it-cheddar-a8c77f
+3,bisbigliare,11,Parlare piano piano all'orecchio di qualcuno,parlare sottovoce,2.94,true,true,it-bisbigliare-7293ee
+3,terroristico,12,Si dice di un attentato compiuto per seminare il panico,relativo al terrorismo,3.56,false,true,it-terroristico-f57d68
+3,varo,4,Si fa rompendo una bottiglia sulla prua,prima discesa in acqua di una nave,2.69,false,true,it-varo-13cf70
+3,palese,6,"Evidente, sotto gli occhi di tutti: il contrario di occulto",evidente,3.37,false,true,it-palese-46eaeb
+3,guardone,8,Spia di nascosto le coppie appartate per eccitarsi,voyeur,3.11,false,true,it-guardone-f1e9b7
+3,adattamento,11,Il processo con cui una specie si abitua all'ambiente,l'adattarsi,3.44,false,true,it-adattamento-00b6c1
+3,spassoso,8,Così divertente da far ridere di gusto,molto divertente,3.11,false,true,it-spassoso-4ec57c
+3,spensierato,11,Lo è chi vive senza preoccupazioni,senza preoccupazioni,2.92,true,true,it-spensierato-3924d2
+3,laddove,7,Avverbio letterario che vale nel punto in cui,nel luogo in cui; qualora,2.96,true,true,it-laddove-13a593
+3,toner,5,La polvere nera delle stampanti laser,polvere per stampanti laser,2.77,false,true,it-toner-dd2613
+3,frequentato,11,Così è un locale dove va sempre tanta gente,luogo visitato da molti,3.9,false,true,it-frequentato-c03d38
+3,concentrare,11,Riunire in un solo punto forze o attenzione,"radunare in un punto, focalizzare",3.49,true,true,it-concentrare-6503be
+3,solaio,6,Locale sotto il tetto usato come ripostiglio,sottotetto,2.6,true,false,it-solaio-24664d
+3,broker,6,Intermediario che compra titoli per conto dei clienti,intermediario finanziario,3.33,false,true,it-broker-28d223
+3,relatività,10,La celebre teoria di Albert Einstein,teoria di Einstein,2.83,false,true,it-relativita-28cc53
+3,impuro,6,"Contaminato, mescolato a sostanze estranee",non puro,2.85,false,true,it-impuro-4eb1f9
+3,brandello,9,Lembo di stoffa strappata,pezzo strappato di stoffa,2.6,true,true,it-brandello-10873e
+3,spaccata,8,La fanno ginnasti e ballerine aprendo le gambe a 180 gradi,posizione con le gambe aperte a 180°,3.07,false,true,it-spaccata-0d3a46
+3,torchio,7,Pressa a vite per uva e olive,pressa,2.95,false,true,it-torchio-5bce18
+3,punch,5,"Bevanda calda a base di rum, zucchero e limone",bevanda alcolica calda,3.51,false,false,it-punch-a3707a
+3,evasivo,7,Lo è chi risponde senza mai dire nulla di preciso,che elude le domande,2.94,false,true,it-evasivo-dc97d1
+3,affermazione,12,Dichiarazione con cui si sostiene qualcosa,asserzione,3.56,true,true,it-affermazione-5fca59
+3,intravedere,11,"Scorgere appena, in modo confuso",vedere vagamente,2.83,true,true,it-intravedere-3f0c2f
+3,cellulite,9,Inestetismo a buccia d'arancia sulle cosce,accumulo adiposo sottocutaneo,2.68,false,true,it-cellulite-04f253
+3,quarzo,6,Minerale trasparente usato negli orologi,minerale,2.82,false,true,it-quarzo-404523
+3,mascarpone,10,Formaggio cremoso indispensabile nel tiramisù,formaggio cremoso,2.1,true,true,it-mascarpone-ca18c4
+3,spaghetto,9,Un singolo filo della pasta più famosa d'Italia,singolo filo di pasta,2.54,true,true,it-spaghetto-dc08f4
+3,effettivo,9,"Reale e concreto, non solo apparente o teorico","reale, concreto",3.13,true,true,it-effettivo-5712ac
+3,ovino,5,"Relativo alle pecore, come il latte di certi formaggi",relativo alle pecore,1.69,true,true,it-ovino-b6c8f6
+3,sensitivo,9,Afferma di percepire ciò che sfugge ai cinque sensi,chi ha presunte facoltà paranormali,3.6,false,true,it-sensitivo-0af60d
+3,affronto,8,"Un'offesa fatta apertamente, in faccia a qualcuno","offesa, oltraggio",3.49,false,true,it-affronto-e58597
+3,scudiero,8,Portava le armi del cavaliere medievale,giovane al servizio di un cavaliere,3.02,false,true,it-scudiero-6c6f8a
+3,franchezza,10,La dote di chi dice le cose in faccia senza giri di parole,schiettezza nel parlare,3.24,false,true,it-franchezza-f5c301
+3,cavolfiore,10,Ortaggio bianco a forma di grossa palla compatta,ortaggio con infiorescenza bianca,2.77,false,true,it-cavolfiore-47b66c
+3,impalato,8,"Fermo in piedi, rigido come un palo",immobile e rigido in piedi,3.49,false,true,it-impalato-53a0b3
+3,evocare,7,Lo fa la medium con gli spiriti,richiamare spiriti dei morti,3.23,true,false,it-evocare-c8e906
+3,convertito,10,Chi ha abbracciato una nuova fede religiosa,chi ha cambiato religione,3.23,false,true,it-convertito-89da1a
+3,purga,5,Si prende per liberare l'intestino,lassativo / epurazione,2.57,true,true,it-purga-5a0d86
+3,ateniese,8,Lo era Socrate per nascita,di Atene,2.39,true,true,it-ateniese-a39704
+3,versamento,10,Si fa allo sportello per mettere soldi sul conto,deposito di denaro,3.23,false,true,it-versamento-dd68b2
+3,ribaltare,9,"Capovolgere, anche un risultato sportivo",capovolgere una situazione,3.11,false,true,it-ribaltare-82d903
+3,miliare,7,Tale è la pietra che segna una tappa fondamentale,relativo al miglio (pietra miliare),2.89,false,true,it-miliare-31ae1f
+3,incompetente,12,Chi non è all'altezza del proprio mestiere,che non sa fare il proprio lavoro,3.44,false,true,it-incompetente-3978d5
+3,quesito,7,Una domanda che attende una soluzione,domanda da risolvere,2.89,false,true,it-quesito-6904f0
+3,ordinazione,11,La prende il cameriere al tavolo,richiesta di merce o piatti,3.33,false,true,it-ordinazione-77d28d
+3,semplificare,12,"Rendere più facile, anche ridurre una frazione ai minimi termini",rendere meno complicato,2.92,true,true,it-semplificare-380676
+3,girino,6,"La rana da piccola, con la coda",larva di anfibio,2.77,false,true,it-girino-3559c7
+3,testicolo,9,Ghiandola genitale maschile contenuta nello scroto,gonade maschile,3.08,false,true,it-testicolo-ad9506
+3,fazione,7,"Gruppo politico in lotta, come Guelfi o Ghibellini",gruppo di parte,3.33,false,true,it-fazione-080972
+3,riciclo,7,Fa rinascere bottiglie e carta usata,recupero dei materiali di scarto,2.86,false,true,it-riciclo-0c2193
+3,contromano,10,Così guida chi va nel senso opposto a quello consentito,nel senso di marcia vietato,2.71,false,true,it-contromano-93a3ed
+3,esattore,8,Riscuote le tasse per conto dello Stato,chi riscuote tributi,2.96,false,true,it-esattore-7e4acf
+3,sedato,6,Calmato con un tranquillante,"calmato, anche con farmaci",3.21,false,true,it-sedato-9c66d8
+3,grattugia,9,Ci si passa il parmigiano da mettere sulla pasta,utensile per ridurre in briciole il formaggio,2.6,false,true,it-grattugia-889867
+3,minion,6,Piccolo aiutante giallo di Cattivissimo me,personaggi gialli di Cattivissimo me,2.74,false,true,it-minion-5ba606
+3,piemontese,10,Lo è chi nasce a Torino,del Piemonte,2.01,true,true,it-piemontese-ed8f77
+3,risiedere,9,Avere la propria dimora ufficiale in un luogo,abitare stabilmente in un luogo,2.45,true,true,it-risiedere-097401
+3,brando,6,Nei poemi cavallereschi è la spada,"spada, termine letterario",3.2,false,true,it-brando-daad5f
+3,lenticchia,10,Legume che si mangia col cotechino a Capodanno,legume,1.75,true,true,it-lenticchia-35a343
+3,falcone,7,Grosso rapace addestrato per la caccia,grosso falco da caccia,3.31,false,true,it-falcone-4216f0
+3,affumicato,10,Lo è il salmone trattato col fumo,insaporito col fumo,3.16,false,true,it-affumicato-c03f50
+3,cuccetta,8,Letto stretto nello scompartimento del treno notturno,letto in treno o nave,2.94,false,true,it-cuccetta-754aed
+3,riff,4,Breve giro di chitarra che si ripete in un brano rock,frase musicale ripetuta nel rock,2.97,false,true,it-riff-520689
+3,tachicardia,11,"Il cuore batte troppo veloce, oltre cento colpi al minuto",battito cardiaco accelerato,3.25,false,true,it-tachicardia-e27011
+3,foglietto,9,Pezzetto di carta per un appunto veloce,piccolo pezzo di carta,3.02,false,true,it-foglietto-18b562
+3,galattico,9,Relativo alla Via Lattea e ai suoi simili,relativo alla galassia; anche straordinario,3.02,false,true,it-galattico-70cf1b
+3,innesto,7,Lo pratica il giardiniere unendo un ramo a un'altra pianta,unione di piante,3.27,false,true,it-innesto-8abcea
+3,babbuino,8,Scimmia africana dal muso simile a quello di un cane,scimmia africana dal muso canino,2.91,false,true,it-babbuino-4046f0
+3,crusca,6,"Scarto della macinazione del grano, ricco di fibre",scarto della macinazione del grano,2.69,false,true,it-crusca-393405
+3,carbonara,9,"Pasta romana con guanciale, uova e pecorino",pasta romana,2.55,false,true,it-carbonara-de61b5
+3,villano,7,Persona rozza e sgarbata,"maleducato, zotico",3.11,false,false,it-villano-7d93bf
+3,annegamento,11,La fine di chi non sa nuotare in acque profonde,morte per immersione,3.23,false,true,it-annegamento-d0f890
+3,saldato,7,Si dice di un conto pagato fino all'ultimo centesimo,debito pagato del tutto,3.26,false,true,it-saldato-7db849
+3,visionario,10,Lo è chi immagina il futuro prima degli altri,che ha idee innovative o visioni,3.12,false,true,it-visionario-d1c4bd
+3,zanzariera,10,Rete alla finestra che tiene fuori gli insetti,rete contro gli insetti,2.65,false,true,it-zanzariera-ee7755
+3,tessitura,9,Si fa al telaio intrecciando trama e ordito,arte di fabbricare tessuti,3,false,true,it-tessitura-45124e
+3,rudere,6,Resto diroccato di un antico edificio,resto di antico edificio,2.67,false,true,it-rudere-6eb987
+3,cagnaccio,9,Cane brutto e ringhioso,cane brutto e cattivo,2.99,false,true,it-cagnaccio-41c172
+3,stolto,6,Lo è chi agisce senza giudizio,privo di senno,3.13,false,true,it-stolto-06868c
+3,reperibile,10,"Lo è il medico di turno, sempre rintracciabile",rintracciabile,3.1,false,true,it-reperibile-fe9332
+3,dizione,7,La corretta pronuncia che studiano gli attori,modo di pronunciare,2.76,false,true,it-dizione-c8170a
+3,dancing,7,"Locale da ballo con nome inglese, un po' d'altri tempi",locale da ballo,3.23,false,true,it-dancing-330183
+3,ingrassato,10,Ha messo su qualche chilo di troppo,aumentato di peso,3.08,false,true,it-ingrassato-b9eb36
+3,figliastra,10,Era Cenerentola per la matrigna,figlia del coniuge,3.08,false,true,it-figliastra-04b145
+3,impeto,6,Slancio violento e improvviso,slancio violento,3.11,false,true,it-impeto-77bf85
+3,rappare,7,Recitare rime in ritmo su una base hip hop,cantare musica rap,2.74,false,true,it-rappare-36895e
+3,nutriente,9,Si dice di cibo che sazia e dà sostanza,che nutre,2.96,false,true,it-nutriente-8044d7
+3,rametto,7,Piccola diramazione di un albero,piccolo ramo,2.74,false,true,it-rametto-13874e
+3,fortissimo,10,Lo è più di tutti il campione di sollevamento pesi,superlativo di forte,3.54,false,true,it-fortissimo-f0bae3
+3,microspia,9,Si nasconde per intercettare conversazioni,minuscolo dispositivo di intercettazione,2.95,false,true,it-microspia-ed7c26
+3,chinare,7,Abbassare il capo in segno di rispetto,abbassare piegando,2.43,true,false,it-chinare-f56974
+3,rimozione,9,"Il meccanismo con cui la mente dimentica i traumi, secondo Freud",atto di togliere via; difesa psicologica,3.42,false,true,it-rimozione-99fdc1
+3,incisivo,8,Dente anteriore che taglia il cibo,dente anteriore,2.84,false,true,it-incisivo-3a7e2b
+3,scolapiatti,11,Rastrelliera dove si lasciano asciugare le stoviglie lavate,rastrelliera per piatti,1.93,true,true,it-scolapiatti-580335
+3,rettangolo,10,Quadrilatero con quattro angoli retti e lati diversi a coppie,figura geometrica con quattro angoli retti,2.58,false,true,it-rettangolo-40535b
+3,centoventi,10,Due volte sessanta,numero 120,2.58,false,true,it-centoventi-a3d10c
+3,patina,6,Velo che il tempo stende su bronzi e mobili antichi,velatura superficiale dovuta al tempo,2.61,false,true,it-patina-cbc1b1
+3,fuorigioco,10,Lo segnala il guardalinee alzando la bandierina,regola del calcio,2.58,false,true,it-fuorigioco-1d9757
+3,disinvolto,10,"Si muove a proprio agio, senza ombra di timidezza","sciolto, senza timidezza",3.05,false,true,it-disinvolto-16e8c9
+3,paffuto,7,"Ha le guance piene e tonde, come un neonato","grassottello, dalle guance piene",2.72,false,true,it-paffuto-d1e568
+3,quindicimila,12,Mille moltiplicato per quindici,numero 15000,2.8,false,true,it-quindicimila-5df9d4
+3,chiocciola,10,Il simbolo che sta in ogni indirizzo email,mollusco con guscio a spirale,2.58,false,true,it-chiocciola-2bf066
+3,stoppa,6,Cascame di canapa usato dagli idraulici per sigillare i tubi,cascame di canapa o lino,2.47,true,true,it-stoppa-e7d0d7
+3,triplicare,10,Moltiplicare per tre,moltiplicare per tre,2.57,false,true,it-triplicare-899f2c
+3,salamoia,8,Acqua molto salata in cui si conservano le olive,acqua salata per conservare cibi,2.82,false,true,it-salamoia-80b63d
+3,tirapiedi,9,Lo scagnozzo servile che esegue gli ordini del boss,servile scagnozzo di un potente,3.39,false,true,it-tirapiedi-490a84
+3,soffitti,8,"Michelangelo ne affrescò di celebri, sdraiato sui ponteggi",plurale di soffitto,2.81,false,true,it-soffitti-46c22b
+3,forgiare,8,Lo fa il fabbro battendo il ferro rovente,modellare il metallo,2.81,false,true,it-forgiare-053e13
+3,seggiovia,9,Impianto di risalita con sedili appesi a una fune,impianto di risalita a sedili,2.27,true,true,it-seggiovia-65bc54
+3,traforo,7,Galleria scavata sotto il Monte Bianco,galleria nella montagna,1.72,true,true,it-traforo-047faa
+3,inadeguato,10,Non all'altezza del compito o della situazione,non all'altezza del compito,3.02,false,true,it-inadeguato-38fb30
+3,slide,5,"Diapositiva di una presentazione al computer, in inglese",diapositiva di una presentazione,2.94,false,true,it-slide-274bd7
+3,pira,4,Catasta di legna per bruciare i defunti,catasta per la cremazione,2.83,false,true,it-pira-4cd500
+3,detergente,10,Prodotto che rimuove lo sporco da pelle o superfici,sostanza che pulisce,3.02,false,true,it-detergente-272057
+3,inzuppato,9,"Fradicio, come un biscotto lasciato nel latte",bagnato fradicio,2.91,false,true,it-inzuppato-e7563e
+3,contorto,8,Si dice di un ragionamento tortuoso e poco chiaro,"tortuoso, poco chiaro",3.26,false,true,it-contorto-0d8639
+3,campanelli,10,Si suonano accanto ai portoni dei condomini,"piccole campane, pulsanti alla porta",3.01,false,true,it-campanelli-5a011f
+3,quarantuno,10,Il numero che precede il quarantadue,numero 41,2.54,false,true,it-quarantuno-99e05e
+3,servile,7,Lo è chi si inchina sempre davanti al potente,ossequioso verso i potenti,2.68,false,true,it-servile-ba206d
+3,immerso,7,Lo è un sottomarino durante la navigazione sotto il pelo dell'acqua,sotto un liquido,3.46,false,false,it-immerso-873e9f
+3,esportazione,12,Vendita di merci all'estero,vendita di merci all'estero,2.75,false,true,it-esportazione-ce2c9c
+3,novantotto,10,Due meno di cento,numero 98,2.52,false,true,it-novantotto-fd6892
+3,libido,6,Il desiderio sessuale secondo Freud,desiderio sessuale,3.02,false,true,it-libido-0edc6c
+3,pacchiano,9,"Vistoso e di cattivo gusto, come certi arredi kitsch",di cattivo gusto,2.88,false,true,it-pacchiano-bbedc1
+3,muscolatura,11,"L'insieme dei bicipiti, pettorali e addominali",insieme dei muscoli,2.63,false,true,it-muscolatura-318525
+3,irrigazione,11,Porta l'acqua ai campi coltivati tramite canali,fornitura d'acqua ai campi,3.09,false,true,it-irrigazione-9f9e12
+3,statico,7,Il contrario di dinamico,immobile,2.65,false,true,it-statico-adb4c9
+3,rassicurante,12,Si dice di notizia che toglie ogni preoccupazione,che dà tranquillità,3.51,false,false,it-rassicurante-17cac7
+3,conservatori,12,"In politica, si oppongono ai progressisti",contrari al cambiamento in politica,3.2,false,true,it-conservatori-8e8d73
+3,attracco,8,Manovra della nave che si accosta alla banchina,accostamento della nave al molo,3.23,false,true,it-attracco-51596d
+3,tonico,6,"Rinvigorente, come certe bevande o lozioni",che rinvigorisce; accento,3.01,false,true,it-tonico-3d24cc
+3,autorevole,10,Lo è un parere che merita grande considerazione,che ha prestigio e credibilità,2.93,true,true,it-autorevole-7e4354
+3,bernoccolo,10,"Viene in testa dopo una botta, ma anche dote innata",talento innato / gonfiore in testa,2.97,false,true,it-bernoccolo-c08f73
+3,irrequieto,10,Non riesce a stare fermo un momento,incapace di stare fermo,2.97,false,true,it-irrequieto-28937c
+3,incognita,9,La x da trovare in un'equazione,valore sconosciuto in un'equazione; cosa incerta,2.85,false,true,it-incognita-1f3f16
+3,succhiotto,10,Lo si dà al neonato per calmarlo,tettarella per neonati,2.95,false,true,it-succhiotto-8a4497
+3,cavalluccio,11,Quello marino è un pesce dove il maschio porta le uova,pesce ippocampo,3.06,false,true,it-cavalluccio-52643b
+3,inerme,6,Senza armi né difese,"privo di armi, indifeso",2.97,false,true,it-inerme-2b60d4
+3,lanciarazzi,11,Arma che spara proiettili a propulsione,arma che spara razzi,3.05,false,true,it-lanciarazzi-2b3ac1
+3,cagnone,7,Un cane grosso e bonaccione,cane grosso,2.61,false,true,it-cagnone-105dbb
+3,giudicato,9,Una sentenza che vi passa diventa definitiva,sentenza definitiva,3.76,false,true,it-giudicato-1de966
+3,salvavita,9,Interruttore che scatta per evitare la folgorazione,interruttore differenziale,2.82,false,true,it-salvavita-f0dae5
+3,inquisizione,12,Il tribunale della Chiesa che processava gli eretici,tribunale ecclesiastico contro le eresie,3.14,false,true,it-inquisizione-acaa43
+3,narcisismo,10,Eccessivo amore per sé stessi,eccessivo amore di sé,2.92,false,true,it-narcisismo-a6fc10
+3,commestibile,12,Si dice di un fungo che si può mangiare senza rischi,che si può mangiare,3.14,false,true,it-commestibile-4e27ae
+3,quarantamila,12,Quaranta volte mille,numero 40000,2.66,false,true,it-quarantamila-8c990d
+3,assetto,7,La regolazione delle sospensioni di un'auto da corsa,"disposizione, configurazione",3.05,false,true,it-assetto-fb624a
+3,trasandato,10,Lo è chi si veste senza alcuna cura,trascurato nell'aspetto,2.91,false,true,it-trasandato-02e292
+3,presupposto,11,La premessa data per scontata alla base di un ragionamento,condizione di base di un ragionamento,2.97,true,true,it-presupposto-411916
+3,turbolento,10,Si dice di un volo scosso dalle correnti d'aria,"agitato, irrequieto",2.9,false,true,it-turbolento-4b83f7
+3,magicamente,11,"Come per incanto, d'un tratto",come per magia,3.32,false,false,it-magicamente-444310
+3,ricomprare,10,Acquistare di nuovo ciò che si era venduto,comprare di nuovo,2.9,false,true,it-ricomprare-b53c43
+3,ionico,6,Ordine architettonico greco con capitello a volute,stile di colonna greca,2.28,true,true,it-ionico-18c563
+3,macchinina,10,Automobile giocattolo con cui giocano i bambini,automobile giocattolo,2.89,false,true,it-macchinina-0cf6a8
+3,monopattino,11,"Ha pedana e manubrio, oggi spesso è elettrico",veicolo con pedana e manubrio,2.53,false,true,it-monopattino-b96c97
+3,passatempi,10,"Cruciverba e solitari, per esempio",attività svolte per svago,2.89,false,true,it-passatempi-a22f8b
+3,kevlar,6,Fibra sintetica dei giubbotti antiproiettile,fibra sintetica resistente,2.92,false,true,it-kevlar-887223
+3,sovranità,9,"Secondo la Costituzione, appartiene al popolo",potere supremo non soggetto ad altri,2.78,false,true,it-sovranita-a750c7
+3,incarcerare,11,Chiudere un condannato in cella,mettere in prigione,2.53,false,true,it-incarcerare-7f4b4e
+3,quadrare,8,Lo fanno i conti quando sono giusti,"tornare, risultare corretto",2.98,false,false,it-quadrare-52dabb
+3,lucidalabbra,12,Cosmetico che rende la bocca brillante,cosmetico per labbra,3.1,false,true,it-lucidalabbra-663a5e
+3,burattinaio,11,Muove i pupazzi del teatrino con le mani,chi manovra i burattini,2.99,false,true,it-burattinaio-d521b2
+3,dongiovanni,11,"Seduttore impenitente, come il personaggio di Mozart",donnaiolo,2.99,false,true,it-dongiovanni-5dfcc4
+3,coordinatore,12,Organizza e armonizza il lavoro di una squadra,chi organizza il lavoro di un gruppo,3.1,false,true,it-coordinatore-843b86
+4,fermezza,8,Qualità di chi non cede né tentenna nelle decisioni,"decisione, saldezza di carattere",3.12,false,true,it-fermezza-ea5389
+4,vicepreside,11,Fa le veci del capo d'istituto quando è assente,insegnante che sostituisce il preside,2.98,false,true,it-vicepreside-cce2c2
+4,deportare,9,Trasferire a forza prigionieri in campi lontani,trasferire a forza in luogo lontano,2.76,false,true,it-deportare-ffcfa3
+4,ottantamila,11,Ottanta volte mille,numero 80.000,2.51,false,true,it-ottantamila-2f99d2
+4,amareggiato,11,Deluso e rattristato da un torto subito,deluso e addolorato,2.98,false,true,it-amareggiato-a17ae7
+4,lusinga,7,Parola dolce e ingannevole per sedurre qualcuno,adulazione ingannevole,3.01,false,true,it-lusinga-1ac80d
+4,tirannosauro,12,Il temibile dinosauro carnivoro detto rex,dinosauro carnivoro,2.61,false,true,it-tirannosauro-70be3e
+4,autocarro,9,Veicolo a motore per il trasporto delle merci,veicolo per trasporto merci,2.75,false,true,it-autocarro-589d76
+4,salasso,7,Antica cura che toglieva sangue al malato,prelievo di sangue; spesa esosa,2.53,false,true,it-salasso-fba353
+4,curativo,8,Si dice di un rimedio che fa guarire,che guarisce,2.64,false,true,it-curativo-fac4f1
+4,troiano,7,"Lo era Ettore, figlio di Priamo",di Troia,2.52,false,true,it-troiano-c7e8f2
+4,analogico,9,"L'orologio con le lancette, contrapposto a quello digitale",non digitale,2.74,false,true,it-analogico-0d5b9a
+4,quarantesimo,12,Viene dopo il trentanovesimo,ordinale di 40,2.6,false,true,it-quarantesimo-d0ed5d
+4,sotterrare,10,"Mettere sotto terra, come fa il cane con l'osso",seppellire sotto terra,2.85,false,true,it-sotterrare-dcb4c9
+4,unzione,7,Il sacramento dell'olio santo per gli infermi,consacrazione con olio santo,2.99,false,true,it-unzione-6a6d8a
+4,ipotermia,9,Pericolo per chi resta a lungo nell'acqua gelida,temperatura corporea troppo bassa,3.2,false,true,it-ipotermia-93e857
+4,traversa,8,Il tiro la colpisce e il pallone torna in campo,sbarra orizzontale della porta da calcio,2.62,false,true,it-traversa-dfd543
+4,quindicina,10,"Mezzo mese, all'incirca","circa quindici, mezzo mese",2.83,false,true,it-quindicina-7db175
+4,quarantadue,11,Sei volte sette,numero 42,2.94,false,true,it-quarantadue-b8a3bc
+4,uditivo,7,Lo è l'apparato che ci fa sentire i suoni,relativo all'udito,2.5,false,true,it-uditivo-1ade8b
+4,neozelandese,12,Abitante del paese degli All Blacks e dei kiwi,della Nuova Zelanda,2.58,false,true,it-neozelandese-3e54cd
+4,manufatto,9,"Oggetto prodotto dall'uomo, spesso artigianalmente",oggetto fatto dall'uomo,3.19,false,true,it-manufatto-600529
+4,bocchino,8,Ci si soffia dentro per suonare la tromba,imboccatura di strumento o per sigarette,2.48,true,true,it-bocchino-d06750
+4,alchimista,10,Cercava la pietra filosofale per trasformare il piombo in oro,chi praticava l'alchimia,2.82,false,true,it-alchimista-f6cabc
+4,emoglobina,10,Proteina dei globuli rossi che trasporta l'ossigeno,proteina del sangue,2.82,false,true,it-emoglobina-0f91cd
+4,videoteca,9,Negozio dove un tempo si noleggiavano le cassette dei film,negozio di noleggio film,2.71,false,true,it-videoteca-5ce795
+4,volubile,8,Cambia idea come il vento,che cambia spesso idea,3.07,false,true,it-volubile-d4790e
+4,antirughe,9,Crema che promette di cancellare i segni dell'età dal viso,crema cosmetica contro le rughe,1.81,true,true,it-antirughe-b5f448
+4,cavillo,7,Pretesto sottile da azzeccagarbugli,sottigliezza pretestuosa,2.95,false,true,it-cavillo-e37ba0
+4,studiosa,8,Donna che dedica la vita alla ricerca e ai libri,donna dedita agli studi,2.58,false,true,it-studiosa-8ed9a2
+4,fluire,6,"Scorrere abbondante e continuo, come un liquido",scorrere con facilità,2.83,false,true,it-fluire-1418d6
+4,strascico,9,La lunga coda dell'abito da sposa,coda dell'abito / tecnica di pesca,2.68,false,true,it-strascico-f71703
+4,intitolare,10,Dare il nome a un libro o a una via,dare un titolo o un nome,2.11,true,true,it-intitolare-d7810c
+4,possessivo,10,Lo è il partner geloso che non vuole condividere,troppo attaccato a persone o cose,2.79,false,true,it-possessivo-b0e600
+4,padronanza,10,Sicuro dominio di una lingua o di una materia,"conoscenza sicura, controllo",2.79,false,true,it-padronanza-f7e8f8
+4,signorile,9,"Elegante e distinto, come un appartamento di lusso","elegante, raffinato",2.67,false,true,it-signorile-97eca4
+4,rodere,6,Lo fa il topo col formaggio,consumare coi denti,2.13,true,true,it-rodere-3a1e06
+4,formalmente,11,"Ufficialmente, secondo le regole e le procedure","in modo ufficiale, secondo le forme",3.35,false,true,it-formalmente-07c924
+4,holding,7,Società che controlla altre società,società capogruppo,2.91,false,true,it-holding-9b516b
+4,acrobazia,9,Esercizio spericolato dell'artista al circo,esercizio spettacolare,2.66,false,true,it-acrobazia-0df72d
+4,poltrire,8,Starsene pigramente a letto senza far nulla,stare in ozio,2.55,false,true,it-poltrire-c2929f
+4,spazzacamino,12,Ripulisce le canne fumarie dalla fuliggine,chi pulisce le canne fumarie,2.52,false,true,it-spazzacamino-66d62f
+4,fagotto,7,"Strumento ad ancia doppia, ma anche un involto di stracci",strumento a fiato o involto,2.9,false,true,it-fagotto-ee819f
+4,soleggiato,10,Si dice di un terrazzo baciato dal sole,illuminato dal sole,2.76,false,true,it-soleggiato-71e89c
+4,visir,5,Il gran consigliere del sultano ottomano,ministro del sultano,2.68,false,true,it-visir-52c765
+4,vivido,6,Si dice di un ricordo nitido e intenso,"intenso, nitido",2.79,false,true,it-vivido-89bb73
+4,ripiegare,9,Rimettere in ordine la cartina stradale dopo averla aperta,piegare di nuovo; ritirarsi,3.11,false,true,it-ripiegare-d7f99a
+4,risentito,9,Lo è chi si è sentito offeso e lo fa notare,offeso,3.11,false,true,it-risentito-841987
+4,archivista,10,Ordina e custodisce documenti e fascicoli,addetto a un archivio,2.75,false,true,it-archivista-174681
+4,tozzo,5,"Basso e largo, senza alcuna slanciatezza",basso e largo,2.67,false,true,it-tozzo-6455a2
+4,controllata,11,Società posseduta in maggioranza da un'altra,società dipendente da un'altra,3.79,false,true,it-controllata-6fceb6
+4,pesato,6,Messo sulla bilancia,messo sulla bilancia; ponderato,2.77,false,true,it-pesato-527d27
+4,diffidare,9,Non avere fiducia negli sconosciuti,non fidarsi,2.63,false,true,it-diffidare-61e93c
+4,glabro,6,Si dice di viso senza un pelo,privo di peli,2.77,false,true,it-glabro-9cb8cd
+4,sontuoso,8,"Ricco di sfarzo, come un banchetto da re","lussuoso, sfarzoso",2.52,false,true,it-sontuoso-7d8b77
+4,benevolo,8,Ben disposto e indulgente verso gli altri,ben disposto verso gli altri,2.99,false,true,it-benevolo-95f04d
+4,esaltante,9,Tale da riempire di entusiasmo travolgente,che suscita entusiasmo,3.09,false,true,it-esaltante-0faa01
+4,bilingue,8,Lo è chi parla correntemente due lingue,che parla due lingue,2.5,false,true,it-bilingue-f1d428
+4,rinnegato,9,Chi ha voltato le spalle alla propria fede o al proprio partito,chi abiura la propria fede,3.08,false,true,it-rinnegato-017b38
+4,caucasico,9,Relativo alla catena montuosa tra Mar Nero e Caspio,del Caucaso,3.08,false,true,it-caucasico-f22df0
+4,elettorato,10,L'insieme di chi ha diritto di voto,insieme degli elettori,2.72,false,true,it-elettorato-06ff01
+4,falegnameria,12,Bottega dove si piallano assi e si costruiscono mobili,bottega del lavoro del legno,2.94,false,true,it-falegnameria-86937c
+4,catapecchia,11,Casupola cadente e malridotta,casa misera e fatiscente,2.83,false,true,it-catapecchia-e2f405
+4,marchigiano,11,Nativo di Ancona o di Pesaro,abitante delle Marche,2.15,true,true,it-marchigiano-cb4c4c
+4,prepotenza,10,Il vizio di chi impone la propria volontà con arroganza,arroganza nell'imporsi,2.71,false,true,it-prepotenza-fcbd8e
+4,intestare,9,Mettere un conto o una casa a nome di qualcuno,mettere a nome di qualcuno,2.45,true,true,it-intestare-697a31
+4,gargarismo,10,"Si fa col collutorio a testa all'indietro, gorgogliando",lavaggio della gola con liquido,1.72,true,true,it-gargarismo-a0de4e
+4,affabile,8,Cordiale e alla mano nel trattare con gli altri,"cortese, gentile nei modi",2.95,false,true,it-affabile-a47bda
+4,freudiano,9,Si dice del lapsus che tradisce l'inconscio,relativo a Freud,2.58,false,true,it-freudiano-aecb11
+4,rettale,7,Si dice della temperatura misurata per via anale,relativo all'intestino retto,2.83,false,true,it-rettale-a63a48
+4,istituito,9,"Fondato per legge, come un nuovo ente","fondato, creato",3.05,false,true,it-istituito-3a7f06
+4,passino,7,Piccolo colino a rete per tè e brodi,colino da cucina,3.14,false,false,it-passino-80a210
+4,muretto,7,Ci si siede sopra tra ragazzi in piazza,piccolo muro,2.67,false,false,it-muretto-4b993d
+4,brutalità,9,Violenza cieca e spietata,violenza feroce,3.04,false,true,it-brutalita-718873
+4,tapioca,7,"Fecola di manioca in perle, usata nelle minestre",fecola di manioca,2.82,false,true,it-tapioca-5f304b
+4,sanguigna,9,Matita rossastra usata per disegni rinascimentali,matita rossa da disegno,3.5,false,true,it-sanguigna-0bc5ca
+4,radioterapia,12,Cura dei tumori con le radiazioni,cura con radiazioni,2.89,false,true,it-radioterapia-87151b
+4,balistico,9,Lo è il missile intercontinentale con traiettoria parabolica,relativo al moto dei proiettili,3.03,false,true,it-balistico-398c46
+4,compulsivo,10,Lo è l'acquirente o il giocatore che non riesce a fermarsi,di impulso irrefrenabile a ripetere,3.14,false,true,it-compulsivo-c78f03
+4,vagabondare,11,Andare in giro senza meta né fissa dimora,girovagare senza meta,2.78,false,true,it-vagabondare-bbf047
+4,bifolco,7,"Persona rozza e villana, quasi un contadino",persona rozza,3.12,false,false,it-bifolco-46a3bd
+4,appagante,9,Si dice di ciò che soddisfa pienamente,che dà soddisfazione,3.02,false,true,it-appagante-f66348
+4,orecchiabile,12,Si dice di un motivetto che si canticchia subito,facile da ricordare (musica),2.88,false,true,it-orecchiabile-27b5ea
+4,rivelatore,10,Si dice di un dettaglio che smaschera la verità,che svela,3.13,false,true,it-rivelatore-42ec7f
+4,sopprimere,10,Abolire una legge o un ente,"abolire, uccidere",3.13,false,true,it-sopprimere-2219b7
+4,copisteria,10,Negozio dove si stampano fotocopie e si rilegano tesi,negozio di fotocopie,2.65,false,true,it-copisteria-02e471
+4,martellare,10,Battere chiodi a colpi ripetuti,battere ripetutamente,2.65,false,true,it-martellare-9cafd5
+4,burocratico,11,Si dice di un iter pieno di timbri e moduli,relativo alla burocrazia,2.76,false,true,it-burocratico-7d43ae
+4,intascare,9,"Mettersi in tasca soldi, spesso senza merito","mettere in tasca, incassare denaro",2.54,false,true,it-intascare-e9197f
+4,galanteria,10,Cortesia raffinata del cavaliere verso le signore,cortesia verso le donne,2.65,false,true,it-galanteria-990b6f
+4,amministrare,12,Gestire i beni di un condominio o di un'azienda,gestire beni o attività,2.87,false,true,it-amministrare-d7093d
+4,palestrato,10,Muscoloso a forza di pesi e sollevamenti,muscoloso per l'allenamento,2.65,false,true,it-palestrato-736514
+4,dissidente,10,Oppositore perseguitato dal regime,chi si oppone al regime o alla maggioranza,2.65,false,true,it-dissidente-bf0008
+4,regolatore,10,Il piano che stabilisce come costruire in una città,che regola,3.11,false,true,it-regolatore-f2445e
+4,corrosivo,9,Si dice dell'acido che intacca i metalli,che corrode,2.53,false,true,it-corrosivo-13e8c9
+4,degenerare,10,Lo fa una discussione che finisce in rissa,peggiorare fino agli eccessi,2.64,false,true,it-degenerare-78a826
+4,kalashnikov,11,Celebre fucile d'assalto sovietico,fucile d'assalto AK-47,2.75,false,true,it-kalashnikov-dac1b0
+4,controvento,11,Così si pedala quando la brezza soffia in faccia,in direzione opposta al vento,2.75,false,true,it-controvento-78a585
+4,canottaggio,11,Sport olimpico praticato su barche a remi,sport con barche a remi,2.75,false,true,it-canottaggio-08d9be
+4,sottozero,9,Così è la temperatura quando l'acqua gela,temperatura inferiore a zero gradi,2.53,false,true,it-sottozero-60292e
+4,analgesico,10,Farmaco che calma il dolore senza curarne la causa,farmaco contro il dolore,2.64,false,true,it-analgesico-f66a7c
+4,cherubino,9,Angioletto paffuto dipinto nelle chiese,angelo bambino,2.53,false,true,it-cherubino-f08b60
+4,tritacarne,10,Apparecchio da cucina per preparare il macinato,macchina da cucina,2.64,false,true,it-tritacarne-b86278
+4,originalità,11,Pregio di un'idea mai vista prima,qualità di ciò che è nuovo e creativo,2.74,false,true,it-originalita-d7931b
+4,montepremi,10,La somma complessiva in palio in un concorso,somma totale in palio in un concorso,2.63,false,true,it-montepremi-726ac3
+4,consumismo,10,Tendenza a comprare più del necessario,tendenza ad acquistare eccessivamente,2.63,false,true,it-consumismo-ae9ef0
+4,allacciata,10,Così deve stare la cintura in auto,fissata con lacci o cintura,2.63,false,true,it-allacciata-7d7ee3
+4,deportazione,12,Il trasferimento forzato di prigionieri nei campi di concentramento,trasferimento forzato di persone,2.85,false,true,it-deportazione-28dc87
+4,deformazione,12,Alterazione della forma originaria di un oggetto,alterazione della forma,2.84,false,true,it-deformazione-0584d3
+4,paroliere,9,"Scrive i testi delle canzoni, Mogol per esempio",autore dei testi delle canzoni,2.51,false,true,it-paroliere-2c74af
+4,ubbidiente,10,Lo è il bambino che fa sempre ciò che gli si dice,che esegue gli ordini,2.62,false,true,it-ubbidiente-665c43
+4,sterilizzare,12,Liberare da germi i ferri del chirurgo,eliminare i germi o rendere infecondo,2.84,false,true,it-sterilizzare-5450ac
+4,lugubre,7,"Cupo e funereo, come il rintocco di una campana a morto",cupo e funereo,2.76,false,true,it-lugubre-ca55a9
+4,megalomane,10,Lo è chi soffre di manie di grandezza,chi ha manie di grandezza,2.62,false,true,it-megalomane-989cc2
+4,mitologico,10,"Lo è il centauro, metà uomo e metà cavallo",relativo ai miti,2.61,false,true,it-mitologico-8391c8
+4,subordinato,11,Lo è il dipendente rispetto al suo capo,che dipende da altro o da un superiore,2.72,false,true,it-subordinato-e457c4
+4,ricettario,10,Il libro di cucina con tutte le preparazioni della nonna,raccolta di ricette,2.61,false,true,it-ricettario-a32b84
+4,giaciglio,9,Letto di fortuna fatto di paglia o stracci,letto improvvisato,2.5,false,true,it-giaciglio-c8ec7a
+4,nutrice,7,Allatta un bambino che non è suo,balia,2.74,false,true,it-nutrice-4e60d1
+4,microscopico,12,Così piccolo da vedersi solo con le lenti,piccolissimo,2.82,false,true,it-microscopico-f46fd0
+4,frantumare,10,Ridurre in mille pezzi,ridurre in pezzi,2.6,false,true,it-frantumare-9d1a04
+4,granoturco,10,Con la sua farina si fa la polenta,mais,2.6,false,true,it-granoturco-11ed6e
+4,deltaplano,10,Ala triangolare per planare lanciandosi da un monte,velivolo per volo libero,2.6,false,true,it-deltaplano-d1337b
+4,massone,7,"Frequenta la loggia con grembiule, squadra e compasso",membro della massoneria,2.73,false,true,it-massone-a9b5ef
+4,sorteggiare,11,"Estrarre a caso, come i gironi dei Mondiali",scegliere per estrazione,1.61,true,true,it-sorteggiare-4123dd
+4,appiccicare,11,Attaccare con la colla un adesivo o un francobollo,attaccare con colla,1.91,true,true,it-appiccicare-5611d8
+4,anticalcare,11,Si aggiunge in lavatrice per proteggerla dall'acqua dura,prodotto contro il calcare,0.91,true,true,it-anticalcare-5558c7
+4,accavallare,11,Lo si fa con le gambe stando seduti,incrociare le gambe,1.89,true,true,it-accavallare-42e313
+4,rattristare,11,Rendere malinconico qualcuno,rendere triste,1.89,true,true,it-rattristare-ef262a
+4,sgrassatore,11,Prodotto spray che elimina l'unto dai fornelli,prodotto che toglie l'unto,1.61,true,true,it-sgrassatore-83a3b5
+4,stipendiare,11,Pagare ogni mese un dipendente,pagare regolarmente un dipendente,1.21,true,true,it-stipendiare-040a83
+4,soffriggere,11,Rosolare la cipolla a fuoco lento nell'olio,rosolare lentamente in poco olio,1.61,true,true,it-soffriggere-5f43a6
+4,mietitrice,10,Macchina agricola che taglia il grano,macchina per tagliare cereali,2.59,false,true,it-mietitrice-2207b7
+4,rilassamento,12,Lo stato di chi si distende dopo una giornata di stress,stato di distensione,2.8,false,true,it-rilassamento-3d8a11
+4,disfunzione,11,Cattivo funzionamento di un organo o di un ente,cattivo funzionamento,3.16,false,true,it-disfunzione-71bee0
+4,spin,4,"In fisica quantistica, la rotazione intrinseca dell'elettrone",momento angolare intrinseco di una particella,2.86,false,true,it-spin-0e5555
+4,fucilazione,11,Esecuzione capitale davanti a un plotone,esecuzione con armi da fuoco,2.69,false,true,it-fucilazione-0a4829
+4,narcisisti,10,Persone eccessivamente innamorate della propria immagine,persone innamorate di sé,2.58,false,true,it-narcisisti-1527cb
+4,candore,7,Il bianco purissimo della neve appena caduta,bianchezza; innocenza,2.72,false,true,it-candore-2aeb58
+4,autodidatta,11,"Ha imparato tutto da solo, senza maestri",chi si è istruito da sé,2.69,false,true,it-autodidatta-fe35dc
+4,cartoncino,10,"Carta più spessa del normale, usata per biglietti e inviti",carta spessa,2.58,false,true,it-cartoncino-022c62
+4,saracinesca,11,Il negoziante la abbassa la sera chiudendo bottega,chiusura avvolgibile dei negozi,2.69,false,true,it-saracinesca-544f3f
+4,venerare,8,Onorare un santo con profonda devozione,provare devozione,2.83,false,true,it-venerare-501a35
+4,vicesindaco,11,Fa le veci del primo cittadino quando è assente,chi sostituisce il sindaco,2.68,false,true,it-vicesindaco-a07385
+4,irripetibile,12,Si dice di un'occasione che non tornerà mai più,che non si può ripetere,2.79,false,true,it-irripetibile-66442d
+4,sbollire,8,Lo fa la rabbia quando col tempo si calma,calmarsi della rabbia,2.82,false,true,it-sbollire-052f46
+4,scricchiolio,12,Il rumore del vecchio parquet quando ci si cammina sopra,rumore secco e ripetuto,2.79,false,true,it-scricchiolio-09db76
+4,cellophane,10,Pellicola trasparente che avvolge mazzi di fiori e confezioni,pellicola trasparente,2.57,false,true,it-cellophane-b85c39
+4,infrarosso,10,Radiazione invisibile usata nei visori notturni,radiazione invisibile oltre il rosso,2.57,false,true,it-infrarosso-dcaa67
+4,generalità,10,Le chiede il vigile per identificarti,dati anagrafici di una persona,2.57,false,true,it-generalita-0b91e9
+4,workshop,8,"Seminario pratico, detto all'inglese",laboratorio formativo,2.82,false,true,it-workshop-2de52e
+4,penzolare,9,Stare appeso dondolando nel vuoto,stare appeso oscillando,2.92,false,true,it-penzolare-25daf1
+4,invidiabile,11,"Tale da far gola a tutti, come una fortuna",che suscita invidia,2.67,false,true,it-invidiabile-84a1f0
+4,ripopolare,10,Riportare abitanti o animali in un luogo spopolato,popolare di nuovo,2.56,false,true,it-ripopolare-0ef8a5
+4,salamandra,10,Anfibio pezzato giallo e nero,anfibio,2.56,false,true,it-salamandra-bb3546
+4,ginecologia,11,Branca della medicina dedicata alla salute della donna,branca medica dell'apparato femminile,2.67,false,true,it-ginecologia-e50e08
+4,assicuratore,12,Ti propone la polizza per l'auto o la casa,chi vende polizze,2.77,false,true,it-assicuratore-0b00da
+4,indomabile,10,Lo è il cavallo selvaggio che nessuno riesce a sottomettere,che non si lascia domare,2.55,false,true,it-indomabile-16ebb3
+4,squattrinato,12,Chi è sempre senza un soldo in tasca,persona senza soldi,2.77,false,true,it-squattrinato-c41c09
+4,ragionamenti,12,"Catene di deduzioni logiche, come quelle di Sherlock Holmes",processi logici,2.77,false,true,it-ragionamenti-e20af0
+4,accantonare,11,"Mettere da parte un progetto, rimandandolo a dopo",mettere da parte,2.66,false,true,it-accantonare-7e4b0b
+4,crocchetta,10,Cilindretto fritto e impanato di patate,polpetta fritta di patate,2.55,false,true,it-crocchetta-04f910
+4,imbronciato,11,Lo è il bambino che mette il muso,col broncio,2.66,false,true,it-imbronciato-b7f0d2
+4,respirabile,11,Così è l'aria non troppo inquinata,che si può respirare,2.66,false,true,it-respirabile-126c0b
+4,palazzetto,10,Impianto coperto dove si gioca a basket e pallavolo,impianto sportivo coperto,2.55,false,true,it-palazzetto-f51e9f
+4,lungimirante,12,Lo è chi sa guardare lontano e prevede le conseguenze,che sa prevedere il futuro,2.77,false,true,it-lungimirante-520ac6
+4,unificazione,12,Quella d'Italia si compì nel Risorgimento,riunione in un solo insieme,2.76,false,true,it-unificazione-976187
+4,kickboxing,10,Sport di combattimento con pugni e calci,sport di combattimento,2.54,false,true,it-kickboxing-de7181
+4,politecnico,11,L'ateneo degli ingegneri a Milano e Torino,università di ingegneria e architettura,2.65,false,true,it-politecnico-1b1922
+4,addebitare,10,Lo fa la banca prelevando una spesa dal conto,mettere a carico una spesa,2.54,false,true,it-addebitare-2c4147
+4,maratoneta,10,Corre per oltre quarantadue chilometri,corridore di lunghe distanze,2.54,false,true,it-maratoneta-4f61e0
+4,segnapunti,10,Annota il punteggio durante una partita a carte,chi registra il punteggio,2.54,false,true,it-segnapunti-8b8e03
+4,deragliato,10,Si dice del treno uscito dai binari,uscito dai binari,2.53,false,true,it-deragliato-600c6d
+4,ampliamento,11,Lavori per rendere più grande una casa o un negozio,atto di rendere più ampio,2.64,false,true,it-ampliamento-ceea80
+4,annotazione,11,Breve appunto scritto a margine di un testo,"nota, appunto",2.64,false,true,it-annotazione-19d55b
+4,soccorritore,12,Arriva in ambulanza per prestare i primi aiuti,chi presta aiuto,2.75,false,true,it-soccorritore-a9f6ab
+4,oscillazione,12,Il movimento avanti e indietro del pendolo,movimento alternato,2.75,false,true,it-oscillazione-b079de
+4,baraccopoli,11,Quartiere povero fatto di catapecchie,quartiere di baracche,2.64,false,true,it-baraccopoli-92e3e6
+4,graduatoria,11,Elenco ordinato dei candidati di un concorso,classifica di candidati,2.64,false,true,it-graduatoria-6daef6
+4,capitaneria,11,Quella di porto vigila sulle coste italiane,capitaneria di porto,2.64,false,true,it-capitaneria-c5f5ad
+4,imperialismo,12,Politica delle grandi potenze che vogliono dominare altri popoli,politica di espansione e dominio,2.75,false,true,it-imperialismo-b1e3a0
+4,barcollare,10,Lo fa l'ubriaco che fatica a stare in piedi,vacillare camminando,2.53,false,true,it-barcollare-93c928
+4,accanimento,11,Quello terapeutico prolunga cure ormai inutili,ostinazione furiosa,2.63,false,true,it-accanimento-b91a64
+4,paninoteca,10,Locale dove si mangiano tramezzini e toast imbottiti,locale che vende panini,2.52,false,true,it-paninoteca-b53032
+4,giarrettiera,12,Alle nozze la sposa la porta sulla coscia,elastico che regge la calza sulla coscia,2.74,false,true,it-giarrettiera-27573e
+4,assemblaggio,12,Montaggio dei pezzi di un mobile o di un computer,montaggio di parti,2.74,false,true,it-assemblaggio-06f7fa
+4,combriccola,11,Allegra brigata di amici che stanno sempre insieme,gruppo di amici,2.94,false,false,it-combriccola-e5d16d
+4,perdigiorno,11,Fannullone che passa le giornate senza combinare nulla,persona oziosa,2.63,false,true,it-perdigiorno-5cd4b5
+4,diseredato,10,Escluso dal testamento dei genitori,escluso dall'eredità,2.51,false,true,it-diseredato-a1a000
+4,colonizzare,11,Occupare una terra lontana fondandovi insediamenti,stabilire insediamenti in un territorio,2.62,false,true,it-colonizzare-3e5ea3
+4,levitazione,11,Il prodigio del fachiro sospeso nell'aria,sollevarsi in aria sfidando la gravità,2.62,false,true,it-levitazione-656b9e
+4,tachimetro,10,Sul cruscotto indica a che velocità si va,misuratore della velocità del veicolo,2.51,false,true,it-tachimetro-da09bd
+4,arcidiocesi,11,Il territorio governato da un arcivescovo,diocesi retta da un arcivescovo,2.62,false,true,it-arcidiocesi-21a69c
+4,rastrellare,11,Raccogliere le foglie secche nel giardino con l'attrezzo dentato,raccogliere col rastrello,2.62,false,true,it-rastrellare-9c3b10
+4,sfruttatore,11,Si arricchisce col lavoro altrui,chi profitta del lavoro altrui,2.62,false,true,it-sfruttatore-3aeab5
+4,squadriglia,11,Gruppo di aerei da caccia che volano insieme,unità di aerei militari,3.09,false,true,it-squadriglia-9fcc4e
+4,gruppetto,9,"Nel ciclismo, i velocisti staccati che arrancano in salita",corridori staccati in salita,3.33,false,true,it-gruppetto-d33788
+4,meravigliato,12,Colmo di stupore davanti a qualcosa di straordinario,pieno di stupore,2.72,false,true,it-meravigliato-3ead36
+4,energetica,10,Disciplina che studia le fonti e le trasformazioni dell'energia,disciplina che studia l'energia e le sue fonti,3.44,false,true,it-energetica-141280
+4,scheletrico,11,Così magro da mostrare le ossa,magrissimo,2.61,false,true,it-scheletrico-ac21d9
+4,centrocampo,11,Zona del campo da calcio dove agiscono i mediani,zona centrale del campo da calcio,2.6,false,true,it-centrocampo-45758f
+4,scabbia,7,Malattia della pelle causata da acari,malattia della pelle da acari,2.63,false,true,it-scabbia-cc56bf
+4,accumulatore,12,Dispositivo che immagazzina energia per riusarla,dispositivo che immagazzina energia,2.59,true,true,it-accumulatore-7374e9
+4,stratosfera,11,Strato atmosferico che ospita l'ozono,strato dell'atmosfera,2.59,false,true,it-stratosfera-951810
+4,sobborgo,8,Centro abitato alle porte della città,zona abitata alla periferia,2.73,false,true,it-sobborgo-723810
+4,irreperibile,12,Lo è chi non si riesce a rintracciare in alcun modo,impossibile da trovare,2.7,false,true,it-irreperibile-9d8188
+4,osteoporosi,11,"Malattia che rende le ossa fragili, frequente in menopausa",perdita di densità ossea,2.59,false,true,it-osteoporosi-1ac177
+4,bibliografia,12,L'elenco dei testi citati in fondo a una tesi,elenco di testi consultati,1.86,true,true,it-bibliografia-3a0099
+4,putrido,7,"Marcio e maleodorante, in decomposizione",in decomposizione,2.62,false,true,it-putrido-2da278
+4,valchiria,9,Guerriera alata che porta gli eroi nel Valhalla,vergine guerriera di Odino,2.84,false,true,it-valchiria-313d11
+4,settentrione,12,"Il nord, con parola più ricercata",il nord,1.99,true,true,it-settentrione-b4cdc3
+4,bistecchiera,12,Piastra rigata per cuocere la carne ai ferri,piastra per cuocere bistecche,1.39,true,true,it-bistecchiera-7e5a6a
+4,voltagabbana,12,Chi cambia bandiera secondo la convenienza,chi cambia opinione o schieramento per convenienza,2.69,false,true,it-voltagabbana-5f0eec
+4,commentatore,12,Racconta e giudica la partita al microfono,chi commenta in TV o radio,2.69,false,true,it-commentatore-40abd4
+4,insolenza,9,Mancanza di rispetto sfacciata e arrogante,arroganza irrispettosa,3.14,false,false,it-insolenza-480576
+4,mammografia,11,Esame radiologico per la prevenzione del tumore al seno,esame radiologico del seno,2.58,false,true,it-mammografia-5338f5
+4,perseverare,11,"Secondo il detto, è diabolico farlo nell'errore",continuare con costanza,2.58,false,true,it-perseverare-c5e8d1
+4,aeroportuale,12,Relativo allo scalo dove atterrano gli aerei,relativo all'aeroporto,2.68,false,true,it-aeroportuale-9af09b
+4,scioperanti,11,Lavoratori che incrociano le braccia per protesta,lavoratori in sciopero,2.57,false,true,it-scioperanti-679a42
+4,cristianità,11,L'insieme dei popoli e dei paesi che credono in Cristo,insieme dei popoli cristiani,2.57,false,true,it-cristianita-cc1cf9
+4,lateralmente,12,"Di fianco, non di fronte",di fianco,2.67,false,true,it-lateralmente-474656
+4,ricevente,9,Nel trapianto è opposto al donatore,chi riceve,2.81,false,true,it-ricevente-0eb49b
+4,ratatouille,11,"Stufato provenzale di verdure, titolo di un film Pixar col topo cuoco",piatto provenzale di verdure,2.56,false,true,it-ratatouille-a2c558
+4,magazziniere,12,Gestisce le scorte nel deposito delle merci,addetto al magazzino,2.66,false,true,it-magazziniere-3ef3bd
+4,incorniciare,12,Lo si fa a un quadro prima di appenderlo,mettere in cornice,2.66,false,true,it-incorniciare-777a68
+4,lustrascarpe,12,Per strada fa brillare le calzature dei passanti,chi lucida scarpe per mestiere,2.66,false,true,it-lustrascarpe-0200ff
+4,ricollegare,11,Rimettere in contatto due cose separate,collegare di nuovo,2.55,false,true,it-ricollegare-e30a8f
+4,nautica,7,La scienza della navigazione da diporto,scienza e tecnica della navigazione,2.58,false,true,it-nautica-210ebd
+4,perorare,8,Difendere con calore una causa davanti a qualcuno,difendere una causa,2.69,false,true,it-perorare-de2079
+4,spermatozoo,11,Cellula maschile che feconda l'ovulo,gamete maschile,2.55,false,true,it-spermatozoo-964fb8
+4,imperdibile,11,Si dice di un evento a cui bisogna assolutamente andare,da non perdere,2.55,false,true,it-imperdibile-d28e6d
+4,patriarcale,11,Si dice della società dove comanda il capofamiglia maschio,basato sull'autorità del padre,2.54,false,true,it-patriarcale-f8a329
+4,battistrada,11,La parte della gomma che tocca l'asfalto,parte dello pneumatico a contatto con la strada,2.54,false,true,it-battistrada-5bff45
+4,incensurato,11,Lo è chi ha la fedina penale pulita,privo di precedenti penali,2.53,false,true,it-incensurato-ca3494
+4,imbarazzare,11,Far arrossire qualcuno con una domanda indiscreta,mettere a disagio,2.53,false,true,it-imbarazzare-59cb22
+4,scomunicato,11,Lo è chi viene espulso dalla Chiesa per decisione del Papa,escluso dalla Chiesa,2.53,false,true,it-scomunicato-f4c893
+4,scocciatore,11,Persona importuna che dà fastidio di continuo,persona molesta,2.53,false,true,it-scocciatore-190dbf
+4,convalidare,11,Confermare ufficialmente la validità di un atto,rendere valido ufficialmente,2.52,false,true,it-convalidare-c63931
+4,simbiosi,8,Convivenza vantaggiosa tra organismi di specie diverse,convivenza vantaggiosa tra specie,2.66,false,true,it-simbiosi-45c48c
+4,insolazione,11,Malore di chi resta troppo sotto il solleone,malore da troppo sole,2.52,false,true,it-insolazione-08af51
+4,reversibile,11,Si dice di giacca indossabile da entrambi i lati,che si può invertire o indossare al rovescio,2.52,false,true,it-reversibile-ed2fc3
+4,scetticismo,11,L'atteggiamento di chi dubita di tutto,atteggiamento di dubbio,2.99,false,true,it-scetticismo-0d3c31
+4,ipermercato,11,"Più grande di un supermercato, spesso in periferia",grande supermercato,2.52,false,true,it-ipermercato-45f4e0
+4,vetrino,7,Protegge il quadrante dell'orologio,vetro dell'orologio o del microscopio,2.54,false,true,it-vetrino-af8a19
+4,clavicembalo,12,"Strumento a tastiera con corde pizzicate, caro a Bach",strumento a tastiera barocco,2.62,false,true,it-clavicembalo-b58cc4
+4,sorbire,7,"Bere lentamente, a piccoli sorsi",bere a piccoli sorsi,2.54,false,true,it-sorbire-51b13e
+4,contribuente,12,Chi paga le tasse allo Stato,chi paga le tasse,2.62,false,true,it-contribuente-f73d2f
+4,ipocondriaco,12,Si crede sempre malato anche quando sta benissimo,chi si crede sempre malato,2.61,false,true,it-ipocondriaco-12ab24
+4,ginocchiata,11,"Colpo dato piegando la gamba, tipico della thai boxe",colpo dato col ginocchio,2.5,false,true,it-ginocchiata-e08607
+4,ottovolante,11,Le montagne russe del luna park,giostra a montagne russe,2.5,false,true,it-ottovolante-7329da
+4,accomodante,11,Lo è chi si adatta facilmente alle richieste altrui,"arrendevole, conciliante",2.96,false,true,it-accomodante-f24f48
+4,alzabandiera,12,Cerimonia mattutina in caserma con il tricolore che sale sul pennone,cerimonia in cui si issa la bandiera,2.6,false,true,it-alzabandiera-8d6f90
+4,appariscenti,12,"Vistosi, che saltano subito all'occhio",che attirano l'attenzione,2.6,false,true,it-appariscenti-a3f029
+4,giornalmente,12,"Ogni santo giorno, come si dice nei documenti",ogni giorno,2.6,false,true,it-giornalmente-78aa7f
+4,depravazione,12,Corruzione morale che porta ai vizi più bassi,corruzione morale profonda,3.07,false,true,it-depravazione-6ab97d
+4,convulsione,11,Contrazione muscolare violenta tipica dell'epilessia,contrazioni muscolari involontarie,2.31,true,true,it-convulsione-53c300
+4,prevenuto,9,Lo è chi giudica partendo da un pregiudizio,con preconcetti,2.73,false,true,it-prevenuto-4787d4
+4,smorzare,8,Attenuare l'intensità di un suono o di un entusiasmo,attenuare l'intensità,2.62,false,true,it-smorzare-691b3a
+4,controvoglia,12,Come si fa ciò che proprio non ci va di fare,senza volerlo davvero,2.59,false,true,it-controvoglia-2fd45b
+4,abbassamento,12,Il calo della temperatura o della voce,discesa a un livello inferiore,2.59,false,true,it-abbassamento-4871d2
+4,affondamento,12,Quello del Titanic avvenne nel 1912,inabissarsi di una nave,2.59,false,true,it-affondamento-f87826
+4,invisibilità,12,Il potere conferito dal mantello di Harry Potter,condizione di ciò che non si vede,2.58,false,true,it-invisibilita-1e1cc0
+4,dimenticanza,12,Lo è lasciare a casa le chiavi per distrazione,l'atto di scordare qualcosa,2.58,false,true,it-dimenticanza-cc532b
+4,chignon,7,"Capelli raccolti a nodo sulla nuca, alla francese",acconciatura raccolta,2.5,false,true,it-chignon-2755ad
+4,costrizione,11,Obbligo imposto contro la propria volontà,obbligo imposto con la forza,2.93,false,true,it-costrizione-c0795f
+4,scorpacciata,12,Abbuffata fino a non poterne più,mangiata abbondante,2.56,false,true,it-scorpacciata-ef15d1
+4,onorificenza,12,Il titolo di cavaliere conferito dal Presidente della Repubblica,riconoscimento ufficiale d'onore,2.87,false,false,it-onorificenza-f9170b
+4,assoldare,9,Ingaggiare mercenari pagandoli,ingaggiare dietro paga,2.7,false,true,it-assoldare-c8ab9a
+4,tesoreria,9,Ufficio che custodisce e amministra il denaro di un ente,ufficio che gestisce la cassa,2.7,false,true,it-tesoreria-ad11af
+4,incrinare,9,Produrre una crepa in un vetro senza romperlo,provocare una crepa,1.95,true,true,it-incrinare-5ac5df
+4,posteggio,9,Lo cerca a lungo l'automobilista in centro città,area di sosta per veicoli,2.54,false,false,it-posteggio-2c1f26
+4,forzatura,9,Interpretazione tirata per i capelli,"interpretazione o azione esagerata, non naturale",2.7,false,true,it-forzatura-0d1436
+4,semantico,9,Che riguarda il significato delle parole,relativo al significato,1.45,true,true,it-semantico-050a3a
+4,nervosamente,12,Come tamburella le dita chi è agitato,in modo agitato,2.55,false,true,it-nervosamente-65f353
+4,blocchetto,10,"Piccolo carnet di fogli da staccare, come quello degli assegni",libretto di fogli staccabili,2.8,false,true,it-blocchetto-8ed17c
+4,repulsione,10,"Forte ribrezzo, o la forza tra due poli magnetici uguali",forte avversione o forza che allontana,2.8,false,true,it-repulsione-e3bf75
+4,riconsegnare,12,"Ridare indietro, come le chiavi a fine affitto",restituire,2.55,false,true,it-riconsegnare-e759a4
+4,capigliatura,12,L'insieme dei capelli di una persona,l'insieme dei capelli,2.54,false,true,it-capigliatura-faf05d
+4,impensabile,11,Che non si può nemmeno immaginare,che non si può immaginare,3.21,false,false,it-impensabile-3d8140
+4,trombettista,12,"Lo era Louis Armstrong, oltre che cantante",chi suona la tromba,2.53,false,true,it-trombettista-48becf
+4,macellazione,12,L'abbattimento dei capi di bestiame per ricavarne carne,uccisione di animali per la carne,2.53,false,true,it-macellazione-467fe1
+4,allungamento,12,Lo si fa ai muscoli con lo stretching,il rendere più lungo,2.52,false,true,it-allungamento-c8d674
+4,contromisura,12,Provvedimento preso per neutralizzare una mossa avversaria,azione per neutralizzarne un'altra,2.52,false,true,it-contromisura-2ae9b7
+4,giocattolaio,12,Nel suo negozio i bambini trovano bambole e trenini,venditore di giocattoli,2.52,false,true,it-giocattolaio-e7d702
+4,toccasana,9,Rimedio miracoloso che fa bene a tutto,rimedio efficace,2.66,false,true,it-toccasana-1d4646
+4,ritardatario,12,Arriva sempre quando gli altri hanno già cominciato,chi arriva in ritardo,2.51,false,true,it-ritardatario-0eea1f
+4,velociraptor,12,Piccolo dinosauro predatore reso celebre da Jurassic Park,dinosauro predatore,2.51,false,true,it-velociraptor-05e80c
+4,convenuto,9,"Stabilito di comune accordo, come un prezzo",pattuito,2.96,false,false,it-convenuto-88e150
+4,accaldata,9,Così è una ragazza rossa in viso dopo una corsa sotto il sole,femminile di accaldato,2.64,false,true,it-accaldata-5c25a4
+4,esistenziale,12,Si dice della crisi di chi si interroga sul senso della vita,relativo all'esistenza,2.96,false,true,it-esistenziale-3e6e79
+4,cautamente,10,"Avanzare così, con molta prudenza",con prudenza,2.58,false,false,it-cautamente-fd1011
+4,rigettare,9,"Respingere con decisione, come un ricorso in tribunale","respingere, rifiutare",2.61,false,true,it-rigettare-f6bd74
+4,esternare,9,Manifestare apertamente sentimenti o opinioni,manifestare pensieri o sentimenti,2.61,false,true,it-esternare-d85d55
+4,pagliuzza,9,"Si vede nell'occhio altrui, secondo il Vangelo, invece della trave",piccolo filo di paglia,2.6,false,true,it-pagliuzza-92f8d8
+4,mistura,7,"Miscuglio di sostanze, spesso dall'aspetto poco invitante",miscuglio di sostanze,2.69,false,false,it-mistura-e921f9
+4,imposizione,11,Ordine dato senza lasciare possibilità di scelta,obbligo imposto,2.81,false,true,it-imposizione-e42f13
+4,esauriente,10,Si dice di spiegazione che non lascia dubbi né lacune,che tratta un argomento in modo completo,2.69,false,true,it-esauriente-fd0f32
+4,alare,5,Nel camino sostiene la legna che arde,sostegno per la legna nel camino,2.61,false,true,it-alare-0e03f6
+4,discrepanza,11,Mancata corrispondenza tra due versioni dei fatti,"differenza, mancata corrispondenza",2.79,false,true,it-discrepanza-f68e1b
+4,pianterreno,11,Il piano dell'edificio a livello della strada,piano a livello della strada,2.63,false,false,it-pianterreno-cdc8c7
+4,secessione,10,Distacco di una regione dallo Stato a cui appartiene,distacco di un territorio da uno Stato,2.66,false,true,it-secessione-8115b2
+4,scavalcato,10,Superato da chi salta oltre o passa avanti,"superato, oltrepassato",3.13,false,true,it-scavalcato-4792fc
+4,assurdamente,12,In maniera del tutto irragionevole e illogica,in modo assurdo,2.88,false,true,it-assurdamente-88c2f9
+4,negoziabile,11,Si dice di prezzo su cui si può trattare,che si può trattare,3.08,false,false,it-negoziabile-b22166
+4,aberrazione,11,Grave deviazione dalla norma morale o logica,deviazione grave dalla norma,2.76,false,true,it-aberrazione-1cb740
+4,dissipare,9,Far svanire nebbia o dubbi,"disperdere, far svanire",2.54,false,true,it-dissipare-44c0f5
+4,finemente,9,Come si trita la cipolla per un buon soffritto,in modo sottile e accurato,2.54,false,true,it-finemente-33b490
+4,scattante,9,"Agile e pronto, come un velocista alla partenza",agile e rapido nei movimenti,2.54,false,true,it-scattante-28cce4
+4,infornata,9,Un gran numero di assunzioni tutte in una volta,gran numero di nomine o assunzioni insieme,2.54,false,true,it-infornata-13ef41
+4,rettifica,9,Correzione di una notizia sbagliata pubblicata dal giornale,correzione,2.54,false,true,it-rettifica-7fac2e
+4,rinnovamento,12,Il cambiamento che rimette a nuovo un'istituzione o un partito,"il rendere nuovo, rinnovare",2.86,false,true,it-rinnovamento-1faa83
+4,sventrare,9,Aprire la pancia a un animale macellato,aprire il ventre / demolire,2.53,false,true,it-sventrare-d608ff
+4,attinenza,9,Il legame stretto tra due argomenti,"relazione, pertinenza",2.53,false,true,it-attinenza-ef1c43
+4,isterismo,9,Crisi di nervi con urla e perdita totale di controllo,perdita di controllo emotivo,2.53,false,true,it-isterismo-0f4491
+4,pentacolo,9,Stella magica a cinque punte inscritta in un cerchio,simbolo magico a stella a cinque punte,2.53,false,true,it-pentacolo-8fad01
+4,rendiconto,10,Documento che riepiloga entrate e uscite di un periodo,resoconto contabile,2.64,false,true,it-rendiconto-350e1d
+4,gagliardo,9,"Robusto e pieno di vigore, come un giovane atleta","forte, vigoroso",2.53,false,true,it-gagliardo-627d93
+4,affossare,9,"Far naufragare un progetto, insabbiarlo","far fallire, insabbiare",2.53,false,true,it-affossare-c55aa4
+4,hovercraft,10,Mezzo che scivola su un cuscino d'aria sull'acqua,veicolo a cuscino d'aria,2.64,false,true,it-hovercraft-e4d19f
+4,pericardio,10,La membrana che avvolge il cuore,membrana che avvolge il cuore,2.64,false,true,it-pericardio-7276b9
+4,baronetto,9,Titolo nobiliare inglese che dà diritto al Sir,titolo nobiliare inglese,2.53,false,true,it-baronetto-b53c33
+4,indiscusso,10,Così è il leader che nessuno contesta,non messo in dubbio,2.64,false,true,it-indiscusso-777195
+4,multiverso,10,"L'insieme di tanti universi paralleli, caro alla Marvel",insieme di universi ipotetici,2.63,false,true,it-multiverso-3fa286
+4,riscontrare,11,Constatare confrontando dati o documenti,"verificare, constatare",2.05,true,true,it-riscontrare-816a87
+4,bazzicare,9,"Frequentare spesso un posto, anche poco raccomandabile",frequentare abitualmente un luogo,2.52,false,true,it-bazzicare-539d42
+4,contrattuale,12,Relativo all'accordo firmato tra datore e lavoratore,relativo a un contratto,2.85,false,true,it-contrattuale-dcd589
+4,assennato,9,"Giudizioso, che ragiona con buonsenso",giudizioso,2.52,false,true,it-assennato-a5ba94
+4,risolutezza,11,La fermezza di chi decide senza esitare,determinazione,2.74,false,true,it-risolutezza-49fd2f
+4,unificato,9,Reso uno solo mettendo insieme più parti,"reso uniforme, riunito in uno",2.52,false,true,it-unificato-a3d867
+4,scorrazzare,11,Correre di qua e di là liberamente,correre qua e là,2.73,false,true,it-scorrazzare-9a9a00
+4,esponenziale,12,"Si dice di una crescita sempre più rapida, come un contagio",crescita rapidissima,2.84,false,true,it-esponenziale-c59949
+4,padreterno,10,Si crede tale chi si sente onnipotente e superiore a tutti,Dio Padre; chi si crede potente,2.62,false,true,it-padreterno-78e012
+4,comunitario,11,Tale è il cittadino di un paese dell'Unione europea,relativo all'Unione europea o a una comunità,2.73,false,true,it-comunitario-3ffa76
+4,proverbiale,11,"Così famoso da essere citato da tutti, come la pazienza di Giobbe","notissimo, tipico",2.73,false,true,it-proverbiale-450517
+4,accredito,9,Somma registrata in entrata sul conto corrente,versamento sul conto,2.51,false,true,it-accredito-4568df
+4,secrezioni,10,Le producono le ghiandole del corpo,sostanze prodotte dalle ghiandole,2.62,false,true,it-secrezioni-9fac0e
+4,evocazione,10,Il richiamo degli spiriti durante una seduta spiritica,il richiamare alla mente o gli spiriti,2.62,false,true,it-evocazione-22bd0d
+4,allucinogeno,12,Tale è l'LSD o il fungo che fa vedere cose inesistenti,sostanza che provoca allucinazioni,2.83,false,true,it-allucinogeno-6c4fa4
+4,indecoroso,10,Che manca di dignità e di decenza,che offende la dignità,2.61,false,true,it-indecoroso-935b2a
+4,agorafobia,10,La paura delle piazze e degli spazi aperti,paura degli spazi aperti,2.61,false,true,it-agorafobia-ed5518
+4,cloridrico,10,Acido presente nei succhi gastrici,acido composto di cloro e idrogeno,2.61,false,true,it-cloridrico-11e8b4
+4,antisettico,11,Si spruzza su una ferita per disinfettarla,che contrasta i microbi,2.56,false,false,it-antisettico-549bc2
+4,attivismo,9,Impegno militante per una causa sociale o politica,impegno per cause sociali o politiche,2.5,false,true,it-attivismo-d8d143
+4,necessitare,11,"Aver bisogno, in linguaggio formale","avere bisogno, essere indispensabile",2.02,true,true,it-necessitare-82d720
+4,sacrilego,9,Lo è chi profana una chiesa,che profana il sacro,2.5,false,true,it-sacrilego-314e7e
+4,antisociale,11,Lo è chi rifiuta le regole della convivenza civile,contrario alle regole della convivenza,2.71,false,true,it-antisociale-19a4bb
+4,ridefinire,10,"Stabilire nuovamente confini o significati, rivedendoli",stabilire di nuovo,2.59,false,true,it-ridefinire-789bf5
+4,cooperativo,11,Disposto a collaborare con gli altri,che collabora con altri,2.7,false,true,it-cooperativo-78214f
+4,smarrimento,11,Si denuncia quando non si trovano più i documenti,perdita di un oggetto o confusione,2.7,false,true,it-smarrimento-33b8a6
+4,parteggiare,11,Schierarsi apertamente per uno dei contendenti,schierarsi a favore di una parte,1.86,true,true,it-parteggiare-7c5ae9
+4,beatamente,10,Come dorme un neonato sazio e tranquillo,in modo sereno e appagato,2.59,false,true,it-beatamente-7e0556
+4,contraerea,10,L'artiglieria che spara agli aerei nemici,difesa antiaerea,2.58,false,true,it-contraerea-956a14
+4,testuggine,10,Formazione dei legionari con gli scudi sopra la testa,tartaruga; formazione romana,2.58,false,true,it-testuggine-51fa70
+4,arbitrario,10,"Deciso a capriccio, senza criteri oggettivi",basato sul capriccio personale,2.57,false,true,it-arbitrario-be303b
+4,otturatore,10,Nella macchina fotografica si apre per uno scatto,dispositivo che regola l'esposizione della macchina fotografica,2.57,false,true,it-otturatore-dbfe29
+4,speculativo,11,Si dice di un investimento fatto per guadagno rapido e rischioso,puramente teorico o finanziario a rischio,2.68,false,true,it-speculativo-a87504
+4,mentecatto,10,Insulto antiquato per chi è privo di senno,"persona stolta, demente",2.57,false,true,it-mentecatto-fa2ffa
+4,gendarmeria,11,"Corpo di polizia militare, ad esempio in Francia o in Vaticano",corpo di polizia militare,2.68,false,true,it-gendarmeria-50260b
+4,dislessico,10,Lo è chi ha disturbi specifici nella lettura,che ha difficoltà a leggere,2.57,false,true,it-dislessico-fbf1d8
+4,stafilococco,12,"Batterio a forma di grappolo, causa di foruncoli e infezioni",batterio sferico a grappolo,2.79,false,true,it-stafilococco-14009f
+4,chimicamente,12,Secondo le leggi che regolano reazioni e molecole,dal punto di vista della chimica,2.78,false,true,it-chimicamente-e51b98
+4,ospedaliera,11,Tale è l'azienda sanitaria che gestisce le corsie,aggettivo femminile riferito all'ospedale,2.67,false,true,it-ospedaliera-ee6dcc
+4,frastornato,11,"Stordito e confuso, come dopo troppo rumore","confuso, stordito",2.67,false,true,it-frastornato-42b106
+4,retroguardia,12,Le truppe che proteggono le spalle di un esercito in marcia,truppe in coda all'esercito,2.78,false,true,it-retroguardia-148787
+4,divoratore,10,Chi mangia con grande voracità,chi mangia o consuma avidamente,2.56,false,true,it-divoratore-20ee16
+4,lessema,7,Unità minima del vocabolario per i linguisti,unità minima del lessico,0,true,true,it-lessema-09215d
+4,sistematico,11,Che procede con metodo rigoroso e costante,fatto con metodo e ordine,2.66,false,true,it-sistematico-0b7c76
+4,distensione,11,Il disgelo nei rapporti tra due potenze,miglioramento dei rapporti tra stati,2.66,false,true,it-distensione-396073
+4,societario,10,Relativo a un'azienda con soci e capitale sociale,relativo a una società commerciale,2.55,false,true,it-societario-a05442
+4,elevazione,10,"In matematica, quella a potenza",innalzamento; operazione di potenza,2.55,false,true,it-elevazione-8d537a
+4,reintegrare,11,"Riassumere un lavoratore licenziato ingiustamente, per ordine del giudice",rimettere qualcuno nel suo ruolo,2.66,false,true,it-reintegrare-cbab80
+4,trepidazione,12,Ansia mista a speranza di chi attende una notizia,ansia carica di attesa,2.76,false,true,it-trepidazione-d4f4bf
+4,abbinamento,11,Accostare il vino giusto al piatto giusto,accostamento di due cose,2.65,false,true,it-abbinamento-eafff4
+4,animalesco,10,"Si dice di un istinto primitivo, da bestia","da bestia, istintivo",2.54,false,true,it-animalesco-18937b
+4,enfatizzare,11,"Mettere in forte risalto, anche esagerando",dare risalto eccessivo,2.64,false,true,it-enfatizzare-5cf21c
+4,sovvertire,10,Rovesciare l'ordine costituito,rovesciare un ordine,2.53,false,true,it-sovvertire-327155
+4,ingestione,10,"L'atto di mandar giù una sostanza, magari per sbaglio",atto di ingerire,2.53,false,true,it-ingestione-1d56ba
+4,struggente,10,Si dice di nostalgia che tormenta e commuove,che commuove dolorosamente,2.53,false,true,it-struggente-e6e22f
+4,carbonella,10,Carbone minuto per accendere il barbecue,carbone di legna minuta,2.53,false,true,it-carbonella-eb38b4
+4,schiettezza,11,La qualità di chi parla senza peli sulla lingua,franchezza,2.64,false,true,it-schiettezza-0c0617
+4,estrapolare,11,Togliere una frase dal suo contesto,isolare dal contesto,2.64,false,true,it-estrapolare-f22efc
+4,invalidare,10,Togliere efficacia a un atto o a un voto,rendere nullo,2.52,false,true,it-invalidare-2abd10
+4,insuperabile,12,Così è un record che nessuno riuscirà mai a battere,che non può essere superato,2.58,false,false,it-insuperabile-7c62ab
+4,accreditato,11,Detto del giornalista ammesso ufficialmente a un evento,riconosciuto ufficialmente o versato in conto,2.63,false,true,it-accreditato-5763c7
+4,misticismo,10,Tensione dell'anima verso l'unione diretta con Dio,ricerca dell'unione diretta con il divino,2.52,false,true,it-misticismo-ec15e2
+4,secrezione,10,Sostanza prodotta e rilasciata da una ghiandola,sostanza prodotta da una ghiandola,2.52,false,true,it-secrezione-f9b76d
+4,concettuale,11,Così è l'arte che privilegia l'idea sull'opera,"relativo ai concetti, astratto",2.62,false,true,it-concettuale-10e7d3
+4,intercedere,11,Intervenire a favore di qualcuno presso altri,intervenire a favore di qualcuno,2.62,false,true,it-intercedere-61f1d1
+4,ottimamente,11,"Nel migliore dei modi, benissimo",nel modo migliore,2.62,false,true,it-ottimamente-66050a
+4,cannoniere,10,Il bomber che segna tanti gol,"capocannoniere, chi segna molto",2.51,false,true,it-cannoniere-6e8095
+4,monumentale,11,"Imponente e grandioso, come il Colosseo","grandioso, imponente",2.62,false,true,it-monumentale-e3b2f1
+4,debitamente,11,"Nel modo dovuto, come si conviene",nel modo dovuto,2.62,false,true,it-debitamente-997964
+4,razionamento,12,In tempo di guerra si fa con la tessera annonaria,distribuzione limitata di beni scarsi,2.72,false,true,it-razionamento-0a790e
+4,apocalittico,12,"Catastrofico, da fine del mondo","catastrofico, da fine del mondo",2.72,false,true,it-apocalittico-5fe0cc
+4,dottorando,10,"Dopo la laurea, studia per il titolo di PhD",studente di dottorato di ricerca,2.5,false,true,it-dottorando-e552d4
+4,scaramuccia,11,Breve scontro tra piccoli reparti armati,piccolo scontro,2.61,false,true,it-scaramuccia-fe5dbd
+4,esuberanza,10,"Vitalità traboccante, difficile da contenere",vivacità traboccante,2.5,false,true,it-esuberanza-d53882
+4,temperanza,10,Virtù cardinale di chi sa moderarsi,virtù cardinale della moderazione,2.5,false,true,it-temperanza-4977d4
+4,neurotossina,12,Veleno che attacca il sistema nervoso,tossina che danneggia il sistema nervoso,2.72,false,true,it-neurotossina-e5459f
+4,antisommossa,12,Lo sono gli scudi e i caschi della celere,di reparti per l'ordine pubblico,2.72,false,true,it-antisommossa-212de6
+4,interattivo,11,Un gioco che risponde alle azioni dell'utente,che permette all'utente di intervenire,2.6,false,true,it-interattivo-a49c53
+4,applicabile,11,Si dice di norma che può essere messa in pratica,che si può applicare,2.6,false,true,it-applicabile-30a457
+4,sfregamento,11,Con quello di due legnetti si accende il fuoco,strofinio,2.6,false,true,it-sfregamento-f26d6a
+4,collocazione,12,Indica dove trovare un libro in biblioteca,posizione assegnata,2.71,false,true,it-collocazione-2dd3b6
+4,assestamento,12,Il lento cedimento di un edificio appena costruito,"cedimento graduale, sistemazione",2.71,false,true,it-assestamento-5bce60
+4,commilitone,11,Compagno d'armi nello stesso reparto,compagno d'armi,2.6,false,true,it-commilitone-e4207e
+4,appezzamento,12,"Porzione di terreno agricolo delimitata, magari da coltivare",porzione di terreno,2.71,false,true,it-appezzamento-255831
+4,vaglio,6,Esame attento a cui si sottopone una proposta,esame minuzioso,2.52,false,true,it-vaglio-9f2307
+4,accapponare,11,Lo fa la pelle per il terrore o il freddo,"della pelle, rabbrividire",2.59,false,true,it-accapponare-4ba728
+4,propellente,11,Il carburante che spinge i razzi,sostanza che fornisce spinta a razzi,2.59,false,true,it-propellente-4aa588
+4,propagandare,12,"Diffondere un'idea per guadagnare consensi, come fa un regime",diffondere idee o prodotti,1.31,true,true,it-propagandare-1cc21d
+4,brigantaggio,12,Il banditismo che infestò il Sud dopo l'Unità,banditismo armato,1.84,true,true,it-brigantaggio-8b1929
+4,stravolgere,11,"Cambiare radicalmente, fino a rendere irriconoscibile",alterare profondamente,2.59,false,true,it-stravolgere-74446a
+4,depurazione,11,Il trattamento che ripulisce le acque di scarico,eliminazione di inquinanti,2.58,false,true,it-depurazione-af1af5
+4,campionario,11,Lo mostra il rappresentante ai clienti,raccolta di campioni di merci,2.58,false,true,it-campionario-552aa0
+4,debilitante,11,Si dice di malattia che toglie le forze,che indebolisce,2.58,false,true,it-debilitante-55bde3
+4,coscienzioso,12,Svolge i suoi doveri con scrupolo e serietà,scrupoloso nel dovere,2.68,false,true,it-coscienzioso-7bc184
+4,cicatriziale,12,Si dice del tessuto che si forma quando una ferita si rimargina,relativo alla cicatrice,2.68,false,true,it-cicatriziale-992431
+4,alternatore,11,In auto ricarica la batteria col motore acceso,generatore di corrente alternata,2.56,false,true,it-alternatore-7c20c0
+4,presupporre,11,"Dare per scontato in partenza, ammettere come premessa",dare per scontato in anticipo,2.56,false,true,it-presupporre-fc1e77
+4,sprovveduto,11,Ingenuo e facile da raggirare per inesperienza,"ingenuo, inesperto",2.56,false,true,it-sprovveduto-d4ebaa
+4,preesistente,12,Che c'era già prima di qualcos'altro,che c'era già prima,2.66,false,true,it-preesistente-204ae1
+4,servizievole,12,Sempre pronto a rendersi utile agli altri,pronto ad aiutare,2.5,false,false,it-servizievole-8419c1
+4,riscossione,11,L'incasso delle tasse da parte dello Stato,incasso di tributi o crediti,2.54,false,true,it-riscossione-741974
+4,irrevocabile,12,"Detto di decisione definitiva, senza ripensamenti",che non si può ritirare,2.64,false,true,it-irrevocabile-c726b6
+4,paraplegico,11,Lo è chi ha perso l'uso delle gambe per una lesione spinale,paralizzato agli arti inferiori,2.53,false,true,it-paraplegico-bdef4d
+4,dibattimento,12,Fase del processo in cui si discute in aula,fase del processo penale,2.64,false,true,it-dibattimento-fcfd49
+4,strenuamente,12,Come si difende una fortezza fino all'ultimo uomo,con grande valore e tenacia,2.64,false,true,it-strenuamente-8dfff7
+4,fluttuazione,12,Continuo oscillare dei prezzi o delle valute,oscillazione di valori,2.64,false,true,it-fluttuazione-6ed273
+4,fortificato,11,Si dice di un borgo cinto da mura e bastioni,munito di difese,2.52,false,true,it-fortificato-e7fac1
+4,funzionalità,12,La qualità di un oggetto pratico e utile,capacità di funzionare,2.63,false,true,it-funzionalita-5639fd
+4,sarcoma,7,"Tumore maligno di ossa, muscoli e tessuti connettivi",tumore maligno del tessuto connettivo,2.55,false,true,it-sarcoma-b66175
+4,stucchevole,11,"Troppo dolce, fino alla nausea",nauseante per eccesso di dolcezza,2.51,false,true,it-stucchevole-84a4c7
+4,predestinato,12,Segnato dal destino fin dalla nascita,scelto in anticipo dal destino,2.61,false,true,it-predestinato-6b231a
+4,olografico,10,Lo è l'adesivo iridescente anticontraffazione,ottenuto con l'olografia,2.86,false,true,it-olografico-94c28d
+4,stacanovista,12,"Chi lavora con zelo instancabile, come un minatore sovietico famoso",lavoratore instancabile,2.61,false,true,it-stacanovista-bb466c
+4,visibilmente,12,Commosso in modo che tutti se ne accorgono,in modo evidente,2.61,false,true,it-visibilmente-c3e7ed
+4,quintessenza,12,"Per gli antichi era il quinto elemento, oltre ai quattro",essenza più pura di qualcosa,2.6,false,true,it-quintessenza-134e42
+4,accovacciato,12,"Piegato sulle ginocchia, quasi seduto sui talloni",rannicchiato sulle gambe,2.57,false,true,it-accovacciato-cec347
+4,paramilitare,12,Organizzato come un esercito senza esserlo ufficialmente,organizzato come forze armate,2.56,false,true,it-paramilitare-5d3af9
+4,scaccia,7,Focaccia ripiena tipica di Ragusa,focaccia ripiena siciliana,2.95,false,true,it-scaccia-1252b0
+4,inconsueto,10,"Fuori dalle abitudini, che capita di rado",insolito,2.65,false,false,it-inconsueto-aba99e
+4,patrimoniale,12,"Tassa che colpisce i beni posseduti, invocata contro i ricchi",imposta sui beni,2.55,false,true,it-patrimoniale-8ef652
+4,passivamente,12,Come subisce gli eventi chi non reagisce mai,senza reagire,2.54,false,true,it-passivamente-2a3337
+4,quantificare,12,Esprimere con un numero l'entità di un danno o di un costo,esprimere in quantità,2.54,false,true,it-quantificare-d9b633
+4,bistro,6,Pigmento bruno scuro ricavato dalla fuliggine,colore bruno scuro / cosmetico per occhi,2.82,false,true,it-bistro-6575bd
+4,sovrapprezzo,12,Somma aggiuntiva da pagare oltre il costo normale,aumento di prezzo,2.54,false,true,it-sovrapprezzo-8ea418
+4,pubblicano,10,"Nel Vangelo, l'esattore delle tasse disprezzato da tutti",esattore di tasse nell'antica Roma,2.79,false,true,it-pubblicano-348803
+4,singolarità,11,La caratteristica di ciò che è unico e fuori dal comune,"carattere unico, peculiarità",2.73,false,false,it-singolarita-4cda7d
+4,detestabile,11,Così odioso da suscitare profonda avversione,odioso,2.72,false,false,it-detestabile-7adf06
+4,razionalità,11,"Facoltà di ragionare in modo logico, senza farsi guidare dalle emozioni",capacità di ragionare logicamente,2.7,false,false,it-razionalita-cb818e
+4,comparato,9,Si dice del diritto che confronta ordinamenti di Paesi diversi,studiato per confronto,2.6,false,true,it-comparato-29d5ae
+4,decentemente,12,"In modo dignitoso e accettabile, come si conviene",in modo dignitoso,2.77,false,false,it-decentemente-75d8ae
+4,cravattino,10,Si annoda a farfalla sotto il colletto dello smoking,cravatta a farfalla,2.55,false,false,it-cravattino-77363b
+4,malaticcio,10,Si dice di chi è sempre un po' debole di salute,di salute cagionevole,2.55,false,false,it-malaticcio-1dc094
+4,stravaganza,11,Bizzarria di chi ama distinguersi,"bizzarria, comportamento fuori dal comune",2.65,false,false,it-stravaganza-cd2cd3
+4,spodestare,10,Cacciare un re dal trono,privare del potere,2.53,false,false,it-spodestare-5ed25b
+4,svergognato,11,"Sfacciato, che non prova alcun pudore",senza pudore,2.63,false,false,it-svergognato-76e07c
+4,prelibatezza,12,"Un cibo squisito, una vera delizia per il palato",cibo squisito,2.74,false,false,it-prelibatezza-aecf1c
+4,encefalico,10,Relativo alla massa nervosa contenuta nel cranio,relativo al cervello,2.67,false,true,it-encefalico-1f6141
+4,figliuolo,9,"Il figlio, nella forma toscana del Prodigo evangelico",variante di figliolo,2.52,false,true,it-figliuolo-cab89a
+4,percentile,10,"In statistica, divide una distribuzione in cento parti",valore statistico su scala cento,2.63,false,true,it-percentile-0ca542
+4,agrimensore,11,Il tecnico che misura i terreni agricoli,misuratore di terreni,2.73,false,true,it-agrimensore-0dc505
+4,craniotomia,11,Intervento con cui il neurochirurgo apre la scatola cranica,apertura chirurgica del cranio,2.73,false,true,it-craniotomia-60c317
+4,percussore,10,Nell'arma colpisce l'innesco della cartuccia,parte dell'arma da fuoco,2.61,false,true,it-percussore-23d2c5
+4,corticale,9,Si dice di ciò che riguarda la corteccia cerebrale,relativo alla corteccia,2.5,false,true,it-corticale-5980ab
+4,menestrello,11,Cantava versi alle corti medievali,cantore medievale di corte,2.52,false,false,it-menestrello-b92ecf
+4,legittimità,11,La conformità di un atto alla legge,conformità alla legge,2.52,false,false,it-legittimita-570c53
+5,laparotomia,11,Intervento che apre chirurgicamente la parete addominale,incisione chirurgica dell'addome,2.66,false,true,it-laparotomia-98dc17
+5,canalizzare,11,Convogliare le acque di un fiume in appositi alvei,convogliare in canali,2.5,false,false,it-canalizzare-c9ce65
+5,cordoba,7,La moneta del Nicaragua,moneta del Nicaragua,2.68,false,true,it-cordoba-d36eba
+5,ricognitore,11,Aereo militare che sorvola il territorio nemico per spiare,aereo militare di esplorazione,2.65,false,true,it-ricognitore-e44d7c
+5,pragmatica,10,Branca della linguistica che studia l'uso del linguaggio nel contesto,branca della linguistica,2.54,false,true,it-pragmatica-1584a4
+5,protossido,10,Quello d'azoto è il gas esilarante,ossido con il minimo di ossigeno,2.51,false,true,it-protossido-78f055
+5,dispensario,11,Ambulatorio che offre cure e medicinali gratuiti ai bisognosi,ambulatorio che distribuisce cure gratuite,2.62,false,true,it-dispensario-2f7d90
+5,anfitrione,10,Padrone di casa generoso con i suoi ospiti,padrone di casa che ospita,2.5,false,true,it-anfitrione-c4f788
+5,ectoplasma,10,La sostanza dei fantasmi nelle sedute spiritiche,materia attribuita ai fantasmi,2.5,false,true,it-ectoplasma-c44e07
+5,ammiragliato,12,"Il vertice della marina militare, specie britannica",comando supremo della marina,2.69,false,true,it-ammiragliato-4b5257
+5,laparoscopia,12,Esplorazione dell'addome con una sonda attraverso piccoli fori,esame endoscopico dell'addome,2.55,false,true,it-laparoscopia-bf2de2
+5,sistematica,11,Branca della biologia che classifica gli esseri viventi,scienza della classificazione dei viventi,2.53,false,false,it-sistematica-069f54
+5,sarcoidosi,10,Malattia con granulomi che colpisce spesso i polmoni,malattia infiammatoria sistemica,2.57,false,true,it-sarcoidosi-ea0d3a
