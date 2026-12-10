@@ -26,7 +26,7 @@ const batchApi = args['no-batch-api'] !== true;
 const outDir = str('out', join(OUT_DIR, batch));
 
 const lexicon = readLexicon(LEXICON_PATH);
-const exclude = usedWords([join(PACKAGE_DIR, 'batches'), '/mnt/project-files/quiz/batches']);
+const exclude = usedWords([join(PACKAGE_DIR, 'batches')]);
 const words = selectWords(lexicon, count, seed, exclude, levels);
 
 let datasets: string | undefined;

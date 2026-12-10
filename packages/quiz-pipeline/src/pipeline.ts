@@ -61,7 +61,7 @@ export function selectWords(
   return shuffle(out, rnd);
 }
 
-export function chunk<T>(a: T[], n: number): T[][] {
+function chunk<T>(a: T[], n: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n));
   return out;
@@ -188,7 +188,6 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
       length: w.norm.length,
       pos: w.pos,
       clue: best.clue,
-      origin: 'claude',
       targetLevel: tasks[wi]!.target,
       sense: g.sense,
       difficulty: quizDifficulty({

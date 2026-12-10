@@ -44,14 +44,14 @@ export function writeBatch(opts: {
   writeFileSync(
     join(outDir, 'review.csv'),
     toCsv([
-      ['livello', 'parola', 'lettere', 'definizione', 'origine', 'definizione_originale', 'livello_definizione', 'zipf', 'prima_risposta_giusta', 'id'],
+      ['livello', 'parola', 'lettere', 'definizione', 'significato', 'livello_richiesto', 'livello_definizione', 'zipf', 'prima_risposta_giusta', 'id'],
       ...quizzes.map((q) => [
         q.difficulty.level,
         q.word,
         q.length,
         q.clue,
-        q.origin,
-        q.originalClue ?? '',
+        q.sense,
+        q.targetLevel,
         q.difficulty.clueRating ?? '',
         q.zipf,
         q.verification.solvedFirst,
@@ -76,9 +76,9 @@ export function writeBatch(opts: {
 - Risolti alla prima risposta dal risolutore: ${quizzes.filter((q) => q.verification.solvedFirst).length}
 - Scartati: ${rejected.length} (${[...reasons].map(([k, v]) => `${k}: ${v}`).join('; ')})
 ${opts.details.map((d) => `- ${d}`).join('\n')}
-- Chiamate: ${g.calls} scrittura/selezione, ${s.calls} verifica
+- Chiamate: ${g.calls} generazione, ${s.calls} verifica
 - Token: input ${g.input + s.input}, output ${g.output + s.output}, letti dalla cache ${g.cacheRead + s.cacheRead}
-- Spesa stimata: $${(g.dollars + s.dollars).toFixed(2)} (scrittura/selezione $${g.dollars.toFixed(2)}, verifica $${s.dollars.toFixed(2)})
+- Spesa stimata: $${(g.dollars + s.dollars).toFixed(2)} (generazione $${g.dollars.toFixed(2)}, verifica $${s.dollars.toFixed(2)})
 - Tempo: ${((Date.now() - opts.startedAt) / 1000).toFixed(0)} s
 `;
   writeFileSync(join(outDir, 'report.md'), report);

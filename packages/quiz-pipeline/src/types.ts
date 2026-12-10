@@ -45,10 +45,6 @@ export interface Quiz {
   length: number;
   pos: Pos[];
   clue: string;
-  /** Da dove viene la definizione: scritta da Claude o presa da un cruciverba (eventualmente ritoccata). */
-  origin: 'claude' | 'crossword';
-  /** Per le definizioni dei cruciverba: il testo originale, se ritoccato. */
-  originalClue?: string;
   /** Livello richiesto a Claude per la definizione (1–5). */
   targetLevel: number;
   /** Il significato a cui si riferisce la definizione, in breve. */

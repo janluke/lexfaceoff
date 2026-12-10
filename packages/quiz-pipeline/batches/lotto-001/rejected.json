@@ -1,0 +1,4240 @@
+[
+ {
+  "word": "buonsenso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Manzoni lo vede nascosto per paura del comune",
+    "verification": {
+     "pattern": "b _ _ _ s e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "fantastico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano i quattro supereroi della Marvel",
+    "verification": {
+     "pattern": "f _ _ _ _ _ t _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "fantastici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cavolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci nascevano i bambini, secondo le storie per i piccoli",
+    "verification": {
+     "pattern": "c _ _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "cavoli"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "accentare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa al perché ma mai al qui",
+    "verification": {
+     "pattern": "a _ c _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "spirali",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si avvita la violenza, secondo i giornalisti",
+    "verification": {
+     "pattern": "s _ _ r _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spirale"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "riparti",
+  "reason": "scartata da Claude: forma rara e ambigua con voce verbale di ripartire",
+  "candidates": []
+ },
+ {
+  "word": "fronzolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Chi va al sodo ne fa volentieri a meno",
+    "verification": {
+     "pattern": "f _ o _ _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "fronzoli"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tentare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fece il serpente con Eva",
+    "verification": {
+     "pattern": "t e n _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sedurre"
+  ]
+ },
+ {
+  "word": "messicano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano Frida Kahlo e Pancho Villa",
+    "verification": {
+     "pattern": "m e _ s _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "messicani"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il quadrato ne ha quattro uguali",
+    "verification": {
+     "pattern": "l a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "guasti",
+  "reason": "scartata da Claude: forma flessa verbale",
+  "candidates": []
+ },
+ {
+  "word": "speciale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono gli effetti dei film di fantascienza",
+    "verification": {
+     "pattern": "s _ _ c _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "speciali"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sound",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quello di Liverpool lo resero famoso i Beatles",
+    "verification": {
+     "pattern": "s _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "suono"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "vaginale",
+  "reason": "scartata da Claude: termine anatomico poco adatto a un quiz per tutti",
+  "candidates": []
+ },
+ {
+  "word": "merda",
+  "reason": "scartata da Claude: Parola volgare",
+  "candidates": []
+ },
+ {
+  "word": "cesso",
+  "reason": "scartata da Claude: Parola volgare",
+  "candidates": []
+ },
+ {
+  "word": "apprendere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa lo studente, ma anche chi legge una notizia",
+    "verification": {
+     "pattern": "a _ _ r _ _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "soldo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Non vale un bucato, secondo il modo di dire",
+    "verification": {
+     "pattern": "s _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "scrigno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo cercano i pirati sull'isola del tesoro",
+    "verification": {
+     "pattern": "s _ r _ g _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "forzier"
+  ]
+ },
+ {
+  "word": "gasometro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gigante d'acciaio dell'Ostiense, ormai icona di Roma",
+    "verification": {
+     "pattern": "g _ _ o _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "gazometro"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "patatino",
+  "reason": "scartata da Claude: uso gergale marginale e ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "moderato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In politica, chi sta lontano dalle ali estreme",
+    "verification": {
+     "pattern": "m _ _ _ r _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "giornata",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In Serie A ce ne sono trentotto",
+    "verification": {
+     "pattern": "g _ o _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "giornate"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "erezione",
+  "reason": "scartata da Claude: significato prevalente a sfondo sessuale, poco adatto a un quiz per tutti",
+  "candidates": []
+ },
+ {
+  "word": "posizionati",
+  "reason": "scartata da Claude: forma flessa plurale di participio",
+  "candidates": []
+ },
+ {
+  "word": "provato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così appare chi esce da una dura prova",
+    "verification": {
+     "pattern": "p _ _ v a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "sfinito",
+   "stanco"
+  ]
+ },
+ {
+  "word": "taccheggio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo sventa la placchetta antitaccheggio... anzi, quella che suona all'uscita",
+    "verification": {
+     "pattern": "t a _ c _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta",
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sorca",
+  "reason": "scartata da Claude: termine volgare",
+  "candidates": []
+ },
+ {
+  "word": "unione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In insiemistica si indica con una U rovesciata a ferro di cavallo",
+    "verification": {
+     "pattern": "u _ i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "retorico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la domanda che si risponde da sola",
+    "verification": {
+     "pattern": "r _ _ o _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "retorica"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "motorizzato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il reparto che ha lasciato i cavalli per i mezzi a benzina",
+    "verification": {
+     "pattern": "m _ _ o _ i z _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "motorizzata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "mica",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Rafforza la negazione: non è ___ facile",
+    "verification": {
+     "pattern": "m i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "caratteri non ammessi"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "transitare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fanno i treni senza fermarsi in stazione",
+    "verification": {
+     "pattern": "t r _ _ _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "transitano"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "attraversare"
+  ]
+ },
+ {
+  "word": "proposito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quelli di Capodanno durano fino a febbraio",
+    "verification": {
+     "pattern": "p _ _ _ _ s i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "propositi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "super",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Benzina d'altri tempi, superata dalla verde",
+    "verification": {
+     "pattern": "s _ _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "rieleggere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Accadde a Napolitano e poi a Mattarella",
+    "verification": {
+     "pattern": "r _ _ _ _ _ g _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "impazzito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è la maionese che non lega più",
+    "verification": {
+     "pattern": "i _ p _ _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "impazzita"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sballato"
+  ]
+ },
+ {
+  "word": "stronzo",
+  "reason": "scartata da Claude: volgare",
+  "candidates": []
+ },
+ {
+  "word": "apposito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Va negli spazi dei moduli da compilare",
+    "verification": {
+     "pattern": "a _ _ _ s _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lubrificare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa ai cardini perché la porta smetta di lamentarsi",
+    "verification": {
+     "pattern": "l _ b r _ _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "acuire",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa la fame con l'ingegno, secondo il proverbio",
+    "verification": {
+     "pattern": "a _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "aguzza"
+  ]
+ },
+ {
+  "word": "indolente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per il medico è il nodulo che non fa male",
+    "verification": {
+     "pattern": "i _ d _ l _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "frate",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Indovino senza sfera nel motto sul futuro",
+    "verification": {
+     "pattern": "f _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "mattina",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha l'oro in bocca, secondo il proverbio",
+    "verification": {
+     "pattern": "m _ t _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "mattino"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "craccare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Scassinare senza grimaldello la licenza di un videogioco",
+    "verification": {
+     "pattern": "c _ a _ c _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "piratare"
+  ]
+ },
+ {
+  "word": "nostra",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cosa Nostra, ma anche la casa di noi due",
+    "verification": {
+     "pattern": "n _ _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "vostra"
+  ]
+ },
+ {
+  "word": "saturo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come una soluzione che non scioglie più nulla",
+    "verification": {
+     "pattern": "s _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "satura"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "electron",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lega leggerissima di magnesio, cara ai costruttori di aerei",
+    "verification": {
+     "pattern": "e _ e _ _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "elektron"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "andato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è il latte rimasto troppo in frigo",
+    "verification": {
+     "pattern": "a _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "guasto"
+  ]
+ },
+ {
+  "word": "prezioso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così Gollum chiama l'Anello",
+    "verification": {
+     "pattern": "p _ e _ i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "razziale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così erano le leggi italiane firmate nel 1938",
+    "verification": {
+     "pattern": "r a _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "razziali"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dilatato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la pupilla dopo il collirio dell'oculista",
+    "verification": {
+     "pattern": "d i _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dilatata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sentì",
+  "reason": "scartata da Claude: forma flessa del verbo",
+  "candidates": []
+ },
+ {
+  "word": "ipotecato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è il futuro di chi spende troppo oggi",
+    "verification": {
+     "pattern": "i _ _ t e _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "impegnato"
+  ]
+ },
+ {
+  "word": "felice",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così finiscono e vissero i protagonisti delle fiabe",
+    "verification": {
+     "pattern": "f _ l _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "felici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "beato"
+  ]
+ },
+ {
+  "word": "bravo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ne mandò due Don Rodrigo da Don Abbondio",
+    "verification": {
+     "pattern": "b r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "bravi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sussistere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci riesce l'accusa che regge in tribunale",
+    "verification": {
+     "pattern": "s _ _ _ i _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "mani",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gli spiriti degli antenati venerati dai Romani",
+    "verification": {
+     "pattern": "m _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "lari"
+  ]
+ },
+ {
+  "word": "cotto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è chi ha preso una bella cotta",
+    "verification": {
+     "pattern": "c _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "preso"
+  ]
+ },
+ {
+  "word": "riavuti",
+  "reason": "scartata da Claude: forma flessa di participio raramente usata come aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "premeditato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Aggrava l'omicidio pensato a mente fredda",
+    "verification": {
+     "pattern": "p _ e _ e _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "attività",
+  "reason": "manca nella risposta",
+  "candidates": []
+ },
+ {
+  "word": "impugnare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa con la spada e col testamento",
+    "verification": {
+     "pattern": "i _ _ u _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "afferrare"
+  ]
+ },
+ {
+  "word": "seccante",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ti asciuga, ma solo la pazienza",
+    "verification": {
+     "pattern": "s e _ c _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "noioso"
+  ]
+ },
+ {
+  "word": "ascolta",
+  "reason": "scartata da Claude: Variante obsoleta di scolta, poco nota",
+  "candidates": []
+ },
+ {
+  "word": "lasco",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così il marinaio vuole la scotta col vento al giardinetto",
+    "verification": {
+     "pattern": "l a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "molle",
+   "largo"
+  ]
+ },
+ {
+  "word": "appropriato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come la parola che cade a pennello",
+    "verification": {
+     "pattern": "a _ p r _ p _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "appropriata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "appropriata"
+  ]
+ },
+ {
+  "word": "stanza",
+  "reason": "manca nella risposta",
+  "candidates": []
+ },
+ {
+  "word": "occhio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo strizza chi fa l'occhiolino",
+    "verification": {
+     "pattern": "o _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cavallo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo cavalca il fantino al Palio di Siena",
+    "verification": {
+     "pattern": "c a v _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cataclisma",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per i dinosauri arrivò dal cielo",
+    "verification": {
+     "pattern": "c a t _ _ _ _ _ _ _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "catastrofe"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "catastrofe"
+  ]
+ },
+ {
+  "word": "cassiere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Batte gli scontrini senza alzare le mani",
+    "verification": {
+     "pattern": "c _ _ s _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "cassiera"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "veganismo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per lui anche il miele è un furto alle api",
+    "verification": {
+     "pattern": "v _ g _ _ _ s _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "crasso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Un'ignoranza imperdonabile, o il tratto finale dell'intestino",
+    "verification": {
+     "pattern": "c _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ogni",
+  "reason": "scartata da Claude: parola grammaticale (aggettivo indefinito)",
+  "candidates": []
+ },
+ {
+  "word": "spappolato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Com'è la milza dopo un brutto incidente",
+    "verification": {
+     "pattern": "s p _ _ _ _ l _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spappolata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "graduali",
+  "reason": "scartata da Claude: forma flessa di termine liturgico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "maniera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Le buone si insegnano ai bambini educati",
+    "verification": {
+     "pattern": "m _ _ _ e r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "maniere"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "abituare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fare l'occhio al buio, per esempio",
+    "verification": {
+     "pattern": "a _ _ _ u _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "assuefare"
+  ]
+ },
+ {
+  "word": "fino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è il palato del buongustaio",
+    "verification": {
+     "pattern": "f _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "fine"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "fine"
+  ]
+ },
+ {
+  "word": "burrasca",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gian Burrasca ne scriveva il giornalino",
+    "verification": {
+     "pattern": "b _ _ r _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "tempesta"
+  ]
+ },
+ {
+  "word": "tradotta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Partiva per il fronte, ma non da un'altra lingua",
+    "verification": {
+     "pattern": "t r _ d _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "tradotto"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "consonante",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Alla Ruota della Fortuna si chiama, la vocale si compra",
+    "verification": {
+     "pattern": "c _ _ s o _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tetto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci camminano i gatti, sopra le nostre teste",
+    "verification": {
+     "pattern": "t e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "tetti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "solaio"
+  ]
+ },
+ {
+  "word": "puttana",
+  "reason": "scartata da Claude: parola volgare",
+  "candidates": []
+ },
+ {
+  "word": "automatica",
+  "reason": "scartata da Claude: troppo tecnica, ambigua con l'aggettivo femminile",
+  "candidates": []
+ },
+ {
+  "word": "conficcato",
+  "reason": "scartata da Claude: participio, senso araldico troppo tecnico",
+  "candidates": []
+ },
+ {
+  "word": "concubino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Divide il talamo ma non ha mai detto sì",
+    "verification": {
+     "pattern": "c _ _ _ _ b _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "concubina"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "convivente"
+  ]
+ },
+ {
+  "word": "previsto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è l'imprevisto che non sorprende nessuno",
+    "verification": {
+     "pattern": "p _ _ v _ s _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "scontato"
+  ]
+ },
+ {
+  "word": "froda",
+  "reason": "scartata da Claude: variante antiquata di frode",
+  "candidates": []
+ },
+ {
+  "word": "leciti",
+  "reason": "scartata da Claude: forma flessa plurale",
+  "candidates": []
+ },
+ {
+  "word": "bushel",
+  "reason": "scartata da Claude: termine straniero troppo tecnico",
+  "candidates": []
+ },
+ {
+  "word": "somigliare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fanno due gocce d'acqua, secondo il detto",
+    "verification": {
+     "pattern": "s _ m _ _ _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "assomiglia"
+  ]
+ },
+ {
+  "word": "sentimentale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è la vita privata raccontata dai rotocalchi",
+    "verification": {
+     "pattern": "s e _ _ _ _ e n _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "squadrato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come la mascella di un eroe dei fumetti",
+    "verification": {
+     "pattern": "s _ _ _ _ r a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "squadrata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "mancata",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è un'occasione persa per un soffio",
+    "verification": {
+     "pattern": "m _ n c _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "mancato"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "perduta",
+   "sfumata"
+  ]
+ },
+ {
+  "word": "certezza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Morte e tasse, secondo Franklin, le uniche",
+    "verification": {
+     "pattern": "c e r _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "certezze"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "denigrazione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Getta fango senza sporcarsi le mani",
+    "verification": {
+     "pattern": "d _ _ _ _ _ a z _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "diffamazione"
+  ]
+ },
+ {
+  "word": "stentato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è il sei strappato all'ultima interrogazione",
+    "verification": {
+     "pattern": "s t _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sofferto",
+   "faticato"
+  ]
+ },
+ {
+  "word": "importante",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'aggettivo dell'ospite che non può mancare alla cena",
+    "verification": {
+     "pattern": "i _ _ _ r _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "rilevante"
+  ]
+ },
+ {
+  "word": "apostolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mattia prese il posto di Giuda tra loro",
+    "verification": {
+     "pattern": "a p _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "apostoli"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sennò",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Precede la minaccia nel «sbrigati, ...»",
+    "verification": {
+     "pattern": "s e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "senno"
+  ]
+ },
+ {
+  "word": "tragico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano Eschilo, Sofocle ed Euripide",
+    "verification": {
+     "pattern": "t _ a _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "tragici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "poetico"
+  ]
+ },
+ {
+  "word": "punti",
+  "reason": "scartata da Claude: forma flessa (plurale di punto)",
+  "candidates": []
+ },
+ {
+  "word": "sciolta",
+  "reason": "scartata da Claude: uso sostantivale raro e poco elegante; prevale il participio",
+  "candidates": []
+ },
+ {
+  "word": "trespolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il pappagallo vi regna senza trono",
+    "verification": {
+     "pattern": "t r _ _ _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "camicia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Rosse quelle dei Mille di Garibaldi",
+    "verification": {
+     "pattern": "c a _ _ c _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "camicie"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "complimento",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa per lusingare, e spesso si dice di non farne a tavola",
+    "verification": {
+     "pattern": "c o _ _ l _ _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "complimenti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dittongo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Coppia che vive sotto lo stesso tetto sillabico",
+    "verification": {
+     "pattern": "d _ _ t _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "leva",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Con quella e un punto d'appoggio, Archimede avrebbe sollevato il mondo",
+    "verification": {
+     "pattern": "l e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "vostre",
+  "reason": "scartata da Claude: forma flessa di aggettivo possessivo",
+  "candidates": []
+ },
+ {
+  "word": "adultero",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mette le corna dopo aver detto sì all'altare",
+    "verification": {
+     "pattern": "a d u _ _ _ _ _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "adultera"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "fedifrago"
+  ]
+ },
+ {
+  "word": "antifurto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Strilla di notte senza aver paura del buio",
+    "verification": {
+     "pattern": "a _ _ i _ _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "geriatrico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Reparto dove le rughe sono la norma",
+    "verification": {
+     "pattern": "g e _ _ _ _ r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "assalitore",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Chi ti salta addosso senza volerti abbracciare",
+    "verification": {
+     "pattern": "a _ _ _ l _ _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "aggressore"
+  ]
+ },
+ {
+  "word": "commisurato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come la pena giusta rispetto alla colpa",
+    "verification": {
+     "pattern": "c _ _ _ _ _ u r a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "commisurata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "adeguato"
+  ]
+ },
+ {
+  "word": "abbandonare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa con il cane chi parte d'estate",
+    "verification": {
+     "pattern": "a _ _ _ n d _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pene",
+  "reason": "scartata da Claude: termine anatomico delicato e ambiguo con il plurale di pena",
+  "candidates": []
+ },
+ {
+  "word": "sciattone",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Esce di casa come se ci fosse appena entrato",
+    "verification": {
+     "pattern": "s _ i _ _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "infaticabile",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così era Ercole, anche alla dodicesima impresa",
+    "verification": {
+     "pattern": "i n _ _ _ _ _ _ _ i l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "instancabile"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "conoscenza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ulisse esorta a seguirla insieme alla virtute",
+    "verification": {
+     "pattern": "c _ n o _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "canoscenza"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "quadro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quello svedese vince a fine tavola rotonda... anzi, è una cornice di Ikea",
+    "verification": {
+     "pattern": "q _ _ d _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "nipote",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Qui, Quo e Qua lo sono per Paperino",
+    "verification": {
+     "pattern": "n _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "nipoti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dollaro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per un pugno di questi, nel western di Leone",
+    "verification": {
+     "pattern": "d o l _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dollari"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "stagione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vivaldi ne mise in musica quattro",
+    "verification": {
+     "pattern": "s _ a _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "stagioni"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "biochimica",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il ciclo di Krebs è il suo pane quotidiano",
+    "verification": {
+     "pattern": "b i _ _ _ _ _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "biochimico"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cabina",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quella armadio di Lewis portava a Narnia",
+    "verification": {
+     "pattern": "c _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "minuto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ne bastano sessanta per fare un'ora",
+    "verification": {
+     "pattern": "m _ _ u _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "minuti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "attimo"
+  ]
+ },
+ {
+  "word": "pari",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si sceglie contro dispari prima di tirare fuori le dita",
+    "verification": {
+     "pattern": "p _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta",
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "spuntato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la matita che chiede il temperino",
+    "verification": {
+     "pattern": "s _ u _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spuntata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "suoi",
+  "reason": "scartata da Claude: forma flessa di aggettivo possessivo",
+  "candidates": []
+ },
+ {
+  "word": "parlera",
+  "reason": "scartata da Claude: termine raro e antiquato",
+  "candidates": []
+ },
+ {
+  "word": "solletico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si ride anche senza aver capito la battuta",
+    "verification": {
+     "pattern": "s _ _ _ e t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "segheria",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lì i tronchi diventano tavole",
+    "verification": {
+     "pattern": "s e g _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "inventato",
+  "reason": "scartata da Claude: participio passato, forma flessa",
+  "candidates": []
+ },
+ {
+  "word": "malattia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quella del secolo, per i giornali, cambia spesso nome",
+    "verification": {
+     "pattern": "m _ _ _ t _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "asessuale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è l'ameba che si divide da sola",
+    "verification": {
+     "pattern": "a s _ _ _ u _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "asessuata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "riguardo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si usa con i convalescenti e gli ospiti di riguardo",
+    "verification": {
+     "pattern": "r _ g _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "capezzolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il punto d'arrivo di ogni poppata",
+    "verification": {
+     "pattern": "c _ _ _ _ z _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "colpa",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nel 'mea' del Confiteor si recita tre volte",
+    "verification": {
+     "pattern": "c _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "culpa"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cooperativo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è chi rema nella stessa barca senza essere marinaio",
+    "verification": {
+     "pattern": "c _ o _ _ _ a t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "collaborante"
+  ]
+ },
+ {
+  "word": "rispettare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo chiede Aretha Franklin, lettera per lettera",
+    "verification": {
+     "pattern": "r _ s p _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "giamaicano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano il fulmine dei cento metri e il re del reggae",
+    "verification": {
+     "pattern": "g _ a m _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "giamaicani"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tuoi",
+  "reason": "scartata da Claude: forma flessa di aggettivo possessivo, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "giorno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ce ne vogliono sette per fare una settimana",
+    "verification": {
+     "pattern": "g _ o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "giorni"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "squillato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [],
+  "alternatives": []
+ },
+ {
+  "word": "araldica",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sa leggere gli smalti e i metalli dei nobili",
+    "verification": {
+     "pattern": "a r _ l _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "deliberare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa la giunta, senza liberare nessuno",
+    "verification": {
+     "pattern": "d _ _ _ b _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "determinare"
+  ]
+ },
+ {
+  "word": "selvagge",
+  "reason": "scartata da Claude: forma flessa plurale femminile",
+  "candidates": []
+ },
+ {
+  "word": "gramo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la vita di chi tira avanti a stento",
+    "verification": {
+     "pattern": "g _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "grama"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "grama"
+  ]
+ },
+ {
+  "word": "infuori",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "All'... di te, nessun altro",
+    "verification": {
+     "pattern": "i n f _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "profezia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cassandra ne diceva di vere senza essere creduta",
+    "verification": {
+     "pattern": "p _ _ f _ z _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "profezie"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "permettere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo chiede educatamente chi vuole entrare",
+    "verification": {
+     "pattern": "p e _ _ _ _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "poltrone",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha il nome di un comodo sedile e non si alza mai",
+    "verification": {
+     "pattern": "p o _ _ _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "poltrona"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "pelandrone"
+  ]
+ },
+ {
+  "word": "esca",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il verme che il pescatore infila sull'amo",
+    "verification": {
+     "pattern": "e _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "scienziato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ne erano due Marie Curie e il marito Pierre",
+    "verification": {
+     "pattern": "s _ i _ _ _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "scienziati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "appassito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha perso il fiore degli anni, come la rosa",
+    "verification": {
+     "pattern": "a _ _ _ s s _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "appassita"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sfiorito"
+  ]
+ },
+ {
+  "word": "cioccolati",
+  "reason": "scartata da Claude: forma plurale poco usata",
+  "candidates": []
+ },
+ {
+  "word": "programmato",
+  "reason": "scartata da Claude: participio passato",
+  "candidates": []
+ },
+ {
+  "word": "artificio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quelli pirotecnici illuminano il cielo a Capodanno",
+    "verification": {
+     "pattern": "a _ t _ f _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "espediente"
+  ]
+ },
+ {
+  "word": "culo",
+  "reason": "scartata da Claude: volgare",
+  "candidates": []
+ },
+ {
+  "word": "ricatto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si scrive spesso con lettere ritagliate dai giornali",
+    "verification": {
+     "pattern": "r i _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "contadina",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha scarpe grosse e cervello fino",
+    "verification": {
+     "pattern": "c _ _ t _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "contadino"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "stanchezza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fa crollare il maratoneta dopo il traguardo",
+    "verification": {
+     "pattern": "s _ _ n _ _ _ z _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dica",
+  "reason": "scartata da Claude: albero esotico poco noto; altrimenti forma verbale flessa",
+  "candidates": []
+ },
+ {
+  "word": "astrofisico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mestiere di Margherita Hack, non di Paolo Fox",
+    "verification": {
+     "pattern": "a s _ r _ _ _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "astrofisica"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "primo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Taglia il traguardo prima degli altri",
+    "verification": {
+     "pattern": "p _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "madre",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si festeggia la seconda domenica di maggio",
+    "verification": {
+     "pattern": "m a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "mamma"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "botto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quelli di Capodanno spaventano i cani",
+    "verification": {
+     "pattern": "b _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "botti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "petardi"
+  ]
+ },
+ {
+  "word": "giuntura",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci soffre chi prevede la pioggia senza barometro",
+    "verification": {
+     "pattern": "g _ u _ _ u _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "giunture"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "cerniera"
+  ]
+ },
+ {
+  "word": "nonno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Racconta le favole ai figli dei suoi figli",
+    "verification": {
+     "pattern": "n _ n _ _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "nonna"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "vale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'addio con cui Cicerone chiudeva le lettere",
+    "verification": {
+     "pattern": "v a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta",
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pasticcino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mignon sul vassoio della domenica",
+    "verification": {
+     "pattern": "p _ _ t i _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "pasticcini"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "mirabilmente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come riesce ciò che lascia a bocca aperta",
+    "verification": {
+     "pattern": "m _ _ a _ i l _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "meravigliosa"
+  ]
+ },
+ {
+  "word": "torno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si toglie quando si dà fastidio",
+    "verification": {
+     "pattern": "t _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "scopata",
+  "reason": "scartata da Claude: Termine con accezione volgare prevalente",
+  "candidates": []
+ },
+ {
+  "word": "cruento",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è una battaglia che lascia il campo arrossato",
+    "verification": {
+     "pattern": "c _ u e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "cruenta"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "nostri",
+  "reason": "scartata da Claude: Aggettivo possessivo flesso, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "nota",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sul pentagramma ce ne sono sette diverse",
+    "verification": {
+     "pattern": "n o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "note"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sacha",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lingua turca parlata tra i ghiacci della Jacuzia",
+    "verification": {
+     "pattern": "s _ _ h _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sakha"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "iacuto"
+  ]
+ },
+ {
+  "word": "roccioso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono le Montagne americane che non danno vertigini da luna park",
+    "verification": {
+     "pattern": "r _ c _ _ _ s _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "rocciose"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "perseguire",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si fa con un obiettivo, senza mollare la presa",
+    "verification": {
+     "pattern": "p e _ _ _ _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "inseguire"
+  ]
+ },
+ {
+  "word": "container",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cassone d'acciaio impilato a migliaia sulle portacontainer",
+    "verification": {
+     "pattern": "c o _ _ _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "grado",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In un angolo retto ce ne sono novanta",
+    "verification": {
+     "pattern": "g r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "gradi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "metro"
+  ]
+ },
+ {
+  "word": "salume",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si affetta sottile e finisce nel tagliere",
+    "verification": {
+     "pattern": "s a _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "salame"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "formaggio"
+  ]
+ },
+ {
+  "word": "mona",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Prima di Lisa, è un titolo da signora",
+    "verification": {
+     "pattern": "m o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "dama"
+  ]
+ },
+ {
+  "word": "inoltrato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la notte quando ormai si fa tardi",
+    "verification": {
+     "pattern": "i n _ _ t _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "inoltrata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cazzo",
+  "reason": "scartata da Claude: volgare",
+  "candidates": []
+ },
+ {
+  "word": "tavolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si siede intorno per cenare o trattare",
+    "verification": {
+     "pattern": "t _ v _ _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "tavola"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "riduzione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così si porta un romanzo sullo schermo, accorciandolo",
+    "verification": {
+     "pattern": "r _ _ u _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "temere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Chi è senza peccato non deve farlo con il giudizio",
+    "verification": {
+     "pattern": "t _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "socievolezza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ad Aristotele bastava a farci animali politici",
+    "verification": {
+     "pattern": "s o _ _ _ v _ _ _ z _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "penso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Compito extra assegnato per castigo",
+    "verification": {
+     "pattern": "p _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "languore",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Un vuoto che si avverte a metà pomeriggio",
+    "verification": {
+     "pattern": "l _ _ _ u _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "appetito"
+  ]
+ },
+ {
+  "word": "lievitare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fanno i prezzi e il panettone, coperto da un panno",
+    "verification": {
+     "pattern": "l _ _ v i _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lievitano"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "aumentare"
+  ]
+ },
+ {
+  "word": "pira",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Di quella pira, canta il Manrico verdiano",
+    "verification": {
+     "pattern": "p _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "rogo"
+  ]
+ },
+ {
+  "word": "prestar",
+  "reason": "scartata da Claude: forma troncata di prestare, non adatta",
+  "candidates": []
+ },
+ {
+  "word": "copia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La fa il falsario, ma anche la fotocopiatrice",
+    "verification": {
+     "pattern": "c _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "collina",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "A Roma ce ne sono sette famose, ma non si chiamano monti",
+    "verification": {
+     "pattern": "c _ _ l _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "colline"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "finalità",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Secondo Machiavelli giustificherebbe i mezzi",
+    "verification": {
+     "pattern": "f i _ _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pugnetta",
+  "reason": "scartata da Claude: volgare",
+  "candidates": []
+ },
+ {
+  "word": "scatto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il fotografo, ma anche il velocista",
+    "verification": {
+     "pattern": "s _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "scatta"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "vostri",
+  "reason": "scartata da Claude: forma flessa di aggettivo possessivo",
+  "candidates": []
+ },
+ {
+  "word": "fottere",
+  "reason": "scartata da Claude: volgare",
+  "candidates": []
+ },
+ {
+  "word": "palatoschisi",
+  "reason": "scartata da Claude: termine medico troppo tecnico",
+  "candidates": []
+ },
+ {
+  "word": "tenente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Grado militare sopra il sottotenente, sotto il capitano",
+    "verification": {
+     "pattern": "t _ _ e _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sposato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha detto sì davanti all'altare e porta la fede",
+    "verification": {
+     "pattern": "s p _ _ a _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "sposata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "ammogliato"
+  ]
+ },
+ {
+  "word": "allenare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il mestiere di Mourinho e Sacchi",
+    "verification": {
+     "pattern": "a l l _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "nemmeno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Non ci penso ___ per sogno",
+    "verification": {
+     "pattern": "n _ m _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "caratteri non ammessi"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "neppure",
+   "neanche"
+  ]
+ },
+ {
+  "word": "metafisico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono le piazze deserte di De Chirico",
+    "verification": {
+     "pattern": "m e _ _ _ _ s _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "biscazziere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Tiene banco dove le carte sono fuorilegge",
+    "verification": {
+     "pattern": "b i _ _ _ _ z _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "molesto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come la zanzara che non ti fa dormire",
+    "verification": {
+     "pattern": "m _ l _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "molesta"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "noioso"
+  ]
+ },
+ {
+  "word": "sproporzione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il peccato del nano sulle spalle del gigante, a vedersi",
+    "verification": {
+     "pattern": "s p r _ _ _ _ z _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "fingere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per Pessoa è ciò che fa il poeta",
+    "verification": {
+     "pattern": "f _ _ g e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "recitare"
+  ]
+ },
+ {
+  "word": "shift",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo premi per alzare il tono delle lettere",
+    "verification": {
+     "pattern": "s _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "saving",
+  "reason": "scartata da Claude: parola inglese non in uso comune in italiano",
+  "candidates": []
+ },
+ {
+  "word": "fianco",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si mettono le mani quando si è spazientiti",
+    "verification": {
+     "pattern": "f _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "romanziere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano Balzac e Dickens, non Leopardi",
+    "verification": {
+     "pattern": "r o _ _ n _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "romanzieri"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "riprodurre",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il tasto con il triangolino",
+    "verification": {
+     "pattern": "r _ _ _ o d _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "portico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Bologna ne ha chilometri, comodi quando piove",
+    "verification": {
+     "pattern": "p _ r _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "portici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "loggiato"
+  ]
+ },
+ {
+  "word": "doloroso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come i misteri del rosario del venerdì",
+    "verification": {
+     "pattern": "d _ l _ _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dolorosi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lottare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fanno i sumo sul dohyo, spingendosi a vicenda",
+    "verification": {
+     "pattern": "l _ _ t a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lottano"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "battersi"
+  ]
+ },
+ {
+  "word": "miei",
+  "reason": "scartata da Claude: forma flessa di aggettivo possessivo, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "ecco",
+  "reason": "scartata da Claude: avverbio presentativo, parola grammaticale difficile da definire univocamente",
+  "candidates": []
+ },
+ {
+  "word": "puttanella",
+  "reason": "scartata da Claude: Termine volgare e offensivo",
+  "candidates": []
+ },
+ {
+  "word": "accidente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si manda a chi ci fa arrabbiare",
+    "verification": {
+     "pattern": "a _ c _ _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "accidenti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "incidente"
+  ]
+ },
+ {
+  "word": "vinto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Brenno gli augurò guai: vae victis",
+    "verification": {
+     "pattern": "v i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "vinti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "rincuorare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Restituire il muscolo che batte a chi l'ha perso",
+    "verification": {
+     "pattern": "r _ _ _ u o _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "rinfrancare"
+  ]
+ },
+ {
+  "word": "nostre",
+  "reason": "scartata da Claude: aggettivo possessivo, parola grammaticale e forma flessa",
+  "candidates": []
+ },
+ {
+  "word": "oculista",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ti fa leggere lettere sempre più piccole sul muro",
+    "verification": {
+     "pattern": "o _ _ l _ s _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "irrisolti",
+  "reason": "scartata da Claude: forma flessa plurale",
+  "candidates": []
+ },
+ {
+  "word": "scadente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Merce da bancarella che si rompe subito",
+    "verification": {
+     "pattern": "s _ a _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "mediocre"
+  ]
+ },
+ {
+  "word": "spalliera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si arrampicano gelsomini e alunni in palestra",
+    "verification": {
+     "pattern": "s _ _ l _ _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spalliere"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "creare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fece Dio in sei giorni, poi si riposò",
+    "verification": {
+     "pattern": "c _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "creato"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "stima",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La chiude il galateo nelle lettere formali con distinti saluti",
+    "verification": {
+     "pattern": "s _ _ m _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pattinare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fanno sul ghiaccio Carolina Kostner e i suoi colleghi",
+    "verification": {
+     "pattern": "p a _ _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sodo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così l'uovo dopo nove minuti in pentola",
+    "verification": {
+     "pattern": "s _ d _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "soda"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "nonsenso",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Edward Lear ne fece un genere poetico in limerick",
+    "verification": {
+     "pattern": "n _ _ s e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "nonsense"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "assurdo"
+  ]
+ },
+ {
+  "word": "alterigia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fa guardare tutti dall'alto senza salire sulle scale",
+    "verification": {
+     "pattern": "a _ _ e _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "superbia",
+   "arroganza"
+  ]
+ },
+ {
+  "word": "bollo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'automobilista lo paga senza mai spedire lettere",
+    "verification": {
+     "pattern": "b o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "slacciare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fai alla cintura dopo il pranzo di Natale",
+    "verification": {
+     "pattern": "s _ _ _ _ i _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sbottonare"
+  ]
+ },
+ {
+  "word": "peggio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Al ___ non c'è mai fine, dice il proverbio",
+    "verification": {
+     "pattern": "p _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "caratteri non ammessi"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "laido",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sudicio nel corpo e nell'anima, come certi vecchi dongiovanni",
+    "verification": {
+     "pattern": "l _ _ d _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sozzo",
+   "lurido"
+  ]
+ },
+ {
+  "word": "sabatico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'anno che il professore americano passa lontano dalla cattedra",
+    "verification": {
+     "pattern": "s a _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pilota",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo sono Senna e Schumacher",
+    "verification": {
+     "pattern": "p i _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "piloti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ammonio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ione nato dall'ammoniaca con un protone in più",
+    "verification": {
+     "pattern": "a _ _ _ n i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "aggrappare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il naufrago con l'ultima speranza, in senso figurato",
+    "verification": {
+     "pattern": "a _ _ _ _ _ p a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "attaccare",
+   "afferrare"
+  ]
+ },
+ {
+  "word": "cicatrizzare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il tempo con le ferite, lasciando un ricordo",
+    "verification": {
+     "pattern": "c _ _ a _ r _ z _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "parente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quelli serpenti, secondo il proverbio, come i cugini",
+    "verification": {
+     "pattern": "p _ r e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "parenti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "capogruppo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Primo tra pari, parla in aula per il partito",
+    "verification": {
+     "pattern": "c _ p _ _ r _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "oggettività",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La pretende il cronista che rinuncia al proprio punto di vista",
+    "verification": {
+     "pattern": "o _ _ e _ _ i _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "obiettivita"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "imparzialità"
+  ]
+ },
+ {
+  "word": "proprio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa gli affari suoi, non quelli altrui",
+    "verification": {
+     "pattern": "p r _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "privato"
+  ]
+ },
+ {
+  "word": "regressivo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la tassa che pesa più sui poveri",
+    "verification": {
+     "pattern": "r _ _ _ _ s _ _ v _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "regressiva"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "retrogrado"
+  ]
+ },
+ {
+  "word": "claxon",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si suona senza essere musicisti",
+    "verification": {
+     "pattern": "c _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sirena"
+  ]
+ },
+ {
+  "word": "regredire",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il gambero, secondo il proverbio",
+    "verification": {
+     "pattern": "r _ _ _ _ d _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "retrocedere",
+   "arretrare"
+  ]
+ },
+ {
+  "word": "stimolare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa l'aperitivo con l'appetito",
+    "verification": {
+     "pattern": "s t _ _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cosa",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La parola buona per tutto quando non ricordi il nome",
+    "verification": {
+     "pattern": "c o _ _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "coso"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ucraino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha il granaio d'Europa sotto casa e Kiev per capitale",
+    "verification": {
+     "pattern": "u c _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ucraina"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "rebus",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si legge guardando le figure e contando le lettere",
+    "verification": {
+     "pattern": "r _ _ u _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tolo",
+  "reason": "scartata da Claude: termine tecnico architettonico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "furto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così si chiama il conto troppo salato al ristorante",
+    "verification": {
+     "pattern": "f _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ }
+]

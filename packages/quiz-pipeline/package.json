@@ -6,7 +6,6 @@
   "scripts": {
     "prepare-lexicon": "tsx src/cli/prepare.ts",
     "generate": "tsx src/cli/generate.ts",
-    "curate": "tsx src/cli/curate.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
