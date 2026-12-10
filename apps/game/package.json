@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@config-plugins/react-native-webrtc": "^15.0.2",
     "@expo/metro-runtime": "~58.0.19",
     "@lexfaceoff/game-core": "workspace:*",
     "@lexfaceoff/lab-data": "workspace:*",
@@ -29,7 +30,8 @@
     "react-i18next": "^18.0.3",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-web": "~0.21.4"
+    "react-native-web": "~0.21.4",
+    "react-native-webrtc": "^155.0.2"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",

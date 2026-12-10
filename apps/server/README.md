@@ -52,8 +52,8 @@ I duelli online funzionano anche senza Postgres; account e sfide no.
 WebRTC diretto tra i due browser; la stanza del duello fa da segnalazione (messaggi `rtc` girati all'altro giocatore).
 Il video si accende solo se entrambi lo chiedono e il server lo permette: due account registrati, entrambi maggiorenni
 (data di nascita all'iscrizione, poi non modificabile), amici accettati, nessun blocco. Spento di default, niente registrazioni.
-"Segnala e blocca" salva la segnalazione nella tabella `report` e blocca il giocatore. Nell'app Android il video non c'è
-ancora (serve `react-native-webrtc` in una build personalizzata).
+"Segnala e blocca" salva la segnalazione nella tabella `report` e blocca il giocatore. Nell'app Android il video usa
+`react-native-webrtc` (stesso codice del browser): serve una build nativa (`npx expo run:android` o EAS), non Expo Go.
 
 ## Limiti noti
 
