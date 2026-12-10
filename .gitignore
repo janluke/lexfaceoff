@@ -8,6 +8,7 @@ data/vosk-small-it-vocab.txt
 apps/game/public/vosk/
 apps/game/public/models/
 apps/game/public/lexicon-it.json
+apps/game/public/near-words-it.json
 apps/game/dist/
 .expo/
 .dev.vars

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  findAnswerInTranscript, findCandidates, isCorrect, maskWord, normalizeWord,
+  findAnswerInTranscript, findCandidates, isCorrect, maskWord, nearWordsFor, normalizeWord,
   planReveal, seededRandom, visiblePositions,
 } from '../src';
 
@@ -41,15 +41,26 @@ describe('candidates', () => {
   });
 });
 
+describe('nearWordsFor', () => {
+  it('decodifica i distrattori', () => {
+    const near = { carrozzeria: '10e 7iere 7a' };
+    expect(nearWordsFor(near, 'Carrozzeria')).toEqual(['carrozzerie', 'carrozziere', 'carrozza']);
+    expect(nearWordsFor(near, 'naso')).toEqual([]);
+  });
+});
+
 describe('match', () => {
   it('accetta la parola esatta e le varianti', () => {
     expect(isCorrect('Naso', 'naso')).toBe(true);
     expect(isCorrect('chiave', 'chiavi', { accepted: ['chiave'] })).toBe(true);
     expect(isCorrect('nave', 'naso')).toBe(false);
   });
-  it('tollera un errore sulle parole lunghe', () => {
-    expect(isCorrect('pasticcini', 'pasticcino')).toBe(true);
+  it('rifiuta le varianti vicine (desinenze, genere, numero)', () => {
+    expect(isCorrect('carrozziere', 'carrozzeria')).toBe(false);
+    expect(isCorrect('carrozzerie', 'carrozzeria')).toBe(false);
+    expect(isCorrect('pasticcini', 'pasticcino')).toBe(false);
     expect(isCorrect('nasi', 'naso')).toBe(false);
+    expect(isCorrect('CITTA', 'città')).toBe(true);
   });
   it('trova la risposta in una trascrizione', () => {
     expect(findAnswerInTranscript('ehm il naso', 'naso')).toBe('naso');

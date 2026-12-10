@@ -1,19 +1,19 @@
-import { levenshtein, normalizeWord } from './normalize';
+import { normalizeWord } from './normalize';
 
 export interface MatchOptions {
   /** Varianti accettate oltre alla risposta principale. */
   accepted?: readonly string[];
-  /** Tolleranza: 1 errore ammesso sulle parole di almeno questa lunghezza. */
-  fuzzyMinLength?: number;
 }
 
-/** Vero se la risposta data corrisponde alla soluzione. */
+/**
+ * Vero se la risposta data corrisponde alla soluzione (o a una variante accettata).
+ * Il confronto è esatto, a parte maiuscole e accenti: una desinenza diversa
+ * (carrozziere per carrozzeria, nasi per naso) è una risposta sbagliata.
+ */
 export function isCorrect(given: string, answer: string, opts: MatchOptions = {}): boolean {
   const g = normalizeWord(given);
   if (!g) return false;
-  const targets = [answer, ...(opts.accepted ?? [])].map((w) => normalizeWord(w));
-  const fuzzyMin = opts.fuzzyMinLength ?? 8;
-  return targets.some((t) => g === t || (t.length >= fuzzyMin && g.length === t.length && levenshtein(g, t) <= 1));
+  return [answer, ...(opts.accepted ?? [])].some((w) => normalizeWord(w) === g);
 }
 
 /**

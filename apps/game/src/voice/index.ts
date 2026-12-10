@@ -1,7 +1,7 @@
 // Riconoscimento vocale nel browser: Vosk (WASM), offline, con vocabolario ristretto ai candidati.
 // I file del modello e del worker stanno in public/ (vedi scripts/prepare-web.mjs).
 import { createVoskClient, type KaldiRecognizer, type VoskClient } from '@lichess-org/vosk-browser';
-import type { GameQuiz, LexiconEntry } from '@lexfaceoff/game-core';
+import type { GameQuiz, LexiconEntry, NearWords } from '@lexfaceoff/game-core';
 import { hintsFor, toLexicon } from './hints';
 import type { VoiceCallbacks, VoiceSession } from './types';
 
@@ -14,18 +14,25 @@ const MAX_HINTS = 800;
 const MODEL_URL = process.env.EXPO_PUBLIC_VOSK_MODEL_URL
   ?? 'https://huggingface.co/janluke/vosk-models/resolve/main/vosk-small-it.tar.gz';
 let lexicon: LexiconEntry[] = [];
+let near: NearWords = {};
 let client: VoskClient | null = null;
 
 export const voiceSupported =
   typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
-export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, q, MAX_HINTS);
+export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, near, q, MAX_HINTS);
 
 const base = () => (typeof location !== 'undefined' ? location.pathname.replace(/[^/]*$/, '') : '/');
 
 export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   cb.onStatus('loading');
   try {
-    if (!lexicon.length) lexicon = toLexicon(await (await fetch(`${base()}lexicon-it.json`)).json());
+    if (!lexicon.length) {
+      const [lex, nw] = await Promise.all(
+        ['lexicon-it.json', 'near-words-it.json'].map(async (f) => (await fetch(`${base()}${f}`)).json()),
+      );
+      lexicon = toLexicon(lex);
+      near = nw;
+    }
     client ??= await createVoskClient({
       modelUrl: MODEL_URL,
       workerUrl: `${base()}vosk/vosk.worker.js`,

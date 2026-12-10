@@ -33,3 +33,21 @@ export function findCandidates(
   out.sort((a, b) => b.freq - a.freq);
   return out.slice(0, limit);
 }
+
+/** Distrattori per soluzione, come in near-words-it.json (vedi scripts/build-near-words.mjs). */
+export type NearWords = Readonly<Record<string, string>>;
+
+/**
+ * Parole quasi uguali alla soluzione (stessa radice, desinenza diversa) che il riconoscitore
+ * deve conoscere per non scambiarle con la soluzione. Ogni voce è codificata come
+ * "<lettere in comune con la soluzione><resto>": per "carrozzeria", "7iere" = "carrozziere".
+ */
+export function nearWordsFor(near: NearWords, answer: string): string[] {
+  const a = answer.toLowerCase();
+  const enc = near[a];
+  if (!enc) return [];
+  return enc.split(' ').map((item) => {
+    const m = /^(\d+)(.*)$/.exec(item);
+    return m ? a.slice(0, Number(m[1])) + m[2] : item;
+  });
+}
