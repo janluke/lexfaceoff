@@ -26,7 +26,27 @@ a schermo; il microfono nel browser invece vuole HTTPS, quindi per provare la vo
 `cloudflared tunnel --url http://localhost:8787` e apri l'indirizzo `https://….trycloudflare.com` che stampa.
 Se il telefono non si collega, controlla che il firewall del PC lasci passare la porta 8787.
 
-### Sviluppo dell'app con ricarica automatica
+### Sviluppo nel dev container (consigliato)
+
+Serve solo Docker e VS Code con l'estensione **Dev Containers**: Node, pnpm e Postgres stanno nei container,
+sul PC non si installa altro.
+
+1. Apri la cartella della repo in VS Code e scegli **Reopen in Container** (o il comando
+   *Dev Containers: Reopen in Container*). La prima volta ci vuole qualche minuto: installa le dipendenze,
+   crea `apps/server/.dev.vars` e le tabelle in Postgres.
+2. In due terminali di VS Code:
+
+   ```bash
+   pnpm server   # server (duelli, account, sfide, amici) su http://localhost:8787
+   pnpm game     # app su http://localhost:8081
+   ```
+
+Le porte 8081 e 8787 vengono inoltrate al PC; app e server si ricaricano da soli quando cambi il codice.
+Postgres risponde su `localhost:5432` dentro il container (utente e password `lfo`, database `lexfaceoff`;
+`DATABASE_URL` è già impostata). Dopo una nuova migrazione: `pnpm --filter server migrate`.
+I dati restano nel volume del dev container anche quando lo chiudi; *Rebuild Container* rifà la preparazione.
+
+### Sviluppo senza dev container
 
 ```bash
 pnpm install
@@ -54,6 +74,8 @@ semplicemente non compaiono.
 - Node.js 22 o superiore
 - pnpm (`corepack enable` lo attiva)
 - Docker, per avviare server e database in locale con `docker compose`
+
+Con il dev container basta Docker (più VS Code): Node e pnpm sono già dentro.
 
 ## Avvio del laboratorio voce
 
