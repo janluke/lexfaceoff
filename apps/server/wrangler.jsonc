@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "lexfaceoff",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "DUEL_ROOM", "class_name": "DuelRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelRoom"] }],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      // Da creare con: wrangler hyperdrive create lexfaceoff-db --connection-string="<Neon>"
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgres://lfo:lfo@localhost:5432/lexfaceoff"
+    }
+  ],
+  "vars": {
+    "PUBLIC_URL": "http://localhost:8787",
+    // Origini web ammesse (CORS); "*" in sviluppo.
+    "ALLOWED_ORIGINS": "*"
+  }
+}

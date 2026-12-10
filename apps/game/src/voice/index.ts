@@ -1,0 +1,77 @@
+// Riconoscimento vocale nel browser: Vosk (WASM), offline, con vocabolario ristretto ai candidati.
+// I file del modello e del worker stanno in public/ (vedi scripts/prepare-web.mjs).
+import { createVoskClient, type KaldiRecognizer, type VoskClient } from '@lichess-org/vosk-browser';
+import type { GameQuiz, LexiconEntry } from '@lexfaceoff/game-core';
+import { hintsFor, toLexicon } from './hints';
+import type { VoiceCallbacks, VoiceSession } from './types';
+
+const MAX_HINTS = 800;
+let lexicon: LexiconEntry[] = [];
+let client: VoskClient | null = null;
+
+export const voiceSupported =
+  typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
+export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, q, MAX_HINTS);
+
+const base = () => (typeof location !== 'undefined' ? location.pathname.replace(/[^/]*$/, '') : '/');
+
+export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
+  cb.onStatus('loading');
+  try {
+    if (!lexicon.length) lexicon = toLexicon(await (await fetch(`${base()}lexicon-it.json`)).json());
+    client ??= await createVoskClient({
+      modelUrl: `${base()}models/vosk-small-it.tar.gz`,
+      workerUrl: `${base()}vosk/vosk.worker.js`,
+      wasmUrl: `${base()}vosk/vosk.wasm`,
+      logLevel: -1,
+    });
+  } catch (e) {
+    cb.onStatus('error', String((e as Error).message ?? e));
+    throw e;
+  }
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+  });
+  const ctx = new AudioContext();
+  await ctx.resume();
+  await ctx.audioWorklet.addModule(`${base()}mic-worklet.js`);
+  const source = ctx.createMediaStreamSource(stream);
+  const node = new AudioWorkletNode(ctx, 'mic-capture');
+  const mute = ctx.createGain();
+  mute.gain.value = 0;
+  source.connect(node).connect(mute).connect(ctx.destination);
+
+  const vosk = client;
+  let rec: KaldiRecognizer | null = null;
+  const drop = () => {
+    rec?.remove();
+    rec = null;
+  };
+  node.port.onmessage = (e: MessageEvent<Float32Array>) => rec?.acceptWaveformFloat(e.data, ctx.sampleRate);
+  cb.onStatus('ready');
+
+  return {
+    listen(hints) {
+      drop();
+      const r = new vosk.KaldiRecognizer(ctx.sampleRate, JSON.stringify([...hints.map((h) => h.toLowerCase()), '[unk]']));
+      r.on('partialresult', (m) => {
+        if (m.event === 'partialresult' && m.result.partial) cb.onText([m.result.partial], false);
+      });
+      r.on('result', (m) => {
+        if (m.event === 'result' && m.result.text) cb.onText([m.result.text], true);
+      });
+      rec = r;
+      cb.onStatus('listening');
+    },
+    pause() {
+      drop();
+      cb.onStatus('ready');
+    },
+    close() {
+      drop();
+      stream.getTracks().forEach((t) => t.stop());
+      void ctx.close();
+      cb.onStatus('off');
+    },
+  };
+}

@@ -1,0 +1,127 @@
+{
+  "app": {
+    "name": "LexFaceOff",
+    "tagline": "Indovina la parola prima che il tempo finisca"
+  },
+  "home": {
+    "solo": "Gioca da solo",
+    "start": "Inizia",
+    "hotseat": "Sfida sullo stesso dispositivo",
+    "online": "Duello online con un amico",
+    "challenge": "Sfida un amico (link)",
+    "best": "Record: {{solved}} parole",
+    "noBest": "Nessun record ancora",
+    "difficulty": "Difficoltà",
+    "curve": {
+      "facile": "Facile",
+      "progressiva": "Progressiva",
+      "difficile": "Difficile"
+    },
+    "voice": "Risposte a voce",
+    "voiceHint": "Puoi sempre scrivere la risposta con la tastiera.",
+    "rules": "Come si gioca",
+    "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: all'inizio vedi solo la prima lettera, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre. Puoi passare a un'altra parola.",
+    "challenges": "Sfide con gli amici",
+    "account": "Account"
+  },
+  "players": {
+    "p1": "Giocatore 1",
+    "p2": "Giocatore 2",
+    "name": "Nome",
+    "you": "Tu",
+    "guest": "Ospite {{n}}"
+  },
+  "game": {
+    "ready": "Pronti…",
+    "turnOf": "Tocca a {{name}}",
+    "pass": "Passo",
+    "quit": "Esci",
+    "solved": "Indovinata!",
+    "passed": "Passata",
+    "timeout": "Tempo scaduto",
+    "wrong": "No",
+    "listening": "Ti ascolto…",
+    "heard": "Ho capito: {{text}}",
+    "voiceOff": "Voce spenta",
+    "voiceLoading": "Carico il riconoscimento vocale…",
+    "voiceError": "Voce non disponibile: {{error}}",
+    "score": "{{count}} parole",
+    "score_one": "{{count}} parola",
+    "score_other": "{{count}} parole",
+    "handOver": "Passa il dispositivo a {{name}}"
+  },
+  "results": {
+    "title": "Partita finita",
+    "solved": "Parole indovinate",
+    "tiebreak": "Tempo rimasto all'ultima parola",
+    "newBest": "Nuovo record!",
+    "again": "Gioca ancora",
+    "home": "Menu",
+    "winner": "Vince {{name}}!",
+    "words": "Parole della partita",
+    "share": "Sfida un amico con le stesse parole",
+    "copied": "Link copiato",
+    "vs": "{{a}} contro {{b}}",
+    "challengeWin": "Hai battuto {{name}}!",
+    "challengeLose": "{{name}} resta avanti",
+    "challengeTie": "Pareggio perfetto con {{name}}"
+  },
+  "challenge": {
+    "title": "Sfida di {{name}}",
+    "text": "{{name}} ha indovinato {{solved}} parole. Stesse parole, stesso ordine: riesci a fare meglio?",
+    "accept": "Accetta la sfida"
+  },
+  "online": {
+    "title": "Duello online",
+    "create": "Crea una stanza",
+    "join": "Entra",
+    "code": "Codice della stanza",
+    "waiting": "Aspetto l'avversario. Codice: {{code}}",
+    "connecting": "Mi collego…",
+    "error": "Errore di connessione: {{error}}",
+    "opponentLeft": "L'avversario si è scollegato",
+    "rematch": "Rivincita",
+    "unavailable": "Server dei duelli non configurato",
+    "share": "Copia il link per l'amico",
+    "offline": "scollegato",
+    "ready": "Pronto",
+    "notReady": "non ancora pronto",
+    "imReady": "Sono pronto",
+    "or": "oppure"
+  },
+  "common": {
+    "back": "Indietro",
+    "seconds": "{{s}} s"
+  },
+  "challenges": {
+    "title": "Sfide con gli amici",
+    "intro": "Giochi una partita da 60 secondi e mandi il link: chi lo apre gioca le stesse parole, quando vuole. Vince chi indovina più parole; a parità, chi aveva più tempo all'ultima.",
+    "new": "Nuova sfida ({{curve}})",
+    "empty": "Nessuna sfida ancora.",
+    "mine": "La tua sfida",
+    "from": "Sfida di {{name}}",
+    "players_one": "{{count}} giocatore",
+    "players_other": "{{count}} giocatori",
+    "yourScore_one": "tu {{count}} parola",
+    "yourScore_other": "tu {{count}} parole",
+    "toPlay": "da giocare",
+    "leader_one": "in testa {{name}} con {{count}} parola",
+    "leader_other": "in testa {{name}} con {{count}} parole",
+    "ranking": "Classifica",
+    "nobody": "Nessuno ha ancora giocato.",
+    "hidden_one": "{{count}} persona ha già giocato: vedrai la classifica dopo la tua partita.",
+    "hidden_other": "{{count}} persone hanno già giocato: vedrai la classifica dopo la tua partita.",
+    "saving": "Salvo il risultato…"
+  },
+  "account": {
+    "title": "Account",
+    "why": "Stai giocando come ospite. Con un account le tue sfide restano e le ritrovi su altri dispositivi.",
+    "password": "Password (almeno 8 caratteri)",
+    "signUp": "Crea l'account",
+    "signIn": "Accedi",
+    "signOut": "Esci dall'account",
+    "signedIn": "Accesso fatto come {{email}}",
+    "saveName": "Salva il nome",
+    "error": "Errore: {{error}}"
+  }
+}

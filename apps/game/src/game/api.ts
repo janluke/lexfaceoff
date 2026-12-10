@@ -1,0 +1,81 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Curve, EntryWord, Score } from '@lexfaceoff/game-core';
+import { serverUrl } from './online';
+
+/** Client minimo per account (Better Auth, token bearer) e sfide asincrone. */
+const TOKEN_KEY = 'lfo.token';
+let token: string | null = null;
+let loaded = false;
+
+export interface Me { id: string; name: string; email: string; isAnonymous: boolean }
+
+async function getToken() {
+  if (!loaded) { token = await AsyncStorage.getItem(TOKEN_KEY); loaded = true; }
+  return token;
+}
+async function setToken(t: string | null) {
+  token = t;
+  loaded = true;
+  if (t) await AsyncStorage.setItem(TOKEN_KEY, t);
+  else await AsyncStorage.removeItem(TOKEN_KEY);
+}
+
+export class ApiError extends Error {
+  constructor(public status: number, public code: string) { super(code); }
+}
+
+async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  const base = serverUrl();
+  if (!base) throw new ApiError(0, 'no-server');
+  const t = await getToken();
+  const res = await fetch(`${base}${path}`, {
+    method: init.method ?? 'GET',
+    headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: `Bearer ${t}` } : {}) },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+  });
+  const newToken = res.headers.get('set-auth-token');
+  if (newToken) await setToken(newToken);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(res.status, data.code ?? data.error ?? data.message ?? `HTTP ${res.status}`);
+  return data as T;
+}
+
+export async function getMe(): Promise<Me | null> {
+  if (!(await getToken())) return null;
+  const s = await call<{ user: Me } | null>('/api/auth/get-session').catch(() => null);
+  return s?.user ?? null;
+}
+
+/** Sessione garantita: se non c'è, entra come ospite. */
+export async function ensureMe(): Promise<Me> {
+  const me = await getMe();
+  if (me) return me;
+  const r = await call<{ user: Me }>('/api/auth/sign-in/anonymous', { method: 'POST', body: {} });
+  return r.user;
+}
+
+export const signUp = (email: string, password: string, name: string) =>
+  call<{ user: Me }>('/api/auth/sign-up/email', { method: 'POST', body: { email, password, name } });
+export const signIn = (email: string, password: string) =>
+  call<{ user: Me }>('/api/auth/sign-in/email', { method: 'POST', body: { email, password } });
+export async function signOut() {
+  await call('/api/auth/sign-out', { method: 'POST', body: {} }).catch(() => {});
+  await setToken(null);
+}
+export const updateName = (name: string) => call('/api/auth/update-user', { method: 'POST', body: { name } });
+
+export interface ChallengeEntry { name: string; solved: number; tiebreakMs: number; me: boolean; words?: EntryWord[] }
+export interface ServerChallenge {
+  id: string; curve: Curve; seed: number; quizIds: string[]; played: boolean;
+  creator: { name: string; me: boolean }; entries: ChallengeEntry[];
+}
+export interface ChallengeSummary {
+  id: string; curve: Curve; createdAt: string; creatorName: string; mine: boolean;
+  my: Score | null; players: number; leader: { name: string; solved: number; tiebreakMs: number } | null;
+}
+
+export const createChallenge = (curve: Curve) => call<{ id: string; curve: Curve; seed: number; quizIds: string[] }>('/api/challenges', { method: 'POST', body: { curve } });
+export const getChallenge = (id: string) => call<ServerChallenge>(`/api/challenges/${id}`);
+export const submitEntry = (id: string, name: string, words: EntryWord[]) =>
+  call<{ solved: number; tiebreakMs: number }>(`/api/challenges/${id}/entries`, { method: 'POST', body: { name, words } });
+export const myChallenges = () => call<ChallengeSummary[]>('/api/me/challenges');

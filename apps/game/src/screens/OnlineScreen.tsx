@@ -1,0 +1,164 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Platform, ScrollView, Share, Text, TextInput, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { isCorrect, type Curve, type RoomSnapshot, type SubmitResult } from '@lexfaceoff/game-core';
+import { Button, ui } from '../components/ui';
+import { colors } from '../theme';
+import type { MatchController } from '../game/controller';
+import { connectRoom, createRoom, type Connection } from '../game/online';
+import { devicePlayerId } from '../storage';
+import { GameScreen, PLAYER_COLORS } from './GameScreen';
+import { ResultsScreen } from './ResultsScreen';
+import { webBaseUrl } from '../game/challenge';
+
+/** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
+export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }: {
+  name: string;
+  curve: Curve;
+  voice: boolean;
+  initialCode?: string;
+  onName: (n: string) => void;
+  onExit: () => void;
+}) {
+  const { t } = useTranslation();
+  const [code, setCode] = useState(initialCode ?? '');
+  const [joined, setJoined] = useState<string | null>(null);
+  const [room, setRoom] = useState<RoomSnapshot | null>(null);
+  const [you, setYou] = useState(-1);
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const conn = useRef<Connection | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const join = useCallback(async (c: string) => {
+    const pid = await devicePlayerId();
+    setJoined(c);
+    conn.current?.close();
+    conn.current = connectRoom(c, pid, name || t('players.guest', { n: parseInt(pid.slice(0, 4), 36) % 1000 }), {
+      onMessage: (msg) => {
+        if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
+        else if (msg.t === 'error') setStatus(t('online.error', { error: msg.code }));
+      },
+      onStatus: (s, detail) => {
+        if (s === 'connecting') setStatus(t('online.connecting'));
+        else if (s === 'error') setStatus(t('online.error', { error: detail }));
+        else if (s === 'open') setStatus('');
+      },
+    });
+  }, [name, t]);
+
+  useEffect(() => () => conn.current?.close(), []);
+  useEffect(() => {
+    if (initialCode) void join(initialCode);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const create = async () => {
+    setBusy(true);
+    try {
+      const c = await createRoom(curve);
+      setCode(c);
+      await join(c);
+    } catch (e) {
+      setStatus(t('online.error', { error: String((e as Error).message) }));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const match = room?.match ?? null;
+  const ctl = useMemo<MatchController | null>(() => {
+    if (!match) return null;
+    const c = conn.current!;
+    return {
+      state: match,
+      now: () => Date.now() + c.offset(),
+      local: [you],
+      submit(text): SubmitResult {
+        // Controllo locale immediato; il server decide comunque con il suo orologio.
+        const w = match.word?.quiz;
+        if (!w || match.phase !== 'playing' || match.active !== you) return 'ignored';
+        c.send({ t: 'submit', text });
+        return isCorrect(text, w.word, { accepted: w.accepted }) ? 'correct' : 'wrong';
+      },
+      pass: () => c.send({ t: 'pass' }),
+      quit: () => c.send({ t: 'quit' }),
+    };
+  }, [match, you]);
+
+  const link = joined ? `${webBaseUrl()}?stanza=${joined}` : '';
+  const shareLink = async () => {
+    if (Platform.OS === 'web') { await navigator.clipboard.writeText(link); setCopied(true); }
+    else await Share.share({ message: link });
+  };
+
+  const leave = () => {
+    conn.current?.close();
+    onExit();
+  };
+
+  // Partita in corso
+  if (ctl && match && match.phase !== 'over') {
+    return <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} header={<Text style={ui.muted}>{t('online.title')} · {joined}</Text>} />;
+  }
+
+  const me = room?.players[you];
+  // Fine partita: risultati e rivincita
+  if (match && match.phase === 'over' && room) {
+    const other = room.players[1 - you];
+    return (
+      <ResultsScreen state={match} onHome={leave}
+        againLabel={me?.ready ? `${t('online.rematch')} ✓` : t('online.rematch')}
+        onAgain={() => conn.current?.send({ t: 'ready' })}
+        footer={other && !other.connected ? <Text style={[ui.muted, { color: colors.bad }]}>{t('online.opponentLeft')}</Text> : null} />
+    );
+  }
+
+  // Sala d'attesa
+  if (joined && room) {
+    return (
+      <ScrollView contentContainerStyle={ui.screen}>
+        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
+        <Text style={ui.muted}>{t('online.code')}</Text>
+        <Text style={[ui.title, { letterSpacing: 6, color: colors.accent }]}>{joined}</Text>
+        <Button label={copied ? t('results.copied') : t('online.share')} onPress={shareLink} />
+        {room.players.map((p, i) => (
+          <View key={p.pid} style={ui.row}>
+            <Text style={[ui.text, { color: PLAYER_COLORS[i] }]}>{p.name}{i === you ? ` (${t('players.you')})` : ''}</Text>
+            <Text style={ui.muted}>{!p.connected ? t('online.offline') : p.ready ? t('online.ready') : t('online.notReady')}</Text>
+          </View>
+        ))}
+        {room.players.length < 2 && <Text style={ui.muted}>{t('online.waiting')}</Text>}
+        <Button label={me?.ready ? `${t('online.ready')} ✓` : t('online.imReady')} primary disabled={me?.ready}
+          onPress={() => conn.current?.send({ t: 'ready' })} />
+        {!!status && <Text style={ui.muted}>{status}</Text>}
+        <Button label={t('common.back')} onPress={leave} />
+      </ScrollView>
+    );
+  }
+
+  if (joined) {
+    return (
+      <View style={ui.screen}>
+        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
+        <Text style={ui.muted}>{status || t('online.connecting')}</Text>
+        <Button label={t('common.back')} onPress={() => { conn.current?.close(); setJoined(null); setStatus(''); }} />
+      </View>
+    );
+  }
+
+  // Crea o entra
+  return (
+    <ScrollView contentContainerStyle={ui.screen} keyboardShouldPersistTaps="handled">
+      <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
+      <Text style={ui.muted}>{t('players.name')}</Text>
+      <TextInput style={ui.input} value={name} onChangeText={onName} maxLength={20} placeholder={t('players.you')} placeholderTextColor={colors.muted} />
+      <Button label={t('online.create')} primary onPress={create} disabled={busy} />
+      <Text style={[ui.muted, { textAlign: 'center' }]}>{t('online.or')}</Text>
+      <TextInput style={[ui.input, { letterSpacing: 4, textAlign: 'center' }]} value={code} autoCapitalize="characters" maxLength={8}
+        onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ''))} placeholder={t('online.code')} placeholderTextColor={colors.muted} />
+      <Button label={t('online.join')} onPress={() => void join(code)} disabled={code.length < 4} />
+      {!!status && <Text style={ui.muted}>{status}</Text>}
+      <Button label={t('common.back')} onPress={leave} />
+    </ScrollView>
+  );
+}

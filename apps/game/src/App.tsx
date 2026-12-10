@@ -1,0 +1,224 @@
+import './i18n';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Platform, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { useTranslation } from 'react-i18next';
+import { buildDeck, compareScores, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
+import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
+import { useLocalMatch } from './game/useLocalMatch';
+import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from './game/challenge';
+import { GameScreen } from './screens/GameScreen';
+import { HomeScreen } from './screens/HomeScreen';
+import { ResultsScreen } from './screens/ResultsScreen';
+import { OnlineScreen } from './screens/OnlineScreen';
+import { serverUrl } from './game/online';
+import { getChallenge, submitEntry, type ChallengeEntry, type ServerChallenge } from './game/api';
+import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
+import { AccountScreen } from './screens/AccountScreen';
+import { shortId } from '@lexfaceoff/quiz-data';
+import { Button, ui } from './components/ui';
+import { colors } from './theme';
+import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
+
+type Screen =
+  | { kind: 'loading' }
+  | { kind: 'home' }
+  | { kind: 'challengeIntro'; challenge: Challenge }
+  | { kind: 'online'; code?: string }
+  | { kind: 'challenges' }
+  | { kind: 'challengeDetail'; id: string }
+  | { kind: 'account' }
+  | { kind: 'local'; game: LocalGameSpec }
+  | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string };
+
+interface LocalGameSpec {
+  key: number;
+  players: { id: string; name: string }[];
+  seed: number;
+  curve: Curve;
+  challenge?: Challenge;
+  /** Sfida salvata sul server. */
+  server?: ServerChallenge;
+  seen?: ReadonlySet<string>;
+}
+
+const newSeed = () => Math.floor(Math.random() * 2 ** 31);
+
+export default function App() {
+  const { t } = useTranslation();
+  const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
+  const [settings, setSettings] = useState<Settings | null>(null);
+  const [bests, setBests] = useState<Bests>({});
+
+  useEffect(() => {
+    void (async () => {
+      setSettings(await loadSettings());
+      setBests(await loadBests());
+      const search = Platform.OS === 'web' && typeof location !== 'undefined' ? location.search : '';
+      const ch = parseChallenge(search);
+      const room = new URLSearchParams(search).get('stanza');
+      const sfida = new URLSearchParams(search).get('sfida');
+      if (sfida && serverUrl()) setScreen({ kind: 'challengeDetail', id: sfida });
+      else if (ch) setScreen({ kind: 'challengeIntro', challenge: ch });
+      else if (room && serverUrl()) setScreen({ kind: 'online', code: room.toUpperCase() });
+      else setScreen({ kind: 'home' });
+    })();
+  }, []);
+
+  const updateSettings = useCallback((s: Settings) => {
+    setSettings(s);
+    void saveSettings(s);
+  }, []);
+
+  const startSolo = useCallback(async (challenge?: Challenge) => {
+    if (!settings) return;
+    const seen = challenge ? undefined : new Set(await loadSeen());
+    setScreen({
+      kind: 'local',
+      game: {
+        key: Date.now(),
+        players: [{ id: 'p0', name: settings.names[0] || t('players.you') }],
+        seed: challenge?.seed ?? newSeed(),
+        curve: challenge?.curve ?? settings.curve,
+        challenge,
+        seen,
+      },
+    });
+  }, [settings, t]);
+
+  const startServerChallenge = useCallback((c: ServerChallenge) => {
+    if (!settings) return;
+    setScreen({
+      kind: 'local',
+      game: { key: Date.now(), players: [{ id: 'p0', name: settings.names[0] || t('players.you') }], seed: c.seed, curve: c.curve, server: c },
+    });
+  }, [settings, t]);
+
+  const startHotseat = useCallback(() => {
+    if (!settings) return;
+    setScreen({
+      kind: 'local',
+      game: {
+        key: Date.now(),
+        players: [
+          { id: 'p0', name: settings.names[0] || t('players.p1') },
+          { id: 'p1', name: settings.names[1] || t('players.p2') },
+        ],
+        seed: newSeed(),
+        curve: settings.curve,
+      },
+    });
+  }, [settings, t]);
+
+  const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
+    let newBest = false;
+    if (state.players.length === 1) {
+      const score = playerScore(state.players[0]!);
+      const prev = bests[game.curve];
+      if (score.solved > 0 && (!prev || compareScores(score, prev) > 0)) {
+        newBest = true;
+        const next = { ...bests, [game.curve]: score };
+        setBests(next);
+        void saveBests(next);
+      }
+      void addSeen(state.players[0]!.results.map((r) => r.quizId));
+    }
+    // Lascia vedere l'ultima parola un attimo prima dei risultati.
+    setTimeout(() => setScreen({ kind: 'results', game, state, newBest, leaderboard: game.server ? null : undefined }), 900);
+    if (game.server) {
+      const id = game.server.id;
+      const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
+      submitEntry(id, settings?.names[0] ?? '', words)
+        .then(() => getChallenge(id))
+        .then((c) => c.entries, (e: Error) => e.message)
+        .then((leaderboard) => setTimeout(() => setScreen((cur) => (cur.kind === 'results' && cur.game === game ? { ...cur, leaderboard } : cur)), 950));
+    }
+  }, [bests, settings]);
+
+  const goHome = useCallback(() => {
+    if (Platform.OS === 'web' && typeof history !== 'undefined' && location.search) history.replaceState(null, '', location.pathname);
+    setScreen({ kind: 'home' });
+  }, []);
+
+  let body: React.ReactNode = null;
+  if (screen.kind === 'loading' || !settings) body = null;
+  else if (screen.kind === 'home') {
+    body = (
+      <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}
+        onHotseat={startHotseat} onOnline={() => setScreen({ kind: 'online' })} onlineAvailable={!!serverUrl()}
+        onChallenges={() => setScreen({ kind: 'challenges' })} onAccount={() => setScreen({ kind: 'account' })} />
+    );
+  } else if (screen.kind === 'challengeIntro') {
+    const c = screen.challenge;
+    body = (
+      <View style={ui.screen}>
+        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('challenge.title', { name: c.name })}</Text>
+        <Text style={ui.text}>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Text>
+        <Button label={t('challenge.accept')} primary onPress={() => void startSolo(c)} />
+        <Button label={t('results.home')} onPress={goHome} />
+      </View>
+    );
+  } else if (screen.kind === 'challenges') {
+    body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;
+  } else if (screen.kind === 'challengeDetail') {
+    body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); setScreen({ kind: 'challenges' }); }} />;
+  } else if (screen.kind === 'account') {
+    body = <AccountScreen onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onBack={goHome} />;
+  } else if (screen.kind === 'online') {
+    body = (
+      <OnlineScreen name={settings.names[0]} curve={settings.curve} voice={settings.voice} initialCode={screen.code}
+        onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onExit={goHome} />
+    );
+  } else if (screen.kind === 'local') {
+    body = <LocalGame key={screen.game.key} game={screen.game} voice={settings.voice} onFinished={finished} onQuit={goHome} />;
+  } else if (screen.kind === 'results') {
+    const { game, state } = screen;
+    const solo = state.players.length === 1;
+    body = (
+      <ResultsScreen state={state} newBest={screen.newBest}
+        opponent={game.challenge && { name: game.challenge.name, score: game.challenge.score }}
+        shareUrl={game.server ? challengeLink(game.server.id) : solo ? challengeUrl(challengeFromMatch(state, game.curve)) : undefined}
+        leaderboard={screen.leaderboard}
+        onAgain={game.server ? undefined : () => (solo ? void startSolo() : startHotseat())} onHome={goHome} />
+    );
+  }
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.root}>
+        <StatusBar style="light" />
+        {body}
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
+}
+
+function LocalGame({ game, voice, onFinished, onQuit }: {
+  game: LocalGameSpec;
+  voice: boolean;
+  onFinished: (g: LocalGameSpec, s: MatchState) => void;
+  onQuit: () => void;
+}) {
+  const { t } = useTranslation();
+  const deck = useMemo(() => {
+    const rest = buildDeck(getQuizzes('it'), game.seed, game.curve, game.seen);
+    const fixed = game.server?.quizIds ?? game.challenge?.ids;
+    return fixed ? prefixDeck(quizzesByShortIds(fixed), rest) : rest;
+  }, [game]);
+  const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
+  const header = (
+    <Text style={ui.muted}>
+      {game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
+        : game.server ? t('challenge.title', { name: game.server.creator.name }) : t(`home.curve.${game.curve}`)}
+    </Text>
+  );
+  return (
+    <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' ? onQuit() : ctl.quit()) }} voice={voice}
+      onFinished={(s) => onFinished(game, s)} header={header} />
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: colors.bg },
+});
