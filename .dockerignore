@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.wrangler
+**/.expo
+**/.dev.vars
+.git
+apps/voice-lab/public/models
+apps/game/public/models

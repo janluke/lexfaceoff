@@ -1,0 +1,35 @@
+# Prova in locale: `docker compose up --build`, poi apri http://localhost:8787
+# Avvia Postgres, applica le migrazioni e lancia il server (duelli, account, sfide, amici)
+# che serve anche l'app web. Per sviluppare l'app con ricarica automatica: `pnpm game` (porta 8081).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lfo
+      POSTGRES_PASSWORD: lfo
+      POSTGRES_DB: lexfaceoff
+    ports:
+      - "5432:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lfo -d lexfaceoff"]
+      interval: 2s
+      retries: 30
+
+  server:
+    build:
+      context: .
+      dockerfile: docker/server.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://lfo:lfo@db:5432/lexfaceoff
+      WRANGLER_SEND_METRICS: "false"
+      CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgres://lfo:lfo@db:5432/lexfaceoff
+    ports:
+      - "8787:8787"
+
+volumes:
+  db:
