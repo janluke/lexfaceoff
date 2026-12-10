@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS friendship (
   status        text NOT NULL CHECK (status IN ('pending', 'accepted')),
   created_at    timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_a, user_b),
-  CHECK (user_a < user_b)
+  -- COLLATE "C": stesso ordine del confronto in JavaScript (friends.ts, pair), qualunque sia la collation del database.
+  CHECK (user_a COLLATE "C" < user_b COLLATE "C")
 );
 CREATE INDEX IF NOT EXISTS friendship_b ON friendship (user_b);
 
