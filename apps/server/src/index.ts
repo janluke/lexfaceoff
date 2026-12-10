@@ -163,6 +163,10 @@ export default {
         return json(r.body, { status: r.status }, h);
       }
       return json({ error: 'not-found' }, { status: 404 }, h);
+    } catch (e) {
+      // Errore interno (es. database non raggiungibile): risposta JSON con CORS, così l'app mostra l'errore.
+      console.error(e);
+      return json({ error: 'server' }, { status: 500 }, h);
     } finally {
       ctx.waitUntil(pool.end());
     }
