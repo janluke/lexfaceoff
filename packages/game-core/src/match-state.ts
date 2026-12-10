@@ -8,7 +8,6 @@
  * Risposta giusta: l'orologio si ferma, breve pausa che mostra la parola, poi il turno
  * passa all'avversario (in single player resta allo stesso giocatore) con una parola nuova.
  * Risposta sbagliata: nessuna penalità, il tempo continua a scorrere.
- * "Passo" (se ammesso): parola nuova per lo stesso giocatore, il turno non passa.
  * Chi esaurisce il tempo ha finito: in single player la partita termina, in duello perde.
  */
 import { DEFAULT_RULES, type GameRules } from './rules';
@@ -28,7 +27,7 @@ export interface GameQuiz {
 /** Restituisce il quiz in posizione `i` del mazzo della partita. */
 export type Deck = (i: number) => GameQuiz;
 
-export type WordOutcome = 'solved' | 'passed' | 'timeout';
+export type WordOutcome = 'solved' | 'timeout';
 
 export interface WordResult {
   quizId: string;
@@ -83,19 +82,16 @@ export interface MatchState {
 }
 
 export interface MatchRules extends GameRules {
-  /** Pausa dopo una parola indovinata o passata (orologi fermi), in ms. */
+  /** Pausa dopo una parola indovinata (orologi fermi), in ms. */
   feedbackMs: number;
   /** Conto alla rovescia iniziale, in ms. */
   countdownMs: number;
-  /** Se il giocatore può passare la parola. */
-  allowPass: boolean;
 }
 
 export const DEFAULT_MATCH_RULES: MatchRules = {
   ...DEFAULT_RULES,
   feedbackMs: 1200,
   countdownMs: 3000,
-  allowPass: true,
 };
 
 export function createMatch(opts: {
@@ -221,14 +217,6 @@ export function submit(s: MatchState, deck: Deck, text: string, now: number, pla
   };
 }
 
-/** Il giocatore di turno passa: parola nuova, il turno resta suo. */
-export function pass(s: MatchState, deck: Deck, now: number, player = s.active): MatchState {
-  const cur = tick(s, deck, now);
-  if (!cur.rules.allowPass || cur.phase !== 'playing' || !cur.word || player !== cur.active) return cur;
-  const { s: closed, result } = closeWord(cur, 'passed', now);
-  return { ...closed, phase: 'feedback', phaseUntil: now + cur.rules.feedbackMs, last: { player: cur.active, result } };
-}
-
 /** Un giocatore abbandona: in duello vince l'altro, in single player la partita finisce. */
 export function forfeit(s: MatchState, player: number): MatchState {
   if (s.phase === 'over') return s;
@@ -239,7 +227,6 @@ export interface Score {
   solved: number;
   /** Spareggio: tempo residuo all'ultima parola indovinata. */
   tiebreakMs: number;
-  passed: number;
   wrong: number;
 }
 
@@ -247,7 +234,6 @@ export function playerScore(p: PlayerState): Score {
   return {
     solved: p.results.filter((r) => r.outcome === 'solved').length,
     tiebreakMs: p.lastSolveRemainingMs ?? 0,
-    passed: p.results.filter((r) => r.outcome === 'passed').length,
     wrong: p.results.reduce((n, r) => n + r.wrong, 0),
   };
 }

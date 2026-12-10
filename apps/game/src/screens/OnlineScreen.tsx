@@ -90,7 +90,6 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
         c.send({ t: 'submit', text });
         return isCorrect(text, w.word, { accepted: w.accepted }) ? 'correct' : 'wrong';
       },
-      pass: () => c.send({ t: 'pass' }),
       quit: () => c.send({ t: 'quit' }),
     };
   }, [match, you]);
