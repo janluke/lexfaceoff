@@ -60,6 +60,18 @@ describe('stanza online', () => {
     expect(copy.submit(copy.snap.match!.players[copy.snap.match!.active]!.id, w, 4000)).toBe('correct');
   });
 
+  it('video: serve che lo vogliano entrambi, e si spegne se uno esce', () => {
+    const room = Room.create(pool, 'X');
+    room.join('a', 'A'); room.join('b', 'B');
+    expect(room.setVideo('a', true)).toBe(false);
+    expect(room.setVideo('b', true)).toBe(true);
+    room.snap.videoActive = true;
+    room.disconnect('b');
+    expect(room.snap.videoActive).toBe(false);
+    room.join('b', 'B');
+    expect(room.setVideo('a', false)).toBe(false);
+  });
+
   it('codici stanza', () => {
     expect(roomCode(seededRandom(1))).toMatch(/^[A-Z2-9]{5}$/);
   });

@@ -22,6 +22,12 @@ export function authOptions(pool: Pool, env: AuthEnv): BetterAuthOptions {
     basePath: '/api/auth',
     trustedOrigins: env.trustedOrigins,
     emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    user: {
+      additionalFields: {
+        // "AAAA-MM-GG", dichiarata all'iscrizione; serve per il video (solo 18+). Non si può cambiare dopo.
+        birthDate: { type: 'string', required: false, input: true },
+      },
+    },
     socialProviders: env.google ? { google: env.google } : {},
     plugins: [
       // Ospiti: si gioca subito, l'account vero si crea dopo (le sfide giocate restano).

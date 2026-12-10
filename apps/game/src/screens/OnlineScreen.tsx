@@ -10,6 +10,10 @@ import { devicePlayerId } from '../storage';
 import { GameScreen, PLAYER_COLORS } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { webBaseUrl } from '../game/challenge';
+import { getToken } from '../game/api';
+import { useDuelVideo } from '../video/useDuelVideo';
+import { VideoBar } from '../video/VideoBar';
+import { VideoView } from '../video/VideoView';
 
 /** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
 export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }: {
@@ -29,14 +33,19 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
   const [busy, setBusy] = useState(false);
   const conn = useRef<Connection | null>(null);
   const [copied, setCopied] = useState(false);
+  const video = useDuelVideo(conn, room, you);
+  const onSignal = useRef(video.onSignal);
+  onSignal.current = video.onSignal;
 
   const join = useCallback(async (c: string) => {
     const pid = await devicePlayerId();
     setJoined(c);
     conn.current?.close();
-    conn.current = connectRoom(c, pid, name || t('players.guest', { n: parseInt(pid.slice(0, 4), 36) % 1000 }), {
+    const token = await getToken().catch(() => null);
+    conn.current = connectRoom(c, pid, name || t('players.guest', { n: parseInt(pid.slice(0, 4), 36) % 1000 }), token, {
       onMessage: (msg) => {
-        if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
+        if (msg.t === 'rtc') onSignal.current(msg.data);
+        else if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
         else if (msg.t === 'error') setStatus(t('online.error', { error: msg.code }));
       },
       onStatus: (s, detail) => {
@@ -98,7 +107,12 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
 
   // Partita in corso
   if (ctl && match && match.phase !== 'over') {
-    return <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} header={<Text style={ui.muted}>{t('online.title')} · {joined}</Text>} />;
+    const opponentUid = room?.players[1 - you]?.uid;
+    return (
+      <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} header={<Text style={ui.muted}>{t('online.title')} · {joined}</Text>}
+        video={video.active ? { local: video.local, remote: video.remote, you } : null}
+        extra={<VideoBar video={video} opponentUid={opponentUid} compact />} />
+    );
   }
 
   const me = room?.players[you];
@@ -128,6 +142,13 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
           </View>
         ))}
         {room.players.length < 2 && <Text style={ui.muted}>{t('online.waiting')}</Text>}
+        <VideoBar video={video} opponentUid={room.players[1 - you]?.uid} />
+        {video.active && (
+          <View style={{ flexDirection: 'row', gap: 8, height: 160 }}>
+            <VideoView stream={video.local} mirror muted style={{ flex: 1, borderRadius: 12 }} />
+            <VideoView stream={video.remote} style={{ flex: 1, borderRadius: 12 }} />
+          </View>
+        )}
         <Button label={me?.ready ? `${t('online.ready')} ✓` : t('online.imReady')} primary disabled={me?.ready}
           onPress={() => conn.current?.send({ t: 'ready' })} />
         {!!status && <Text style={ui.muted}>{status}</Text>}
