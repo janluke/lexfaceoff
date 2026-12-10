@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { normalizeWord } from '@lexfaceoff/game-core';
 import type { Usage } from './claude';
 import { toCsv } from './csv';
 import type { Rejected } from './pipeline';
@@ -13,7 +14,7 @@ export function readLexicon(path: string): LexiconEntry[] {
     .map((l) => JSON.parse(l) as LexiconEntry);
 }
 
-/** Parole già usate nei lotti salvati (sottocartelle con quizzes.json): non si ripetono. */
+/** Parole già provate nei lotti salvati (accettate o scartate): non si ripetono. */
 export function usedWords(dirs: string[]): Set<string> {
   const out = new Set<string>();
   for (const dir of dirs) {
@@ -21,6 +22,8 @@ export function usedWords(dirs: string[]): Set<string> {
     for (const d of readdirSync(dir)) {
       const f = join(dir, d, 'quizzes.json');
       if (existsSync(f)) for (const q of JSON.parse(readFileSync(f, 'utf8')) as Quiz[]) out.add(q.norm);
+      const r = join(dir, d, 'rejected.json');
+      if (existsSync(r)) for (const x of JSON.parse(readFileSync(r, 'utf8')) as Rejected[]) out.add(normalizeWord(x.word));
     }
   }
   return out;
