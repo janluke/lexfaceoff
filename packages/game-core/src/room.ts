@@ -4,7 +4,7 @@
  */
 import { buildDeck, type Curve } from './deck';
 import {
-  createMatch, forfeit, nextDeadline, pass, startMatch, submit, tick,
+  createMatch, forfeit, nextDeadline, startMatch, submit, tick,
   type Deck, type GameQuiz, type MatchState, type SubmitResult,
 } from './match-state';
 
@@ -38,7 +38,6 @@ export type ClientMsg =
   | { t: 'hello'; pid: string; name: string }
   | { t: 'ready' }
   | { t: 'submit'; text: string }
-  | { t: 'pass' }
   | { t: 'quit' }
   | { t: 'ping'; c: number }
   | { t: 'video'; on: boolean }
@@ -131,10 +130,6 @@ export class Room {
     const r = submit(m, this.deck, String(text).slice(0, 40), now, this.indexOf(pid));
     this.snap.match = r.state;
     return r.result;
-  }
-
-  pass(pid: string, now: number) {
-    if (this.snap.match) this.snap.match = pass(this.snap.match, this.deck, now, this.indexOf(pid));
   }
 
   quit(pid: string) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildDeck, compareScores, createMatch, currentMask, nextDeadline, pass, playerScore, remainingMs,
+  buildDeck, compareScores, createMatch, currentMask, nextDeadline, playerScore, remainingMs,
   startMatch, submit, tick, type GameQuiz,
 } from '../src';
 
@@ -58,13 +58,6 @@ describe('partita', () => {
     expect(remainingMs(s, 0, 9200)).toBe(55_000);
   });
 
-  it('passo: parola nuova, il turno resta', () => {
-    let s = started(2);
-    s = pass(s, deck, 4000);
-    expect(s.active).toBe(0);
-    expect(s.last!.result.outcome).toBe('passed');
-  });
-
   it('single player: finisce allo scadere del tempo', () => {
     let s = started();
     expect(nextDeadline(s)).toBe(63_000);
@@ -96,8 +89,8 @@ describe('partita', () => {
     s = submit(s, deck, s.word!.quiz.word, 10_000).state;
     const sc = playerScore(s.players[0]!);
     expect(sc).toMatchObject({ solved: 1, tiebreakMs: 53_000 });
-    expect(compareScores(sc, { solved: 1, tiebreakMs: 40_000, passed: 0, wrong: 0 })).toBeGreaterThan(0);
-    expect(compareScores(sc, { solved: 2, tiebreakMs: 0, passed: 0, wrong: 0 })).toBeLessThan(0);
+    expect(compareScores(sc, { solved: 1, tiebreakMs: 40_000, wrong: 0 })).toBeGreaterThan(0);
+    expect(compareScores(sc, { solved: 2, tiebreakMs: 0, wrong: 0 })).toBeLessThan(0);
   });
 
   it('stesso seme = stessa partita', () => {

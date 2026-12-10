@@ -42,7 +42,7 @@ export function parseChallenge(search: string): Challenge | null {
   if (!q.get('q') || !Number.isFinite(seed) || !CURVES.includes(curve)) return null;
   return {
     seed, curve, name: (q.get('n') ?? '?').slice(0, 24),
-    score: { solved: Number(q.get('w')) || 0, tiebreakMs: Number(q.get('t')) || 0, passed: 0, wrong: 0 },
+    score: { solved: Number(q.get('w')) || 0, tiebreakMs: Number(q.get('t')) || 0, wrong: 0 },
     ids: q.get('q')!.split('.').filter(Boolean).slice(0, 60),
   };
 }

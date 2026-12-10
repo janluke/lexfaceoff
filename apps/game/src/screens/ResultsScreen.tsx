@@ -87,7 +87,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
           {duel && <Text style={[ui.muted, { color: PLAYER_COLORS[i] }]}>{p.name}</Text>}
           {p.results.map((r, j) => (
             <View key={j} style={styles.wordRow}>
-              <Text style={[ui.text, { color: r.outcome === 'solved' ? colors.good : r.outcome === 'passed' ? colors.muted : colors.bad }]}>
+              <Text style={[ui.text, { color: r.outcome === 'solved' ? colors.good : colors.bad }]}>
                 {r.word.toUpperCase()}
               </Text>
               <Text style={ui.muted}>{t(`game.${r.outcome}`)} · {secs(r.ms)} s</Text>
