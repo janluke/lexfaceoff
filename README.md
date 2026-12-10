@@ -3,13 +3,29 @@
 Gioco di parole a sfida: una definizione, le caselle della parola, una lettera in più ogni 2 secondi.
 Si risponde a voce o con la tastiera.
 
-Stato: **fase 0, test del riconoscimento vocale.** Il piano completo è nel documento di progetto.
+Stato: **single player e multiplayer giocabili in locale** (fase 2 e prima parte della 3). Il piano completo è nel documento di progetto.
+
+## Provare il gioco
+
+```bash
+pnpm install
+pnpm model     # una volta: modello Vosk per la voce nel browser
+pnpm game      # app web su http://localhost:8081 (single player e stesso dispositivo)
+pnpm server    # facoltativo: server locale su :8787 per duelli online, sfide e account (vedi apps/server)
+```
+
+Sul telefono il microfono del browser vuole HTTPS: usa `pnpm game:build` e servi `apps/game/dist` in HTTPS,
+oppure un tunnel (`cloudflared tunnel --url http://localhost:8081`). Con un tunnel imposta anche
+`EXPO_PUBLIC_SERVER_URL` sull'indirizzo pubblico del server, altrimenti l'app nasconde le modalità online.
 
 ## Struttura
 
 | Cartella | Contenuto |
 | --- | --- |
-| `packages/game-core` | Regole condivise in TypeScript puro: normalizzazione, rivelazione lettere, candidati, confronto risposte |
+| `packages/game-core` | Regole condivise in TypeScript puro: partita (orologi, lettere, turni, punteggio), mazzo, stanza online, sfide |
+| `packages/quiz-data` | Archivio compatto dei quiz usato da app e server (`pnpm quizzes` lo rigenera dai lotti) |
+| `apps/game` | Il gioco: app Expo per Android con export web/PWA (vedi il suo README) |
+| `apps/server` | Worker Cloudflare: duelli online (Durable Objects), account e sfide (Postgres) |
 | `packages/quiz-pipeline` | Generazione e verifica dei quiz con Claude (vedi il suo README) |
 | `apps/voice-lab` | Laboratorio web per misurare il riconoscimento vocale con Vosk (WebAssembly) |
 | `scripts` | Download del modello Vosk e costruzione del lessico dei candidati |
