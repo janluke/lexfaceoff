@@ -1,0 +1,355 @@
+[
+ {
+  "word": "cazzone",
+  "reason": "scartata da Claude: parola volgare",
+  "candidates": []
+ },
+ {
+  "word": "mulatto",
+  "reason": "scartata da Claude: termine oggi considerato offensivo",
+  "candidates": []
+ },
+ {
+  "word": "fatta",
+  "reason": "scartata da Claude: Nel senso di 'specie' è impossibile da distinguere da sinonimi di 5 lettere come sorta, risma, razza; il senso venatorio è troppo tecnico",
+  "candidates": []
+ },
+ {
+  "word": "lettera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'alfabeto italiano ne conta ventuno",
+    "verification": {
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lettere"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Babbo Natale ne riceve a migliaia dai bambini",
+    "verification": {
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lettere"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "missiva"
+  ]
+ },
+ {
+  "word": "napoletana",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Caffettiera che si capovolge quando l'acqua bolle",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "cuccumella"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "La caffettiera tradizionale cara a Eduardo De Filippo",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "cuccumella"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "cuccumella"
+  ]
+ },
+ {
+  "word": "qualcosa",
+  "reason": "scartata da Claude: Pronome indefinito, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "quello",
+  "reason": "scartata da Claude: Aggettivo/pronome dimostrativo, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "attraente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Che richiama a sé come fa una calamita",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "magnetico"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Di bell'aspetto e capace di piacere a prima vista",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "avvenente"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "seducente",
+   "avvenente",
+   "invitante"
+  ]
+ },
+ {
+  "word": "questo",
+  "reason": "scartata da Claude: Aggettivo dimostrativo, parola grammaticale",
+  "candidates": []
+ },
+ {
+  "word": "schifezza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cosa disgustosa che fa venire il voltastomaco",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "porcheria"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Così si definisce un cibo davvero immangiabile",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "porcheria"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "porcheria",
+   "obbrobrio"
+  ]
+ },
+ {
+  "word": "bianca",
+  "reason": "scartata da Claude: senso tecnico (sonno dei bachi da seta), poco noto",
+  "candidates": []
+ },
+ {
+  "word": "ammirabile",
+  "reason": "scartata da Claude: impossibile da distinguere da 'ammirevole', sinonimo più comune con lo stesso numero di lettere",
+  "candidates": []
+ },
+ {
+  "word": "risurrezione",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quella di Cristo si celebra a Pasqua",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "resurrezione"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Il ritorno in vita di Lazzaro dopo la morte",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "resurrezione"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "resurrezione"
+  ]
+ },
+ {
+  "word": "ludo",
+  "reason": "scartata da Claude: Termine raro e dotto, poco usato nell'italiano comune",
+  "candidates": []
+ },
+ {
+  "word": "negromante",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mago che evoca gli spiriti dei defunti",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "necromante"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Interroga i morti per conoscere il futuro",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "necromante"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "necromante"
+  ]
+ },
+ {
+  "word": "dingo",
+  "reason": "manca nella risposta",
+  "candidates": []
+ },
+ {
+  "word": "scurrile",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Comico in modo volgare e sguaiato",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "triviale"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Lo è una barzelletta sboccata da osteria",
+    "verification": {
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "triviale"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "triviale",
+   "sboccato"
+  ]
+ },
+ {
+  "word": "affilato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è un coltello appena passato sulla mola",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "arrotato"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Lo è una lama che taglia benissimo",
+    "verification": {
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "affilata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "arrotato"
+  ]
+ },
+ {
+  "word": "culo",
+  "reason": "scartata da Claude: parola volgare",
+  "candidates": []
+ },
+ {
+  "word": "soffiato",
+  "reason": "scartata da Claude: senso nominale (soufflé) raro; altrimenti participio usato come aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "ritrovate",
+  "reason": "scartata da Claude: forma flessa (plurale femminile di participio)",
+  "candidates": []
+ },
+ {
+  "word": "beneficiato",
+  "reason": "scartata da Claude: participio raramente usato come aggettivo, di ambito tecnico",
+  "candidates": []
+ },
+ {
+  "word": "ubbidiente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è il cane che risponde ai comandi",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "obbediente"
+     ],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Fa sempre quello che gli dicono i genitori",
+    "verification": {
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "obbediente"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "obbediente"
+  ]
+ }
+]
