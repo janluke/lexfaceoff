@@ -5,6 +5,7 @@ import type { Env } from './env';
 import { cors, json } from './http';
 import { authOptions } from './auth-config';
 import { createChallenge, getChallenge, myChallenges, submitEntry, type User } from './challenges';
+import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
 
 export { DuelRoom } from './duel-room';
 
@@ -47,7 +48,8 @@ export default {
     if (room) return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(req);
 
     // ---- Account e sfide asincrone (Postgres) ----
-    if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && path !== '/api/me/challenges') {
+    if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && !path.startsWith('/api/friends')
+      && path !== '/api/me/challenges' && !path.startsWith('/api/invites')) {
       return json({ error: 'not-found' }, { status: 404 }, h);
     }
     const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
@@ -63,6 +65,21 @@ export default {
       const session = await auth.api.getSession({ headers: req.headers });
       const user: User | null = session ? { id: session.user.id, name: session.user.name } : null;
       const needUser = () => json({ error: 'unauthorized' }, { status: 401 }, h);
+
+      // ---- Amici ----
+      if (path.startsWith('/api/friends') || path.startsWith('/api/invites')) {
+        if (!user) return needUser();
+        const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
+        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+        if (path === '/api/friends' && req.method === 'GET') return json(await friendsOverview(pool, user), {}, h);
+        if (path === '/api/friends' && req.method === 'POST') return send(await addFriend(pool, user, body.code));
+        if (path === '/api/invites' && req.method === 'POST') return send(await sendInvites(pool, user, body));
+        const seen = path.match(/^\/api\/invites\/(\d{1,12})\/seen$/);
+        if (seen && req.method === 'POST') return send(await markInviteSeen(pool, user, Number(seen[1])));
+        const f = path.match(/^\/api\/friends\/([A-Za-z0-9_-]{8,64})\/(accept|remove)$/);
+        if (f && req.method === 'POST') return send(f[2] === 'accept' ? await acceptFriend(pool, user, f[1]!) : await removeFriend(pool, user, f[1]!));
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
 
       if (path === '/api/me/challenges' && req.method === 'GET') {
         return user ? json(await myChallenges(pool, user), {}, h) : needUser();

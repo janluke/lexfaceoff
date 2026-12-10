@@ -22,7 +22,9 @@
     "rules": "Come si gioca",
     "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: all'inizio vedi solo la prima lettera, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre. Puoi passare a un'altra parola.",
     "challenges": "Sfide con gli amici",
-    "account": "Account"
+    "account": "Account",
+    "friends": "Amici",
+    "friendsBadge": "Amici ({{count}})"
   },
   "players": {
     "p1": "Giocatore 1",
@@ -123,5 +125,32 @@
     "signedIn": "Accesso fatto come {{email}}",
     "saveName": "Salva il nome",
     "error": "Errore: {{error}}"
+  },
+  "friends": {
+    "title": "Amici",
+    "yourCode": "Il tuo codice amico",
+    "shareLink": "Condividi il link d'amicizia",
+    "codePlaceholder": "Codice di un amico",
+    "add": "Aggiungi",
+    "codeNotFound": "Nessuno ha questo codice",
+    "self": "È il tuo codice",
+    "requestSent": "Richiesta mandata: diventerete amici quando la accetta",
+    "nowFriends": "Ora siete amici",
+    "invites": "Inviti",
+    "duelInvite": "{{name}} ti sfida a un duello online",
+    "challengeInvite": "{{name}} ti ha mandato una sfida",
+    "tapToJoin": "Tocca per entrare nella stanza",
+    "tapToPlay": "Tocca per giocarla",
+    "requests": "Richieste d'amicizia",
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "list": "I tuoi amici",
+    "none": "Nessun amico ancora: manda il tuo link o scrivi il codice di un amico.",
+    "online": "online",
+    "offline": "non in linea",
+    "challenge": "Sfida",
+    "duel": "Duello ora",
+    "pending": "Richieste in attesa",
+    "cancel": "Annulla"
   }
 }

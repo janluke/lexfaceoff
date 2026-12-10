@@ -9,7 +9,7 @@ import { voiceSupported } from '../voice';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
-export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onOnline, onlineAvailable, onChallenges, onAccount }: {
+export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onOnline, onlineAvailable, onChallenges, onAccount, onFriends, friendsBadge }: {
   settings: Settings;
   bests: Bests;
   onSettings: (s: Settings) => void;
@@ -19,6 +19,8 @@ export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onO
   onlineAvailable: boolean;
   onChallenges: () => void;
   onAccount: () => void;
+  onFriends: () => void;
+  friendsBadge: number;
 }) {
   const { t } = useTranslation();
   const [hotseat, setHotseat] = useState(false);
@@ -70,6 +72,7 @@ export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onO
       )}
       {onlineAvailable && (
         <>
+          <Button label={friendsBadge ? t('home.friendsBadge', { count: friendsBadge }) : t('home.friends')} active={friendsBadge > 0} onPress={onFriends} />
           <Button label={t('home.online')} onPress={onOnline} />
           <Button label={t('home.challenges')} onPress={onChallenges} />
           <Button label={t('home.account')} onPress={onAccount} />

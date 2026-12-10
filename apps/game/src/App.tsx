@@ -13,7 +13,12 @@ import { HomeScreen } from './screens/HomeScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
 import { OnlineScreen } from './screens/OnlineScreen';
 import { serverUrl } from './game/online';
-import { getChallenge, submitEntry, type ChallengeEntry, type ServerChallenge } from './game/api';
+import {
+  createChallenge, ensureMe, friendsOverview, getChallenge, getMe, markInviteSeen, sendInvites, submitEntry,
+  type ChallengeEntry, type Friend, type Invite, type ServerChallenge,
+} from './game/api';
+import { createRoom } from './game/online';
+import { FriendsScreen } from './screens/FriendsScreen';
 import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
 import { AccountScreen } from './screens/AccountScreen';
 import { shortId } from '@lexfaceoff/quiz-data';
@@ -29,6 +34,7 @@ type Screen =
   | { kind: 'challenges' }
   | { kind: 'challengeDetail'; id: string }
   | { kind: 'account' }
+  | { kind: 'friends'; code?: string }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string };
 
@@ -59,12 +65,27 @@ export default function App() {
       const ch = parseChallenge(search);
       const room = new URLSearchParams(search).get('stanza');
       const sfida = new URLSearchParams(search).get('sfida');
-      if (sfida && serverUrl()) setScreen({ kind: 'challengeDetail', id: sfida });
+      const amico = new URLSearchParams(search).get('amico');
+      if (amico && serverUrl()) setScreen({ kind: 'friends', code: amico.toUpperCase() });
+      else if (sfida && serverUrl()) setScreen({ kind: 'challengeDetail', id: sfida });
       else if (ch) setScreen({ kind: 'challengeIntro', challenge: ch });
       else if (room && serverUrl()) setScreen({ kind: 'online', code: room.toUpperCase() });
       else setScreen({ kind: 'home' });
     })();
   }, []);
+
+  // Richieste e inviti degli amici in attesa (badge sul menu), solo se c'è già una sessione.
+  const [pending, setPending] = useState(0);
+  useEffect(() => {
+    if (screen.kind !== 'home' || !serverUrl()) return;
+    const check = () => getMe()
+      .then((me) => (me ? friendsOverview() : null))
+      .then((o) => setPending(o ? o.incoming.length + o.invites.length : 0))
+      .catch(() => {});
+    check();
+    const id = setInterval(check, 15_000);
+    return () => clearInterval(id);
+  }, [screen.kind]);
 
   const updateSettings = useCallback((s: Settings) => {
     setSettings(s);
@@ -147,7 +168,8 @@ export default function App() {
     body = (
       <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}
         onHotseat={startHotseat} onOnline={() => setScreen({ kind: 'online' })} onlineAvailable={!!serverUrl()}
-        onChallenges={() => setScreen({ kind: 'challenges' })} onAccount={() => setScreen({ kind: 'account' })} />
+        onChallenges={() => setScreen({ kind: 'challenges' })} onAccount={() => setScreen({ kind: 'account' })}
+        onFriends={() => setScreen({ kind: 'friends' })} friendsBadge={pending} />
     );
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
@@ -163,6 +185,28 @@ export default function App() {
     body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;
   } else if (screen.kind === 'challengeDetail') {
     body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); setScreen({ kind: 'challenges' }); }} />;
+  } else if (screen.kind === 'friends') {
+    const challengeFriend = async (f: Friend) => {
+      await ensureMe();
+      const c = await createChallenge(settings.curve);
+      await sendInvites([f.id], 'challenge', c.id);
+      startServerChallenge(await getChallenge(c.id));
+    };
+    const duelFriend = async (f: Friend) => {
+      await ensureMe();
+      const code = await createRoom(settings.curve);
+      await sendInvites([f.id], 'duel', code);
+      setScreen({ kind: 'online', code });
+    };
+    const openInvite = (i: Invite) => {
+      void markInviteSeen(i.id).catch(() => {});
+      setScreen(i.kind === 'duel' ? { kind: 'online', code: i.ref } : { kind: 'challengeDetail', id: i.ref });
+    };
+    body = (
+      <FriendsScreen name={settings.names[0]} initialCode={screen.code}
+        onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })}
+        onChallenge={challengeFriend} onDuel={duelFriend} onInvite={openInvite} onBack={goHome} />
+    );
   } else if (screen.kind === 'account') {
     body = <AccountScreen onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onBack={goHome} />;
   } else if (screen.kind === 'online') {

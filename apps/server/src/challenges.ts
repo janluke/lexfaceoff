@@ -72,6 +72,7 @@ export async function myChallenges(db: Pool, user: User) {
      FROM challenge c JOIN "user" u ON u.id = c.creator_id
      LEFT JOIN challenge_entry me ON me.challenge_id = c.id AND me.user_id = $1
      WHERE c.creator_id = $1 OR me.user_id IS NOT NULL
+       OR c.id IN (SELECT ref FROM invite WHERE to_user = $1 AND kind = 'challenge')
      ORDER BY c.created_at DESC LIMIT 50`, [user.id]);
   return rows.map((r) => ({
     id: r.id, curve: r.curve, createdAt: r.created_at, creatorName: r.creator_name, mine: r.mine,

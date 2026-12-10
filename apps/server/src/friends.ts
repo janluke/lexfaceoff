@@ -1,0 +1,121 @@
+import type { Pool } from 'pg';
+import type { User } from './challenges';
+
+/** Online = visto negli ultimi 2 minuti (l'app aggiorna last_seen quando legge gli amici). */
+const ONLINE_SECONDS = 120;
+/** Un invito a un duello scade presto: la stanza è "adesso". */
+const DUEL_INVITE_MINUTES = 15;
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+const pair = (a: string, b: string): [string, string] => (a < b ? [a, b] : [b, a]);
+
+function newCode(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(7));
+  return Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+}
+
+/** Crea il profilo se manca, aggiorna "visto ora" e restituisce il codice amico. */
+export async function touchProfile(db: Pool, user: User): Promise<string> {
+  for (let i = 0; i < 5; i++) {
+    const { rows } = await db.query(
+      `INSERT INTO profile (user_id, friend_code) VALUES ($1, $2)
+       ON CONFLICT (user_id) DO UPDATE SET last_seen = now() RETURNING friend_code`, [user.id, newCode()]).catch((e) => {
+      if (e.code === '23505') return { rows: [] as { friend_code: string }[] }; // codice già usato: riprova
+      throw e;
+    });
+    if (rows[0]) return rows[0].friend_code;
+  }
+  throw new Error('code');
+}
+
+export async function friendsOverview(db: Pool, user: User) {
+  const code = await touchProfile(db, user);
+  const { rows } = await db.query(
+    `SELECT CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END AS id, u.name, f.status, f.requested_by = $1 AS sent,
+       p.last_seen > now() - make_interval(secs => $2) AS online
+     FROM friendship f
+     JOIN "user" u ON u.id = CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END
+     LEFT JOIN profile p ON p.user_id = u.id
+     WHERE f.user_a = $1 OR f.user_b = $1
+     ORDER BY online DESC NULLS LAST, u.name`, [user.id, ONLINE_SECONDS]);
+  const invites = await db.query(
+    `SELECT i.id, i.kind, i.ref, i.created_at, i.from_user, u.name AS from_name,
+       (i.kind = 'challenge' AND EXISTS (SELECT 1 FROM challenge_entry e WHERE e.challenge_id = i.ref AND e.user_id = $1)) AS done
+     FROM invite i JOIN "user" u ON u.id = i.from_user
+     WHERE i.to_user = $1 AND (i.kind = 'challenge' OR (NOT i.seen AND i.created_at > now() - make_interval(mins => $2)))
+     ORDER BY i.created_at DESC LIMIT 30`, [user.id, DUEL_INVITE_MINUTES]);
+  return {
+    code,
+    friends: rows.filter((r) => r.status === 'accepted').map((r) => ({ id: r.id, name: r.name, online: !!r.online })),
+    incoming: rows.filter((r) => r.status === 'pending' && !r.sent).map((r) => ({ id: r.id, name: r.name })),
+    outgoing: rows.filter((r) => r.status === 'pending' && r.sent).map((r) => ({ id: r.id, name: r.name })),
+    invites: invites.rows.filter((r) => !r.done).map((r) => ({
+      id: Number(r.id), kind: r.kind as 'challenge' | 'duel', ref: r.ref, from: { id: r.from_user, name: r.from_name }, at: r.created_at,
+    })),
+  };
+}
+
+/** Richiesta d'amicizia con il codice; se l'altro l'aveva già chiesta, diventa amicizia. */
+export async function addFriend(db: Pool, user: User, code: unknown) {
+  const c = String(code ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const { rows } = await db.query('SELECT user_id FROM profile WHERE friend_code = $1', [c]);
+  const other = rows[0]?.user_id as string | undefined;
+  if (!other) return { status: 404, body: { error: 'not-found' } };
+  if (other === user.id) return { status: 400, body: { error: 'self' } };
+  const [a, b] = pair(user.id, other);
+  const r = await db.query(
+    `INSERT INTO friendship (user_a, user_b, requested_by, status) VALUES ($1, $2, $3, 'pending')
+     ON CONFLICT (user_a, user_b) DO UPDATE SET status = 'accepted'
+       WHERE friendship.status = 'pending' AND friendship.requested_by <> $3
+     RETURNING status`, [a, b, user.id]);
+  const status = r.rows[0]?.status ?? (await db.query('SELECT status FROM friendship WHERE user_a = $1 AND user_b = $2', [a, b])).rows[0]?.status;
+  return { status: 200, body: { status } };
+}
+
+export async function acceptFriend(db: Pool, user: User, other: string) {
+  const [a, b] = pair(user.id, other);
+  const r = await db.query(
+    `UPDATE friendship SET status = 'accepted' WHERE user_a = $1 AND user_b = $2 AND status = 'pending' AND requested_by = $3`, [a, b, other]);
+  return r.rowCount ? { status: 200, body: { status: 'accepted' } } : { status: 404, body: { error: 'not-found' } };
+}
+
+/** Rifiuta una richiesta, annulla la propria o toglie un amico. */
+export async function removeFriend(db: Pool, user: User, other: string) {
+  const [a, b] = pair(user.id, other);
+  await db.query('DELETE FROM friendship WHERE user_a = $1 AND user_b = $2', [a, b]);
+  await db.query('DELETE FROM invite WHERE (from_user = $1 AND to_user = $2) OR (from_user = $2 AND to_user = $1)', [user.id, other]);
+  return { status: 200, body: { ok: true } };
+}
+
+export async function areFriends(db: Pool, x: string, y: string): Promise<boolean> {
+  const [a, b] = pair(x, y);
+  const r = await db.query(`SELECT 1 FROM friendship WHERE user_a = $1 AND user_b = $2 AND status = 'accepted'`, [a, b]);
+  return !!r.rowCount;
+}
+
+/** Invita amici a una sfida (id) o a un duello (codice stanza). */
+export async function sendInvites(db: Pool, user: User, body: { to?: unknown; kind?: unknown; ref?: unknown }) {
+  const kind = body.kind === 'duel' ? 'duel' : body.kind === 'challenge' ? 'challenge' : null;
+  const ref = typeof body.ref === 'string' ? body.ref.slice(0, 32) : '';
+  const to = Array.isArray(body.to) ? body.to.filter((x): x is string => typeof x === 'string').slice(0, 50) : [];
+  if (!kind || !ref || !to.length) return { status: 400, body: { error: 'bad-request' } };
+  if (kind === 'challenge') {
+    const c = await db.query('SELECT 1 FROM challenge WHERE id = $1', [ref]);
+    if (!c.rowCount) return { status: 404, body: { error: 'not-found' } };
+  }
+  let sent = 0;
+  for (const other of to) {
+    if (!(await areFriends(db, user.id, other))) continue;
+    const r = await db.query(
+      `INSERT INTO invite (from_user, to_user, kind, ref) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (from_user, to_user, kind, ref) DO UPDATE SET created_at = now(), seen = false`, [user.id, other, kind, ref]);
+    sent += r.rowCount ?? 0;
+  }
+  return { status: 200, body: { sent } };
+}
+
+/** Invito aperto: quelli ai duelli spariscono dall'elenco. */
+export async function markInviteSeen(db: Pool, user: User, id: number) {
+  await db.query('UPDATE invite SET seen = true WHERE id = $1 AND to_user = $2', [id, user.id]);
+  return { status: 200, body: { ok: true } };
+}
