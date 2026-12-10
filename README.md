@@ -10,6 +10,7 @@ Stato: **fase 0, test del riconoscimento vocale.** Il piano completo è nel docu
 | Cartella | Contenuto |
 | --- | --- |
 | `packages/game-core` | Regole condivise in TypeScript puro: normalizzazione, rivelazione lettere, candidati, confronto risposte |
+| `packages/quiz-pipeline` | Generazione e verifica dei quiz con Claude (vedi il suo README) |
 | `apps/voice-lab` | Laboratorio web per misurare il riconoscimento vocale con Vosk (WebAssembly) |
 | `scripts` | Download del modello Vosk e costruzione del lessico dei candidati |
 
