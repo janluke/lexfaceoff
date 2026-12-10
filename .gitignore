@@ -14,3 +14,4 @@ apps/game/dist/
 .dev.vars
 .wrangler/
 .pnpm-store
+!vendor/vosk-browser/dist/

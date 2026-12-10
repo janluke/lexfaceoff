@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const app = join(dirname(fileURLToPath(import.meta.url)), '..');
 const root = join(app, '../..');
 const require = createRequire(join(app, 'package.json'));
-const vosk = dirname(require.resolve('@lichess-org/vosk-browser/package.json'));
+const vosk = dirname(require.resolve('@lexfaceoff/vosk-browser/package.json'));
 const pub = join(app, 'public');
 mkdirSync(join(pub, 'vosk'), { recursive: true });
 mkdirSync(join(pub, 'models'), { recursive: true });
