@@ -19,7 +19,7 @@ Telegram l'anteprima dice per esempio "Anna ti sfida a LexFaceOff · Record da b
 Compila l'app con `EXPO_PUBLIC_SERVER_URL=/` per usare lo stesso indirizzo.
 
 Il modello Vosk (48 MB) supera il limite di 25 MB per file degli asset di Workers ed è escluso (`.assetsignore`):
-caricalo su R2 (bucket pubblico o dominio) e compila l'app con `EXPO_PUBLIC_VOSK_MODEL_URL=<url del .tar.gz>`.
+l'app lo scarica dal mirror su Hugging Face (`janluke/vosk-models`). `EXPO_PUBLIC_VOSK_MODEL_URL` lo cambia.
 
 ## In locale
 
@@ -41,7 +41,7 @@ I duelli online funzionano anche senza Postgres; account e sfide no.
 1. Neon: crea il progetto e lancia la migrazione con la sua `DATABASE_URL`.
 2. Cloudflare: `wrangler hyperdrive create lexfaceoff-db --connection-string=<Neon>` e metti l'id in `wrangler.jsonc`.
 3. `wrangler secret put BETTER_AUTH_SECRET` (una stringa casuale lunga), imposta `PUBLIC_URL` e `ALLOWED_ORIGINS` (dominio dell'app web).
-4. Compila l'app web con `EXPO_PUBLIC_SERVER_URL=/` e `EXPO_PUBLIC_VOSK_MODEL_URL=<R2>`, poi `pnpm --filter server deploy`
+4. Compila l'app web con `EXPO_PUBLIC_SERVER_URL=/`, poi `pnpm --filter server deploy`
    (app e API sullo stesso Worker). Per l'app Android: `EXPO_PUBLIC_SERVER_URL` e `EXPO_PUBLIC_WEB_URL` = indirizzo del Worker.
 5. Video: crea una chiave TURN in Cloudflare Realtime e `wrangler secret put TURN_KEY_ID` / `TURN_KEY_API_TOKEN`
    (senza, solo STUN: funziona per la maggior parte delle reti ma non tutte).

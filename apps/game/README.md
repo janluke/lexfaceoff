@@ -6,7 +6,6 @@ App Expo (React Native + TypeScript) per Android, con export web/PWA per desktop
 
 ```sh
 pnpm install
-pnpm model        # una volta: scarica il modello Vosk italiano (voce nel browser)
 pnpm game         # server di sviluppo web (http://localhost:8081)
 pnpm game:build   # export statico in apps/game/dist (da pubblicare su qualunque hosting statico)
 ```
