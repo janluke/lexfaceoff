@@ -17,7 +17,7 @@
     "@lexfaceoff/game-core": "workspace:*",
     "@lexfaceoff/lab-data": "workspace:*",
     "@lexfaceoff/quiz-data": "workspace:*",
-    "@lichess-org/vosk-browser": "0.0.3",
+    "@lexfaceoff/vosk-browser": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.2",
     "expo-haptics": "~58.0.8",

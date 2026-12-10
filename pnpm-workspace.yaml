@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "vendor/*"
 # Impostazioni di pnpm (da pnpm 11 non stanno più in .npmrc).
 # Expo/Metro vogliono node_modules "piatti".
 nodeLinker: hoisted

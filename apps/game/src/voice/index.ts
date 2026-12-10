@@ -1,11 +1,18 @@
 // Riconoscimento vocale nel browser: Vosk (WASM), offline, con vocabolario ristretto ai candidati.
 // I file del modello e del worker stanno in public/ (vedi scripts/prepare-web.mjs).
-import { createVoskClient, type KaldiRecognizer, type VoskClient } from '@lichess-org/vosk-browser';
-import type { GameQuiz, LexiconEntry } from '@lexfaceoff/game-core';
+// Vosk è la nostra build in vendor/vosk-browser: aggiunge le ipotesi alternative (setMaxAlternatives).
+import { createModel, type KaldiRecognizer, type Model } from '@lexfaceoff/vosk-browser';
+import type { GameQuiz, LexiconEntry, NearWords } from '@lexfaceoff/game-core';
 import { hintsFor, toLexicon } from './hints';
 import { MIC_DENIED, type MicPermission, type VoiceCallbacks, type VoiceSession } from './types';
 
 const MAX_HINTS = 800;
+/**
+ * Ipotesi alternative per ogni risultato finale. La risposta è giusta se la soluzione è tra queste:
+ * le varianti vicine nella grammatica fanno rifiutare "carrozziere" per "carrozzeria", le alternative
+ * evitano di rifiutare la parola giusta quando Vosk esita tra lei e una variante (compressore/compressori).
+ */
+const MAX_ALTERNATIVES = 10;
 /**
  * Modello Vosk italiano (48 MB): mirror su Hugging Face, che permette il download da altri siti.
  * Non sta tra i file dell'app perché supera il limite di 25 MB per file di Cloudflare Workers.
@@ -14,11 +21,12 @@ const MAX_HINTS = 800;
 const MODEL_URL = process.env.EXPO_PUBLIC_VOSK_MODEL_URL
   ?? 'https://huggingface.co/janluke/vosk-models/resolve/main/vosk-small-it.tar.gz';
 let lexicon: LexiconEntry[] = [];
-let client: VoskClient | null = null;
+let near: NearWords = {};
+let client: Model | null = null;
 
 export const voiceSupported =
   typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
-export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, q, MAX_HINTS);
+export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, near, q, MAX_HINTS);
 
 const MIC_CONSTRAINTS: MediaStreamConstraints = {
   audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
@@ -60,13 +68,15 @@ export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   }
   cb.onStatus('loading');
   try {
-    if (!lexicon.length) lexicon = toLexicon(await (await fetch(`${base()}lexicon-it.json`)).json());
-    client ??= await createVoskClient({
-      modelUrl: MODEL_URL,
-      workerUrl: `${base()}vosk/vosk.worker.js`,
-      wasmUrl: `${base()}vosk/vosk.wasm`,
-      logLevel: -1,
-    });
+    if (!lexicon.length) {
+      const [lex, nw] = await Promise.all(
+        ['lexicon-it.json', 'near-words-it.json'].map(async (f) => (await fetch(`${base()}${f}`)).json()),
+      );
+      lexicon = toLexicon(lex);
+      near = nw;
+    }
+    // Il worker chiede i suoi file come "npm/vosk/<file>": stanno in public/vosk/.
+    client ??= await createModel(MODEL_URL, (f) => `${base()}vosk/${f.split('/').pop()}`, -1);
   } catch (e) {
     cb.onStatus('error', String((e as Error).message ?? e));
     throw e;
@@ -99,8 +109,11 @@ export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
       r.on('partialresult', (m) => {
         if (m.event === 'partialresult' && m.result.partial) cb.onText([m.result.partial], false);
       });
+      r.setMaxAlternatives(MAX_ALTERNATIVES);
       r.on('result', (m) => {
-        if (m.event === 'result' && m.result.text) cb.onText([m.result.text], true);
+        if (m.event !== 'result') return;
+        const texts = (m.result.alternatives?.map((a) => a.text) ?? [m.result.text]).filter((t) => !!t);
+        if (texts.length) cb.onText(texts, true);
       });
       rec = r;
       cb.onStatus('listening');

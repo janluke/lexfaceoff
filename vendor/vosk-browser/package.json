@@ -1,0 +1,11 @@
+{
+  "name": "@lexfaceoff/vosk-browser",
+  "version": "0.0.1",
+  "private": true,
+  "description": "vosk-browser di lichess-org ricompilato con setMaxAlternatives (fork janluke/vosk-browser)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/vosk.wasm.js",
+  "module": "./dist/vosk.wasm.js",
+  "types": "./dist/vosk.wasm.d.ts"
+}

@@ -1,6 +1,7 @@
 // Riconoscimento vocale nativo del sistema (Android; iOS se un giorno faremo l'app).
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 import rawLexicon from '@lexfaceoff/lab-data/lexicon-it.json';
+import near from '@lexfaceoff/lab-data/near-words-it.json';
 import type { GameQuiz } from '@lexfaceoff/game-core';
 import { hintsFor, toLexicon } from './hints';
 import { MIC_DENIED, type MicPermission, type VoiceCallbacks, type VoiceSession } from './types';
@@ -11,7 +12,7 @@ const MAX_HINTS = 150;
 const lexicon = toLexicon(rawLexicon as [string, number][]);
 
 export const voiceSupported = true;
-export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, q, MAX_HINTS);
+export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, near, q, MAX_HINTS);
 
 let micDenied = false;
 
