@@ -1,7 +1,7 @@
 // Genera un lotto di quiz con Claude e li verifica.
 // Uso: pnpm generate --batch pilot-001 --count 400 [--seed 1] [--model claude-opus-5-5]
-//        [--solver-model claude-opus-5-5] [--effort high] [--solver-effort medium]
-//        [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
+//        [--solver-model <come --model>] [--effort low] [--solver-effort low]
+//        [--clues 1] [--no-batch-api] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createClient, type Effort } from '../claude';
@@ -19,8 +19,11 @@ const count = Number(str('count', '50'));
 const seed = Number(str('seed', '1'));
 const model = str('model', 'claude-opus-5-5');
 const solverModel = str('solver-model', model);
-const effort = str('effort', 'high') as Effort;
-const solverEffort = str('solver-effort', 'medium') as Effort;
+const effort = str('effort', 'low') as Effort;
+const solverEffort = str('solver-effort', 'low') as Effort;
+const clues = Math.min(2, Math.max(1, Number(str('clues', '1'))));
+// API batch per default (metà prezzo); --no-batch-api per le prove veloci.
+const batchApi = args['no-batch-api'] !== true;
 const outDir = str('out', join(OUT_DIR, batch));
 
 if (!existsSync(LEXICON_PATH)) throw new Error('Lessico mancante: esegui prima `pnpm prepare-lexicon`');
@@ -50,13 +53,13 @@ try {
 const examples = [...HOUSE_EXAMPLES, ...loadInternalExamples(internalPath, internalCount, seed)];
 
 if (args['dry-run']) {
-  console.log(generationSystem(examples));
+  console.log(generationSystem(examples, clues));
   console.log(generationUser(words.slice(0, 5)));
   console.log(`${words.length} parole scelte, ${examples.length} esempi di stile`);
   process.exit(0);
 }
 
-console.log(`Lotto ${batch}: ${words.length} parole, modello ${model} (${effort}), verifica ${solverModel} (${solverEffort})`);
+console.log(`Lotto ${batch}: ${words.length} parole, modello ${model} (${effort}), verifica ${solverModel} (${solverEffort}), ${clues} definizioni per parola${batchApi ? ', API batch' : ''}`);
 const t0 = Date.now();
 const res = await runPipeline(words, {
   client: createClient(),
@@ -67,6 +70,8 @@ const res = await runPipeline(words, {
   solverEffort,
   examples,
   concurrency: Number(str('concurrency', '4')),
+  clues,
+  batchApi,
   log: (m) => console.log(m),
 });
 
@@ -98,7 +103,7 @@ const report = `# Lotto ${batch}
 - Per livello: ${levels}
 - Risolti alla prima risposta dal risolutore alla cieca: ${res.quizzes.filter((q) => q.verification.solvedFirst).length}
 - Scartati: ${res.rejected.length} (${[...reasons].map(([k, v]) => `${k}: ${v}`).join('; ')})
-- Generazione: ${model}, effort ${effort}; verifica: ${solverModel}, effort ${solverEffort}
+- Generazione: ${model}, effort ${effort}; verifica: ${solverModel}, effort ${solverEffort}; ${clues} definizioni per parola${batchApi ? '; API batch (metà prezzo)' : ''}
 - Esempi di stile: ${HOUSE_EXAMPLES.length} della casa + ${examples.length - HOUSE_EXAMPLES.length} interni (non salvati)
 - Chiamate: ${g.calls} generazione, ${s.calls} verifica
 - Token: input ${g.input + s.input}, output ${g.output + s.output}, letti dalla cache ${g.cacheRead + s.cacheRead}

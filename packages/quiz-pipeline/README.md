@@ -12,7 +12,7 @@ Genera i quiz di LexFaceOff (definizione + parola) con Claude, a partire da dati
 2. **Scelta delle parole**: stesso numero di parole per ognuno dei 5 livelli di difficoltà lessicale,
    con seme fisso. Le parole già presenti in `batches/` non vengono riproposte.
 3. **Generazione**: Claude riceve 20 parole per richiesta, con le glosse dei dizionari come riferimento
-   (da non copiare), e scrive due definizioni in stile televisivo per parola, un giudizio di difficoltà
+   (da non copiare), e scrive una definizione (due con `--clues 2`) in stile televisivo per parola, un giudizio di difficoltà
    e le possibili risposte alternative. Può scartare parole non adatte (volgari, tecniche, grammaticali...).
 4. **Verifica**:
    - controlli automatici (`src/checks.ts`): la parola o una della stessa famiglia non compare nella definizione,
@@ -35,8 +35,11 @@ pnpm --filter @lexfaceoff/quiz-pipeline generate --batch prova --count 50
 ```
 
 Opzioni di `generate`: `--count`, `--seed`, `--model` (default `claude-opus-5-5`), `--solver-model`,
-`--effort` (default `high`), `--solver-effort` (default `medium`), `--internal-examples` (default 30),
+`--effort` e `--solver-effort` (default `low`), `--clues` (1 o 2, default 1), `--no-batch-api`, `--internal-examples` (default 30),
 `--concurrency` (default 4), `--out`, `--dry-run` (stampa il prompt senza chiamare l'API).
+
+Per default le richieste passano dall'API Message Batches (metà prezzo, di solito pronte in pochi minuti,
+al massimo 24 ore). `--no-batch-api` usa le chiamate dirette, utili per prove veloci.
 
 Ogni lotto scrive `quizzes.json`, `rejected.json` (con i motivi), `review.csv` (da rivedere a mano) e
 `report.md` (statistiche e spesa stimata). I lotti approvati vanno in `batches/`.

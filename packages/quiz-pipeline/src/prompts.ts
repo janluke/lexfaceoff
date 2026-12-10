@@ -1,12 +1,13 @@
 import type { LexiconEntry } from './types';
 import type { StyleExample } from './style';
 
-export function generationSystem(examples: StyleExample[]): string {
+export function generationSystem(examples: StyleExample[], clues = 2): string {
+  const howMany = clues === 1 ? 'una definizione' : 'due definizioni alternative, diverse tra loro';
   const ex = examples.map((e) => `- ${e.clue} → ${e.word}`).join('\n');
   return `Sei l'autore delle definizioni di LexFaceOff, un gioco a quiz italiano ispirato al "Duello" dei quiz televisivi.
 Il giocatore legge una definizione e vede le caselle della parola (una per lettera, accenti ignorati); ogni 2 secondi si scopre una lettera e vince chi dice per primo la parola giusta, a voce.
 
-Per ogni parola ricevuta scrivi due definizioni alternative, diverse tra loro.
+Per ogni parola ricevuta scrivi ${howMany}.
 
 Regole:
 - Italiano corretto e naturale, come lo leggerebbe un conduttore televisivo. Da 3 a 12 parole, senza punto finale.
@@ -16,7 +17,7 @@ Regole:
 - Niente indizi sulle lettere o sulla forma della parola (iniziali, finali, "in mezzo a", anagrammi, sillabe, sigle), niente abbreviazioni da cruciverba, niente puntini di sospensione.
 - Deve essere leale: chi conosce la parola deve poterla riconoscere. Va bene un tocco di arguzia o una perifrasi, purché la risposta resti univoca. Varia l'attacco delle frasi: "Il contrario di..." o "Lo è chi..." vanno bene ogni tanto, non come formula fissa.
 - Usa il significato più comune e conosciuto. Le glosse fornite servono solo come riferimento: non copiarle, riformula con parole tue.
-- difficulty: quanto è difficile indovinare con la definizione migliore, per un adulto medio, da 1 (la sa chiunque) a 5 (per appassionati ed esperti).
+- difficulty: quanto è difficile indovinare con la definizione, per un adulto medio, da 1 (la sa chiunque) a 5 (per appassionati ed esperti).
 - sense: il significato scelto, in poche parole.
 - skip = true, con il motivo in skipReason, se la parola non va bene per un quiz per tutti: volgare o offensiva, troppo tecnica, regionale o antiquata, parola grammaticale (articoli, pronomi, congiunzioni, preposizioni), forma flessa o participio raramente usato come aggettivo, oppure impossibile da definire senza ambiguità. Con skip = true lascia clues vuoto.
 - alternatives: altre parole italiane con lo stesso numero di lettere che un giocatore potrebbe dare rispondendo alle tue definizioni, anche se pensi di averle escluse. Lista vuota se non ce ne sono.

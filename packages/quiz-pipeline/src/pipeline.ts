@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type Anthropic from '@anthropic-ai/sdk';
-import { callJson, type Effort, Usage } from './claude';
+import { type Effort, runJsonRequests, Usage } from './claude';
 import { checkClue } from './checks';
 import { lexicalDifficulty, levelFromScore, quizDifficulty } from './difficulty';
 import {
@@ -43,19 +43,6 @@ export function selectWords(lexicon: LexiconEntry[], count: number, seed: number
   return shuffle(out, rnd);
 }
 
-async function pool<T, R>(items: T[], limit: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
-  const out = new Array<R>(items.length);
-  let next = 0;
-  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
-    while (next < items.length) {
-      const i = next++;
-      out[i] = await fn(items[i]!, i);
-    }
-  });
-  await Promise.all(workers);
-  return out;
-}
-
 function chunk<T>(a: T[], n: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n));
@@ -71,6 +58,10 @@ export interface PipelineOptions {
   solverEffort: Effort;
   examples: StyleExample[];
   concurrency: number;
+  /** Definizioni scritte e verificate per parola (1 o 2). */
+  clues: number;
+  /** Usa l'API Message Batches (metà prezzo). */
+  batchApi: boolean;
   log: (msg: string) => void;
 }
 
@@ -90,31 +81,30 @@ export interface PipelineResult {
 export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Promise<PipelineResult> {
   const genUsage = new Usage();
   const solverUsage = new Usage();
-  const system = generationSystem(o.examples);
+  const system = generationSystem(o.examples, o.clues);
+  const runner = (model: string, effort: Effort, usage: Usage, label: string) => ({
+    client: o.client,
+    model,
+    effort,
+    usage,
+    batchApi: o.batchApi,
+    concurrency: o.concurrency,
+    log: o.log,
+    label,
+  });
 
-  // 1. Generazione: due definizioni per parola, a gruppi di 20 parole.
+  // 1. Generazione: gruppi di 20 parole per richiesta.
   const groups = chunk(words, 20);
-  let done = 0;
+  const genRes = await runJsonRequests<{ items: GeneratedItem[] }>(
+    groups.map((g, i) => ({ id: `g${i}`, system, user: generationUser(g), schema: GENERATION_SCHEMA })),
+    runner(o.model, o.effort, genUsage, 'generazione'),
+  );
   const generated = new Map<string, GeneratedItem>();
   const failedWords: string[] = [];
-  await pool(groups, o.concurrency, async (g) => {
-    try {
-      const res = await callJson<{ items: GeneratedItem[] }>({
-        client: o.client,
-        model: o.model,
-        effort: o.effort,
-        system,
-        user: generationUser(g),
-        schema: GENERATION_SCHEMA,
-        usage: genUsage,
-      });
-      for (const it of res.items) generated.set(it.word, it);
-    } catch (err) {
-      o.log(`  gruppo fallito: ${(err as Error).message}`);
-      failedWords.push(...g.map((w) => w.word));
-    }
-    done += g.length;
-    o.log(`  generazione ${done}/${words.length} (spesa ~$${genUsage.dollars.toFixed(2)})`);
+  groups.forEach((g, i) => {
+    const r = genRes.get(`g${i}`);
+    if (!r) failedWords.push(...g.map((w) => w.word));
+    else for (const it of r.items) generated.set(it.word, it);
   });
 
   // 2. Controlli automatici e risolutore alla cieca.
@@ -123,34 +113,20 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
   words.forEach((w, wi) => {
     const g = generated.get(w.word);
     if (!g || g.skip) return;
-    g.clues.slice(0, 3).forEach((clue, ci) => {
+    g.clues.slice(0, o.clues).forEach((clue, ci) => {
       const id = `${wi}-${ci}`;
       const issues = checkClue(clue, w.word);
       ruleIssues.set(id, issues);
       if (issues.length === 0) solverInputs.push({ id, clue, letters: w.norm.length });
     });
   });
-  const solved = new Map<string, SolverItem>();
   const sgroups = chunk(solverInputs, 40);
-  done = 0;
-  await pool(sgroups, o.concurrency, async (g) => {
-    try {
-      const res = await callJson<{ items: SolverItem[] }>({
-        client: o.client,
-        model: o.solverModel,
-        effort: o.solverEffort,
-        system: SOLVER_SYSTEM,
-        user: solverUser(g),
-        schema: SOLVER_SCHEMA,
-        usage: solverUsage,
-      });
-      for (const it of res.items) solved.set(it.id, it);
-    } catch (err) {
-      o.log(`  verifica fallita: ${(err as Error).message}`);
-    }
-    done += g.length;
-    o.log(`  verifica ${done}/${solverInputs.length} (spesa ~$${solverUsage.dollars.toFixed(2)})`);
-  });
+  const solverRes = await runJsonRequests<{ items: SolverItem[] }>(
+    sgroups.map((g, i) => ({ id: `s${i}`, system: SOLVER_SYSTEM, user: solverUser(g), schema: SOLVER_SCHEMA })),
+    runner(o.solverModel, o.solverEffort, solverUsage, 'verifica'),
+  );
+  const solved = new Map<string, SolverItem>();
+  for (const r of solverRes.values()) for (const it of r.items) solved.set(it.id, it);
 
   // 3. Scelta della definizione migliore per parola.
   const quizzes: Quiz[] = [];
@@ -166,7 +142,7 @@ export async function runPipeline(words: LexiconEntry[], o: PipelineOptions): Pr
       rejected.push({ word: w.word, reason: `scartata da Claude: ${g.skipReason}`, candidates: [] });
       return;
     }
-    const cands = g.clues.slice(0, 3).map((clue, ci) => {
+    const cands = g.clues.slice(0, o.clues).map((clue, ci) => {
       const id = `${wi}-${ci}`;
       const issues = ruleIssues.get(id) ?? [];
       const s = solved.get(id);
