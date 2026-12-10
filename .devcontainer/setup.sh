@@ -2,6 +2,8 @@
 # Prima preparazione del dev container: pnpm, dipendenze, .dev.vars del server, tabelle in Postgres.
 set -euo pipefail
 sudo corepack enable
+# Il volume dello store nasce di root: lo diamo all'utente del container.
+sudo chown node:node /pnpm-store
 corepack install
 pnpm install --frozen-lockfile
 cp -n apps/server/.dev.vars.example apps/server/.dev.vars || true

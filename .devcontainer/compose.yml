@@ -6,7 +6,10 @@ services:
     command: sleep infinity
     volumes:
       - ..:/workspaces/lexfaceoff:cached
+      # Store di pnpm fuori dalla cartella di lavoro (altrimenti pnpm crea .pnpm-store nella repo).
+      - pnpm-store:/pnpm-store
     environment:
+      npm_config_store_dir: /pnpm-store
       DATABASE_URL: postgres://lfo:lfo@localhost:5432/lexfaceoff
       WRANGLER_SEND_METRICS: "false"
 
@@ -28,3 +31,4 @@ services:
 
 volumes:
   devdb:
+  pnpm-store:

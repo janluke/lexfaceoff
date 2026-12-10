@@ -1,3 +1,20 @@
 packages:
   - "apps/*"
   - "packages/*"
+# Impostazioni di pnpm (da pnpm 11 non stanno più in .npmrc).
+# Expo/Metro vogliono node_modules "piatti".
+nodeLinker: hoisted
+# pnpm è fissato da packageManager: niente avvisi su versioni più nuove.
+updateNotifier: false
+# Pacchetti a cui pnpm permette gli script di installazione (binari nativi di wrangler).
+allowBuilds:
+  esbuild: true
+  workerd: true
+# TEMPORANEO (2026-12-10): pnpm 12 rifiuta pacchetti pubblicati da meno di 24 ore; queste versioni
+# del lockfile sono del 9 dicembre sera. Da togliere dopo il 2026-12-10 21:50 (ora italiana).
+minimumReleaseAgeExclude:
+  - "@anthropic-ai/sdk@1.19.0"
+  - electron-to-chromium@1.5.505
+  - fetch-nodeshim@0.4.12
+  - ws@7.5.15
+  - ws@8.23.2
