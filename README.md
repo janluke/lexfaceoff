@@ -1,0 +1,65 @@
+# LexFaceOff
+
+Gioco di parole a sfida: una definizione, le caselle della parola, una lettera in più ogni 2 secondi.
+Si risponde a voce o con la tastiera.
+
+Stato: **fase 0, test del riconoscimento vocale.** Il piano completo è nel documento di progetto.
+
+## Struttura
+
+| Cartella | Contenuto |
+| --- | --- |
+| `packages/game-core` | Regole condivise in TypeScript puro: normalizzazione, rivelazione lettere, candidati, confronto risposte |
+| `apps/voice-lab` | Laboratorio web per misurare il riconoscimento vocale con Vosk (WebAssembly) |
+| `scripts` | Download del modello Vosk e costruzione del lessico dei candidati |
+
+## Requisiti
+
+- Node.js 22 o superiore
+- pnpm (`corepack enable` lo attiva)
+
+## Avvio del laboratorio voce
+
+```bash
+pnpm install
+pnpm model     # scarica il modello Vosk italiano (~50 MB) e ne estrae il vocabolario
+pnpm lexicon   # opzionale: rigenera il lessico (già incluso nella repo)
+pnpm lab       # avvia il server HTTPS di sviluppo
+```
+
+### Provarlo dal telefono
+
+Il microfono nel browser funziona solo in HTTPS, per questo il server usa un certificato locale.
+
+- **Stessa Wi-Fi (Android e iPhone):** apri sul telefono l'indirizzo `Network` mostrato da `pnpm lab`
+  (es. `https://192.168.1.20:5173`) e accetta l'avviso sul certificato.
+- **Android via USB, senza avvisi:** attiva il debug USB, poi `adb reverse tcp:5173 tcp:5173`
+  e apri `https://localhost:5173` sul telefono.
+- **Da qualsiasi rete:** `cloudflared tunnel --url https://localhost:5173 --no-tls-verify` crea un indirizzo HTTPS temporaneo.
+
+Su iPhone il primo caricamento scarica circa 50 MB.
+
+### Come si usa
+
+1. Scegli la modalità: *vocabolario ristretto* (il riconoscitore sceglie solo tra le parole compatibili con lunghezza e iniziale)
+   oppure *trascrizione libera*.
+2. Leggi la definizione e pronuncia la risposta. Lo schermo mostra cosa ha capito.
+3. Se l'hai detta giusta e non viene presa, premi **Detta giusta, non presa**. Se non la sai, **Non la so**.
+4. In fondo alla pagina iniziale trovi percentuale di parole prese e ritardo (mediano e 90° percentile)
+   tra la fine della tua voce e il riconoscimento. **Scarica CSV** esporta i tentativi.
+
+`?parola=tana` nell'indirizzo mette in testa un quiz specifico, utile per prove ripetibili.
+
+### Soglia della fase 0
+
+Almeno il 95% delle parole dette correttamente riconosciute, con ritardo sotto i 500 ms nel 90% dei casi,
+su un telefono di fascia media.
+
+## Dati e licenze
+
+- Modello vocale: [Vosk small-it 0.22](https://alphacephei.com/vosk/models), Apache 2.0 (non incluso, scaricato da `pnpm model`).
+- Motore nel browser: [@lichess-org/vosk-browser](https://github.com/lichess-org/vosk-browser), Apache 2.0.
+- Lessico `apps/voice-lab/public/lexicon-it.json`: derivato da
+  [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (CC BY-SA 4.0), filtrato sulle parole note al modello.
+- I 200 quiz di prova in `apps/voice-lab/src/data` vengono da definizioni di cruciverba senza licenza commerciale:
+  servono solo per questo test interno e non andranno nel gioco.

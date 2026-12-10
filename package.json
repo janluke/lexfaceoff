@@ -1,0 +1,17 @@
+{
+  "name": "lexfaceoff",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "lab": "pnpm --filter voice-lab dev",
+    "lab:build": "pnpm --filter voice-lab build",
+    "lexicon": "node scripts/build-lexicon.mjs",
+    "model": "node scripts/fetch-vosk-model.mjs"
+  },
+  "devDependencies": {
+    "adm-zip": "^0.6.1",
+    "tar": "^8.1.6"
+  }
+}

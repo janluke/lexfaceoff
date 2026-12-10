@@ -1,0 +1,21 @@
+{
+  "name": "voice-lab",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lexfaceoff/game-core": "workspace:*",
+    "@lichess-org/vosk-browser": "0.0.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.1.0"
+  }
+}

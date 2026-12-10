@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.log
+.cache
+apps/voice-lab/public/models/
+data/vosk-small-it-vocab.txt
