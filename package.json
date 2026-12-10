@@ -1,7 +1,7 @@
 {
   "name": "lexfaceoff",
   "private": true,
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@12.28.0",
   "engines": {
     "node": "22.x"
   },
