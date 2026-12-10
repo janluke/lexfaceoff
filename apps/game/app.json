@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "LexFaceOff",
+    "slug": "lexfaceoff",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#14161c",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lexfaceoff.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#14161c",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.lexfaceoff.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "LexFaceOff",
+      "shortName": "LexFaceOff",
+      "themeColor": "#14161c",
+      "backgroundColor": "#14161c",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "LexFaceOff usa il microfono per ascoltare le tue risposte.",
+          "speechRecognitionPermission": "LexFaceOff usa il riconoscimento vocale per capire le tue risposte."
+        }
+      ]
+    ]
+  }
+}

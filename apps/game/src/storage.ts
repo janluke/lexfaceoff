@@ -1,0 +1,42 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Curve, Score } from '@lexfaceoff/game-core';
+
+export interface Settings {
+  voice: boolean;
+  curve: Curve;
+  names: [string, string];
+}
+
+const KEYS = { settings: 'lfo.settings', best: 'lfo.best', seen: 'lfo.seen' };
+const DEFAULT_SETTINGS: Settings = { voice: false, curve: 'progressiva', names: ['', ''] };
+/** Quante parole già viste ricordare, per non riproporle subito. */
+const SEEN_LIMIT = 600;
+
+async function read<T>(key: string, fallback: T): Promise<T> {
+  try {
+    const v = await AsyncStorage.getItem(key);
+    return v ? { ...fallback, ...JSON.parse(v) } : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export const loadSettings = () => read(KEYS.settings, DEFAULT_SETTINGS);
+export const saveSettings = (s: Settings) => AsyncStorage.setItem(KEYS.settings, JSON.stringify(s));
+
+export type Bests = Partial<Record<Curve, Score>>;
+export const loadBests = () => read<Bests>(KEYS.best, {});
+export const saveBests = (b: Bests) => AsyncStorage.setItem(KEYS.best, JSON.stringify(b));
+
+export async function loadSeen(): Promise<string[]> {
+  try {
+    return JSON.parse((await AsyncStorage.getItem(KEYS.seen)) ?? '[]');
+  } catch {
+    return [];
+  }
+}
+export async function addSeen(ids: string[]) {
+  const seen = await loadSeen();
+  const next = [...seen.filter((x) => !ids.includes(x)), ...ids].slice(-SEEN_LIMIT);
+  await AsyncStorage.setItem(KEYS.seen, JSON.stringify(next));
+}

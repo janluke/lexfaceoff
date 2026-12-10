@@ -1,0 +1,11 @@
+{
+  "name": "LexFaceOff",
+  "short_name": "LexFaceOff",
+  "lang": "it",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14161c",
+  "theme_color": "#14161c",
+  "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }]
+}

@@ -1,0 +1,72 @@
+{
+  "app": { "name": "LexFaceOff", "tagline": "Indovina la parola prima che il tempo finisca" },
+  "home": {
+    "solo": "Gioca da solo",
+    "start": "Inizia",
+    "hotseat": "Sfida sullo stesso dispositivo",
+    "online": "Duello online con un amico",
+    "challenge": "Sfida un amico (link)",
+    "best": "Record: {{solved}} parole",
+    "noBest": "Nessun record ancora",
+    "difficulty": "Difficoltà",
+    "curve": { "facile": "Facile", "progressiva": "Progressiva", "difficile": "Difficile" },
+    "voice": "Risposte a voce",
+    "voiceHint": "Puoi sempre scrivere la risposta con la tastiera.",
+    "rules": "Come si gioca",
+    "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: all'inizio vedi solo la prima lettera, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre. Puoi passare a un'altra parola."
+  },
+  "players": { "p1": "Giocatore 1", "p2": "Giocatore 2", "name": "Nome", "you": "Tu" },
+  "game": {
+    "ready": "Pronti…",
+    "turnOf": "Tocca a {{name}}",
+    "pass": "Passo",
+    "quit": "Esci",
+    "solved": "Indovinata!",
+    "passed": "Passata",
+    "timeout": "Tempo scaduto",
+    "wrong": "No",
+    "listening": "Ti ascolto…",
+    "heard": "Ho capito: {{text}}",
+    "voiceOff": "Voce spenta",
+    "voiceLoading": "Carico il riconoscimento vocale…",
+    "voiceError": "Voce non disponibile: {{error}}",
+    "score": "{{count}} parole",
+    "score_one": "{{count}} parola",
+    "score_other": "{{count}} parole",
+    "handOver": "Passa il dispositivo a {{name}}"
+  },
+  "results": {
+    "title": "Partita finita",
+    "solved": "Parole indovinate",
+    "tiebreak": "Tempo rimasto all'ultima parola",
+    "newBest": "Nuovo record!",
+    "again": "Gioca ancora",
+    "home": "Menu",
+    "winner": "Vince {{name}}!",
+    "words": "Parole della partita",
+    "share": "Sfida un amico con le stesse parole",
+    "copied": "Link copiato",
+    "vs": "{{a}} contro {{b}}",
+    "challengeWin": "Hai battuto {{name}}!",
+    "challengeLose": "{{name}} resta avanti",
+    "challengeTie": "Pareggio perfetto con {{name}}"
+  },
+  "challenge": {
+    "title": "Sfida di {{name}}",
+    "text": "{{name}} ha indovinato {{solved}} parole. Stesse parole, stesso ordine: riesci a fare meglio?",
+    "accept": "Accetta la sfida"
+  },
+  "online": {
+    "title": "Duello online",
+    "create": "Crea una stanza",
+    "join": "Entra",
+    "code": "Codice della stanza",
+    "waiting": "Aspetto l'avversario. Codice: {{code}}",
+    "connecting": "Mi collego…",
+    "error": "Errore di connessione: {{error}}",
+    "opponentLeft": "L'avversario si è scollegato",
+    "rematch": "Rivincita",
+    "unavailable": "Server dei duelli non configurato"
+  },
+  "common": { "back": "Indietro", "seconds": "{{s}} s" }
+}

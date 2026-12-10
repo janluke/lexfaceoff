@@ -8,7 +8,10 @@
     "lab": "pnpm --filter voice-lab dev",
     "lab:build": "pnpm --filter voice-lab build",
     "lexicon": "node scripts/build-lexicon.mjs",
-    "model": "node scripts/fetch-vosk-model.mjs"
+    "model": "node scripts/fetch-vosk-model.mjs",
+    "game": "pnpm --filter game prepare:web && pnpm --filter game web",
+    "game:build": "pnpm --filter game build:web",
+    "quizzes": "node scripts/build-quiz-data.mjs"
   },
   "devDependencies": {
     "adm-zip": "^0.6.1",

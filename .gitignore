@@ -5,3 +5,8 @@ dist
 .cache
 apps/voice-lab/public/models/
 data/vosk-small-it-vocab.txt
+apps/game/public/vosk/
+apps/game/public/models/
+apps/game/public/lexicon-it.json
+apps/game/dist/
+.expo/
