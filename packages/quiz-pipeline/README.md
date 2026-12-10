@@ -50,6 +50,23 @@ Ogni lotto scrive `quizzes.json`, `rejected.json` (con i motivi), `review.csv` (
 La chiave viene passata esplicitamente al client e l'indirizzo dell'API è fisso a `https://api.anthropic.com`
 (si può cambiare con `LEXFACEOFF_ANTHROPIC_BASE_URL`).
 
+## Verifica dei fatti
+
+`pnpm factcheck` rilegge con Claude le definizioni già nei lotti (`batches/`) e cerca solo errori oggettivi:
+fatti sbagliati, relazioni invertite (es. "A Catania la si inzuppa con la brioche" → granita, mentre è la brioche
+che si inzuppa), attribuzioni errate o leggende date per certe, definizioni che non descrivono la parola, errori
+di concordanza. Per ogni quiz dà `ok`, `errore` o `dubbio`, con il motivo e una correzione proposta.
+Non modifica i lotti: le correzioni vanno riviste e applicate dopo.
+
+```bash
+pnpm --filter @lexfaceoff/quiz-pipeline factcheck --sample 500 --seed 1   # campione casuale
+pnpm --filter @lexfaceoff/quiz-pipeline factcheck --all                   # tutti i quiz
+```
+
+Opzioni: `--model` (default `claude-opus-5-5`), `--effort` (default `low`), `--per-request` (default 25),
+`--no-batch-api`, `--out`, `--dry-run`. Scrive `factcheck.json`, `factcheck-review.csv` (solo errori e dubbi)
+e `report.md` con la spesa e la stima per tutto l'archivio.
+
 ## Dati e licenze
 
 - Le definizioni sono scritte da Claude; i dizionari servono solo da riferimento per il significato.
