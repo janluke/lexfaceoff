@@ -23,7 +23,12 @@ Genera i quiz di LexFaceOff (definizione + parola) con Claude, a partire da dati
    - **risolutore**: un'altra richiesta a Claude vede la definizione e lo schema della parola con la prima lettera
      e circa il 30% delle lettere interne scoperte, come nel gioco, e propone fino a 5 risposte. La definizione
      passa se la parola è tra le risposte compatibili e nessun'altra parola compatibile è pienamente corretta.
-5. **Difficoltà iniziale** (`src/difficulty.ts`): 75% livello della definizione indicato da Claude e 25% lessicale
+5. **Verifica dei fatti** (`src/factcheck.ts`, salta con `--no-factcheck`): un'altra richiesta a Claude rilegge
+   i quiz accettati e cerca errori di contenuto (fatti sbagliati, relazioni invertite, attribuzioni errate), che il
+   risolutore non vede perché controlla solo che la definizione porti alla parola. Un errore si sostituisce con la
+   correzione proposta solo se questa supera regole e risolutore, altrimenti il quiz viene scartato; i dubbi restano,
+   segnati nelle colonne `verifica_fatti` e `nota_fatti` di `review.csv`.
+6. **Difficoltà iniziale** (`src/difficulty.ts`): 75% livello della definizione indicato da Claude e 25% lessicale
    (frequenza Zipf, lunghezza, Vocabolario di base), +0,05 se il risolutore non ha dato la parola come prima risposta.
    Livelli 1–5. Va ricalibrata con i dati delle partite.
 
@@ -56,7 +61,7 @@ La chiave viene passata esplicitamente al client e l'indirizzo dell'API è fisso
 fatti sbagliati, relazioni invertite (es. "A Catania la si inzuppa con la brioche" → granita, mentre è la brioche
 che si inzuppa), attribuzioni errate o leggende date per certe, definizioni che non descrivono la parola, errori
 di concordanza. Per ogni quiz dà `ok`, `errore` o `dubbio`, con il motivo e una correzione proposta.
-Non modifica i lotti: le correzioni vanno riviste e applicate dopo.
+Non modifica i lotti: le correzioni si applicano dopo con `apply-factcheck`.
 
 ```bash
 pnpm --filter @lexfaceoff/quiz-pipeline factcheck --sample 500 --seed 1   # campione casuale
@@ -64,8 +69,17 @@ pnpm --filter @lexfaceoff/quiz-pipeline factcheck --all                   # tutt
 ```
 
 Opzioni: `--model` (default `claude-opus-5-5`), `--effort` (default `low`), `--per-request` (default 25),
-`--no-batch-api`, `--out`, `--dry-run`. Scrive `factcheck.json`, `factcheck-review.csv` (solo errori e dubbi)
-e `report.md` con la spesa e la stima per tutto l'archivio.
+`--no-batch-api`, `--out`, `--dry-run`, `--resume-batch <id>` (riprende un batch già inviato). Scrive `factcheck.json`,
+`factcheck-review.csv` (solo errori e dubbi) e `report.md` con la spesa e la stima per tutto l'archivio.
+
+```bash
+pnpm --filter @lexfaceoff/quiz-pipeline apply-factcheck --from packages/quiz-pipeline/out/factcheck-tutti
+pnpm quizzes   # rigenera l'archivio del gioco
+```
+
+`apply-factcheck` sostituisce la definizione solo per gli errori la cui correzione supera regole e risolutore
+(l'id del quiz non cambia, la definizione vecchia resta in `factcheck.previousClue`). Gli altri errori e tutti i
+dubbi restano invariati e finiscono in `da-rivedere.csv`; le sostituzioni fatte in `corrette.csv`.
 
 ## Dati e licenze
 

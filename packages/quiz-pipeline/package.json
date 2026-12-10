@@ -7,6 +7,7 @@
     "prepare-lexicon": "tsx src/cli/prepare.ts",
     "generate": "tsx src/cli/generate.ts",
     "factcheck": "tsx src/cli/factcheck.ts",
+    "apply-factcheck": "tsx src/cli/apply-factcheck.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

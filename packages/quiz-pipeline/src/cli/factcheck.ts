@@ -1,14 +1,14 @@
 // Controlla i fatti nelle definizioni già generate (tutti i lotti in batches/) con Claude.
 // Uso: pnpm factcheck --sample 500 [--seed 1] | --all
-//        [--model claude-opus-5-5] [--effort low] [--per-request 25] [--no-batch-api] [--out <cartella>] [--dry-run]
+//        [--model claude-opus-5-5] [--effort low] [--per-request 25] [--no-batch-api] [--resume-batch msgbatch_...] [--out <cartella>] [--dry-run]
 // Scrive factcheck.json (tutti gli esiti), factcheck-review.csv (solo errori e dubbi) e report.md.
 // Non modifica i lotti: le correzioni si applicano dopo averle riviste.
 import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { Usage, createClient, runJsonRequests, type Effort, type JsonRequest } from '../claude';
+import { Usage, createClient, runJsonRequests, type Effort } from '../claude';
 import { OUT_DIR, PACKAGE_DIR, parseArgs } from '../config';
 import { toCsv } from '../csv';
-import { FACTCHECK_SCHEMA, FACTCHECK_SYSTEM, factcheckUser, type FactcheckInput, type FactcheckItem } from '../factcheck';
+import { FACTCHECK_SYSTEM, factcheckRequests, type FactcheckInput, type FactcheckItem } from '../factcheck';
 import { mulberry32, shuffle } from '../random';
 import type { Quiz } from '../types';
 
@@ -34,10 +34,7 @@ const chosen = all ? quizzes : shuffle(quizzes, mulberry32(seed)).slice(0, sampl
 const byId = new Map(chosen.map((q) => [q.id, q]));
 
 const inputs: FactcheckInput[] = chosen.map((q) => ({ id: q.id, word: q.word, sense: q.sense, clue: q.clue }));
-const reqs: JsonRequest[] = [];
-for (let i = 0; i < inputs.length; i += perRequest) {
-  reqs.push({ id: `fc-${i / perRequest}`, system: FACTCHECK_SYSTEM, user: factcheckUser(inputs.slice(i, i + perRequest)), schema: FACTCHECK_SCHEMA });
-}
+const reqs = factcheckRequests(inputs, perRequest);
 
 if (args['dry-run']) {
   console.log(FACTCHECK_SYSTEM);
@@ -58,6 +55,7 @@ const res = await runJsonRequests<{ items: FactcheckItem[] }>(reqs, {
   concurrency: Number(str('concurrency', '4')),
   log: (m) => console.log(m),
   label: 'verifica',
+  resumeBatchId: typeof args['resume-batch'] === 'string' ? (args['resume-batch'] as string) : undefined,
 });
 
 const results: Array<FactcheckItem & { word: string; clue: string; level: number; batch: string }> = [];
