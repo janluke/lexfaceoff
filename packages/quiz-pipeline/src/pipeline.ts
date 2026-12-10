@@ -28,7 +28,13 @@ export function lexicalLevel(e: LexiconEntry): number {
  * Sceglie le parole del lotto: lo stesso numero per ogni livello richiesto (target 1–5).
  * Per il target t si usano parole di livello lessicale t o t-1: la definizione fa il resto.
  */
-export function selectWords(lexicon: LexiconEntry[], count: number, seed: number, exclude: Set<string>): WordTask[] {
+export function selectWords(
+  lexicon: LexiconEntry[],
+  count: number,
+  seed: number,
+  exclude: Set<string>,
+  levels: number[] = [1, 2, 3, 4, 5],
+): WordTask[] {
   const rnd = mulberry32(seed);
   const byLevel = new Map<number, LexiconEntry[]>();
   for (const e of shuffle(lexicon, rnd)) {
@@ -36,10 +42,10 @@ export function selectWords(lexicon: LexiconEntry[], count: number, seed: number
     const lvl = lexicalLevel(e);
     (byLevel.get(lvl) ?? byLevel.set(lvl, []).get(lvl)!).push(e);
   }
-  const per = Math.ceil(count / 5);
+  const per = Math.ceil(count / levels.length);
   const seen = new Set<string>();
   const out: WordTask[] = [];
-  for (const target of [5, 4, 3, 2, 1]) {
+  for (const target of [...levels].sort((a, b) => b - a)) {
     const pools = [byLevel.get(target) ?? [], byLevel.get(target - 1) ?? []];
     let n = 0;
     for (let i = 0; n < per && out.length < count; i++) {
@@ -55,7 +61,7 @@ export function selectWords(lexicon: LexiconEntry[], count: number, seed: number
   return shuffle(out, rnd);
 }
 
-function chunk<T>(a: T[], n: number): T[][] {
+export function chunk<T>(a: T[], n: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n));
   return out;
@@ -182,6 +188,7 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
       length: w.norm.length,
       pos: w.pos,
       clue: best.clue,
+      origin: 'claude',
       targetLevel: tasks[wi]!.target,
       sense: g.sense,
       difficulty: quizDifficulty({

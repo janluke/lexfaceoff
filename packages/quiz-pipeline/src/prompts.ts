@@ -8,14 +8,14 @@ export interface WordTask {
   target: number;
 }
 
-export const LEVEL_GUIDE = `Livelli di difficoltà della definizione (target):
-1. Diretta: la parola viene in mente subito a chiunque. Es. "Il contrario di allegro" → triste; "Ci si dorme sopra" → letto.
-2. Chiara ma non immediata: descrive la cosa senza la formula più ovvia. Es. "Ha la gobba e attraversa il deserto" → cammello; "Si timbra prima di salire sull'autobus" → biglietto.
-3. Indiretta: una perifrasi, un uso, un modo di dire o un contesto da cui risalire alla parola; serve qualche secondo di riflessione. Es. "Si scarica tutta sul capro espiatorio" → colpa; "Secondo il proverbio, lì non s'invecchia" → tavola.
-4. Ingegnosa: riferimenti culturali, storici o letterari, doppi sensi leali, un dettaglio laterale invece della caratteristica principale. Chi conosce la parola la trova, ma di solito solo dopo qualche lettera. Es. "Quello del cartellino timbra e poi se ne va" → furbetto; "Ne aveva una sola Polifemo" → occhio; "La perse Cenerentola allo scoccare della mezzanotte" → scarpetta.
-5. Per esperti: perifrasi sottili o riferimenti colti, oppure una parola rara definita con precisione; si risolve soprattutto grazie alle lettere che si scoprono. Es. "Il morbo dei Promessi sposi" → peste; "Scritto anonimo che diffama" → libello; "Ci si specchiava Narciso" → fonte.
+export const LEVEL_GUIDE = `Livelli di difficoltà della definizione (target). Tra un livello e il successivo deve esserci un salto netto.
+1. Chiara ma non scontata: descrive la cosa senza la formula più ovvia; si risponde in pochi secondi. Niente "Il contrario di..." o definizioni da vocabolario. Es. "Ha la gobba e attraversa il deserto" → cammello; "Si scarica tutta sul capro espiatorio" → colpa.
+2. Indiretta: si arriva alla parola da un riferimento culturale, storico o di attualità, da un modo di dire o da un dettaglio laterale. Es. "Quello del cartellino timbra e poi se ne va" → furbetto; "Fidippide la corse per annunciare una vittoria" → maratona.
+3. Ingegnosa: riferimenti colti o meno noti, perifrasi che richiedono un passaggio di ragionamento; molti giocatori la trovano solo dopo qualche lettera. Es. "Dante lo placa con una manciata di terra" → cerbero; "Ne aveva una sola Polifemo" → occhio.
+4. Criptica ma leale: un doppio senso o una metafora che porta fuori strada, oppure un riferimento da appassionati; di solito serve circa metà delle lettere. Es. "Lo si rompe per cominciare a parlare" → ghiaccio; "Ha i denti ma non morde" → pettine; "Più è fitto, meno si vede" → buio.
+5. Da enigmista: doppio senso spinto, cultura specialistica o parola rara definita in modo obliquo; anche un esperto ha bisogno di molte lettere. Es. "Fa le corna senza tradire nessuno" → lumaca; "Corre senza gambe e ha un letto in cui non dorme" → fiume; "Leopardi lo vede pieno di speranza e di gioia" → sabato.
 
-Il livello dipende dalla definizione, non solo dalla parola: anche una parola comune può avere una definizione di livello 4 o 5, purché resti corretta e univoca.`;
+Il livello dipende dalla definizione, non solo dalla parola: anche una parola comunissima può avere una definizione di livello 4 o 5, purché resti corretta e univoca. Non scendere sotto il livello richiesto per prudenza.`;
 
 export function generationSystem(examples: StyleExample[], clues = 2): string {
   const howMany = clues === 1 ? 'una definizione' : 'due definizioni alternative, diverse tra loro';

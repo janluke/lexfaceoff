@@ -25,7 +25,7 @@ export const HOUSE_EXAMPLES: StyleExample[] = [
   { clue: 'Ha la gobba e attraversa il deserto', word: 'cammello' },
   { clue: 'Si festeggia ogni anno con le candeline', word: 'compleanno' },
   { clue: 'Si consulta per sapere che tempo farà', word: 'previsioni' },
-  { clue: 'Il contrario di avaro', word: 'generoso' },
+  { clue: 'Si specchiava nella fonte fino a perdersi', word: 'narciso' },
   { clue: 'Lo si prova davanti a un precipizio', word: 'vertigine' },
   { clue: 'Nelle favole bacia il rospo', word: 'principessa' },
   { clue: 'Lento ma sicuro, porta la casa con sé', word: 'lumaca' },
