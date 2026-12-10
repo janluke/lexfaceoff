@@ -79,3 +79,16 @@ export const getChallenge = (id: string) => call<ServerChallenge>(`/api/challeng
 export const submitEntry = (id: string, name: string, words: EntryWord[]) =>
   call<{ solved: number; tiebreakMs: number }>(`/api/challenges/${id}/entries`, { method: 'POST', body: { name, words } });
 export const myChallenges = () => call<ChallengeSummary[]>('/api/me/challenges');
+
+// ---- Amici ----
+export interface Friend { id: string; name: string; online?: boolean }
+export interface Invite { id: number; kind: 'challenge' | 'duel'; ref: string; from: Friend; at: string }
+export interface FriendsOverview { code: string; friends: Friend[]; incoming: Friend[]; outgoing: Friend[]; invites: Invite[] }
+
+export const friendsOverview = () => call<FriendsOverview>('/api/friends');
+export const addFriend = (code: string) => call<{ status: 'pending' | 'accepted' }>('/api/friends', { method: 'POST', body: { code } });
+export const acceptFriend = (id: string) => call(`/api/friends/${id}/accept`, { method: 'POST', body: {} });
+export const removeFriend = (id: string) => call(`/api/friends/${id}/remove`, { method: 'POST', body: {} });
+export const sendInvites = (to: string[], kind: Invite['kind'], ref: string) =>
+  call<{ sent: number }>('/api/invites', { method: 'POST', body: { to, kind, ref } });
+export const markInviteSeen = (id: number) => call(`/api/invites/${id}/seen`, { method: 'POST', body: {} });

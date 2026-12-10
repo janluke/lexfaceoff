@@ -4,10 +4,11 @@
 |---|---|---|
 | `POST /api/rooms`, `GET /api/rooms/:code/ws` | Duelli online in tempo reale | Un Durable Object per stanza (`DuelRoom`), stessa logica dell'app (`game-core/src/room.ts`) |
 | `/api/auth/*` | Account (Better Auth): ospite, email e password, Google se configurato | Postgres |
+| `GET/POST /api/friends`, `POST /api/friends/:id/accept\|remove`, `POST /api/invites`, `POST /api/invites/:id/seen` | Amici: codice amico, richieste, chi è online (visto negli ultimi 2 minuti), inviti a sfide e duelli | Postgres |
 | `POST /api/challenges`, `GET /api/challenges/:id`, `POST /api/challenges/:id/entries`, `GET /api/me/challenges` | Sfide asincrone: stesse parole per tutti, classifica | Postgres |
 
 L'app usa un token bearer (header `Authorization`), niente cookie, così funziona uguale sul web e nell'app nativa.
-Chi gioca da ospite e poi crea l'account si porta dietro le sfide.
+Chi gioca da ospite e poi crea l'account si porta dietro sfide, amici e codice amico.
 
 ## In locale
 
@@ -33,6 +34,9 @@ I duelli online funzionano anche senza Postgres; account e sfide no.
 5. Facoltativo: `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` per l'accesso con Google (lato app non è ancora collegato).
 
 ## Limiti noti
+
+- Gli inviti si vedono solo aprendo l'app (la schermata Amici si aggiorna ogni 10 s, il menu mostra il numero ogni 15 s):
+  per avvisare a app chiusa serviranno le notifiche push (Expo Notifications su Android, Web Push per la PWA).
 
 - Il server manda ai client la parola in gioco (serve per il controllo immediato e per la voce). Tra amici va bene;
   per tornei o classifiche pubbliche andrà tenuta sul server.
