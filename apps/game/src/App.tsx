@@ -24,6 +24,7 @@ import { AccountScreen } from './screens/AccountScreen';
 import { shortId } from '@lexfaceoff/quiz-data';
 import { Button, ui } from './components/ui';
 import { colors } from './theme';
+import { prepareMic } from './voice';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
 type Screen =
@@ -92,8 +93,14 @@ export default function App() {
     void saveSettings(s);
   }, []);
 
+  // Il permesso del microfono va chiesto prima che la partita (e il timer) parta.
+  const readyMic = useCallback(async () => {
+    if (settings?.voice) await prepareMic();
+  }, [settings?.voice]);
+
   const startSolo = useCallback(async (challenge?: Challenge) => {
     if (!settings) return;
+    await readyMic();
     const seen = challenge ? undefined : new Set(await loadSeen());
     setScreen({
       kind: 'local',
@@ -106,18 +113,20 @@ export default function App() {
         seen,
       },
     });
-  }, [settings, t]);
+  }, [settings, t, readyMic]);
 
-  const startServerChallenge = useCallback((c: ServerChallenge) => {
+  const startServerChallenge = useCallback(async (c: ServerChallenge) => {
     if (!settings) return;
+    await readyMic();
     setScreen({
       kind: 'local',
       game: { key: Date.now(), players: [{ id: 'p0', name: settings.names[0] || t('players.you') }], seed: c.seed, curve: c.curve, server: c },
     });
-  }, [settings, t]);
+  }, [settings, t, readyMic]);
 
-  const startHotseat = useCallback(() => {
+  const startHotseat = useCallback(async () => {
     if (!settings) return;
+    await readyMic();
     setScreen({
       kind: 'local',
       game: {
@@ -130,7 +139,7 @@ export default function App() {
         curve: settings.curve,
       },
     });
-  }, [settings, t]);
+  }, [settings, t, readyMic]);
 
   const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
     let newBest = false;
@@ -226,7 +235,7 @@ export default function App() {
           : solo && state.players[0]!.results.length
             ? challengeUrl({ ...challengeFromMatch(state, game.curve), name: settings.names[0] || t('share.someone') }) : undefined}
         leaderboard={screen.leaderboard}
-        onAgain={game.server ? undefined : () => (solo ? void startSolo() : startHotseat())} onHome={goHome} />
+        onAgain={game.server ? undefined : () => void (solo ? startSolo() : startHotseat())} onHome={goHome} />
     );
   }
 

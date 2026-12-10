@@ -13,7 +13,7 @@ import { Keyboard } from '../components/Keyboard';
 import { WordCells } from '../components/WordCells';
 import { colors } from '../theme';
 import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
-import type { VoiceSession, VoiceStatus } from '../voice/types';
+import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 
 export const PLAYER_COLORS = [colors.accent, colors.p2];
 
@@ -158,6 +158,7 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
   if (voice) {
     if (!voiceSupported) voiceLine = t('game.voiceError', { error: 'browser' });
     else if (voiceStatus === 'loading') voiceLine = t('game.voiceLoading');
+    else if (voiceError === MIC_DENIED) voiceLine = t('game.micDenied');
     else if (voiceStatus === 'error' || voiceError) voiceLine = t('game.voiceError', { error: voiceError });
     else if (heard) voiceLine = t('game.heard', { text: heard });
     else if (voiceStatus === 'listening') voiceLine = t('game.listening');

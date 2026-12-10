@@ -13,3 +13,7 @@ export interface VoiceSession {
   pause(): void;
   close(): void;
 }
+
+export type MicPermission = 'granted' | 'denied' | 'unsupported';
+/** Dettaglio di onStatus('error') quando il microfono non è autorizzato. */
+export const MIC_DENIED = 'mic-denied';
