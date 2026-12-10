@@ -9,7 +9,7 @@ import { voiceSupported } from '../voice';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
-export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onOnline, onlineAvailable }: {
+export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onOnline, onlineAvailable, onChallenges, onAccount }: {
   settings: Settings;
   bests: Bests;
   onSettings: (s: Settings) => void;
@@ -17,6 +17,8 @@ export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onO
   onHotseat: () => void;
   onOnline: () => void;
   onlineAvailable: boolean;
+  onChallenges: () => void;
+  onAccount: () => void;
 }) {
   const { t } = useTranslation();
   const [hotseat, setHotseat] = useState(false);
@@ -66,7 +68,13 @@ export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onO
           <Button label={t('home.start')} primary onPress={onHotseat} />
         </View>
       )}
-      <Button label={t('home.online')} onPress={onOnline} disabled={!onlineAvailable} />
+      {onlineAvailable && (
+        <>
+          <Button label={t('home.online')} onPress={onOnline} />
+          <Button label={t('home.challenges')} onPress={onChallenges} />
+          <Button label={t('home.account')} onPress={onAccount} />
+        </>
+      )}
 
       <Text style={ui.h2}>{t('home.rules')}</Text>
       <Text style={ui.muted}>

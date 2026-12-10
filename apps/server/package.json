@@ -6,14 +6,18 @@
   "scripts": {
     "dev": "wrangler dev --port 8787 --ip 0.0.0.0",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migrate": "node scripts/migrate.ts"
   },
   "dependencies": {
     "@lexfaceoff/game-core": "workspace:*",
-    "@lexfaceoff/quiz-data": "workspace:*"
+    "@lexfaceoff/quiz-data": "workspace:*",
+    "better-auth": "1.7.30",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261208.1",
+    "@types/pg": "^8.23.1",
     "typescript": "^5.9.0",
     "wrangler": "^4.172.1"
   }

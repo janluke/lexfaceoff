@@ -1,5 +1,13 @@
 export interface Env {
   DUEL_ROOM: DurableObjectNamespace;
+  /** Postgres (Neon in produzione, locale in sviluppo) tramite Hyperdrive. */
+  HYPERDRIVE: Hyperdrive;
   /** Origini web ammesse, separate da virgola, o "*". */
   ALLOWED_ORIGINS: string;
+  /** Segreto di Better Auth (wrangler secret put BETTER_AUTH_SECRET). */
+  BETTER_AUTH_SECRET: string;
+  /** URL pubblico del Worker (per Better Auth). */
+  PUBLIC_URL: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
 }

@@ -5,10 +5,12 @@ import { compareScores, playerScore, type MatchState, type Score } from '@lexfac
 import { Button, ui } from '../components/ui';
 import { colors } from '../theme';
 import { PLAYER_COLORS } from './GameScreen';
+import { Leaderboard } from '../components/Leaderboard';
+import type { ChallengeEntry } from '../game/api';
 
 const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
 
-export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel, footer }: {
+export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel, footer, leaderboard }: {
   state: MatchState;
   newBest?: boolean;
   /** Sfida asincrona: punteggio di chi ha sfidato. */
@@ -18,6 +20,8 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
   shareUrl?: string;
   againLabel?: string;
   footer?: React.ReactNode;
+  /** Sfida sul server: classifica (null = salvataggio in corso, string = errore). */
+  leaderboard?: ChallengeEntry[] | null | string;
 }) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
@@ -67,6 +71,14 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
         )}
       </View>
 
+      {leaderboard !== undefined && (
+        <View style={{ gap: 8 }}>
+          <Text style={ui.h2}>{t('challenges.ranking')}</Text>
+          {leaderboard === null ? <Text style={ui.muted}>{t('challenges.saving')}</Text>
+            : typeof leaderboard === 'string' ? <Text style={[ui.muted, { color: colors.bad }]}>{t('online.error', { error: leaderboard })}</Text>
+            : <Leaderboard entries={leaderboard} />}
+        </View>
+      )}
       {footer}
       {onAgain && <Button label={againLabel ?? t('results.again')} primary onPress={onAgain} />}
       {shareUrl && <Button label={copied ? t('results.copied') : t('results.share')} onPress={share} />}

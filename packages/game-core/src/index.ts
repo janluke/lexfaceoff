@@ -6,3 +6,4 @@ export * from './rules';
 export * from './match-state';
 export * from './deck';
 export * from './room';
+export * from './challenge';
