@@ -12,3 +12,4 @@ apps/game/dist/
 .expo/
 .dev.vars
 .wrangler/
+.pnpm-store
