@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 'lucide-react-native';
 import { Badge, Card, IconTile, Monogram, Screen } from '../components/ui';
@@ -64,22 +64,24 @@ export function HomeScreen({ me, onlineAvailable, bell, badges, friendsBadge, on
   );
 }
 
-function MenuCard({ icon, title, subtitle, onPress, disabled, index, badge }: {
+function MenuCard({ icon: Icon, title, subtitle, onPress, disabled, index, badge }: {
   icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; index: number; badge?: string;
 }) {
   const anim = useEntrance(index * 70);
   return (
-    <Animated.View style={[{ flex: 1, minHeight: 120, maxHeight: 230 }, anim]}>
+    <Animated.View style={anim}>
       <Card onPress={disabled ? undefined : onPress} accessibilityLabel={badge ? `${title}. ${badge}. ${subtitle}` : `${title}. ${subtitle}`}
         style={[styles.card, disabled && { opacity: 0.5 }]}>
-        <View style={styles.cardTop}>
-          <IconTile icon={icon} size={48} />
-          {badge && <Badge>{badge}</Badge>}
+        {/* Large faint copy of the icon bleeding off the top-right corner. */}
+        <View style={styles.watermark} pointerEvents="none">
+          <Icon size={150} color={colors.accentLine} strokeWidth={1.5} />
         </View>
-        <View style={{ gap: 4 }}>
+        <View style={styles.cardBody}>
+          <IconTile icon={Icon} size={44} />
           <Text style={styles.cardTitle}>{title}</Text>
           <Text style={styles.cardSub}>{subtitle}</Text>
         </View>
+        {badge && <View style={styles.cardBadge}><Badge>{badge}</Badge></View>}
       </Card>
     </Animated.View>
   );
@@ -100,10 +102,12 @@ const styles = StyleSheet.create({
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   logo: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 24, letterSpacing: 0.5 },
   avatarBtn: { padding: 0, borderRadius: 22, backgroundColor: 'transparent' },
-  cards: { flex: 1, gap: space.md, justifyContent: 'center', ...(Platform.OS === 'web' ? { minHeight: 400 } : null) },
-  card: { flex: 1, justifyContent: 'space-between', gap: space.md, padding: 18 },
-  cardTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: space.sm },
-  cardTitle: { color: colors.text, fontFamily: fonts.display, fontSize: 24 },
+  cards: { gap: space.md, paddingTop: space.sm },
+  card: { minHeight: 142, flexDirection: 'row', alignItems: 'flex-end', padding: 18, borderRadius: 24, borderColor: colors.line, overflow: 'hidden' },
+  watermark: { position: 'absolute', top: -18, right: -18, opacity: 0.1 },
+  cardBody: { flex: 1, gap: 6 },
+  cardBadge: { alignSelf: 'flex-start' },
+  cardTitle: { color: colors.text, fontFamily: fonts.display, fontSize: 21, marginTop: 8 },
   cardSub: { color: colors.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
   bottom: { flexDirection: 'row', gap: space.sm },
   bottomBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 52, paddingVertical: 10 },
