@@ -1,22 +1,20 @@
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from 'react';
 import {
-  ActivityIndicator, Animated, Easing, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
+  ActivityIndicator, Animated, Easing, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Bell, BellOff, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { DISMISSABLE, timeDistance, type AppNotification } from '@lexfaceoff/game-core';
-import { Button, IconButton, Monogram, Notice } from '../components/ui';
-import { accentGradient, colors, fonts, radius, space } from '../theme';
+import { Badge, Button, IconButton, Monogram, Notice } from '../components/ui';
+import { colors, fonts, radius, space } from '../theme';
 import type { Notifications, NotificationAction } from './useNotifications';
-import { useReduceMotion } from './useReduceMotion';
+import { nativeDriver, prefersReducedMotion } from '../components/motion';
 
 /** Above this window width the panel is a popover under the bell instead of a full-width sheet. */
 const POPOVER_MIN_WIDTH = 640;
 const POPOVER_WIDTH = 400;
 const BELL_SIZE = 44;
-const useNative = Platform.OS !== 'web';
 
 /** What the primary button of a notification does in the app (the host navigates). */
 export type NotificationOpen = (n: AppNotification) => void;
@@ -45,7 +43,7 @@ export function NotificationCenter({ notifications, onOpen }: { notifications: N
     <>
       <View ref={bellRef} collapsable={false}>
         <BellButton unread={unread} onPress={show}
-          label={unread ? t('notifications.bellUnread', { count: unread }) : t('notifications.bell')} />
+          label={unread ? t('menu.notificationsCount', { count: unread }) : t('menu.notifications')} />
       </View>
       <NotificationPanel visible={open} anchor={anchor} notifications={notifications} onClose={close}
         onOpen={(n) => { close(); onOpen(n); }} />
@@ -54,7 +52,7 @@ export function NotificationCenter({ notifications, onOpen }: { notifications: N
 }
 
 function BellButton({ unread, onPress, label }: { unread: number; onPress: () => void; label: string }) {
-  const reduce = useReduceMotion();
+  const reduce = prefersReducedMotion();
   const pop = useRef(new Animated.Value(1)).current;
   const swing = useRef(new Animated.Value(0)).current;
   const prev = useRef(unread);
@@ -66,11 +64,11 @@ function BellButton({ unread, onPress, label }: { unread: number; onPress: () =>
     if (!grew || reduce) return;
     pop.setValue(0.4);
     Animated.parallel([
-      Animated.spring(pop, { toValue: 1, useNativeDriver: useNative, speed: 18, bounciness: 12 }),
+      Animated.spring(pop, { toValue: 1, useNativeDriver: nativeDriver, speed: 18, bounciness: 12 }),
       Animated.sequence([
-        Animated.timing(swing, { toValue: 1, duration: 90, useNativeDriver: useNative }),
-        Animated.timing(swing, { toValue: -1, duration: 120, useNativeDriver: useNative }),
-        Animated.timing(swing, { toValue: 0, duration: 110, easing: Easing.out(Easing.quad), useNativeDriver: useNative }),
+        Animated.timing(swing, { toValue: 1, duration: 90, useNativeDriver: nativeDriver }),
+        Animated.timing(swing, { toValue: -1, duration: 120, useNativeDriver: nativeDriver }),
+        Animated.timing(swing, { toValue: 0, duration: 110, easing: Easing.out(Easing.quad), useNativeDriver: nativeDriver }),
       ]),
     ]).start();
   }, [unread, reduce, pop, swing]);
@@ -83,8 +81,7 @@ function BellButton({ unread, onPress, label }: { unread: number; onPress: () =>
       </Animated.View>
       {unread > 0 && (
         <Animated.View pointerEvents="none" style={[s.bellBadge, { transform: [{ scale: pop }] }]}>
-          <LinearGradient colors={accentGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-          <Text style={s.bellBadgeText}>{unread > 99 ? '99+' : unread}</Text>
+          <Badge tone="bad">{unread > 9 ? '9+' : unread}</Badge>
         </Animated.View>
       )}
     </View>
@@ -101,7 +98,7 @@ function NotificationPanel({ visible, anchor, notifications, onClose, onOpen }: 
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const reduce = useReduceMotion();
+  const reduce = prefersReducedMotion();
   const popover = width >= POPOVER_MIN_WIDTH && !!anchor;
   const [mounted, setMounted] = useState(visible);
   const progress = useRef(new Animated.Value(0)).current;
@@ -113,11 +110,11 @@ function NotificationPanel({ visible, anchor, notifications, onClose, onOpen }: 
       setMounted(true);
       progress.setValue(0);
       const anim = reduce
-        ? Animated.timing(progress, { toValue: 1, duration: 150, useNativeDriver: useNative })
-        : Animated.spring(progress, { toValue: 1, useNativeDriver: useNative, speed: 16, bounciness: 7 });
+        ? Animated.timing(progress, { toValue: 1, duration: 150, useNativeDriver: nativeDriver })
+        : Animated.spring(progress, { toValue: 1, useNativeDriver: nativeDriver, speed: 16, bounciness: 7 });
       anim.start();
     } else if (mounted) {
-      Animated.timing(progress, { toValue: 0, duration: 150, easing: Easing.in(Easing.quad), useNativeDriver: useNative })
+      Animated.timing(progress, { toValue: 0, duration: 150, easing: Easing.in(Easing.quad), useNativeDriver: nativeDriver })
         .start(() => setMounted(false));
     }
     // Only `visible` drives the animation; `mounted` and `reduce` are read at that moment.
@@ -255,11 +252,7 @@ function useNow(active: boolean): number {
 }
 
 const s = StyleSheet.create({
-  bellBadge: {
-    position: 'absolute', top: -4, right: -6, minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 11, overflow: 'hidden',
-    borderWidth: 2, borderColor: colors.bg, alignItems: 'center', justifyContent: 'center',
-  },
-  bellBadgeText: { color: colors.white, fontFamily: fonts.display, fontSize: 11 },
+  bellBadge: { position: 'absolute', top: -6, right: -6 },
   scrim: { backgroundColor: colors.scrim },
   panel: {
     position: 'absolute', backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.line, overflow: 'hidden',

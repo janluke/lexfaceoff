@@ -1,0 +1,50 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { BookOpen, Mic, UserRound } from 'lucide-react-native';
+import { DEFAULT_MATCH_RULES } from '@lexfaceoff/game-core';
+import { Card, IconTile, Label, ListRow, Muted, Screen, ScreenHeader, Toggle } from '../components/ui';
+import { colors, fonts } from '../theme';
+import type { Settings } from '../storage';
+import { voiceSupported } from '../voice';
+
+/** Settings: voice answers, account and how to play. `account` replaces the default account row. */
+export function SettingsScreen({ settings, onSettings, onAccount, account, onBack }: {
+  settings: Settings;
+  onSettings: (s: Settings) => void;
+  onAccount?: () => void;
+  account?: ReactNode;
+  onBack: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Screen>
+      <ScreenHeader title={t('menu.settings')} onBack={onBack} />
+      <Label>{t('settings.game')}</Label>
+      <Card style={styles.row}>
+        <IconTile icon={Mic} size={42} />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.title}>{t('home.voice')}</Text>
+          <Text style={styles.sub}>{voiceSupported ? t('home.voiceHint') : t('solo.voiceUnsupported')}</Text>
+        </View>
+        <Toggle label={t('home.voice')} value={settings.voice && voiceSupported} disabled={!voiceSupported}
+          onChange={(voice) => onSettings({ ...settings, voice })} />
+      </Card>
+      <Label>{t('settings.account')}</Label>
+      {account ?? (onAccount && <ListRow icon={UserRound} title={t('account.title')} subtitle={t('settings.accountSub')} onPress={onAccount} />)}
+      <Label>{t('home.rules')}</Label>
+      <Card style={[styles.row, { alignItems: 'flex-start' }]}>
+        <IconTile icon={BookOpen} size={42} />
+        <Muted style={{ flex: 1 }}>
+          {t('home.rulesText', { seconds: DEFAULT_MATCH_RULES.playerTimeMs / 1000, interval: DEFAULT_MATCH_RULES.revealIntervalMs / 1000 })}
+        </Muted>
+      </Card>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  title: { color: colors.text, fontFamily: fonts.bodySemi, fontSize: 16 },
+  sub: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
+});

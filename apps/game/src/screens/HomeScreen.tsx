@@ -1,92 +1,108 @@
-import { useState } from 'react';
-import { ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { DEFAULT_MATCH_RULES, type Curve } from '@lexfaceoff/game-core';
-import { Button, ui } from '../components/ui';
-import { colors } from '../theme';
-import type { Bests, Settings } from '../storage';
-import { voiceSupported } from '../voice';
+import { Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 'lucide-react-native';
+import { Badge, Card, IconButton, IconTile, Monogram, Screen } from '../components/ui';
+import { colors, fonts, space } from '../theme';
+import { useEntrance } from '../components/motion';
 
-const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
-
-export function HomeScreen({ settings, bests, onSettings, onSolo, onHotseat, onOnline, onlineAvailable, onChallenges, onAccount, onFriends, friendsBadge }: {
-  settings: Settings;
-  bests: Bests;
-  onSettings: (s: Settings) => void;
-  onSolo: () => void;
-  onHotseat: () => void;
-  onOnline: () => void;
+/**
+ * Main menu: three sections with the same weight (offline, online, tournaments), the bell for
+ * notifications and the avatar in the header, friends and settings at the bottom.
+ */
+export function HomeScreen({ name, onlineAvailable, bell, badges, friendsBadge, onOffline, onOnline, onTournaments, onProfile, onFriends, onSettings }: {
+  name: string;
   onlineAvailable: boolean;
-  onChallenges: () => void;
-  onAccount: () => void;
-  onFriends: () => void;
+  /** Notification bell with its panel (only with an account). */
+  bell?: ReactNode;
+  /** Things waiting in each section, shown as a small badge on its card ("2 da giocare"). */
+  badges?: { online?: number; tournaments?: number };
+  /** Pending friend requests. */
   friendsBadge: number;
+  onOffline: () => void;
+  onOnline: () => void;
+  /** Online tournaments among friends: the card is shown once the section exists. */
+  onTournaments?: () => void;
+  onProfile: () => void;
+  onFriends: () => void;
+  onSettings: () => void;
 }) {
   const { t } = useTranslation();
-  const [hotseat, setHotseat] = useState(false);
-  const best = bests[settings.curve];
-  const setName = (i: 0 | 1, v: string) => {
-    const names: [string, string] = [...settings.names];
-    names[i] = v;
-    onSettings({ ...settings, names });
+  const badge = (area: 'online' | 'tournaments') => {
+    const count = onlineAvailable ? badges?.[area] ?? 0 : 0;
+    return count ? t(`notifications.area.${area}`, { count }) : undefined;
   };
+  const cards: { key: string; icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; badge?: string }[] = [
+    { key: 'offline', icon: Smartphone, title: t('menu.offline'), subtitle: t('menu.offlineSub'), onPress: onOffline },
+    { key: 'online', icon: Zap, title: t('menu.online'), subtitle: onlineAvailable ? t('menu.onlineSub') : t('online.unavailable'), onPress: onOnline, disabled: !onlineAvailable, badge: badge('online') },
+  ];
+  if (onTournaments) cards.push({ key: 'tournaments', icon: Trophy, title: t('menu.tournaments'), subtitle: t('menu.tournamentsSub'), onPress: onTournaments, disabled: !onlineAvailable, badge: badge('tournaments') });
 
   return (
-    <ScrollView contentContainerStyle={ui.screen} keyboardShouldPersistTaps="handled">
-      <View style={{ marginTop: 24 }}>
-        <Text style={ui.title}>Lex<Text style={{ color: colors.accent }}>Face</Text>Off</Text>
-        <Text style={ui.muted}>{t('app.tagline')}</Text>
+    <Screen footer={
+      <View style={styles.bottom}>
+        <BottomButton icon={Users} label={t('menu.friends')} badge={friendsBadge} onPress={onFriends} disabled={!onlineAvailable} />
+        <BottomButton icon={Settings} label={t('menu.settings')} onPress={onSettings} />
       </View>
-
-      <Text style={ui.h2}>{t('home.difficulty')}</Text>
-      <View style={styles.seg}>
-        {CURVES.map((c) => (
-          <Button key={c} label={t(`home.curve.${c}`)} active={settings.curve === c} style={{ flex: 1 }}
-            onPress={() => onSettings({ ...settings, curve: c })} />
-        ))}
-      </View>
-
-      <View style={ui.row}>
-        <View style={{ flex: 1 }}>
-          <Text style={ui.text}>{t('home.voice')}</Text>
-          <Text style={ui.muted}>{t('home.voiceHint')}</Text>
+    }>
+      <View style={styles.header}>
+        <Text style={styles.logo} accessibilityRole="header">LEX<Text style={{ color: colors.accentText }}>FACE</Text>OFF</Text>
+        <View style={styles.headerRight}>
+          {onlineAvailable && bell}
+          <Card onPress={onProfile} accessibilityLabel={t('menu.profile')} style={styles.avatarBtn}>
+            <Monogram name={name || t('players.you')} color={colors.p1} size={44} />
+          </Card>
         </View>
-        <Switch value={settings.voice && voiceSupported} disabled={!voiceSupported}
-          onValueChange={(voice) => onSettings({ ...settings, voice })} />
       </View>
+      <View style={styles.cards}>
+        {cards.map(({ key, ...c }, i) => <MenuCard key={key} index={i} {...c} />)}
+      </View>
+    </Screen>
+  );
+}
 
-      <Button label={t('home.solo')} primary onPress={onSolo} />
-      <Text style={[ui.muted, { textAlign: 'center' }]}>
-        {best ? t('home.best', { solved: best.solved }) : t('home.noBest')}
-      </Text>
-
-      <Button label={t('home.hotseat')} active={hotseat} onPress={() => setHotseat((x) => !x)} />
-      {hotseat && (
-        <View style={{ gap: 10 }}>
-          {([0, 1] as const).map((i) => (
-            <TextInput key={i} style={ui.input} value={settings.names[i]} placeholder={t(i ? 'players.p2' : 'players.p1')}
-              placeholderTextColor={colors.muted} maxLength={20} onChangeText={(v) => setName(i, v)} />
-          ))}
-          <Button label={t('home.start')} primary onPress={onHotseat} />
+function MenuCard({ icon, title, subtitle, onPress, disabled, index, badge }: {
+  icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; index: number; badge?: string;
+}) {
+  const anim = useEntrance(index * 70);
+  return (
+    <Animated.View style={[{ flex: 1, minHeight: 120 }, anim]}>
+      <Card onPress={disabled ? undefined : onPress} accessibilityLabel={badge ? `${title}. ${badge}. ${subtitle}` : `${title}. ${subtitle}`}
+        style={[styles.card, disabled && { opacity: 0.5 }]}>
+        <View style={styles.cardTop}>
+          <IconTile icon={icon} size={48} />
+          {badge && <Badge>{badge}</Badge>}
         </View>
-      )}
-      {onlineAvailable && (
-        <>
-          <Button label={friendsBadge ? t('home.friendsBadge', { count: friendsBadge }) : t('home.friends')} active={friendsBadge > 0} onPress={onFriends} />
-          <Button label={t('home.online')} onPress={onOnline} />
-          <Button label={t('home.challenges')} onPress={onChallenges} />
-          <Button label={t('home.account')} onPress={onAccount} />
-        </>
-      )}
+        <View style={{ gap: 4 }}>
+          <Text style={styles.cardTitle}>{title}</Text>
+          <Text style={styles.cardSub}>{subtitle}</Text>
+        </View>
+      </Card>
+    </Animated.View>
+  );
+}
 
-      <Text style={ui.h2}>{t('home.rules')}</Text>
-      <Text style={ui.muted}>
-        {t('home.rulesText', { seconds: DEFAULT_MATCH_RULES.playerTimeMs / 1000, interval: DEFAULT_MATCH_RULES.revealIntervalMs / 1000 })}
-      </Text>
-    </ScrollView>
+function BottomButton({ icon: Icon, label, badge, onPress, disabled }: { icon: LucideIcon; label: string; badge?: number; onPress: () => void; disabled?: boolean }) {
+  return (
+    <Card onPress={disabled ? undefined : onPress} accessibilityLabel={label} style={[styles.bottomBtn, { flex: 1 }, disabled && { opacity: 0.5 }]}>
+      <Icon size={20} color={colors.soft} />
+      <Text style={styles.bottomLabel}>{label}</Text>
+      {!!badge && <Badge>{badge}</Badge>}
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  seg: { flexDirection: 'row', gap: 8 },
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.sm },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  logo: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 24, letterSpacing: 0.5 },
+  avatarBtn: { padding: 0, borderRadius: 22, backgroundColor: 'transparent' },
+  cards: { flex: 1, gap: space.md, ...(Platform.OS === 'web' ? { minHeight: 400 } : null) },
+  card: { flex: 1, justifyContent: 'space-between', gap: space.md, padding: 18 },
+  cardTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: space.sm },
+  cardTitle: { color: colors.text, fontFamily: fonts.display, fontSize: 24 },
+  cardSub: { color: colors.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
+  bottom: { flexDirection: 'row', gap: space.sm },
+  bottomBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, minHeight: 52, paddingVertical: 10 },
+  bottomLabel: { color: colors.text, fontFamily: fonts.bodySemi, fontSize: 15 },
 });

@@ -30,12 +30,14 @@ const EMPTY: Record<NotificationArea, number> = { online: 0, tournaments: 0, fri
 /**
  * Notifications for the bell, kept fresh by polling while the app is visible.
  * `enabled` must be true only with a registered account: without one there is nothing to fetch.
+ * `paused` stops polling (e.g. during a match) but keeps the last list.
  * A real-time channel can call `refresh()` on every event to update the bell immediately.
  */
-export function useNotifications(enabled: boolean): Notifications {
+export function useNotifications(enabled: boolean, { paused = false }: { paused?: boolean } = {}): Notifications {
   const [items, setItems] = useState<AppNotification[]>([]);
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(enabled);
+  // `loading` stays true until the first answer after enabling; later refreshes keep the list on screen.
   const [error, setError] = useState<string | null>(null);
   // Ignore responses that arrive after a newer request (or after sign-out).
   const generation = useRef(0);
@@ -58,14 +60,15 @@ export function useNotifications(enabled: boolean): Notifications {
 
   useEffect(() => {
     generation.current++;
-    if (!enabled) {
-      setItems([]);
-      setUnread(0);
-      setError(null);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
+    if (enabled) return;
+    setItems([]);
+    setUnread(0);
+    setError(null);
+    setLoading(false);
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled || paused) return;
     let timer: ReturnType<typeof setInterval> | null = null;
     const start = () => {
       if (timer) return;
@@ -82,7 +85,7 @@ export function useNotifications(enabled: boolean): Notifications {
       stop();
       sub.remove();
     };
-  }, [enabled, refresh]);
+  }, [enabled, paused, refresh]);
 
   const markSeen = useCallback(() => {
     if (!enabled) return;
