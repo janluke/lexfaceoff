@@ -4,13 +4,16 @@ import { Bell, Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 
 import { Badge, Card, IconButton, IconTile, Monogram, Screen } from '../components/ui';
 import { colors, fonts, space } from '../theme';
 import { useEntrance } from '../components/motion';
+import { Avatar } from '../account/Avatar';
+import type { Me } from '../game/api';
 
 /**
  * Main menu: three sections with the same weight (offline, online, tournaments), the bell for
  * notifications and the avatar in the header, friends and settings at the bottom.
  */
-export function HomeScreen({ name, onlineAvailable, notifications, friendsBadge, onOffline, onOnline, onTournaments, onNotifications, onProfile, onFriends, onSettings }: {
-  name: string;
+export function HomeScreen({ me, onlineAvailable, notifications, friendsBadge, onOffline, onOnline, onTournaments, onNotifications, onProfile, onFriends, onSettings }: {
+  /** Signed-in player (their avatar in the header), or null. */
+  me: Me | null;
   onlineAvailable: boolean;
   /** Unread notifications (bell badge). */
   notifications: number;
@@ -49,7 +52,7 @@ export function HomeScreen({ name, onlineAvailable, notifications, friendsBadge,
             </View>
           )}
           <Card onPress={onProfile} accessibilityLabel={t('menu.profile')} style={styles.avatarBtn}>
-            <Monogram name={name || t('players.you')} color={colors.p1} size={44} />
+            {me ? <Avatar me={me} size={44} /> : <Monogram name="?" color={colors.accentText} size={44} />}
           </Card>
         </View>
       </View>

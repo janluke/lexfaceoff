@@ -13,11 +13,8 @@ export function serverUrl(): string | null {
   return null;
 }
 
-export async function createRoom(curve: Curve): Promise<string> {
-  const res = await fetch(`${serverUrl()}/api/rooms`, { method: 'POST', body: JSON.stringify({ curve }), headers: { 'Content-Type': 'application/json' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return ((await res.json()) as { code: string }).code;
-}
+/** Live rooms need an account: created through the authenticated API client. */
+export { createRoom } from './api';
 
 export interface Connection {
   send(msg: ClientMsg): void;

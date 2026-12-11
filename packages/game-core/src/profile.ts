@@ -7,7 +7,7 @@ export const NAME_MAX_LENGTH = 20;
  * Avatar colors the player can choose from (the avatar is their initial on this color).
  * Only the keys live here; the app maps them to actual colors in its theme.
  */
-export const AVATAR_COLORS = ['violet', 'fuchsia', 'rose', 'coral', 'olive', 'green', 'indigo', 'slate'] as const;
+export const AVATAR_COLORS = ['violet', 'fuchsia', 'rose', 'pink', 'olive', 'green', 'indigo', 'slate'] as const;
 export type AvatarColor = (typeof AVATAR_COLORS)[number];
 
 export const isAvatarColor = (v: unknown): v is AvatarColor => AVATAR_COLORS.includes(v as AvatarColor);

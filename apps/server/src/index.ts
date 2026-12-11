@@ -34,7 +34,8 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const path = url.pathname;
 
-    if (path === '/api/health') return json({ ok: true }, {}, h);
+    // Also tells the app which sign-in methods exist (Google only when configured).
+    if (path === '/api/health') return json({ ok: true, google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) }, {}, h);
 
     // Web app (when the Worker serves it: assets in wrangler.jsonc). The main page gets
     // the invite link preview; everything else is static files.

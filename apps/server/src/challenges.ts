@@ -47,12 +47,13 @@ export async function getChallenge(db: Pool, id: string, user: User | null) {
   };
 }
 
-export async function submitEntry(db: Pool, id: string, user: User, body: { words?: unknown; name?: unknown }) {
+export async function submitEntry(db: Pool, id: string, user: User, body: { words?: unknown }) {
   const { rows } = await db.query('SELECT quiz_ids FROM challenge WHERE id = $1', [id]);
   if (!rows[0]) return { status: 404, body: { error: 'not-found' } };
   const r = scoreEntry(body.words, rows[0].quiz_ids, DEFAULT_MATCH_RULES.playerTimeMs);
   if (!r.ok) return { status: 400, body: { error: r.error } };
-  const name = (typeof body.name === 'string' && body.name.trim() ? body.name.trim() : user.name).slice(0, 20);
+  // The leaderboard shows the account name (no free-text names now that everyone has an account).
+  const name = user.name.slice(0, 20);
   const ins = await db.query(
     `INSERT INTO challenge_entry (challenge_id, user_id, name, solved, tiebreak_ms, words)
      VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,

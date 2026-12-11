@@ -54,3 +54,18 @@ export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
 export const CONTENT_MAX_WIDTH = 560;
 /** At or above this width the duel halves sit side by side instead of stacked. */
 export const WIDE_BREAKPOINT = 900;
+
+/**
+ * Avatar colours (keys shared with the server in game-core AVATAR_COLORS). Light tones so the
+ * initial reads on the dark background; none of them is close to the player gold or cyan.
+ */
+export const avatarColors: Record<import('@lexfaceoff/game-core').AvatarColor, string> = {
+  violet: '#A78BFA',
+  fuchsia: '#E879F9',
+  rose: '#FB7185',
+  pink: '#F9A8D4',
+  olive: '#C5D86D',
+  green: '#7FD67A',
+  indigo: '#818CF8',
+  slate: '#CBD5E1',
+};
