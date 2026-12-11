@@ -108,7 +108,7 @@
   "you": "tu",
   "online": {
     "organize": "Organizza un torneo",
-    "organizeHint": "Scegli gli amici e quanto tempo ha ognuno per giocare i suoi incontri. Gli incontri sono in differita, sulle stesse parole, e non contano per il livello.",
+    "organizeHint": "Scegli gli amici e i tempi. Ogni incontro si gioca in diretta, se siete online insieme, oppure in differita sulle stesse parole, ognuno quando vuole. I tornei non contano per il livello.",
     "invites": "Inviti",
     "current": "In corso",
     "past": "Passati",
@@ -171,7 +171,8 @@
       "not-friends": "Puoi invitare solo i tuoi amici.",
       "too-few": "Servono almeno 3 partecipanti per iniziare.",
       "closed": "Il tempo per questo incontro è scaduto.",
-      "already-played": "Hai già giocato questo incontro."
+      "already-played": "Hai già giocato questo incontro.",
+      "live-in-progress": "C'è una sala d'attesa aperta per questo incontro: entra da lì, oppure riprova tra mezz'ora per giocarlo in differita."
     },
     "duration": "Durata del torneo",
     "durationHint": "Tutti gli incontri sono aperti da subito: ognuno li gioca quando vuole, nell'ordine che preferisce, entro la fine del torneo. Le giornate sono solo un piano consigliato.",
@@ -179,6 +180,10 @@
     "daysShort_other": "{{count}} giorni",
     "suggestedDay": "Consigliato: {{day}}",
     "anyOrder": "Gioca i tuoi incontri quando vuoi e nell'ordine che preferisci: le giornate sono solo un piano. Il torneo {{left}}.",
-    "deadlineRuleRR": "Alla fine del torneo, negli incontri in cui ha giocato solo uno dei due vince chi ha giocato; se nessuno dei due ha giocato, niente punti."
+    "deadlineRuleRR": "Alla fine del torneo, negli incontri in cui ha giocato solo uno dei due vince chi ha giocato; se nessuno dei due ha giocato, niente punti.",
+    "live": "In diretta",
+    "liveA11y": "Sfida {{name}} in diretta",
+    "liveOpen": "Sala d'attesa aperta: tocca per entrare",
+    "howToPlay": "Tocca un incontro per giocarlo in differita, quando vuoi. Con \"In diretta\" inviti l'avversario nella sala d'attesa e giocate insieme, con il video se volete."
   }
 }

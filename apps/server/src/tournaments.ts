@@ -9,6 +9,9 @@
  * Round robin: every match is open from the start, to play in any order; the rounds
  * ("giornate") are only a suggested plan, and every match shares the tournament's deadline.
  * Knockout: rounds open one at a time, each with its own deadline.
+ * Each match can also be played live: one player opens a duel room for it and invites the
+ * other (waiting room, optional video); the room reports the result here. Differita stays
+ * the fallback, so a tournament never waits for two friends to be online together.
  * A match is decided as soon as both players have played, or when its deadline passes
  * (whoever played wins; see decideMatch for the rest). There is no
  * scheduler: every read that touches a tournament settles it first (`settle`), so expired
@@ -34,6 +37,8 @@ export const DEFAULT_DURATION_DAYS = 7;
 const NAME_MAX = 40;
 /** Tournaments settled per list/notification read (bounds the work of one request). */
 const SETTLE_LIMIT = 20;
+/** While a live room is this fresh, the match can't be played in differita (and vice versa). */
+export const LIVE_HOLD_MINUTES = 30;
 
 type Status = 'open' | 'running' | 'finished' | 'cancelled';
 type Reply = { status: number; body: unknown };
@@ -95,7 +100,7 @@ async function settleLocked(c: PoolClient, id: string): Promise<void> {
   let changed = false;
 
   const open = await c.query(
-    `SELECT m.match_id, m.player_a, m.player_b, m.deadline <= now() AS expired,
+    `SELECT m.match_id, m.player_a, m.player_b, m.live_winner, m.deadline <= now() AS expired,
        (SELECT json_object_agg(e.user_id, json_build_object('solved', e.solved, 'tiebreakMs', e.tiebreak_ms))
           FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id) AS entries
      FROM tournament_match m WHERE m.tournament_id = $1 AND m.decided_at IS NULL`, [id]);
@@ -103,10 +108,11 @@ async function settleLocked(c: PoolClient, id: string): Promise<void> {
     const entries = (m.entries ?? {}) as Record<string, { solved: number; tiebreakMs: number }>;
     const a = entries[m.player_a] ?? null;
     const b = entries[m.player_b] ?? null;
-    if (!(a && b) && !m.expired) continue;
+    if (!m.live_winner && !(a && b) && !m.expired) continue;
     const match = t.matches.find((x) => x.id === m.match_id);
     if (!match || match.result) continue;
-    t = recordResult(t, match.id, decideMatch(t, match, a, b));
+    // A live duel is won on the clock: its winner stands even with fewer words solved.
+    t = recordResult(t, match.id, m.live_winner ? { winner: m.live_winner, a, b } : decideMatch(t, match, a, b));
     await c.query('UPDATE tournament_match SET decided_at = now() WHERE tournament_id = $1 AND match_id = $2', [id, m.match_id]);
     changed = true;
   }
@@ -230,7 +236,8 @@ export async function getTournament(db: Pool, user: User, id: string): Promise<R
     `SELECT p.user_id AS id, u.name, p.status FROM tournament_player p JOIN "user" u ON u.id = p.user_id
      WHERE p.tournament_id = $1 ORDER BY p.status = 'joined' DESC, p.invited_at, u.name`, [id]);
   const matches = await db.query(
-    `SELECT m.match_id, m.round, m.player_a, m.player_b, m.deadline, m.decided_at,
+    `SELECT m.match_id, m.round, m.player_a, m.player_b, m.deadline, m.decided_at, m.live_winner IS NOT NULL AS live,
+       m.live_room, m.live_at > now() - make_interval(mins => ${LIVE_HOLD_MINUTES}) AS live_open,
        array(SELECT e.user_id FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id) AS played
      FROM tournament_match m WHERE m.tournament_id = $1 ORDER BY m.round, m.match_id`, [id]);
   const state = t.state as Tournament | null;
@@ -250,6 +257,7 @@ export async function getTournament(db: Pool, user: User, id: string): Promise<R
       winner: state ? tournamentWinner(state) : null,
       matches: matches.rows.map((m) => ({
         id: m.match_id, round: m.round, a: m.player_a, b: m.player_b, deadline: m.deadline, decided: !!m.decided_at,
+        live: !!m.live, liveOpen: !m.decided_at && !!m.live_open,
         played: { a: (m.played as string[]).includes(m.player_a), b: (m.played as string[]).includes(m.player_b) },
       })),
     },
@@ -309,7 +317,63 @@ async function openMatchFor(db: Pool, user: User, id: string, matchId: string) {
   if (m.status !== 'running' || m.decided_at || new Date(m.deadline).getTime() <= Date.now()) return { error: fail(409, 'closed') };
   const played = await db.query('SELECT 1 FROM tournament_entry WHERE tournament_id = $1 AND match_id = $2 AND user_id = $3', [id, matchId, user.id]);
   if (played.rowCount) return { error: fail(409, 'already-played') };
+  if (m.live_at && Date.now() - new Date(m.live_at).getTime() < LIVE_HOLD_MINUTES * 60_000) return { error: fail(409, 'live-in-progress') };
   return { m };
+}
+
+/**
+ * Opens (or rejoins) the live room of a match. Only before anyone has played it in
+ * differita. `createRoom` makes the duel room for the two players and returns its code.
+ * Returns the code and, when a new room was made, the opponent to invite.
+ */
+export async function startLiveMatch(db: Pool, user: User, id: string, matchId: string,
+  createRoom: (players: [string, string]) => Promise<string>): Promise<Reply & { invite?: string }> {
+  await settle(db, id);
+  const { rows } = await db.query(
+    `SELECT m.*, t.status,
+       (SELECT count(*) FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id)::int AS entries
+     FROM tournament_match m JOIN tournament t ON t.id = m.tournament_id WHERE m.tournament_id = $1 AND m.match_id = $2`, [id, matchId]);
+  const m = rows[0];
+  if (!m || (m.player_a !== user.id && m.player_b !== user.id)) return fail(404, 'not-found');
+  if (m.status !== 'running' || m.decided_at || new Date(m.deadline).getTime() <= Date.now()) return fail(409, 'closed');
+  if (m.entries > 0) return fail(409, 'already-played');
+  const other = m.player_a === user.id ? m.player_b : m.player_a;
+  const opp = (await db.query('SELECT id, name FROM "user" WHERE id = $1', [other])).rows[0] as { id: string; name: string };
+  const fresh = m.live_at && Date.now() - new Date(m.live_at).getTime() < LIVE_HOLD_MINUTES * 60_000;
+  if (fresh && m.live_room) return { status: 200, body: { code: m.live_room, opponent: opp, created: false } };
+  const code = await createRoom([m.player_a, m.player_b]);
+  await db.query('UPDATE tournament_match SET live_room = $3, live_by = $4, live_at = now() WHERE tournament_id = $1 AND match_id = $2',
+    [id, matchId, code, user.id]);
+  return { status: 200, body: { code, opponent: opp, created: true }, invite: other };
+}
+
+/**
+ * Result of a live tournament duel, reported by its room. Ignored if the match was meanwhile
+ * decided or played in differita. Returns true once recorded (or nothing is left to record).
+ */
+export async function recordLiveResult(db: Pool, r: {
+  tournamentId: string; matchId: string; code: string; winner: string;
+  players: { uid: string; solved: number; tiebreakMs: number; words: unknown[] }[];
+}): Promise<boolean> {
+  return inTransaction(db, async (c) => {
+    await c.query('SELECT 1 FROM tournament WHERE id = $1 FOR UPDATE', [r.tournamentId]);
+    const { rows } = await c.query(
+      `SELECT player_a, player_b, live_room, decided_at,
+         (SELECT count(*) FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id)::int AS entries
+       FROM tournament_match m WHERE tournament_id = $1 AND match_id = $2`, [r.tournamentId, r.matchId]);
+    const m = rows[0];
+    if (!m || m.decided_at || m.entries > 0 || m.live_room !== r.code) return true;
+    if (![m.player_a, m.player_b].includes(r.winner)) return true;
+    for (const p of r.players) {
+      if (p.uid !== m.player_a && p.uid !== m.player_b) continue;
+      await c.query(
+        `INSERT INTO tournament_entry (tournament_id, match_id, user_id, solved, tiebreak_ms, words) VALUES ($1, $2, $3, $4, $5, $6)`,
+        [r.tournamentId, r.matchId, p.uid, p.solved, p.tiebreakMs, JSON.stringify(p.words)]);
+    }
+    await c.query('UPDATE tournament_match SET live_winner = $3 WHERE tournament_id = $1 AND match_id = $2', [r.tournamentId, r.matchId, r.winner]);
+    await settleLocked(c, r.tournamentId);
+    return true;
+  });
 }
 
 /** The words to play a match (only for its players, only once, only before the deadline). */

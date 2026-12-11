@@ -117,3 +117,22 @@ describe('stanza online', () => {
     expect(roomCode(seededRandom(1))).toMatch(/^[A-Z2-9]{5}$/);
   });
 });
+
+describe('tournament room', () => {
+  it('admits only the two players of the match and has no rematch', () => {
+    const room = Room.create(pool, 'TOUR1', 'progressiva', () => 0.3, { tournament: { id: 't', matchId: 'r0-0', uids: ['u1', 'u2'] } });
+    expect(room.join('x', 'Intruso', 'u9')).toBeNull();
+    expect(room.join('x', 'Ospite')).toBeNull();
+    expect(room.join('a', 'Anna', 'u1')).toBe(0);
+    expect(room.join('b', 'Bruno', 'u2')).toBe(1);
+    room.ready('a', 0);
+    room.ready('b', 0);
+    expect(room.snap.games).toBe(1);
+    room.quit('a');
+    expect(room.snap.match?.phase).toBe('over');
+    room.ready('a', 1);
+    room.ready('b', 1);
+    expect(room.snap.games).toBe(1);
+    expect(room.snap.players.every((p) => !p.ready)).toBe(true);
+  });
+});

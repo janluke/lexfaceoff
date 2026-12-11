@@ -42,6 +42,12 @@ CREATE TABLE IF NOT EXISTS tournament_match (
   quiz_ids       text[] NOT NULL,
   opens_at       timestamptz NOT NULL DEFAULT now(),
   deadline       timestamptz NOT NULL,
+  -- played live instead: the room, who opened it and when (differita is paused meanwhile)
+  live_room      text,
+  live_by        text,
+  live_at        timestamptz,
+  -- live result: the duel's winner (the duel is decided on the clock, not on words solved)
+  live_winner    text,
   decided_at     timestamptz,
   PRIMARY KEY (tournament_id, match_id)
 );

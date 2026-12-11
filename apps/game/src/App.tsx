@@ -44,7 +44,7 @@ import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
 import { OrganizeTournamentScreen } from './tournaments/OrganizeTournamentScreen';
 import { OnlineTournamentScreen } from './tournaments/OnlineTournamentScreen';
 import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
-import { getMatchToPlay, submitMatchEntry } from './game/tournamentsApi';
+import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
 import { Notice } from './components/ui';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
@@ -57,7 +57,7 @@ type Screen =
   | { kind: 'onlineMenu' }
   | { kind: 'settings' }
   | { kind: 'challengeIntro'; challenge: Challenge }
-  | { kind: 'online'; code?: string; invite?: SentInvite }
+  | { kind: 'online'; code?: string; invite?: SentInvite; /** Live match of this online tournament: leaving goes back to it. */ tournamentId?: string }
   | { kind: 'friendDuel'; friend?: Friend }
   | { kind: 'challenges' }
   | { kind: 'challengeDetail'; id: string }
@@ -321,7 +321,14 @@ function Main() {
       onCreated={(id) => setScreen({ kind: 'onlineTournament', id })} />;
   } else if (screen.kind === 'onlineTournament') {
     body = <OnlineTournamentScreen id={screen.id} onBack={() => setScreen({ kind: 'onlineTournaments' })}
-      onPlay={(tid, mid) => startOnlineTournamentMatch(tid, mid)} />;
+      onPlay={(tid, mid) => startOnlineTournamentMatch(tid, mid)}
+      onLive={async (tid, mid) => {
+        const r = await startLiveMatch(tid, mid);
+        setScreen({
+          kind: 'online', code: r.code, tournamentId: tid,
+          invite: r.inviteId ? { id: r.inviteId, friend: r.opponent } : undefined,
+        });
+      }} />;
   } else if (screen.kind === 'soloSetup') {
     body = <SoloSetupScreen settings={settings} bests={bests} onSettings={updateSettings} onPlay={() => void startSolo()}
       onBack={() => setScreen({ kind: 'offline' })} />;
@@ -371,7 +378,8 @@ function Main() {
   } else if (screen.kind === 'online') {
     body = (
       <OnlineScreen key={screen.code ?? 'new'} name={account.me?.name ?? ''} curve={settings.curve} voice={settings.voice}
-        initialCode={screen.code} invite={screen.invite} onExit={goHome} />
+        initialCode={screen.code} invite={screen.invite}
+        onExit={screen.tournamentId ? () => setScreen({ kind: 'onlineTournament', id: screen.tournamentId! }) : goHome} />
     );
   } else if (screen.kind === 'local') {
     const tm = screen.game.tournament;

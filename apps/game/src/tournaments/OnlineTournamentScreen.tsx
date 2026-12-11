@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Check, Play, Trophy, X } from 'lucide-react-native';
+import { Check, Play, Radio, Trophy, X } from 'lucide-react-native';
 import { Body, Button, Card, Label, ListRow, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
 import { colors, space } from '../theme';
 import { ApiError, getMe } from '../game/api';
@@ -16,11 +16,13 @@ import {
 import { nameOf, roundLabel, Standings, TournamentView } from './TournamentView';
 import { timeLeft } from './OnlineTournamentsScreen';
 
-export function OnlineTournamentScreen({ id, onBack, onPlay }: {
+export function OnlineTournamentScreen({ id, onBack, onPlay, onLive }: {
   id: string;
   onBack: () => void;
   /** Play one of your matches (in differita, on the match's words). */
   onPlay: (tournamentId: string, matchId: string) => Promise<void> | void;
+  /** Play it live instead: waiting room with the opponent, who gets an invite. */
+  onLive: (tournamentId: string, matchId: string) => Promise<void> | void;
 }) {
   const { t } = useTranslation();
   const [d, setD] = useState<OnlineTournamentDetail | null>(null);
@@ -147,19 +149,28 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
       {tour && d.status === 'running' && (
         <>
           <Label>{t('tournaments.online.yourMatches')}</Label>
+          {mine.some((m) => !(m.a === meId ? m.played.a : m.played.b)) && <Muted style={{ fontSize: 13 }}>{t('tournaments.online.howToPlay')}</Muted>}
           {rr && d.endsAt && (
             <Notice>{t('tournaments.online.anyOrder', { left: timeLeft(t, d.endsAt) })}</Notice>
           )}
           {mine.length ? mine.map((m) => {
             const opp = nameOf(tour, m.a === meId ? m.b : m.a);
             const done = m.a === meId ? m.played.a : m.played.b;
+            // Live only while nobody has played it in differita.
+            const canLive = !m.played.a && !m.played.b;
+            const plan = rr ? t('tournaments.online.suggestedDay', { day: roundLabel(t, tour, m.round) }) : `${roundLabel(t, tour, m.round)} · ${timeLeft(t, m.deadline)}`;
             return (
-              <ListRow key={m.id} icon={done ? Check : Play}
-                title={t('tournaments.youVs', { name: opp })}
-                subtitle={done
-                  ? t('tournaments.online.youPlayed', { name: opp })
-                  : rr ? t('tournaments.online.suggestedDay', { day: roundLabel(t, tour, m.round) }) : `${roundLabel(t, tour, m.round)} · ${timeLeft(t, m.deadline)}`}
-                onPress={done ? undefined : () => void act('play', async () => onPlay(d.id, m.id))} />
+              <View key={m.id} style={{ gap: space.sm }}>
+                <ListRow icon={done ? Check : m.liveOpen ? Radio : Play}
+                  title={t('tournaments.youVs', { name: opp })}
+                  subtitle={done ? t('tournaments.online.youPlayed', { name: opp }) : m.liveOpen ? t('tournaments.online.liveOpen') : plan}
+                  onPress={done ? undefined : () => void act(`m-${m.id}`, async () => (m.liveOpen ? onLive(d.id, m.id) : onPlay(d.id, m.id)))}
+                  right={!done && canLive && !m.liveOpen ? (
+                    <Button size="sm" variant="secondary" icon={Radio} label={t('tournaments.online.live')}
+                      accessibilityLabel={t('tournaments.online.liveA11y', { name: opp })} loading={busy === `live-${m.id}`}
+                      onPress={() => void act(`live-${m.id}`, async () => onLive(d.id, m.id))} />
+                  ) : undefined} />
+              </View>
             );
           }) : <Muted>{t('tournaments.online.noMatchNow')}</Muted>}
           <TournamentView tournament={tour} meId={meId} highlight={new Set(mine.map((m) => m.id))} />

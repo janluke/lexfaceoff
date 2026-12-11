@@ -47,6 +47,10 @@ export interface OnlineTournamentMatch {
   deadline: string;
   decided: boolean;
   played: { a: boolean; b: boolean };
+  /** Decided by a live duel. */
+  live: boolean;
+  /** A live room is open for this match (differita is paused meanwhile). */
+  liveOpen: boolean;
 }
 
 export interface OnlineTournamentDetail {
@@ -92,3 +96,6 @@ export const cancelTournament = (id: string) => call(`/api/tournaments/${id}/can
 export const getMatchToPlay = (id: string, matchId: string) => call<MatchToPlay>(`/api/tournaments/${id}/matches/${matchId}`);
 export const submitMatchEntry = (id: string, matchId: string, words: unknown[]) =>
   call<{ solved: number; tiebreakMs: number }>(`/api/tournaments/${id}/matches/${matchId}/entry`, { method: 'POST', body: { words } });
+export const startLiveMatch = (id: string, matchId: string) =>
+  call<{ code: string; opponent: { id: string; name: string }; created: boolean; inviteId?: number }>(
+    `/api/tournaments/${id}/matches/${matchId}/live`, { method: 'POST', body: {} });

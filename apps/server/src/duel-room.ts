@@ -1,10 +1,11 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Room, callActive, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
-import { getQuizzes } from '@lexfaceoff/quiz-data';
+import { Room, callActive, playerScore, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
+import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
 import { Pool } from 'pg';
 import type { Env } from './env';
 import { videoAllowed } from './safety';
 import { hub } from './live';
+import { recordLiveResult } from './tournaments';
 
 /** A room stays alive at most this long after the last activity. */
 const IDLE_TTL_MS = 2 * 60 * 60 * 1000;
@@ -30,9 +31,9 @@ export class DuelRoom extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/init') {
-      const { code, curve } = await req.json<{ code: string; curve: RoomSnapshot['curve'] }>();
+      const { code, curve, tournament } = await req.json<{ code: string; curve: RoomSnapshot['curve']; tournament?: RoomSnapshot['tournament'] }>();
       if (this.room) return new Response('exists', { status: 409 });
-      this.room = Room.create(getQuizzes('it'), code, curve);
+      this.room = Room.create(getQuizzes('it'), code, curve, undefined, tournament ? { tournament } : undefined);
       await this.save();
       return new Response('ok');
     }
@@ -173,9 +174,38 @@ export class DuelRoom extends DurableObject<Env> {
     }
   }
 
+  /** Tournament room: once the duel is over, its result goes into the tournament (retried until it is stored). */
+  private async reportTournament() {
+    const room = this.room;
+    const tour = room?.snap.tournament;
+    const m = room?.snap.match;
+    if (!room || !tour || !m || m.phase !== 'over' || m.winner === null) return;
+    if (await this.ctx.storage.get<boolean>('reported')) return;
+    const players = room.snap.players.map((p, i) => {
+      const score = playerScore(m.players[i]!);
+      return {
+        uid: p.uid ?? '', solved: score.solved, tiebreakMs: score.tiebreakMs,
+        words: m.players[i]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: Math.round(r.ms) })),
+      };
+    });
+    const winner = room.snap.players[m.winner]?.uid;
+    if (!winner) return;
+    const pool = new Pool({ connectionString: this.env.HYPERDRIVE.connectionString, max: 1 });
+    try {
+      if (await recordLiveResult(pool, { tournamentId: tour.id, matchId: tour.matchId, code: room.snap.code, winner, players })) {
+        await this.ctx.storage.put('reported', true);
+      }
+    } catch (e) {
+      console.error('tournament result', e);
+    } finally {
+      this.ctx.waitUntil(pool.end());
+    }
+  }
+
   private async save(touch = true) {
     if (!this.room) return;
     await this.syncPlaying();
+    await this.reportTournament();
     await this.ctx.storage.put('snap', this.room.snap);
     if (touch) await this.ctx.storage.put('touched', Date.now());
     const next = this.room.nextAlarm() ?? Date.now() + IDLE_TTL_MS;
