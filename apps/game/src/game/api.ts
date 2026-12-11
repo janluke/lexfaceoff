@@ -24,7 +24,7 @@ export class ApiError extends Error {
   constructor(public status: number, public code: string) { super(code); }
 }
 
-async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const base = serverUrl();
   if (!base) throw new ApiError(0, 'no-server');
   const t = await getToken();
