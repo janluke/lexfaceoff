@@ -9,9 +9,11 @@ import { ageOn } from '@lexfaceoff/game-core';
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
+import { declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
 import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
 
 export { DuelRoom } from './duel-room';
+export { Matchmaker } from './matchmaker';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
@@ -82,10 +84,35 @@ export default {
       return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
     }
 
+    // ---- Live random opponent: the account is required, and the level and blocks come from the database ----
+    if (path === '/api/matchmaking/ws') {
+      if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'websocket' }, { status: 426 }, h);
+      const token = url.searchParams.get('token');
+      if (!token) return json({ error: 'unauthorized' }, { status: 401 }, h);
+      const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
+      try {
+        const session = await makeAuth(env, pool, req).api.getSession({ headers: new Headers({ Authorization: `Bearer ${token}` }) });
+        if (!session) return json({ error: 'unauthorized' }, { status: 401 }, h);
+        const uid = session.user.id;
+        const rating = await getRating(pool, uid);
+        const blocks = await pool.query(
+          'SELECT CASE WHEN blocker = $1 THEN blocked ELSE blocker END AS id FROM block WHERE blocker = $1 OR blocked = $1', [uid]);
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', uid);
+        headers.set('X-User-Name', encodeURIComponent(session.user.name));
+        headers.set('X-User-Rating', String(rating.rating));
+        headers.set('X-User-Avoid', JSON.stringify(blocks.rows.map((r) => r.id)));
+        return env.MATCHMAKER.get(env.MATCHMAKER.idFromName('global')).fetch(new Request(req, { headers }));
+      } finally {
+        ctx.waitUntil(pool.end());
+      }
+    }
+
     // ---- Account e sfide asincrone (Postgres) ----
     if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && !path.startsWith('/api/friends')
       && !path.startsWith('/api/users/') && path !== '/api/me/blocked' && path !== '/api/me/video' && path !== '/api/turn'
-      && path !== '/api/me/challenges' && !path.startsWith('/api/invites')) {
+      && path !== '/api/me/challenges' && !path.startsWith('/api/invites')
+      && !path.startsWith('/api/duels') && path !== '/api/me/duels') {
       return json({ error: 'not-found' }, { status: 404 }, h);
     }
     const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
@@ -141,6 +168,27 @@ export default {
         if (seen && req.method === 'POST') return send(await markInviteSeen(pool, user, Number(seen[1])));
         const f = path.match(/^\/api\/friends\/([A-Za-z0-9_-]{8,64})\/(accept|remove)$/);
         if (f && req.method === 'POST') return send(f[2] === 'accept' ? await acceptFriend(pool, user, f[1]!) : await removeFriend(pool, user, f[1]!));
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
+      // ---- Asynchronous duels ("in differita") and level ----
+      if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
+        if (!user) return needUser();
+        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+        if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user), {}, h);
+        if (path === '/api/duels' && req.method === 'POST') {
+          const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+          if (body.mode === 'random') return send(await startRandomDuel(pool, user));
+          if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
+          return json({ error: 'bad-request' }, { status: 400 }, h);
+        }
+        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|decline|entry))?$/);
+        if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
+        if (d && d[2] && req.method === 'POST') {
+          if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
+          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!));
+          return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
+        }
         return json({ error: 'not-found' }, { status: 404 }, h);
       }
 

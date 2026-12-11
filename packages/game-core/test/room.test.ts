@@ -76,3 +76,14 @@ describe('stanza online', () => {
     expect(roomCode(seededRandom(1))).toMatch(/^[A-Z2-9]{5}$/);
   });
 });
+
+describe('random room', () => {
+  it('never turns the video on between strangers', () => {
+    const room = Room.create(pool, 'ABCDE', 'progressiva', undefined, { random: true });
+    room.join('a', 'A');
+    room.join('b', 'B');
+    expect(room.snap.random).toBe(true);
+    expect(room.setVideo('a', true)).toBe(false);
+    expect(room.setVideo('b', true)).toBe(false);
+  });
+});

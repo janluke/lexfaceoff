@@ -31,6 +31,8 @@ export interface RoomSnapshot {
   videoActive?: boolean;
   /** Perché il server non permette il video, se l'ha negato. */
   videoDenied?: string | null;
+  /** Room created by the live random matchmaking: players are strangers, so there is no video. */
+  random?: boolean;
 }
 
 /** Messaggi dal client al server. */
@@ -59,8 +61,8 @@ export class Room {
 
   constructor(private pool: readonly GameQuiz[], public snap: RoomSnapshot, private random: () => number = Math.random) {}
 
-  static create(pool: readonly GameQuiz[], code: string, curve: Curve = 'progressiva', random?: () => number): Room {
-    return new Room(pool, { code, curve, players: [], match: null, deckSeed: 0, games: 0 }, random);
+  static create(pool: readonly GameQuiz[], code: string, curve: Curve = 'progressiva', random?: () => number, opts: { random?: boolean } = {}): Room {
+    return new Room(pool, { code, curve, players: [], match: null, deckSeed: 0, games: 0, ...(opts.random ? { random: true } : {}) }, random);
   }
 
   private get deck(): Deck {
@@ -97,7 +99,7 @@ export class Room {
   /** Accende o spegne il video per un giocatore; true se entrambi ora lo vogliono (serve il controllo del server). */
   setVideo(pid: string, on: boolean): boolean {
     const i = this.indexOf(pid);
-    if (i < 0) return false;
+    if (i < 0 || this.snap.random) return false;
     this.snap.players[i]!.wantsVideo = on;
     if (!on) this.snap.videoActive = false;
     this.snap.videoDenied = null;

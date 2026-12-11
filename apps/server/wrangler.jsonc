@@ -13,9 +13,15 @@
     "run_worker_first": true
   },
   "durable_objects": {
-    "bindings": [{ "name": "DUEL_ROOM", "class_name": "DuelRoom" }]
+    "bindings": [
+      { "name": "DUEL_ROOM", "class_name": "DuelRoom" },
+      { "name": "MATCHMAKER", "class_name": "Matchmaker" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelRoom"] }],
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DuelRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["Matchmaker"] }
+  ],
   "hyperdrive": [
     {
       "binding": "HYPERDRIVE",
