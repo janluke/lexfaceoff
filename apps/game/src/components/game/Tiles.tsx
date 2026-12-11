@@ -23,13 +23,13 @@ export function Tiles({ letters, tone = 'normal', width, maxSize = 56, glow = co
     Animated.timing(halo, { toValue: 1, duration: 300, easing: Easing.out(Easing.quad), useNativeDriver: nativeDriver }).start();
   }, [tone, halo]);
   // The halo grows by the same distance on every side, whatever the word's length.
-  const spread = 14;
+  const spread = 11;
   return (
     <View style={[styles.row, { gap }]} accessible accessibilityLabel={letters.map((l) => l ?? '_').join(' ')}
       onLayout={(e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {tone === 'good' && box.w > 0 && (
         <Animated.View pointerEvents="none" style={[styles.halo, {
-          opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.85, 0] }),
+          opacity: halo.interpolate({ inputRange: [0, 1], outputRange: [0.45, 0] }),
           transform: [
             { scaleX: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1 + (2 * spread) / (box.w + 12)] }) },
             { scaleY: halo.interpolate({ inputRange: [0, 1], outputRange: [1, 1 + (2 * spread) / (box.h + 12)] }) },
@@ -77,8 +77,8 @@ function Tile({ letter, tone, size, glow, swell }: { letter: string | null; tone
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'center' },
-  halo: { position: 'absolute', top: -6, bottom: -6, left: -6, right: -6, borderRadius: 16, borderWidth: 3, borderColor: colors.good,
-    shadowColor: colors.good, shadowOpacity: 0.9, shadowRadius: 12, shadowOffset: { width: 0, height: 0 } },
+  halo: { position: 'absolute', top: -6, bottom: -6, left: -6, right: -6, borderRadius: 16, borderWidth: 1.5, borderColor: colors.good,
+    shadowColor: colors.good, shadowOpacity: 0.5, shadowRadius: 6, shadowOffset: { width: 0, height: 0 } },
   slot: { backgroundColor: colors.cellEmpty, borderWidth: 1, borderColor: colors.cellEmptyLine },
   tile: { alignItems: 'center', justifyContent: 'center' },
   letter: { fontFamily: fonts.display, includeFontPadding: false },
