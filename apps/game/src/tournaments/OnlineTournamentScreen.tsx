@@ -20,7 +20,7 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
   id: string;
   onBack: () => void;
   /** Play one of your matches (in differita, on the match's words). */
-  onPlay: (tournamentId: string, matchId: string) => void;
+  onPlay: (tournamentId: string, matchId: string) => Promise<void> | void;
 }) {
   const { t } = useTranslation();
   const [d, setD] = useState<OnlineTournamentDetail | null>(null);
@@ -85,7 +85,8 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
         loading={busy === 'start'} onPress={() => void act('start', () => startTournament(d.id))} />
     );
   } else if (d.status === 'running' && firstToPlay) {
-    footer = <Button variant="primary" size="lg" icon={Play} label={t('tournaments.play')} onPress={() => onPlay(d.id, firstToPlay.id)} />;
+    footer = <Button variant="primary" size="lg" icon={Play} label={t('tournaments.play')} loading={busy === 'play'}
+      onPress={() => void act('play', async () => onPlay(d.id, firstToPlay.id))} />;
   }
 
   return (
@@ -154,7 +155,7 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
                 subtitle={done
                   ? t('tournaments.online.youPlayed', { name: opp })
                   : `${roundLabel(t, tour, m.round)} · ${timeLeft(t, m.deadline)}`}
-                onPress={done ? undefined : () => onPlay(d.id, m.id)} />
+                onPress={done ? undefined : () => void act('play', async () => onPlay(d.id, m.id))} />
             );
           }) : <Muted>{t('tournaments.online.noMatchNow')}</Muted>}
           <TournamentView tournament={tour} meId={meId} highlight={new Set(mine.map((m) => m.id))} />

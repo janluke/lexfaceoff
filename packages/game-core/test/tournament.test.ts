@@ -123,8 +123,10 @@ describe('early end and validation', () => {
     expect(nextMatch(t)).toBeNull();
     expect(tournamentWinner(t)).toBeNull();
     expect(() => recordResult(t, t.matches[1]!.id, { winner: null, a: null, b: null })).toThrow();
-    // Players still in come before the one knocked out.
-    expect(standings(t).at(-1)!.id).toBe(m.a);
+    // Players still in come before the one knocked out, who is alone in last place.
+    const table = standings(t);
+    expect(table.at(-1)!.id).toBe(m.a);
+    expect(table.filter((r) => r.rank === table.at(-1)!.rank)).toHaveLength(1);
   });
 
   it('accepts 3 to 16 distinct players', () => {

@@ -41,7 +41,7 @@ export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu 
           <Title style={{ textAlign: 'center' }}>
             {winner ? t('tournaments.winner', { name: nameOf(tour, winner) }) : tour.ended === 'early' ? t('tournaments.endedEarly') : t('tournaments.tieAtTop')}
           </Title>
-          <Muted>{tour.ended === 'early' ? t('tournaments.progress', { n: played, total }) : t('tournaments.complete')}</Muted>
+          <Muted>{tour.ended === 'early' ? t('tournaments.playedOf', { count: played, total }) : t('tournaments.complete')}</Muted>
         </Card>
         <Label>{t('tournaments.finalStandings')}</Label>
         <Standings tournament={tour} rows={rows} />

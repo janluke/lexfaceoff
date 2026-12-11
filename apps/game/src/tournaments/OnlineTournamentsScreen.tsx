@@ -9,6 +9,7 @@ import type { TFunction } from 'i18next';
 import { Clock, Mail, Plus, Trophy } from 'lucide-react-native';
 import { Button, Label, ListRow, Muted, Notice, Screen, ScreenHeader, Segmented } from '../components/ui';
 import { colors, space } from '../theme';
+import { ApiError } from '../game/api';
 import { listTournaments, type OnlineTournamentList, type OnlineTournamentSummary } from '../game/tournamentsApi';
 
 /** "scade tra 5 ore". */
@@ -19,18 +20,21 @@ export function timeLeft(t: TFunction, iso: string, now = Date.now()): string {
     : t('tournaments.online.left.minutes', { count: mins });
 }
 
-export function OnlineTournamentsScreen({ onBack, onOrganize, onOpen }: {
+export function OnlineTournamentsScreen({ onBack, onOrganize, onOpen, onAccount }: {
   onBack: () => void;
+  /** No account yet: open the profile sheet. */
+  onAccount: () => void;
   onOrganize: () => void;
   onOpen: (id: string) => void;
 }) {
   const { t } = useTranslation();
   const [data, setData] = useState<OnlineTournamentList | null>(null);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<false | 'server' | 'account'>(false);
   const [tab, setTab] = useState<'current' | 'past'>('current');
 
   const load = useCallback(() => {
-    listTournaments().then((d) => { setData(d); setError(false); }).catch(() => setError(true));
+    listTournaments().then((d) => { setData(d); setError(false); })
+      .catch((e) => setError(e instanceof ApiError && (e.status === 401 || e.status === 403) ? 'account' : 'server'));
   }, []);
   useEffect(() => {
     load();
@@ -54,8 +58,13 @@ export function OnlineTournamentsScreen({ onBack, onOrganize, onOpen }: {
   return (
     <Screen>
       <ScreenHeader title={t('tournaments.onlineTitle')} onBack={onBack} />
-      <Button variant="primary" size="lg" icon={Plus} label={t('tournaments.online.organize')} onPress={onOrganize} />
-      {error && <Notice tone="error">{t('tournaments.online.error')}</Notice>}
+      {error === 'account' ? (
+        <>
+          <Notice>{t('tournaments.needAccount')}</Notice>
+          <Button variant="primary" size="lg" label={t('tournaments.signIn')} onPress={onAccount} />
+        </>
+      ) : <Button variant="primary" size="lg" icon={Plus} label={t('tournaments.online.organize')} onPress={onOrganize} />}
+      {error === 'server' && <Notice tone="error">{t('tournaments.online.error')}</Notice>}
       {!data && !error && <ActivityIndicator color={colors.accentText} style={{ marginTop: space.xl }} />}
 
       {!!data?.invites.length && (

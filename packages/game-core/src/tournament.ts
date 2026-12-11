@@ -266,7 +266,7 @@ export interface StandingRow {
 
 /**
  * Standings. Round robin: points, then words solved. Knockout: furthest round reached,
- * then wins, then words solved (so the champion is first and the finalist second, and
+ * then still in the bracket, then wins, then words solved (so the champion is first and the finalist second, and
  * after an early end the players still in come first).
  */
 export function standings(t: Tournament): StandingRow[] {
@@ -304,7 +304,7 @@ export function standings(t: Tournament): StandingRow[] {
   }
   const champion = t.format === 'knockout' ? t.matches.find((m) => m.round === roundCount('knockout', t.entrants.length) - 1)?.result?.winner : null;
   if (champion) rows.get(champion)!.reached = roundCount('knockout', t.entrants.length);
-  const key = (r: StandingRow) => (t.format === 'round-robin' ? [r.points, r.solved] : [r.reached, r.wins, r.solved]);
+  const key = (r: StandingRow) => (t.format === 'round-robin' ? [r.points, r.solved] : [r.reached, Number(r.alive), r.wins, r.solved]);
   const cmp = (x: StandingRow, y: StandingRow) => {
     const kx = key(x);
     const ky = key(y);
