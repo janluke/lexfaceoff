@@ -407,7 +407,7 @@
     "accept": "Accetta",
     "decline": "Rifiuta"
   },
-  "players": {
+  "playerList": {
     "intro": "Giocatori online adesso, dal livello più vicino al tuo. Scegli chi sfidare.",
     "filter": "Livello",
     "all": "Tutti",

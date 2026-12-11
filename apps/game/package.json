@@ -11,7 +11,7 @@
     "prepare:web": "node scripts/prepare-web.mjs",
     "typecheck": "tsc --noEmit",
     "sounds": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sounds.mjs",
-    "test": "vitest run"
+    "test": "node scripts/check-i18n.mjs && vitest run"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "^15.0.2",
