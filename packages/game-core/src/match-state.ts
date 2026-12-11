@@ -4,13 +4,14 @@
  * e sul server (duello online), così le regole restano una sola.
  *
  * Modello: ogni giocatore ha un orologio (60 s). Il turno ha una parola: la prima
- * lettera è visibile, poi se ne rivela una ogni `revealIntervalMs`, l'ultima mai.
+ * lettera è visibile; la seconda compare dopo il tempo di lettura della definizione
+ * (`readingDelayMs`), poi se ne rivela una ogni `revealIntervalMs`, l'ultima mai.
  * Risposta giusta: l'orologio si ferma, breve pausa che mostra la parola, poi il turno
  * passa all'avversario (in single player resta allo stesso giocatore) con una parola nuova.
  * Risposta sbagliata: nessuna penalità, il tempo continua a scorrere.
  * Chi esaurisce il tempo ha finito: in single player la partita termina, in duello perde.
  */
-import { DEFAULT_RULES, type GameRules } from './rules';
+import { DEFAULT_RULES, readingDelayMs, type GameRules } from './rules';
 import { isCorrect } from './match';
 import { maskWord, planReveal, seededRandom, visiblePositions } from './reveal';
 
@@ -140,8 +141,12 @@ export function wordElapsedMs(s: MatchState, now: number): number {
 export function currentMask(s: MatchState, now: number): (string | null)[] | null {
   if (!s.word) return null;
   if (s.phase !== 'playing') return [...s.word.quiz.word];
-  const vis = visiblePositions({ order: s.word.order }, wordElapsedMs(s, now), s.rules.revealIntervalMs);
+  const vis = wordVisible(s.rules, s.word, wordElapsedMs(s, now));
   return maskWord(s.word.quiz.word, vis);
+}
+
+function wordVisible(rules: MatchRules, w: CurrentWord, elapsedMs: number): Set<number> {
+  return visiblePositions({ order: w.order }, elapsedMs, rules.revealIntervalMs, readingDelayMs(w.quiz.clue, rules));
 }
 
 /** Prossimo istante in cui lo stato cambia da solo (per timer e allarmi del server). */
@@ -179,7 +184,7 @@ function beginWord(s: MatchState, deck: Deck, at: number): MatchState {
 function closeWord(s: MatchState, outcome: WordOutcome, at: number): { s: MatchState; result: WordResult } {
   const w = s.word!;
   const elapsed = Math.min(at - w.startedAt, s.players[s.active]!.remainingMs);
-  const revealed = visiblePositions({ order: w.order }, elapsed, s.rules.revealIntervalMs).size;
+  const revealed = wordVisible(s.rules, w, elapsed).size;
   const result: WordResult = { quizId: w.quiz.id, word: w.quiz.word, outcome, ms: elapsed, revealed, wrong: w.wrong };
   const players = s.players.map((p, i) => {
     if (i !== s.active) return p;

@@ -35,6 +35,14 @@ describe('partita', () => {
     expect(late[len - 1]).toBeNull();
   });
 
+  it('la seconda lettera compare dopo il tempo di lettura della definizione', () => {
+    const long: GameQuiz = { id: 'l', word: 'abate', clue: 'Guida una comunità di monaci benedettini', level: 2 };
+    const s = tick(startMatch(createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }), 0), () => long, 3000);
+    expect(currentMask(s, 3000 + 1999)!.filter(Boolean)).toHaveLength(1);
+    expect(currentMask(s, 3000 + 2000)!.filter(Boolean)).toHaveLength(2);
+    expect(currentMask(s, 3000 + 4000)!.filter(Boolean)).toHaveLength(3);
+  });
+
   it('errore senza penalità, il tempo scorre', () => {
     let s = started();
     const r = submit(s, deck, 'sbagliato', 5000);
