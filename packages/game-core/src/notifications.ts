@@ -79,3 +79,18 @@ export function countByArea(items: readonly AppNotification[]): Record<Notificat
   for (const n of items) out[NOTIFICATION_AREA[n.kind]]++;
   return out;
 }
+
+export type TimeUnit = 'now' | 'minutes' | 'hours' | 'days';
+
+/**
+ * Rounds a time distance for display ("5 min ago", "expires in 2 h").
+ * Under a minute is "now"; minutes up to an hour, hours up to a day, then days.
+ */
+export function timeDistance(fromMs: number, toMs: number): { unit: TimeUnit; count: number } {
+  const min = Math.floor(Math.abs(toMs - fromMs) / 60_000);
+  if (min < 1) return { unit: 'now', count: 0 };
+  if (min < 60) return { unit: 'minutes', count: min };
+  const h = Math.floor(min / 60);
+  if (h < 24) return { unit: 'hours', count: h };
+  return { unit: 'days', count: Math.floor(h / 24) };
+}

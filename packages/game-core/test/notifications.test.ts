@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { countByArea, finalizeNotifications, type AppNotification } from '../src';
+import { countByArea, finalizeNotifications, timeDistance, type AppNotification } from '../src';
 
 const now = new Date('2026-12-11T12:00:00Z');
 const base = { from: { id: 'u1', name: 'Luca' }, ref: 'x' };
@@ -34,5 +34,16 @@ describe('notifications', () => {
     const items = (['friend-request', 'challenge-invite', 'match-turn', 'tournament-turn', 'duel-invite'] as const)
       .map((kind, i): AppNotification => ({ ...base, id: String(i), kind, at: now.toISOString(), unread: false }));
     expect(countByArea(items)).toEqual({ online: 3, tournaments: 1, friends: 1 });
+  });
+});
+
+describe('timeDistance', () => {
+  const t0 = Date.parse('2026-12-11T12:00:00Z');
+  it('buckets distances', () => {
+    expect(timeDistance(t0, t0 + 30_000)).toEqual({ unit: 'now', count: 0 });
+    expect(timeDistance(t0, t0 + 5 * 60_000)).toEqual({ unit: 'minutes', count: 5 });
+    expect(timeDistance(t0 + 59 * 60_000, t0)).toEqual({ unit: 'minutes', count: 59 });
+    expect(timeDistance(t0, t0 + 125 * 60_000)).toEqual({ unit: 'hours', count: 2 });
+    expect(timeDistance(t0, t0 + 50 * 3_600_000)).toEqual({ unit: 'days', count: 2 });
   });
 });

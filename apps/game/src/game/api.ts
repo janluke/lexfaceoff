@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Curve, EntryWord, Score } from '@lexfaceoff/game-core';
+import type { Curve, EntryWord, NotificationsResponse, Score } from '@lexfaceoff/game-core';
 import { serverUrl } from './online';
 
 /** Client minimo per account (Better Auth, token bearer) e sfide asincrone. */
@@ -101,3 +101,9 @@ export const unblockUser = (id: string) => call(`/api/users/${id}/unblock`, { me
 export const reportUser = (id: string, reason: string, context?: string) =>
   call(`/api/users/${id}/report`, { method: 'POST', body: { reason, context } });
 export const listBlocked = () => call<Friend[]>('/api/me/blocked');
+
+// ---- Notifications (bell) ----
+export type { AppNotification, NotificationsResponse } from '@lexfaceoff/game-core';
+export const getNotifications = () => call<NotificationsResponse>('/api/me/notifications');
+export const markNotificationsSeen = () => call('/api/me/notifications/seen', { method: 'POST', body: {} });
+export const dismissNotification = (id: string) => call('/api/me/notifications/dismiss', { method: 'POST', body: { id } });

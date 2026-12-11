@@ -196,5 +196,56 @@
     "duelTitle": "Invita l'avversario",
     "duelMsg": "Duello a LexFaceOff, adesso! Entra con questo link (codice {{code}}). Si gioca nel browser, niente da installare.",
     "someone": "Un amico"
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "bell": "Notifiche",
+    "bellUnread_one": "Notifiche, {{count}} nuova",
+    "bellUnread_other": "Notifiche, {{count}} nuove",
+    "close": "Chiudi le notifiche",
+    "empty": "Nessuna notifica",
+    "emptyText": "Qui trovi le sfide ricevute, le partite da giocare, i turni dei tornei e le richieste di amicizia.",
+    "error": "Non riesco ad aggiornare le notifiche.",
+    "actionError": "Non è andata a buon fine. Riprova.",
+    "retry": "Riprova",
+    "new": "Nuova",
+    "kind": {
+      "friend-request": "Vuole diventare tuo amico",
+      "duel-invite": "Ti sfida a un duello in diretta",
+      "challenge-invite": "Ti ha mandato una sfida",
+      "match-turn": "Tocca a te nel vostro duello",
+      "tournament-invite": "Ti invita al torneo «{{title}}»",
+      "tournament-turn": "Tocca a te nel torneo «{{title}}»"
+    },
+    "action": {
+      "accept": "Accetta",
+      "decline": "Rifiuta",
+      "join": "Entra",
+      "play": "Gioca",
+      "open": "Apri",
+      "dismiss": "Ignora"
+    },
+    "ago": {
+      "now": "adesso",
+      "minutes": "{{count}} min fa",
+      "hours": "{{count}} h fa",
+      "days_one": "ieri",
+      "days_other": "{{count}} giorni fa"
+    },
+    "expires": {
+      "now": "scade ora",
+      "minutes": "scade tra {{count}} min",
+      "hours": "scade tra {{count}} h",
+      "days_one": "scade domani",
+      "days_other": "scade tra {{count}} giorni"
+    },
+    "area": {
+      "online_one": "{{count}} da giocare",
+      "online_other": "{{count}} da giocare",
+      "tournaments_one": "{{count}} turno",
+      "tournaments_other": "{{count}} turni",
+      "friends_one": "{{count}} richiesta",
+      "friends_other": "{{count}} richieste"
+    }
   }
 }
