@@ -65,5 +65,8 @@ describe('match', () => {
   it('trova la risposta in una trascrizione', () => {
     expect(findAnswerInTranscript('ehm il naso', 'naso')).toBe('naso');
     expect(findAnswerInTranscript('nave', 'naso')).toBeNull();
+    expect(findAnswerInTranscript('porta voce', 'portavoce')).toBe('portavoce');
+    expect(findAnswerInTranscript('n a s o', 'naso')).toBe('naso');
+    expect(findAnswerInTranscript('naso lungo', 'nasolungo')).toBe('nasolungo');
   });
 });

@@ -1,14 +1,14 @@
 import { normalizeWord } from './normalize';
 
 export interface MatchOptions {
-  /** Varianti accettate oltre alla risposta principale. */
+  /** Variants accepted besides the main answer. */
   accepted?: readonly string[];
 }
 
 /**
- * Vero se la risposta data corrisponde alla soluzione (o a una variante accettata).
- * Il confronto è esatto, a parte maiuscole e accenti: una desinenza diversa
- * (carrozziere per carrozzeria, nasi per naso) è una risposta sbagliata.
+ * True if the given answer matches the solution (or an accepted variant).
+ * The match is exact apart from case and accents: a different ending
+ * (carrozziere for carrozzeria, nasi for naso) is a wrong answer.
  */
 export function isCorrect(given: string, answer: string, opts: MatchOptions = {}): boolean {
   const g = normalizeWord(given);
@@ -17,12 +17,15 @@ export function isCorrect(given: string, answer: string, opts: MatchOptions = {}
 }
 
 /**
- * Cerca la soluzione dentro un testo riconosciuto (che può contenere più parole,
- * es. "ehm pasticcino"). Restituisce la parola che ha fatto scattare il match.
+ * Looks for the answer in a recognized text, which may hold several words (e.g. "ehm pasticcino").
+ * As in the 2019 prototype, the words joined together are checked too, so a word split by the
+ * recognizer ("porta voce") or spelled letter by letter still counts. Returns the matching text.
  */
 export function findAnswerInTranscript(transcript: string, answer: string, opts: MatchOptions = {}): string | null {
-  for (const token of transcript.split(/\s+/)) {
+  const tokens = transcript.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
     if (isCorrect(token, answer, opts)) return token;
   }
-  return null;
+  const joined = tokens.join('');
+  return tokens.length > 1 && isCorrect(joined, answer, opts) ? joined : null;
 }
