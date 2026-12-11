@@ -29,6 +29,8 @@ export const Label = ({ children, style }: TextProps) => <Text style={[t.label, 
 
 // ---------- Pressable with a light press-in scale ----------
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 function PressScale({ onPress, disabled, style, children, accessibilityLabel, accessibilityRole = 'button', accessibilityState }: {
   onPress?: () => void;
   disabled?: boolean;
@@ -41,12 +43,13 @@ function PressScale({ onPress, disabled, style, children, accessibilityLabel, ac
   const scale = useRef(new Animated.Value(1)).current;
   const to = (v: number) => Animated.spring(scale, { toValue: v, useNativeDriver: Platform.OS !== 'web', speed: 40, bounciness: 6 }).start();
   return (
-    <Pressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.97)} onPressOut={() => to(1)}
+    <AnimatedPressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.97)} onPressOut={() => to(1)}
       accessibilityRole={accessibilityRole} accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled, ...accessibilityState }}
-      style={Platform.OS === 'web' ? ({ cursor: disabled ? 'auto' : 'pointer' } as ViewStyle) : undefined}>
-      <Animated.View style={[style, { transform: [{ scale }] }, disabled && { opacity: 0.45 }]}>{children}</Animated.View>
-    </Pressable>
+      style={[style, { transform: [{ scale }] }, disabled && { opacity: 0.45 },
+        Platform.OS === 'web' && ({ cursor: disabled ? 'auto' : 'pointer' } as ViewStyle)]}>
+      {children}
+    </AnimatedPressable>
   );
 }
 
