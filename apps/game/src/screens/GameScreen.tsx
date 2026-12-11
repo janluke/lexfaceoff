@@ -19,6 +19,8 @@ import { colors, fonts, PLAYER_COLORS, radius, WIDE_BREAKPOINT } from '../theme'
 import { VideoView } from '../video/VideoView';
 import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
+import { playSound } from '../sound';
+import { useMatchSounds } from '../sound/matchSounds';
 
 export { PLAYER_COLORS };
 
@@ -59,6 +61,7 @@ export function GameScreen({ ctl, voice, onFinished, label, video }: {
     return () => { void Promise.resolve(deactivateKeepAwake('game')).catch(() => {}); };
   }, []);
   const input = useAnswerInput(ctl, voice, onFinished);
+  useMatchSounds(ctl.state, ctl.now());
   const solo = ctl.state.players.length === 1;
   return solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />;
 }
@@ -109,6 +112,7 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
       return true;
     }
     if (r === 'wrong') {
+      playSound('wrong');
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
       if (!fromVoice) {
         // The typed word shakes in red, then clears.
@@ -322,6 +326,8 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   const localTurn = ctl.local.includes(s.active);
   const localOwner = ctl.local.includes(turn.owner);
   const ownerColor = PLAYER_COLORS[turn.owner]!;
+  // The box leaving for the other half (after a solved word) swooshes.
+  useEffect(() => { if (turn.moving) playSound('turn'); }, [turn.moving]);
 
   // The word box lives above both halves and slides from one to the other on a hand-over.
   const slot = order.indexOf(turn.owner);

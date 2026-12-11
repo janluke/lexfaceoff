@@ -7,6 +7,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { accentGradient, colors, CONTENT_MAX_WIDTH, fonts, radius, space } from '../theme';
+import { playSound } from '../sound';
 
 // ---------- Text ----------
 
@@ -27,7 +28,7 @@ export const Muted = ({ children, style, numberOfLines }: TextProps) => (
 /** Small uppercase section label ("DIFFICOLTÀ"). */
 export const Label = ({ children, style }: TextProps) => <Text style={[t.label, style]}>{children}</Text>;
 
-// ---------- Pressable with a light press-in scale ----------
+// ---------- Pressable with a light press-in scale and a light click ----------
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -43,7 +44,7 @@ function PressScale({ onPress, disabled, style, children, accessibilityLabel, ac
   const scale = useRef(new Animated.Value(1)).current;
   const to = (v: number) => Animated.spring(scale, { toValue: v, useNativeDriver: Platform.OS !== 'web', speed: 40, bounciness: 6 }).start();
   return (
-    <AnimatedPressable onPress={onPress} disabled={disabled} onPressIn={() => to(0.97)} onPressOut={() => to(1)}
+    <AnimatedPressable onPress={onPress && (() => { playSound('click'); onPress(); })} disabled={disabled} onPressIn={() => to(0.97)} onPressOut={() => to(1)}
       accessibilityRole={accessibilityRole} accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled, ...accessibilityState }}
       style={[style, { transform: [{ scale }] }, disabled && { opacity: 0.45 },
@@ -191,7 +192,7 @@ export function Segmented<T extends string>({ options, value, onChange }: {
       {options.map((o) => {
         const on = o.value === value;
         return (
-          <Pressable key={o.value} onPress={() => onChange(o.value)} accessibilityRole="tab" accessibilityState={{ selected: on }}
+          <Pressable key={o.value} onPress={() => { playSound('click'); onChange(o.value); }} accessibilityRole="tab" accessibilityState={{ selected: on }}
             style={[c.segItem, on && c.segOn]}>
             <Text style={[c.segText, on && { color: colors.text }]}>{o.label}</Text>
           </Pressable>

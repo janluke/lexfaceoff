@@ -9,7 +9,9 @@
     "android": "expo run:android",
     "build:web": "node scripts/prepare-web.mjs && EXPO_OFFLINE=1 expo export --platform web",
     "prepare:web": "node scripts/prepare-web.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sounds": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-sounds.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "^15.0.2",
@@ -22,6 +24,7 @@
     "@lexfaceoff/vosk-browser": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.2",
+    "expo-audio": "~58.0.12",
     "expo-font": "~58.0.12",
     "expo-haptics": "~58.0.8",
     "expo-keep-awake": "~58.0.4",
@@ -41,6 +44,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.7"
   }
 }
