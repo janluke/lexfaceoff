@@ -8,6 +8,8 @@ import {
 } from '@lexfaceoff/game-core';
 
 const KEY = 'lfo.tournaments';
+/** Finished tournaments kept on this device ("Tornei conclusi"), the most recent first. */
+const KEEP_FINISHED = 30;
 
 export interface LocalTournament {
   id: string;
@@ -25,12 +27,13 @@ async function readAll(): Promise<LocalTournament[]> {
   }
 }
 
-/** Only tournaments in progress are kept: once over, the final standings are shown and that's it. */
 async function writeAll(list: LocalTournament[]) {
-  await AsyncStorage.setItem(KEY, JSON.stringify(list.filter((x) => !x.t.ended)));
+  const open = list.filter((x) => !x.t.ended);
+  const done = list.filter((x) => x.t.ended).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, KEEP_FINISHED);
+  await AsyncStorage.setItem(KEY, JSON.stringify([...open, ...done]));
 }
 
-/** Tournaments in progress ("Tornei in sospeso"), the most recently played first. */
+/** All tournaments on this device (in progress and finished), the most recently played first. */
 export async function loadLocalTournaments(): Promise<LocalTournament[]> {
   return (await readAll()).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
@@ -39,7 +42,6 @@ export async function loadLocalTournament(id: string): Promise<LocalTournament |
   return (await readAll()).find((x) => x.id === id) ?? null;
 }
 
-/** Saves the tournament; a finished one is removed from the device and only returned. */
 async function save(entry: LocalTournament): Promise<LocalTournament> {
   const next = { ...entry, updatedAt: new Date().toISOString() };
   const list = await readAll();

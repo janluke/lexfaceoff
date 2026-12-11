@@ -26,6 +26,8 @@
   "suspended": "Tornei in sospeso",
   "suspendedRow": "{{format}} · {{players}} giocatori · {{played}} incontri su {{total}}",
   "resume": "Riprendi",
+  "finished": "Tornei conclusi",
+  "winnerShort": "Vince {{name}}",
   "delete": "Elimina",
   "deleteConfirm": "Eliminare questo torneo? I risultati giocati finora si perdono.",
   "cancel": "Annulla",

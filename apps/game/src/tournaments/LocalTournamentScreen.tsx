@@ -35,7 +35,7 @@ export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu 
     const rows = standings(tour);
     return (
       <Screen footer={<Button variant="primary" size="lg" label={t('tournaments.backToMenu')} onPress={onMenu} />}>
-        <ScreenHeader title={title} />
+        <ScreenHeader title={title} onBack={onBack} />
         <Card style={st.hero}>
           <Trophy size={40} color={colors.accentText} />
           <Title style={{ textAlign: 'center' }}>

@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Plus, Trash2, Trophy, X } from 'lucide-react-native';
 import {
-  matchesPerPlayer, TOURNAMENT_MAX_PLAYERS, TOURNAMENT_MIN_PLAYERS, totalMatches, type TournamentFormat,
+  matchesPerPlayer, TOURNAMENT_MAX_PLAYERS, TOURNAMENT_MIN_PLAYERS, totalMatches, tournamentWinner, type TournamentFormat,
 } from '@lexfaceoff/game-core';
 import {
   Button, ChoiceCard, IconButton, Label, ListRow, Muted, Notice, Screen, ScreenHeader, TextField,
@@ -23,7 +23,7 @@ export function LocalTournamentsScreen({ initialNames = [], onBack, onOpen }: {
   /** Opens a tournament (resumed or just created). */
   onOpen: (entry: LocalTournament) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [saved, setSaved] = useState<LocalTournament[] | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const [names, setNames] = useState<string[]>(() => {
@@ -36,6 +36,8 @@ export function LocalTournamentsScreen({ initialNames = [], onBack, onOpen }: {
   useEffect(() => {
     void loadLocalTournaments().then(setSaved);
   }, []);
+  const suspended = saved?.filter((e) => !e.t.ended) ?? [];
+  const finished = saved?.filter((e) => e.t.ended) ?? [];
 
   const filled = names.map((n) => n.trim()).filter(Boolean);
   const duplicates = new Set(filled.map((n) => n.toLocaleLowerCase())).size !== filled.length;
@@ -75,10 +77,10 @@ export function LocalTournamentsScreen({ initialNames = [], onBack, onOpen }: {
     )}>
       <ScreenHeader title={t('tournaments.offlineTitle')} onBack={onBack} />
 
-      {!!saved?.length && (
+      {suspended.length > 0 && (
         <View style={{ gap: space.sm }}>
           <Label>{t('tournaments.suspended')}</Label>
-          {saved.map((e) => {
+          {suspended.map((e) => {
             const played = e.t.matches.filter((m) => m.result && !m.bye).length;
             const total = totalMatches(e.t.format, e.t.entrants.length);
             return (
@@ -149,6 +151,20 @@ export function LocalTournamentsScreen({ initialNames = [], onBack, onOpen }: {
         <Notice>{t('tournaments.needPlayers', { min: TOURNAMENT_MIN_PLAYERS })}</Notice>
       )}
       {format === 'knockout' && <Muted style={{ fontSize: 13 }}>{t('tournaments.seedingOffline')}</Muted>}
+
+      {finished.length > 0 && (
+        <View style={{ gap: space.sm }}>
+          <Label>{t('tournaments.finished')}</Label>
+          {finished.map((e) => {
+            const winner = tournamentWinner(e.t);
+            const when = new Date(e.updatedAt).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' });
+            return (
+              <ListRow key={e.id} icon={Trophy} title={e.t.entrants.map((p) => p.name).join(', ')} onPress={() => onOpen(e)}
+                subtitle={`${winner ? t('tournaments.winnerShort', { name: e.t.entrants.find((p) => p.id === winner)!.name }) : e.t.ended === 'early' ? t('tournaments.endedEarly') : t('tournaments.tieAtTop')} · ${t(`tournaments.format.${e.t.format}`)} · ${when}`} />
+            );
+          })}
+        </View>
+      )}
     </Screen>
   );
 }
