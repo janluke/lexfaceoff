@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { colors, fonts } from '../../theme';
 import { nativeDriver, prefersReducedMotion } from '../motion';
 
@@ -7,7 +7,8 @@ export type TileTone = 'normal' | 'good' | 'timeout';
 
 /**
  * Row of letter tiles. Hidden letters are dark slots; a letter that appears flips in with a
- * short glow. When the word is solved every tile turns green in a left-to-right wave.
+ * short glow. When the word is solved every tile turns green and they all swell together, just
+ * enough that neighbours never touch.
  */
 export function Tiles({ letters, tone = 'normal', width, maxSize = 56, glow = colors.p1 }: {
   letters: (string | null)[]; tone?: TileTone; width: number; maxSize?: number; glow?: string;
@@ -16,12 +17,12 @@ export function Tiles({ letters, tone = 'normal', width, maxSize = 56, glow = co
   const size = Math.max(22, Math.min(maxSize, Math.floor((width - gap * (letters.length - 1)) / letters.length)));
   return (
     <View style={[styles.row, { gap }]} accessible accessibilityLabel={letters.map((l) => l ?? '_').join(' ')}>
-      {letters.map((l, i) => <Tile key={i} letter={l} tone={tone} index={i} size={size} glow={glow} />)}
+      {letters.map((l, i) => <Tile key={i} letter={l} tone={tone} size={size} glow={glow} swell={1 + Math.min(0.08, (gap - 2) / size)} />)}
     </View>
   );
 }
 
-function Tile({ letter, tone, index, size, glow }: { letter: string | null; tone: TileTone; index: number; size: number; glow: string }) {
+function Tile({ letter, tone, size, glow, swell }: { letter: string | null; tone: TileTone; size: number; glow: string; swell: number }) {
   const flip = useRef(new Animated.Value(letter ? 1 : 0)).current;
   const pop = useRef(new Animated.Value(1)).current;
   const shown = !!letter;
@@ -33,11 +34,10 @@ function Tile({ letter, tone, index, size, glow }: { letter: string | null; tone
   useEffect(() => {
     if (tone !== 'good' || prefersReducedMotion()) return;
     Animated.sequence([
-      Animated.delay(index * 45),
-      Animated.timing(pop, { toValue: 1.12, duration: 110, useNativeDriver: nativeDriver }),
-      Animated.spring(pop, { toValue: 1, useNativeDriver: nativeDriver, speed: 20, bounciness: 10 }),
+      Animated.timing(pop, { toValue: swell, duration: 120, easing: Easing.out(Easing.quad), useNativeDriver: nativeDriver }),
+      Animated.timing(pop, { toValue: 1, duration: 200, easing: Easing.inOut(Easing.quad), useNativeDriver: nativeDriver }),
     ]).start();
-  }, [tone, index, pop]);
+  }, [tone, swell, pop]);
 
   const h = Math.round(size * 1.22);
   if (!shown) return <View style={[styles.slot, { width: size, height: h, borderRadius: size * 0.2 }]} />;
