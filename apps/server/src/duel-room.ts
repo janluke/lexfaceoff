@@ -5,10 +5,10 @@ import { Pool } from 'pg';
 import type { Env } from './env';
 import { videoAllowed } from './safety';
 
-/** Una stanza resta viva al massimo questo tempo dall'ultima attività. */
+/** A room stays alive at most this long after the last activity. */
 const IDLE_TTL_MS = 2 * 60 * 60 * 1000;
 
-interface Attachment { pid: string; userId?: string }
+interface Attachment { pid: string; userId?: string; name?: string }
 
 /**
  * Durable Object di una stanza di duello. Tiene la partita (logica in game-core/room.ts),
@@ -39,9 +39,11 @@ export class DuelRoom extends DurableObject<Env> {
     const pair = new WebSocketPair();
     const [client, server] = [pair[0], pair[1]];
     this.ctx.acceptWebSocket(server);
-    // Utente verificato dal Worker (se il client ha mandato il token): serve per il video.
+    // Account verified by the Worker (the token is mandatory): its id is needed for the video checks,
+    // its name is the one shown in the room (not a name chosen by the client).
     const userId = req.headers.get('X-User-Id') ?? undefined;
-    server.serializeAttachment({ pid: '', userId } satisfies Attachment);
+    const name = req.headers.get('X-User-Name') ? decodeURIComponent(req.headers.get('X-User-Name')!) : undefined;
+    server.serializeAttachment({ pid: '', userId, name } satisfies Attachment);
     if (!this.room) {
       this.send(server, { t: 'error', code: 'not-found' });
       server.close(4004, 'not-found');
@@ -64,19 +66,19 @@ export class DuelRoom extends DurableObject<Env> {
     if (msg.t === 'hello') {
       const pid = String(msg.pid).slice(0, 64);
       const prevAtt = ws.deserializeAttachment() as Attachment | null;
-      if (room.join(pid, String(msg.name ?? ''), prevAtt?.userId) === null) {
+      if (room.join(pid, prevAtt?.name ?? String(msg.name ?? ''), prevAtt?.userId) === null) {
         this.send(ws, { t: 'error', code: 'full' });
         ws.close(4009, 'full');
         return;
       }
-      // Una sola connessione per giocatore: chiude quelle vecchie.
+      // One connection per player: close the old ones.
       for (const other of this.ctx.getWebSockets()) {
         if (other !== ws && (other.deserializeAttachment() as Attachment | null)?.pid === pid) other.close(4000, 'replaced');
       }
       const prev = ws.deserializeAttachment() as Attachment | null;
-      ws.serializeAttachment({ pid, userId: prev?.userId } satisfies Attachment);
+      ws.serializeAttachment({ pid, userId: prev?.userId, name: prev?.name } satisfies Attachment);
     } else if (msg.t === 'rtc') {
-      // Segnalazione WebRTC: si gira all'altro giocatore solo se il video è stato permesso.
+      // WebRTC signaling: forwarded to the other player only if video was allowed.
       const me = ws.deserializeAttachment() as Attachment | null;
       if (!me?.pid || !room.snap.videoActive) return;
       for (const other of this.ctx.getWebSockets()) {
@@ -89,7 +91,7 @@ export class DuelRoom extends DurableObject<Env> {
       if (!me?.pid) return;
       if (room.setVideo(me.pid, !!msg.on)) {
         const ids = room.snap.players.map((p) => this.userIdOf(p.pid));
-        const verdict = ids.every(Boolean) ? await this.checkVideo(ids[0]!, ids[1]!) : { ok: false as const, reason: 'guest' };
+        const verdict = ids.every(Boolean) ? await this.checkVideo(ids[0]!, ids[1]!) : { ok: false as const, reason: 'error' };
         room.snap.videoActive = verdict.ok;
         room.snap.videoDenied = verdict.ok ? null : verdict.reason;
       }
@@ -102,7 +104,7 @@ export class DuelRoom extends DurableObject<Env> {
       else if (msg.t === 'submit') {
         const result = room.submit(pid, msg.text, now);
         this.send(ws, { t: 'answer', result, serverNow: now });
-        if (result === 'wrong' || result === 'ignored') return void (await this.save()); // nessun cambiamento visibile agli altri
+        if (result === 'wrong' || result === 'ignored') return void (await this.save()); // nothing visible to the others changed
       }
     }
     await this.save();
