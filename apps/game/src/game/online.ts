@@ -24,7 +24,7 @@ export interface Connection {
 }
 
 /** Connessione WebSocket alla stanza, con riconnessione automatica e stima dello scarto di orologio. */
-export function connectRoom(code: string, pid: string, name: string, token: string | null, handlers: {
+export function connectRoom(code: string, pid: string, name: string, token: string | null, mic: boolean, handlers: {
   onMessage(msg: ServerMsg): void;
   onStatus(s: 'connecting' | 'open' | 'closed' | 'error', detail?: string): void;
 }): Connection {
@@ -42,7 +42,7 @@ export function connectRoom(code: string, pid: string, name: string, token: stri
     ws.onopen = () => {
       retries = 0;
       handlers.onStatus('open');
-      ws!.send(JSON.stringify({ t: 'hello', pid, name } satisfies ClientMsg));
+      ws!.send(JSON.stringify({ t: 'hello', pid, name, mic } satisfies ClientMsg));
       const ping = () => ws?.readyState === 1 && ws.send(JSON.stringify({ t: 'ping', c: Date.now() } satisfies ClientMsg));
       ping();
       pingTimer = setInterval(ping, 5000);

@@ -9,10 +9,20 @@ import { guardAuthRequest, onlineStats, profileHooks, requireAccount, type Sessi
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
-import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
+import { declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
+import {
+  acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
+} from './friends';
+import { hub, presenceMap, pushTo } from './live';
 import { dismissNotification, listNotifications, markNotificationsSeen } from './notifications';
+import {
+  cancelTournament, createTournamentFor, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
+  submitMatchEntry,
+} from './tournaments';
 
 export { DuelRoom } from './duel-room';
+export { UserHub } from './live';
+export { Matchmaker } from './matchmaker';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
@@ -74,11 +84,21 @@ export default {
       }
       // The room WebSocket: the browser cannot send headers there, so the token comes in the query.
       const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
-      const token = room ? url.searchParams.get('token') : null;
+      const matchmaking = path === '/api/matchmaking/ws';
+      const liveSocket = path === '/api/live';
+      const token = room || liveSocket || matchmaking ? url.searchParams.get('token') : null;
       const check = await requireAccount(auth, token ? new Headers({ Authorization: `Bearer ${token}` }) : req.headers);
       if (!check.ok) return json({ error: check.error }, { status: check.status }, h);
       const user: User = check.user;
       const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+
+      // ---- Live channel: friends' presence and real-time invites (UserHub, one per user) ----
+      if (liveSocket) {
+        if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'websocket-expected' }, { status: 426 }, h);
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', user.id);
+        return hub(env, user.id).fetch(new Request(req, { headers }));
+      }
 
       // ---- Live duels (Durable Objects) ----
       if (room) {
@@ -86,6 +106,19 @@ export default {
         headers.set('X-User-Id', user.id);
         headers.set('X-User-Name', encodeURIComponent(user.name));
         return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
+      }
+      // ---- Live random opponent: one matchmaker for everyone; level and blocks come from the database ----
+      if (matchmaking) {
+        if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'websocket' }, { status: 426 }, h);
+        const rating = await getRating(pool, user.id);
+        const blocks = await pool.query(
+          'SELECT CASE WHEN blocker = $1 THEN blocked ELSE blocker END AS id FROM block WHERE blocker = $1 OR blocked = $1', [user.id]);
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', user.id);
+        headers.set('X-User-Name', encodeURIComponent(user.name));
+        headers.set('X-User-Rating', String(rating.rating));
+        headers.set('X-User-Avoid', JSON.stringify(blocks.rows.map((r) => r.id)));
+        return env.MATCHMAKER.get(env.MATCHMAKER.idFromName('global')).fetch(new Request(req, { headers }));
       }
       if (path === '/api/rooms' && req.method === 'POST') {
         const body = await req.json<{ curve?: Curve }>().catch(() => ({} as { curve?: Curve }));
@@ -109,6 +142,7 @@ export default {
         }
         const u = path.match(/^\/api\/users\/([A-Za-z0-9_-]{8,64})\/(block|unblock|report)$/);
         if (u && req.method === 'POST') {
+          if (u[2] !== 'unblock') ctx.waitUntil(Promise.all([pushTo(env, u[1]!, { t: 'friends' }), pushTo(env, user.id, { t: 'friends' })]));
           if (u[2] === 'block') return send(await blockUser(pool, user, u[1]!));
           if (u[2] === 'unblock') return send(await unblockUser(pool, user, u[1]!));
           return send(await reportUser(pool, user, u[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
@@ -119,19 +153,52 @@ export default {
       // ---- Friends ----
       if (path.startsWith('/api/friends') || path.startsWith('/api/invites')) {
         const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
-        if (path === '/api/friends' && req.method === 'GET') return json(await friendsOverview(pool, user), {}, h);
-        if (path === '/api/friends' && req.method === 'POST') return send(await addFriend(pool, user, body.code));
-        if (path === '/api/invites' && req.method === 'POST') return send(await sendInvites(pool, user, body));
-        const seen = path.match(/^\/api\/invites\/(\d{1,12})\/seen$/);
-        if (seen && req.method === 'POST') return send(await markInviteSeen(pool, user, Number(seen[1])));
+        if (path === '/api/friends' && req.method === 'GET') return json(await friendsOverview(pool, user, () => presenceMap(env, pool, user.id)), {}, h);
+        if (path === '/api/friends' && req.method === 'POST') {
+          const r = await addFriend(pool, user, body.code);
+          if (r.other) ctx.waitUntil(Promise.all([pushTo(env, r.other, { t: 'friends' }), pushTo(env, user.id, { t: 'friends' })]));
+          return send(r);
+        }
+        if (path === '/api/invites' && req.method === 'POST') {
+          const r = await sendInvites(pool, user, body);
+          if (r.sent) {
+            const { kind, ref, created } = r.sent;
+            const from = { id: user.id, name: user.name };
+            ctx.waitUntil(Promise.all(created.map((c) => pushTo(env, c.to, {
+              t: 'invite', invite: { id: c.id, kind, ref, from, at: new Date(c.at).toISOString() },
+            }))));
+          }
+          return send(r);
+        }
+        const inv = path.match(/^\/api\/invites\/(\d{1,12})\/(seen|accept|decline|cancel)$/);
+        if (inv && req.method === 'POST') {
+          if (inv[2] === 'seen') return send(await markInviteSeen(pool, user, Number(inv[1])));
+          const action = inv[2] as 'accept' | 'decline' | 'cancel';
+          const closed = await closeInvite(pool, user, Number(inv[1]), action);
+          if (!closed) return json({ error: 'not-found' }, { status: 404 }, h);
+          const reason = action === 'accept' ? 'accepted' : action === 'decline' ? 'declined' : 'cancelled';
+          ctx.waitUntil(pushTo(env, closed.other, {
+            t: 'invite-closed', id: Number(inv[1]), ref: closed.ref, reason, by: { id: user.id, name: user.name },
+          }));
+          return json({ ok: true }, {}, h);
+        }
         const f = path.match(/^\/api\/friends\/([A-Za-z0-9_-]{8,64})\/(accept|remove)$/);
-        if (f && req.method === 'POST') return send(f[2] === 'accept' ? await acceptFriend(pool, user, f[1]!) : await removeFriend(pool, user, f[1]!));
+        if (f && req.method === 'POST') {
+          const r = f[2] === 'accept' ? await acceptFriend(pool, user, f[1]!) : await removeFriend(pool, user, f[1]!);
+          ctx.waitUntil(Promise.all([pushTo(env, f[1]!, { t: 'friends' }), pushTo(env, user.id, { t: 'friends' })]));
+          return send(r);
+        }
         return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
+      if (path === '/api/me/presence' && req.method === 'POST') {
+        const r = await setHidePresence(pool, user, (await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>))).hidden);
+        if (r.status === 200) await hub(env, user.id).setHidden(r.body.hidden as boolean);
+        return json(r.body, { status: r.status }, h);
       }
 
       // ---- Notifications (bell on the main menu) ----
       if (path.startsWith('/api/me/notifications')) {
-        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
         if (path === '/api/me/notifications' && req.method === 'GET') return json(await listNotifications(pool, user), {}, h);
         if (path === '/api/me/notifications/seen' && req.method === 'POST') return send(await markNotificationsSeen(pool, user));
         if (path === '/api/me/notifications/dismiss' && req.method === 'POST') {
@@ -142,6 +209,69 @@ export default {
       }
 
       if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);
+
+      // ---- Asynchronous duels ("in differita") and level ----
+      if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
+        if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user), {}, h);
+        if (path === '/api/duels' && req.method === 'POST') {
+          const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+          if (body.mode === 'random') return send(await startRandomDuel(pool, user));
+          if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
+          return json({ error: 'bad-request' }, { status: 400 }, h);
+        }
+        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|decline|entry))?$/);
+        if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
+        if (d && d[2] && req.method === 'POST') {
+          if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
+          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!));
+          return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
+      // ---- Online tournaments between friends ----
+      if (path.startsWith('/api/tournaments')) {
+        const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
+        if (path === '/api/tournaments' && req.method === 'GET') return json(await myTournaments(pool, user), {}, h);
+        if (path === '/api/tournaments' && req.method === 'POST') return send(await createTournamentFor(pool, user, body));
+        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry|\/live)?)?$/);
+        if (!t) return json({ error: 'not-found' }, { status: 404 }, h);
+        const [, id, action, matchId, entry] = t as unknown as [string, string, string?, string?, string?];
+        if (!action && !matchId && req.method === 'GET') return send(await getTournament(pool, user, id));
+        if (action && req.method === 'POST') {
+          if (action === 'join' || action === 'decline') return send(await respondToInvite(pool, user, id, action === 'join'));
+          if (action === 'start') return send(await startTournament(pool, user, id));
+          return send(await cancelTournament(pool, user, id));
+        }
+        if (matchId && !entry && req.method === 'GET') return send(await getMatchToPlay(pool, user, id, matchId));
+        if (matchId && entry === '/entry' && req.method === 'POST') return send(await submitMatchEntry(pool, user, id, matchId, body));
+        if (matchId && entry === '/live' && req.method === 'POST') {
+          // Live: a duel room reserved to the two players, then the usual live invite to the opponent.
+          const r = await startLiveMatch(pool, user, id, matchId, async (uids) => {
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const code = roomCode();
+              const res = await env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(code)).fetch('https://room/init', {
+                method: 'POST', body: JSON.stringify({ code, curve: 'progressiva', tournament: { id, matchId, uids } }),
+              });
+              if (res.ok) return code;
+            }
+            throw new Error('busy');
+          });
+          if (r.invite) {
+            const inv = await sendInvites(pool, user, { to: [r.invite], kind: 'duel', ref: (r.body as { code: string }).code });
+            if (inv.sent) {
+              const { kind, ref, created } = inv.sent;
+              ctx.waitUntil(Promise.all(created.map((c) => pushTo(env, c.to, {
+                t: 'invite', invite: { id: c.id, kind, ref, from: { id: user.id, name: user.name }, at: new Date(c.at).toISOString() },
+              }))));
+              (r.body as Record<string, unknown>).inviteId = created[0]?.id;
+            }
+          }
+          return send(r);
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
       if (path === '/api/me/challenges' && req.method === 'GET') {
         return json(await myChallenges(pool, user), {}, h);
       }

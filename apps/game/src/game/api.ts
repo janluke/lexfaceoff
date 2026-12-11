@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import type { Curve, EntryWord, NotificationsResponse, Score } from '@lexfaceoff/game-core';
+import type { Curve, EntryWord, FriendPresence, NotificationsResponse, Score } from '@lexfaceoff/game-core';
 import { serverUrl } from './online';
 
 /** Client for accounts (Better Auth, bearer token) and every online feature. There are no guests. */
@@ -36,7 +36,7 @@ export class ApiError extends Error {
 export const isAccountError = (e: unknown) =>
   e instanceof ApiError && (e.code === 'unauthorized' || e.code === 'profile-incomplete');
 
-async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const base = serverUrl();
   if (!base) throw new ApiError(0, 'no-server');
   const t = await getToken();
@@ -125,17 +125,24 @@ export const submitEntry = (id: string, words: EntryWord[]) =>
 export const myChallenges = () => call<ChallengeSummary[]>('/api/me/challenges');
 
 // ---- Friends ----
-export interface Friend { id: string; name: string; online?: boolean }
+export interface Friend { id: string; name: string; online?: boolean; presence?: FriendPresence }
 export interface Invite { id: number; kind: 'challenge' | 'duel'; ref: string; from: Friend; at: string }
-export interface FriendsOverview { code: string; friends: Friend[]; incoming: Friend[]; outgoing: Friend[]; invites: Invite[] }
+export interface FriendsOverview {
+  code: string; hidePresence: boolean; friends: Friend[]; incoming: Friend[]; outgoing: Friend[]; invites: Invite[];
+}
 
 export const friendsOverview = () => call<FriendsOverview>('/api/friends');
 export const addFriend = (code: string) => call<{ status: 'pending' | 'accepted' }>('/api/friends', { method: 'POST', body: { code } });
 export const acceptFriend = (id: string) => call(`/api/friends/${id}/accept`, { method: 'POST', body: {} });
 export const removeFriend = (id: string) => call(`/api/friends/${id}/remove`, { method: 'POST', body: {} });
 export const sendInvites = (to: string[], kind: Invite['kind'], ref: string) =>
-  call<{ sent: number }>('/api/invites', { method: 'POST', body: { to, kind, ref } });
+  call<{ sent: number; invites: { id: number; to: string }[] }>('/api/invites', { method: 'POST', body: { to, kind, ref } });
 export const markInviteSeen = (id: number) => call(`/api/invites/${id}/seen`, { method: 'POST', body: {} });
+/** The recipient accepts or declines an invite, the sender cancels it; the other person is told live. */
+export const closeInvite = (id: number, action: 'accept' | 'decline' | 'cancel') =>
+  call(`/api/invites/${id}/${action}`, { method: 'POST', body: {} });
+/** Hides or shows the own online status to friends. */
+export const setHidePresence = (hidden: boolean) => call<{ hidden: boolean }>('/api/me/presence', { method: 'POST', body: { hidden } });
 
 // ---- Safety and video ----
 export const videoStatus = () => call<{ ok: boolean; reason?: 'age' }>('/api/me/video');

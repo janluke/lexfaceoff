@@ -2,6 +2,8 @@ import type { Pool } from 'pg';
 import { finalizeNotifications, type AppNotification, type NotificationsResponse } from '@lexfaceoff/game-core';
 import type { User } from './challenges';
 import { touchProfile } from './friends';
+import { duelsToPlay } from './duels';
+import { tournamentNotifications } from './tournaments';
 
 type Pending = Omit<AppNotification, 'unread'>;
 /** One kind of thing that needs the user's attention. Each feature adds its own source here. */
@@ -43,7 +45,43 @@ const invites: Source = async (db, user) => {
   }));
 };
 
-const SOURCES: Source[] = [friendRequests, invites];
+/** Asynchronous duels where the opponent has played and it's now my turn. */
+const duelTurns: Source = async (db, user) => (await duelsToPlay(db, user.id)).map((d) => ({
+  id: `duel:${d.id}`, kind: 'match-turn', at: d.since, expiresAt: d.expiresAt ?? undefined, from: d.opponent, ref: d.id,
+}));
+
+/**
+ * Tournament invitations, and matches to play. In a round robin every match opens at once, so
+ * matches of the same tournament are grouped into one entry with their count and the nearest deadline.
+ */
+const tournaments: Source = async (db, user) => {
+  const out: Pending[] = [];
+  const turns = new Map<string, Pending & { count: number }>();
+  for (const n of await tournamentNotifications(db, user)) {
+    if (n.kind === 'tournament-invite') {
+      out.push({ id: `tournament-invite:${n.tournamentId}`, kind: 'tournament-invite', at: n.at, from: n.from, ref: n.tournamentId, title: n.tournamentName });
+      continue;
+    }
+    const g = turns.get(n.tournamentId);
+    if (!g) {
+      turns.set(n.tournamentId, {
+        id: `tournament-turn:${n.tournamentId}`, kind: 'tournament-turn', at: n.at, expiresAt: n.deadline,
+        from: n.opponent, ref: n.tournamentId, title: n.tournamentName, count: 1,
+      });
+      continue;
+    }
+    g.count++;
+    if (Date.parse(n.at) > Date.parse(g.at)) g.at = n.at;
+    if (Date.parse(n.deadline) < Date.parse(g.expiresAt!)) g.expiresAt = n.deadline;
+  }
+  for (const g of turns.values()) {
+    // With several matches the entry is about the tournament, not one opponent.
+    out.push(g.count > 1 ? { ...g, from: undefined } : { ...g, count: undefined });
+  }
+  return out;
+};
+
+const SOURCES: Source[] = [friendRequests, invites, duelTurns, tournaments];
 
 export async function listNotifications(db: Pool, user: User): Promise<NotificationsResponse> {
   const [seen, ...lists] = await Promise.all([

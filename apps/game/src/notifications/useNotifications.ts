@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { countByArea, type AppNotification, type NotificationArea } from '@lexfaceoff/game-core';
-import { acceptFriend, dismissNotification, getNotifications, markNotificationsSeen, removeFriend } from '../game/api';
+import { acceptFriend, closeInvite, dismissNotification, getNotifications, markNotificationsSeen, removeFriend } from '../game/api';
 
 /** How often the list is refreshed while the app is in the foreground. */
 const POLL_MS = 15_000;
@@ -96,6 +96,8 @@ export function useNotifications(enabled: boolean, { paused = false }: { paused?
   const act = useCallback(async (n: AppNotification, action: NotificationAction) => {
     if (action === 'accept') await acceptFriend(n.ref);
     else if (action === 'decline') await removeFriend(n.ref);
+    // A live duel invite is declined, so the friend waiting in the room knows at once.
+    else if (n.kind === 'duel-invite') await closeInvite(Number(n.id.replace('invite:', '')), 'decline');
     else await dismissNotification(n.id);
     // Optimistic: the item disappears at once, the next refresh confirms it.
     setItems((list) => list.filter((x) => x.id !== n.id));

@@ -1,28 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { Hash, Plus } from 'lucide-react-native';
 import { isCorrect, type Curve, type RoomSnapshot, type SubmitResult } from '@lexfaceoff/game-core';
-import { Button, Card, Label, Monogram, Muted, Notice, Screen, ScreenHeader, TextField } from '../components/ui';
-import { colors, fonts } from '../theme';
+import { Button, Label, Notice, Screen, ScreenHeader, TextField } from '../components/ui';
 import type { MatchController } from '../game/controller';
 import { connectRoom, createRoom, type Connection } from '../game/online';
 import { devicePlayerId } from '../storage';
-import { GameScreen, PLAYER_COLORS } from './GameScreen';
+import { GameScreen } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
+import { LobbyScreen, type AwayReason } from './LobbyScreen';
 import { webBaseUrl } from '../game/challenge';
-import { ShareButtons } from '../components/ShareButtons';
-import { getToken, reportUser } from '../game/api';
-import { useDuelVideo } from '../video/useDuelVideo';
-import { VideoBar } from '../video/VideoBar';
-import { VideoView } from '../video/VideoView';
+import { closeInvite, getToken, reportUser } from '../game/api';
+import { useLiveEvents } from '../live/live';
+import { useDuelMedia } from '../video/useDuelMedia';
+import { RemoteAudio } from '../video/RemoteAudio';
 import { prepareMic, releaseMic } from '../voice';
 
-/** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
-export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
+/** Invite sent to a friend for this room: cancelled if we leave before they arrive. */
+export interface SentInvite { id: number; friend: { id: string; name: string } }
+
+/** Live duel: create or join a room, waiting room, match, rematch. */
+export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }: {
   name: string;
   curve: Curve;
   voice: boolean;
   initialCode?: string;
+  invite?: SentInvite;
   onExit: () => void;
 }) {
   const { t } = useTranslation();
@@ -32,10 +35,11 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
   const [you, setYou] = useState(-1);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+  const [declined, setDeclined] = useState(false);
   const conn = useRef<Connection | null>(null);
-  const video = useDuelVideo(conn, room, you);
-  const onSignal = useRef(video.onSignal);
-  onSignal.current = video.onSignal;
+  const media = useDuelMedia(conn, room, you);
+  const onSignal = useRef(media.onSignal);
+  onSignal.current = media.onSignal;
 
   const join = useCallback(async (c: string) => {
     const pid = await devicePlayerId();
@@ -43,24 +47,28 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
     conn.current?.close();
     const token = await getToken().catch(() => null);
     // The server shows the account name; `name` is only a fallback.
-    conn.current = connectRoom(c, pid, name, token, {
+    conn.current = connectRoom(c, pid, name, token, voice, {
       onMessage: (msg) => {
         if (msg.t === 'rtc') onSignal.current(msg.data);
         else if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
-        else if (msg.t === 'error') setStatus(t('online.error', { error: msg.code }));
+        else if (msg.t === 'error') setStatus(t(`online.errors.${msg.code}`, { defaultValue: t('online.error', { error: msg.code }) }));
       },
       onStatus: (s, detail) => {
-        if (s === 'connecting') setStatus(t('online.connecting'));
-        else if (s === 'error') setStatus(t('online.error', { error: detail }));
+        if (s === 'error') setStatus(t('online.error', { error: detail }));
         else if (s === 'open') setStatus('');
       },
     });
-  }, [name, t]);
+  }, [name, t, voice]);
 
   useEffect(() => () => conn.current?.close(), []);
   useEffect(() => {
     if (initialCode) void join(initialCode);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The invited friend declined: the waiting room says so.
+  useLiveEvents((e) => {
+    if (e.t === 'invite-closed' && invite && e.id === invite.id && e.reason === 'declined') setDeclined(true);
+  });
 
   const create = async () => {
     setBusy(true);
@@ -84,7 +92,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
       now: () => Date.now() + c.offset(),
       local: [you],
       submit(text): SubmitResult {
-        // Controllo locale immediato; il server decide comunque con il suo orologio.
+        // Immediate local check; the server decides anyway with its own clock.
         const w = match.word?.quiz;
         if (!w || match.phase !== 'playing' || match.active !== you) return 'ignored';
         c.send({ t: 'submit', text });
@@ -94,77 +102,78 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
     };
   }, [match, you]);
 
-  // "Pronto" fa partire la partita quando lo sono tutti: il permesso del microfono si chiede prima.
+  // "Sono pronto" starts the match once both are ready: the microphone permission is asked first, from the tap.
   const sendReady = async () => {
-    if (voice) await prepareMic();
+    if (media.mic) await prepareMic();
     conn.current?.send({ t: 'ready' });
   };
 
-  const link = joined ? `${webBaseUrl()}?stanza=${joined}` : '';
-
+  const me = room?.players[you];
+  const other = room?.players[1 - you];
   const leave = () => {
+    if (invite && !other) void closeInvite(invite.id, 'cancel').catch(() => {});
     conn.current?.close();
     releaseMic();
     onExit();
   };
 
-  // Partita in corso
+  const report = async (reason: string) => {
+    if (!other?.uid) return;
+    try {
+      await reportUser(other.uid, reason);
+    } finally {
+      leave();
+    }
+  };
+
+  // The other player's video only while their camera is on; their audio plays separately (RemoteAudio).
+  const remoteVideo = useMemo(() => {
+    const tracks = media.remote?.getVideoTracks() ?? [];
+    return media.otherCamera && tracks.length ? new MediaStream(tracks) : null;
+  }, [media.remote, media.otherCamera]);
+  const audio = <RemoteAudio stream={media.active ? media.remote : null} />;
+
+  // Match in progress: camera and microphone can be paused; the camera only by who started with it on.
   if (ctl && match && match.phase !== 'over') {
-    const opponentUid = room?.players[1 - you]?.uid;
     return (
-      <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} video={{
-        you, local: video.local, remote: video.remote,
-        camera: video.wants && video.camera, mic: video.mic,
-        supported: video.supported && !video.denied,
-        onCamera: () => (video.active ? video.setCamera(!video.camera) : video.toggle()),
-        onMic: () => video.setMic(!video.mic),
-        onReport: opponentUid ? () => { if (video.wants) video.toggle(); void reportUser(opponentUid, 'inappropriate').catch(() => {}); } : undefined,
-      }} />
+      <>
+        {audio}
+        <GameScreen ctl={ctl} voice={media.mic} onFinished={() => {}} video={{
+          you, local: media.camera ? media.preview : null, remote: remoteVideo,
+          camera: media.camera, mic: media.mic,
+          supported: true,
+          cameraAvailable: media.supported && media.allowed === true && !!me?.cameraInMatch,
+          onCamera: () => void media.setCamera(!media.camera),
+          onMic: () => void media.setMic(!media.mic),
+          onReport: other?.uid ? () => void report('inappropriate') : undefined,
+        }} />
+      </>
     );
   }
 
-  const me = room?.players[you];
-  // Fine partita: risultati e rivincita
+  // Match over: results and rematch
   if (match && match.phase === 'over' && room) {
-    const other = room.players[1 - you];
     return (
-      <ResultsScreen state={match} onHome={leave}
-        againLabel={me?.ready ? t('online.rematchWaiting') : t('online.rematch')}
-        onAgain={() => void sendReady()}
-        footer={other && !other.connected ? <Notice tone="error">{t('online.opponentLeft')}</Notice> : null} />
+      <>
+        {audio}
+        <ResultsScreen state={match} onHome={leave}
+          againLabel={room.tournament ? t('tournaments.continue') : me?.ready ? t('online.rematchWaiting') : t('online.rematch')}
+          onAgain={room.tournament ? leave : () => void sendReady()}
+          footer={other && !other.connected ? <Notice tone="error">{t('online.opponentLeft')}</Notice> : null} />
+      </>
     );
   }
 
-  // Waiting room (the full lobby with presence and video choice comes from the lobby work).
+  // Waiting room
   if (joined && room) {
+    const away: AwayReason | null = other ? null : declined ? 'declined' : invite ? 'invited' : 'waiting';
     return (
-      <Screen footer={<Button variant="primary" size="lg" label={me?.ready ? t('online.ready') : t('online.imReady')} disabled={me?.ready}
-        onPress={() => void sendReady()} />}>
-        <ScreenHeader title={t('online.title')} onBack={leave} />
-        <Card style={{ alignItems: 'center', gap: 4 }}>
-          <Label style={{ marginTop: 0 }}>{t('online.code')}</Label>
-          <Text style={styles.code} selectable>{joined}</Text>
-        </Card>
-        {room.players.length < 2 && <ShareButtons url={link} title={t('share.duelTitle')} message={t('share.duelMsg', { code: joined })} />}
-        {room.players.map((p, i) => (
-          <Card key={p.pid} style={styles.player}>
-            <Monogram name={p.name} color={PLAYER_COLORS[i]} />
-            <Text style={[styles.playerName, { color: PLAYER_COLORS[i] }]} numberOfLines={1}>{p.name}{i === you ? ` (${t('players.you')})` : ''}</Text>
-            <Text style={[styles.state, p.ready && { color: colors.good }]}>
-              {!p.connected ? t('online.offline') : p.ready ? t('online.ready') : t('online.notReady')}
-            </Text>
-          </Card>
-        ))}
-        {room.players.length < 2 && <Notice>{t('online.waiting', { code: joined })}</Notice>}
-        <VideoBar video={video} opponentUid={room.players[1 - you]?.uid} />
-        {video.active && (
-          <View style={{ flexDirection: 'row', gap: 8, height: 160 }}>
-            <VideoView stream={video.local} mirror muted style={{ flex: 1, borderRadius: 12 }} />
-            <VideoView stream={video.remote} style={{ flex: 1, borderRadius: 12 }} />
-          </View>
-        )}
-        {!!status && <Notice tone="error">{status}</Notice>}
-      </Screen>
+      <>
+        {audio}
+        <LobbyScreen room={room} you={you} media={media} otherName={invite?.friend.name} away={away}
+          shareUrl={invite ? undefined : `${webBaseUrl()}?stanza=${joined}`} status={status}
+          onReady={() => void sendReady()} onReport={report} onLeave={leave} />
+      </>
     );
   }
 
@@ -177,24 +186,16 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
     );
   }
 
-  // Create or join a room by code
+  // Create a room or join one by code
   return (
     <Screen>
       <ScreenHeader title={t('onlineMenu.code')} onBack={leave} />
-      <Button variant="primary" size="lg" label={t('online.create')} onPress={create} loading={busy} />
-      <Muted style={{ textAlign: 'center' }}>{t('online.or')}</Muted>
-      <TextField label={t('online.code')} style={styles.codeInput} value={code} autoCapitalize="characters" maxLength={8}
-        onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
-      <Button label={t('online.join')} onPress={() => void join(code)} disabled={code.length < 4} />
+      <Button label={t('online.create')} icon={Plus} variant="primary" onPress={() => void create()} loading={busy} />
+      <Label>{t('online.or')}</Label>
+      <TextField label={t('online.code')} value={code} autoCapitalize="characters" maxLength={8} style={{ letterSpacing: 4, textAlign: 'center' }}
+        onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ''))} onSubmitEditing={() => code.length >= 4 && void join(code)} />
+      <Button label={t('online.join')} icon={Hash} variant="secondary" onPress={() => void join(code)} disabled={code.length < 4} />
       {!!status && <Notice tone="error">{status}</Notice>}
     </Screen>
   );
 }
-
-const styles = StyleSheet.create({
-  code: { color: colors.accentText, fontFamily: fonts.displayHeavy, fontSize: 36, letterSpacing: 6 },
-  codeInput: { letterSpacing: 4, textAlign: 'center', fontFamily: fonts.display, fontSize: 20 },
-  player: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  playerName: { flex: 1, fontFamily: fonts.display, fontSize: 17 },
-  state: { color: colors.muted, fontFamily: fonts.body, fontSize: 13 },
-});
