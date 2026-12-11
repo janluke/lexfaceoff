@@ -14,7 +14,7 @@ import {
 } from '../components/ui';
 import { colors, space } from '../theme';
 import { ApiError, friendsOverview, type Friend } from '../game/api';
-import { MATCH_HOURS, organizeTournament } from '../game/tournamentsApi';
+import { DURATION_DAYS, MATCH_HOURS, organizeTournament } from '../game/tournamentsApi';
 
 const MIN_FRIENDS = TOURNAMENT_MIN_PLAYERS - 1;
 const MAX_FRIENDS = TOURNAMENT_MAX_PLAYERS - 1;
@@ -25,6 +25,7 @@ export function OrganizeTournamentScreen({ onBack, onCreated }: { onBack: () => 
   const [name, setName] = useState('');
   const [format, setFormat] = useState<TournamentFormat>('round-robin');
   const [hours, setHours] = useState<(typeof MATCH_HOURS)[number]>(24);
+  const [days, setDays] = useState<(typeof DURATION_DAYS)[number]>(7);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +58,9 @@ export function OrganizeTournamentScreen({ onBack, onCreated }: { onBack: () => 
     setBusy(true);
     setError(null);
     try {
-      const { id } = await organizeTournament({ name: name.trim(), format, matchHours: hours, invite: [...picked] });
+      const { id } = await organizeTournament({
+        name: name.trim(), format, invite: [...picked], ...(format === 'knockout' ? { matchHours: hours } : { durationDays: days }),
+      });
       onCreated(id);
     } catch (e) {
       const code = e instanceof ApiError ? e.code : '';
@@ -95,10 +98,21 @@ export function OrganizeTournamentScreen({ onBack, onCreated }: { onBack: () => 
           right={<Toggle value={picked.has(f.id)} onChange={() => toggle(f.id)} label={f.name} />} />
       ))}
 
-      <Label>{t('tournaments.online.matchTime')}</Label>
-      <Segmented value={String(hours)} onChange={(v) => setHours(Number(v) as (typeof MATCH_HOURS)[number])}
-        options={MATCH_HOURS.map((h) => ({ value: String(h), label: t('tournaments.online.hoursShort', { count: h }) }))} />
-      <Muted style={{ fontSize: 13 }}>{t('tournaments.online.matchTimeHint')}</Muted>
+      {format === 'knockout' ? (
+        <>
+          <Label>{t('tournaments.online.matchTime')}</Label>
+          <Segmented value={String(hours)} onChange={(v) => setHours(Number(v) as (typeof MATCH_HOURS)[number])}
+            options={MATCH_HOURS.map((h) => ({ value: String(h), label: t('tournaments.online.hoursShort', { count: h }) }))} />
+          <Muted style={{ fontSize: 13 }}>{t('tournaments.online.matchTimeHint')}</Muted>
+        </>
+      ) : (
+        <>
+          <Label>{t('tournaments.online.duration')}</Label>
+          <Segmented value={String(days)} onChange={(v) => setDays(Number(v) as (typeof DURATION_DAYS)[number])}
+            options={DURATION_DAYS.map((d) => ({ value: String(d), label: t('tournaments.online.daysShort', { count: d }) }))} />
+          <Muted style={{ fontSize: 13 }}>{t('tournaments.online.durationHint')}</Muted>
+        </>
+      )}
 
       {summary && <Notice>{`${summary} ${t('tournaments.online.notForLevel')}`}</Notice>}
       {error && <Notice tone="error">{error}</Notice>}

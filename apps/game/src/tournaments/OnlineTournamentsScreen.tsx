@@ -15,6 +15,7 @@ import { listTournaments, type OnlineTournamentList, type OnlineTournamentSummar
 /** "scade tra 5 ore". */
 export function timeLeft(t: TFunction, iso: string, now = Date.now()): string {
   const mins = Math.max(1, Math.round((new Date(iso).getTime() - now) / 60_000));
+  if (mins >= 48 * 60) return t('tournaments.online.left.days', { count: Math.round(mins / 1440) });
   return mins >= 60
     ? t('tournaments.online.left.hours', { count: Math.round(mins / 60) })
     : t('tournaments.online.left.minutes', { count: mins });

@@ -75,10 +75,14 @@ export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu 
           <Muted style={{ fontSize: 13 }}>
             {`${t('tournaments.firstToPlay', { name: nameOf(tour, next.a) })} · ${t('tournaments.progress', { n: played + 1, total })}`}
           </Muted>
+          {tour.format === 'round-robin' && <Muted style={{ fontSize: 13, textAlign: 'center' }}>{t('tournaments.anyOrderLocal')}</Muted>}
         </Card>
       )}
 
-      <TournamentView tournament={tour} highlight={next ? new Set([next.id]) : undefined} />
+      <TournamentView tournament={tour} highlight={next ? new Set([next.id]) : undefined}
+        onPick={tour.format === 'round-robin' ? (m) => onPlay(entry, {
+          id: m.id, a: { id: m.a!, name: nameOf(tour, m.a) }, b: { id: m.b!, name: nameOf(tour, m.b) },
+        }) : undefined} />
 
       {confirmEnd ? (
         <View style={{ gap: space.sm }}>

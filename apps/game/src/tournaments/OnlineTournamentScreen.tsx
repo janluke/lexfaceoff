@@ -65,7 +65,8 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
   const joined = d.players.filter((p) => p.status === 'joined');
   const sub = `${t(`tournaments.format.${d.format}`)} · ${d.organizer.me ? t('tournaments.online.organizerYou') : t('tournaments.online.organizer', { name: d.organizer.name })}`;
   const tour = d.tournament;
-  const mine = d.matches.filter((m) => !m.decided && meId && (m.a === meId || m.b === meId));
+  const mine = d.matches.filter((m) => !m.decided && meId && (m.a === meId || m.b === meId)).sort((x, y) => x.round - y.round);
+  const rr = d.format === 'round-robin';
   const toPlay = mine.filter((m) => !(m.a === meId ? m.played.a : m.played.b));
   const firstToPlay = toPlay[0];
 
@@ -113,7 +114,7 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
               </View>
             ))}
           </Card>
-          <Muted style={{ fontSize: 13 }}>{t('tournaments.online.deadlineRule')}</Muted>
+          <Muted style={{ fontSize: 13 }}>{t(rr ? 'tournaments.online.deadlineRuleRR' : 'tournaments.online.deadlineRule')}</Muted>
           {d.organizer.me && (confirmCancel ? (
             <View style={{ gap: space.sm }}>
               <Notice tone="error">{t('tournaments.online.cancelConfirm')}</Notice>
@@ -146,6 +147,9 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
       {tour && d.status === 'running' && (
         <>
           <Label>{t('tournaments.online.yourMatches')}</Label>
+          {rr && d.endsAt && (
+            <Notice>{t('tournaments.online.anyOrder', { left: timeLeft(t, d.endsAt) })}</Notice>
+          )}
           {mine.length ? mine.map((m) => {
             const opp = nameOf(tour, m.a === meId ? m.b : m.a);
             const done = m.a === meId ? m.played.a : m.played.b;
@@ -154,12 +158,12 @@ export function OnlineTournamentScreen({ id, onBack, onPlay }: {
                 title={t('tournaments.youVs', { name: opp })}
                 subtitle={done
                   ? t('tournaments.online.youPlayed', { name: opp })
-                  : `${roundLabel(t, tour, m.round)} · ${timeLeft(t, m.deadline)}`}
+                  : rr ? t('tournaments.online.suggestedDay', { day: roundLabel(t, tour, m.round) }) : `${roundLabel(t, tour, m.round)} · ${timeLeft(t, m.deadline)}`}
                 onPress={done ? undefined : () => void act('play', async () => onPlay(d.id, m.id))} />
             );
           }) : <Muted>{t('tournaments.online.noMatchNow')}</Muted>}
           <TournamentView tournament={tour} meId={meId} highlight={new Set(mine.map((m) => m.id))} />
-          <Muted style={{ fontSize: 13 }}>{`${t('tournaments.online.deadlineRule')} ${t('tournaments.online.notForLevel')}`}</Muted>
+          <Muted style={{ fontSize: 13 }}>{`${t(rr ? 'tournaments.online.deadlineRuleRR' : 'tournaments.online.deadlineRule')} ${t('tournaments.online.notForLevel')}`}</Muted>
         </>
       )}
     </Screen>

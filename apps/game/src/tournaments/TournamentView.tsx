@@ -3,7 +3,7 @@
  * standings table, knockout bracket and round robin schedule, behind a two-tab switch.
  */
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Trophy } from 'lucide-react-native';
@@ -38,12 +38,14 @@ export const nameOf = (tour: Tournament, id: string | null) => tour.entrants.fin
 
 type View_ = 'standings' | 'bracket' | 'matches';
 
-export function TournamentView({ tournament, meId, highlight }: {
+export function TournamentView({ tournament, meId, highlight, onPick }: {
   tournament: Tournament;
   /** Online: the signed-in player, marked "tu". */
   meId?: string;
   /** Matches to stress (the next one on a shared device, yours online). */
   highlight?: ReadonlySet<string>;
+  /** Round robin on a shared device: play any match still to play, in any order. */
+  onPick?: (m: TournamentMatch) => void;
 }) {
   const { t } = useTranslation();
   const ko = tournament.format === 'knockout';
@@ -59,7 +61,7 @@ export function TournamentView({ tournament, meId, highlight }: {
       />
       {view === 'standings' && <Standings tournament={tournament} meId={meId} />}
       {view === 'bracket' && <Bracket tournament={tournament} meId={meId} highlight={highlight} />}
-      {view === 'matches' && <Schedule tournament={tournament} meId={meId} highlight={highlight} />}
+      {view === 'matches' && <Schedule tournament={tournament} meId={meId} highlight={highlight} onPick={onPick} />}
     </View>
   );
 }
@@ -173,7 +175,9 @@ function BracketBox({ t, tournament, m, meId, highlighted }: {
 
 // ---------- Round robin schedule ----------
 
-export function Schedule({ tournament, meId, highlight }: { tournament: Tournament; meId?: string; highlight?: ReadonlySet<string> }) {
+export function Schedule({ tournament, meId, highlight, onPick }: {
+  tournament: Tournament; meId?: string; highlight?: ReadonlySet<string>; onPick?: (m: TournamentMatch) => void;
+}) {
   const { t } = useTranslation();
   const rounds = roundCount('round-robin', tournament.entrants.length);
   return (
@@ -187,15 +191,18 @@ export function Schedule({ tournament, meId, highlight }: { tournament: Tourname
             <Label style={{ marginTop: 0 }}>{roundLabel(t, tournament, r)}</Label>
             <Card style={{ paddingVertical: space.xs }}>
               {ms.map((m, i) => (
-                <View key={m.id} style={[s.fixture, i > 0 && s.fixtureLine, highlight?.has(m.id) && s.fixtureHi]}>
+                <Pressable key={m.id} disabled={!onPick || !!m.result || !!tournament.ended} onPress={() => onPick?.(m)}
+                  accessibilityRole={onPick && !m.result ? 'button' : undefined}
+                  accessibilityLabel={`${nameOf(tournament, m.a)} – ${nameOf(tournament, m.b)}`}
+                  style={[s.fixture, i > 0 && s.fixtureLine, highlight?.has(m.id) && s.fixtureHi]}>
                   <FixtureSide name={nameOf(tournament, m.a)} me={m.a === meId} won={m.result?.winner === m.a} lost={!!m.result?.winner && m.result.winner !== m.a} />
                   <Text style={s.fixtureScore}>
                     {m.result
                       ? m.result.a || m.result.b ? `${m.result.a?.solved ?? '–'} – ${m.result.b?.solved ?? '–'}` : t('tournaments.noShow')
-                      : t('tournaments.toPlay')}
+                      : onPick && !tournament.ended ? t('tournaments.play') : t('tournaments.toPlay')}
                   </Text>
                   <FixtureSide right name={nameOf(tournament, m.b)} me={m.b === meId} won={m.result?.winner === m.b} lost={!!m.result?.winner && m.result.winner !== m.b} />
-                </View>
+                </Pressable>
               ))}
               {resting.length > 0 && <Muted style={{ fontSize: 13, paddingVertical: space.sm }}>{t('tournaments.rests', { names: resting.join(', ') })}</Muted>}
             </Card>

@@ -6,8 +6,11 @@
  * at least 3 players (organizer included) are in. Matches are played "in differita": both
  * players get the same words and play them when they like, before the round's deadline.
  *
- * Rounds open one at a time. A match is decided as soon as both players have played, or
- * when its deadline passes (whoever played wins; see decideMatch for the rest). There is no
+ * Round robin: every match is open from the start, to play in any order; the rounds
+ * ("giornate") are only a suggested plan, and every match shares the tournament's deadline.
+ * Knockout: rounds open one at a time, each with its own deadline.
+ * A match is decided as soon as both players have played, or when its deadline passes
+ * (whoever played wins; see decideMatch for the rest). There is no
  * scheduler: every read that touches a tournament settles it first (`settle`), so expired
  * deadlines and new rounds are applied lazily. Online tournaments never change the ELO level.
  */
@@ -22,9 +25,12 @@ import type { User } from './challenges';
 import { areFriends } from './friends';
 import { isBlockedEitherWay } from './safety';
 
-/** Choices offered for the time to play each match. */
+/** Knockout: choices for the time to play each round's match. */
 export const MATCH_HOURS = [12, 24, 48, 72] as const;
 export const DEFAULT_MATCH_HOURS = 24;
+/** Round robin: choices for how long the whole tournament lasts. */
+export const DURATION_DAYS = [3, 7, 14, 30] as const;
+export const DEFAULT_DURATION_DAYS = 7;
 const NAME_MAX = 40;
 /** Tournaments settled per list/notification read (bounds the work of one request). */
 const SETTLE_LIMIT = 20;
@@ -82,7 +88,7 @@ function matchWords() {
  * Runs inside a transaction holding the tournament row lock.
  */
 async function settleLocked(c: PoolClient, id: string): Promise<void> {
-  const { rows } = await c.query('SELECT status, state, match_hours FROM tournament WHERE id = $1 FOR UPDATE', [id]);
+  const { rows } = await c.query('SELECT status, state, match_hours, ends_at FROM tournament WHERE id = $1 FOR UPDATE', [id]);
   const row = rows[0];
   if (!row || row.status !== 'running' || !row.state) return;
   let t = row.state as Tournament;
@@ -105,16 +111,18 @@ async function settleLocked(c: PoolClient, id: string): Promise<void> {
     changed = true;
   }
 
+  // Round robin: everything is open until the end. Knockout: only the round in play.
   const round = currentRound(t);
-  if (round !== null) {
-    const existing = await c.query('SELECT match_id FROM tournament_match WHERE tournament_id = $1 AND round = $2', [id, round]);
+  const toOpen = t.format === 'round-robin' ? playableMatches(t) : playableMatches(t).filter((x) => x.round === round);
+  if (toOpen.length) {
+    const existing = await c.query('SELECT match_id FROM tournament_match WHERE tournament_id = $1', [id]);
     const have = new Set(existing.rows.map((r) => r.match_id as string));
-    for (const m of playableMatches(t).filter((x) => x.round === round && !have.has(x.id))) {
+    for (const m of toOpen.filter((x) => !have.has(x.id))) {
       const w = matchWords();
       await c.query(
         `INSERT INTO tournament_match (tournament_id, match_id, round, player_a, player_b, seed, quiz_ids, deadline)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, now() + make_interval(hours => $8))`,
-        [id, m.id, m.round, m.a, m.b, w.seed, w.quizIds, row.match_hours]);
+         VALUES ($1, $2, $3, $4, $5, $6, $7, coalesce($9::timestamptz, now() + make_interval(hours => $8)))`,
+        [id, m.id, m.round, m.a, m.b, w.seed, w.quizIds, row.match_hours ?? 0, row.ends_at]);
     }
   }
 
@@ -145,11 +153,13 @@ async function settleMine(db: Pool, user: User) {
 export async function createTournamentFor(db: Pool, user: User, body: Record<string, unknown>): Promise<Reply> {
   const name = typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ').slice(0, NAME_MAX) : '';
   const format = body.format as TournamentFormat;
-  const hours = Number(body.matchHours ?? DEFAULT_MATCH_HOURS);
+  const hours = format === 'knockout' ? Number(body.matchHours ?? DEFAULT_MATCH_HOURS) : null;
+  const days = format === 'round-robin' ? Number(body.durationDays ?? DEFAULT_DURATION_DAYS) : null;
   const invite = Array.isArray(body.invite) ? [...new Set(body.invite.filter((x): x is string => typeof x === 'string'))] : [];
   if (!name) return fail(400, 'name');
   if (!TOURNAMENT_FORMATS.includes(format)) return fail(400, 'format');
-  if (!(MATCH_HOURS as readonly number[]).includes(hours)) return fail(400, 'match-hours');
+  if (hours !== null && !(MATCH_HOURS as readonly number[]).includes(hours)) return fail(400, 'match-hours');
+  if (days !== null && !(DURATION_DAYS as readonly number[]).includes(days)) return fail(400, 'duration');
   if (invite.includes(user.id)) return fail(400, 'self');
   if (invite.length < TOURNAMENT_MIN_PLAYERS - 1 || invite.length > TOURNAMENT_MAX_PLAYERS - 1) return fail(400, 'players');
   for (const other of invite) {
@@ -157,8 +167,8 @@ export async function createTournamentFor(db: Pool, user: User, body: Record<str
   }
   const id = newId();
   await inTransaction(db, async (c) => {
-    await c.query('INSERT INTO tournament (id, organizer_id, name, format, match_hours) VALUES ($1, $2, $3, $4, $5)',
-      [id, user.id, name, format, hours]);
+    await c.query('INSERT INTO tournament (id, organizer_id, name, format, match_hours, duration_days) VALUES ($1, $2, $3, $4, $5, $6)',
+      [id, user.id, name, format, hours, days]);
     await c.query(`INSERT INTO tournament_player (tournament_id, user_id, status, responded_at) VALUES ($1, $2, 'joined', now())`, [id, user.id]);
     await c.query(`INSERT INTO tournament_player (tournament_id, user_id, status) SELECT $1, unnest($2::text[]), 'invited'`, [id, invite]);
   });
@@ -187,7 +197,10 @@ export async function startTournament(db: Pool, user: User, id: string): Promise
        WHERE p.tournament_id = $1 AND p.status = 'joined'`, [id]);
     if (joined.rows.length < TOURNAMENT_MIN_PLAYERS) return fail(409, 'too-few');
     const t = createTournament(row.format, await seedOrder(c, joined.rows));
-    await c.query(`UPDATE tournament SET status = 'running', state = $2, started_at = now() WHERE id = $1`, [id, JSON.stringify(t)]);
+    await c.query(
+      `UPDATE tournament SET status = 'running', state = $2, started_at = now(),
+         ends_at = CASE WHEN duration_days IS NULL THEN NULL ELSE now() + make_interval(days => duration_days) END WHERE id = $1`,
+      [id, JSON.stringify(t)]);
     await settleLocked(c, id);
     return { status: 200, body: { ok: true } };
   });
@@ -224,7 +237,8 @@ export async function getTournament(db: Pool, user: User, id: string): Promise<R
   return {
     status: 200,
     body: {
-      id: t.id, name: t.name, format: t.format, matchHours: t.match_hours, status: t.status as Status,
+      id: t.id, name: t.name, format: t.format, matchHours: t.match_hours, durationDays: t.duration_days, endsAt: t.ends_at,
+      status: t.status as Status,
       organizer: { id: t.organizer_id, name: t.organizer_name, me: t.organizer_id === user.id },
       myStatus: mine,
       createdAt: t.created_at, startedAt: t.started_at, endedAt: t.ended_at,
@@ -245,7 +259,7 @@ export async function getTournament(db: Pool, user: User, id: string): Promise<R
 export async function myTournaments(db: Pool, user: User) {
   await settleMine(db, user);
   const { rows } = await db.query(
-    `SELECT t.id, t.name, t.format, t.status, t.state, t.match_hours, t.created_at, t.started_at, t.ended_at,
+    `SELECT t.id, t.name, t.format, t.status, t.state, t.match_hours, t.duration_days, t.ends_at, t.created_at, t.started_at, t.ended_at,
        t.organizer_id = $1 AS organizer, u.name AS organizer_name, p.status AS my_status,
        (SELECT count(*) FROM tournament_player q WHERE q.tournament_id = t.id AND q.status = 'joined')::int AS joined,
        (SELECT count(*) FROM tournament_player q WHERE q.tournament_id = t.id AND q.status = 'invited')::int AS pending,
@@ -268,6 +282,7 @@ export async function myTournaments(db: Pool, user: User) {
     const winner = state ? tournamentWinner(state) : null;
     return {
       id: r.id, name: r.name, format: r.format as TournamentFormat, status: r.status as Status, matchHours: r.match_hours,
+      durationDays: r.duration_days, endsAt: r.ends_at,
       organizer: { name: r.organizer_name, me: r.organizer }, players: r.joined, pending: r.pending,
       createdAt: r.created_at, startedAt: r.started_at, endedAt: r.ended_at, early: state?.ended === 'early',
       toPlay: r.to_play, myDeadline: r.my_deadline,

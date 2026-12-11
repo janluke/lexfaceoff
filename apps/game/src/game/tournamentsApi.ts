@@ -4,14 +4,22 @@ import { call } from './api';
 /** Client for online tournaments between friends (see apps/server/src/tournaments.ts). */
 
 export type OnlineTournamentStatus = 'open' | 'running' | 'finished' | 'cancelled';
+/** Knockout: time to play each round's match. */
 export const MATCH_HOURS = [12, 24, 48, 72] as const;
+/** Round robin: how long the whole tournament lasts (one deadline for every match). */
+export const DURATION_DAYS = [3, 7, 14, 30] as const;
 
 export interface OnlineTournamentSummary {
   id: string;
   name: string;
   format: TournamentFormat;
   status: OnlineTournamentStatus;
-  matchHours: number;
+  /** Knockout only. */
+  matchHours: number | null;
+  /** Round robin only. */
+  durationDays: number | null;
+  /** Round robin: the deadline of every match, set when the tournament starts. */
+  endsAt: string | null;
   organizer: { name: string; me: boolean };
   players: number;
   pending: number;
@@ -45,7 +53,12 @@ export interface OnlineTournamentDetail {
   id: string;
   name: string;
   format: TournamentFormat;
-  matchHours: number;
+  /** Knockout only. */
+  matchHours: number | null;
+  /** Round robin only. */
+  durationDays: number | null;
+  /** Round robin: the deadline of every match, set when the tournament starts. */
+  endsAt: string | null;
   status: OnlineTournamentStatus;
   organizer: { id: string; name: string; me: boolean };
   myStatus: 'invited' | 'joined' | 'declined';
@@ -70,7 +83,7 @@ export interface MatchToPlay {
 
 export const listTournaments = () => call<OnlineTournamentList>('/api/tournaments');
 export const getTournament = (id: string) => call<OnlineTournamentDetail>(`/api/tournaments/${id}`);
-export const organizeTournament = (body: { name: string; format: TournamentFormat; matchHours: number; invite: string[] }) =>
+export const organizeTournament = (body: { name: string; format: TournamentFormat; matchHours?: number; durationDays?: number; invite: string[] }) =>
   call<{ id: string }>('/api/tournaments', { method: 'POST', body });
 export const joinTournament = (id: string) => call(`/api/tournaments/${id}/join`, { method: 'POST', body: {} });
 export const declineTournament = (id: string) => call(`/api/tournaments/${id}/decline`, { method: 'POST', body: {} });

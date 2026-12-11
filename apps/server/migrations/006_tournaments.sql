@@ -6,13 +6,17 @@ CREATE TABLE IF NOT EXISTS tournament (
   organizer_id  text NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
   name          text NOT NULL,
   format        text NOT NULL CHECK (format IN ('round-robin', 'knockout')),
-  -- time each player has to play a match once its round opens
-  match_hours   int NOT NULL CHECK (match_hours BETWEEN 1 AND 168),
+  -- knockout: time to play each round's match once it opens
+  match_hours   int CHECK (match_hours BETWEEN 1 AND 168),
+  -- round robin: every match is open from the start and the whole tournament ends at ends_at
+  duration_days int CHECK (duration_days BETWEEN 1 AND 60),
+  ends_at       timestamptz,
   status        text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'running', 'finished', 'cancelled')),
   state         jsonb,
   created_at    timestamptz NOT NULL DEFAULT now(),
   started_at    timestamptz,
-  ended_at      timestamptz
+  ended_at      timestamptz,
+  CHECK ((format = 'knockout' AND match_hours IS NOT NULL) OR (format = 'round-robin' AND duration_days IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS tournament_organizer ON tournament (organizer_id, created_at DESC);
 
@@ -26,7 +30,8 @@ CREATE TABLE IF NOT EXISTS tournament_player (
 );
 CREATE INDEX IF NOT EXISTS tournament_player_user ON tournament_player (user_id, status);
 
--- One row per match once its round opens: the shared words and the deadline.
+-- One row per match once it opens (round robin: all at the start; knockout: round by round):
+-- the shared words and the deadline.
 CREATE TABLE IF NOT EXISTS tournament_match (
   tournament_id  text NOT NULL REFERENCES tournament(id) ON DELETE CASCADE,
   match_id       text NOT NULL,

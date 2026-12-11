@@ -79,6 +79,7 @@
   "tbd": "da decidere",
   "toPlay": "da giocare",
   "rests": "Riposa: {{names}}",
+  "anyOrderLocal": "Il prossimo incontro è solo un suggerimento: dalla scheda Incontri puoi giocarne un altro.",
   "noShow": "non giocato",
   "col": {
     "rank": "Pos.",
@@ -126,7 +127,7 @@
     "friendsCount": "{{count}} scelti, da {{min}} a {{max}}",
     "noFriends": "Per organizzare un torneo servono almeno 2 amici. Aggiungili dalla schermata Amici.",
     "matchTime": "Tempo per ogni incontro",
-    "matchTimeHint": "Quando un turno si apre, ognuno ha questo tempo per giocare il suo incontro. Chi non gioca in tempo perde l'incontro.",
+    "matchTimeHint": "Quando un turno si apre, ognuno ha questo tempo per giocare il suo incontro.",
     "hoursShort": "{{count}} h",
     "send": "Invia gli inviti",
     "summary": "Con tutti gli invitati: {{players}} giocatori. {{perPlayer}}",
@@ -156,9 +157,11 @@
       "hours_one": "scade tra {{count}} ora",
       "hours_other": "scade tra {{count}} ore",
       "minutes_one": "scade tra {{count}} minuto",
-      "minutes_other": "scade tra {{count}} minuti"
+      "minutes_other": "scade tra {{count}} minuti",
+      "days_one": "scade tra {{count}} giorno",
+      "days_other": "scade tra {{count}} giorni"
     },
-    "deadlineRule": "Se allo scadere ha giocato solo uno dei due, vince chi ha giocato. Se nessuno ha giocato: nel girone niente punti, nell'eliminazione passa chi ha il livello più alto.",
+    "deadlineRule": "Se allo scadere ha giocato solo uno dei due, vince chi ha giocato. Se nessuno ha giocato, passa chi ha il livello più alto.",
     "notForLevel": "Non conta per il livello.",
     "cancelled": "Torneo annullato",
     "error": "Qualcosa è andato storto. Riprova.",
@@ -169,6 +172,13 @@
       "too-few": "Servono almeno 3 partecipanti per iniziare.",
       "closed": "Il tempo per questo incontro è scaduto.",
       "already-played": "Hai già giocato questo incontro."
-    }
+    },
+    "duration": "Durata del torneo",
+    "durationHint": "Tutti gli incontri sono aperti da subito: ognuno li gioca quando vuole, nell'ordine che preferisce, entro la fine del torneo. Le giornate sono solo un piano consigliato.",
+    "daysShort_one": "{{count}} giorno",
+    "daysShort_other": "{{count}} giorni",
+    "suggestedDay": "Consigliato: {{day}}",
+    "anyOrder": "Gioca i tuoi incontri quando vuoi e nell'ordine che preferisci: le giornate sono solo un piano. Il torneo {{left}}.",
+    "deadlineRuleRR": "Alla fine del torneo, negli incontri in cui ha giocato solo uno dei due vince chi ha giocato; se nessuno dei due ha giocato, niente punti."
   }
 }
