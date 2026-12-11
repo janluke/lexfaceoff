@@ -1,0 +1,44 @@
+import { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
+import { colors, fonts } from '../../theme';
+import { nativeDriver, prefersReducedMotion } from '../motion';
+
+/** Ring that empties continuously; under 10 s it turns red and the number pulses each second. */
+export function TimerRing({ ms, total, color, size = 150, stroke = 10, active = true, caption }: {
+  ms: number; total: number; color: string; size?: number; stroke?: number; active?: boolean; caption?: string;
+}) {
+  const r = (size - stroke) / 2;
+  const circ = 2 * Math.PI * r;
+  const frac = Math.max(0, Math.min(1, ms / total));
+  const secs = Math.ceil(ms / 1000);
+  const low = active && ms > 0 && ms < 10_000;
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!low || prefersReducedMotion()) return;
+    pulse.setValue(1.12);
+    Animated.spring(pulse, { toValue: 1, useNativeDriver: nativeDriver, speed: 14, bounciness: 8 }).start();
+  }, [secs, low, pulse]);
+  const ringColor = low ? colors.bad : color;
+  return (
+    <View style={{ width: size, height: size }} accessibilityRole="timer" accessibilityLabel={`${secs} s`}>
+      <Svg width={size} height={size} style={{ transform: [{ rotate: '-90deg' }] }}>
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.line} strokeWidth={stroke} fill="none" />
+        <Circle cx={size / 2} cy={size / 2} r={r} stroke={ringColor} strokeWidth={stroke} fill="none" strokeLinecap="round"
+          strokeDasharray={`${circ} ${circ}`} strokeDashoffset={circ * (1 - frac)} opacity={active ? 1 : 0.55} />
+      </Svg>
+      <View style={[StyleSheet.absoluteFill, styles.center]}>
+        <Animated.Text style={[styles.num, { fontSize: size * 0.34, color: low ? colors.bad : colors.text, transform: [{ scale: pulse }] }]}>
+          {secs}
+        </Animated.Text>
+        {!!caption && <Text style={styles.caption}>{caption}</Text>}
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  center: { alignItems: 'center', justifyContent: 'center' },
+  num: { fontFamily: fonts.displayHeavy, lineHeight: undefined, includeFontPadding: false },
+  caption: { color: colors.muted, fontFamily: fonts.body, fontSize: 12, marginTop: 2 },
+});

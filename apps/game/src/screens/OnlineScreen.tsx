@@ -11,7 +11,7 @@ import { GameScreen, PLAYER_COLORS } from './GameScreen';
 import { ResultsScreen } from './ResultsScreen';
 import { webBaseUrl } from '../game/challenge';
 import { ShareButtons } from '../components/ShareButtons';
-import { getToken } from '../game/api';
+import { getToken, reportUser } from '../game/api';
 import { useDuelVideo } from '../video/useDuelVideo';
 import { VideoBar } from '../video/VideoBar';
 import { VideoView } from '../video/VideoView';
@@ -112,9 +112,14 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
   if (ctl && match && match.phase !== 'over') {
     const opponentUid = room?.players[1 - you]?.uid;
     return (
-      <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} header={<Text style={ui.muted}>{t('online.title')} · {joined}</Text>}
-        video={video.active ? { local: video.local, remote: video.remote, you } : null}
-        extra={<VideoBar video={video} opponentUid={opponentUid} compact />} />
+      <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} video={{
+        you, local: video.local, remote: video.remote,
+        camera: video.wants && video.camera, mic: video.mic,
+        supported: video.supported && !video.denied,
+        onCamera: () => (video.active ? video.setCamera(!video.camera) : video.toggle()),
+        onMic: () => video.setMic(!video.mic),
+        onReport: opponentUid ? () => { if (video.wants) video.toggle(); void reportUser(opponentUid, 'inappropriate').catch(() => {}); } : undefined,
+      }} />
     );
   }
 
