@@ -52,10 +52,11 @@ describe('partita', () => {
     s = r.state;
     expect(s.phase).toBe('feedback');
     expect(s.players[0]!.remainingMs).toBe(56_000);
-    s = tick(s, deck, 7000 + 1200);
+    const pause = s.rules.feedbackMs;
+    s = tick(s, deck, 7000 + pause);
     expect(s.phase).toBe('playing');
     expect(s.word!.deckIndex).toBe(1);
-    expect(remainingMs(s, 0, 9200)).toBe(55_000);
+    expect(remainingMs(s, 0, 7000 + pause + 1000)).toBe(55_000);
   });
 
   it('single player: finisce allo scadere del tempo', () => {
@@ -75,11 +76,12 @@ describe('partita', () => {
     s = submit(s, deck, s.word!.quiz.word, 5000).state;
     expect(s.active).toBe(1);
     expect(remainingMs(s, 0, 9999)).toBe(58_000);
-    s = tick(s, deck, 6200);
-    expect(remainingMs(s, 1, 10_000)).toBe(60_000 - 3800);
+    const next = 5000 + s.rules.feedbackMs;
+    s = tick(s, deck, next);
+    expect(remainingMs(s, 1, 10_000)).toBe(60_000 - (10_000 - next));
     // l'altro non può rispondere fuori turno
     expect(submit(s, deck, s.word!.quiz.word, 7000, 0).result).toBe('ignored');
-    s = tick(s, deck, 6200 + 60_000);
+    s = tick(s, deck, next + 60_000);
     expect(s.phase).toBe('over');
     expect(s.winner).toBe(0);
   });
