@@ -64,7 +64,7 @@ function Chip({ label, onPress, active, danger }: { label: string; onPress: () =
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: 'rgba(20,22,28,0.8)' },
+  chip: { borderWidth: 1, borderColor: colors.line, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, backgroundColor: 'rgba(20,22,28,0.8)' },
   chipText: { color: colors.text, fontSize: 13 },
   note: { color: colors.muted, fontSize: 13 },
 });

@@ -49,7 +49,18 @@
     "score": "{{count}} parole",
     "score_one": "{{count}} parola",
     "score_other": "{{count}} parole",
-    "handOver": "Passa il dispositivo a {{name}}"
+    "handOver": "Passa il dispositivo a {{name}}",
+    "words_one": "parola",
+    "words_other": "parole",
+    "seconds": "secondi",
+    "timeoutWas": "Tempo scaduto, era:",
+    "voiceUnavailable": "Voce non disponibile: rispondi con la tastiera",
+    "listeningPaused": "Microfono in pausa",
+    "keyboard": "Tastiera",
+    "showKeyboard": "Mostra la tastiera",
+    "hideKeyboard": "Riduci la tastiera",
+    "delete": "Cancella",
+    "confirm": "Conferma"
   },
   "results": {
     "title": "Partita finita",
@@ -88,7 +99,8 @@
     "ready": "Pronto",
     "notReady": "non ancora pronto",
     "imReady": "Sono pronto",
-    "or": "oppure"
+    "or": "oppure",
+    "rematchWaiting": "Rivincita: aspetto l'altro"
   },
   "common": {
     "back": "Indietro",
@@ -181,7 +193,11 @@
       "not-friends": "Il video è solo tra amici: aggiungetevi prima.",
       "blocked": "Video non disponibile con questo giocatore.",
       "other": "Video non disponibile."
-    }
+    },
+    "micTurnOff": "Spegni il microfono",
+    "micTurnOn": "Accendi il microfono",
+    "cameraTurnOff": "Spegni la videocamera",
+    "cameraTurnOn": "Accendi la videocamera"
   },
   "share": {
     "other": "Altre app",
@@ -196,5 +212,59 @@
     "duelTitle": "Invita l'avversario",
     "duelMsg": "Duello a LexFaceOff, adesso! Entra con questo link (codice {{code}}). Si gioca nel browser, niente da installare.",
     "someone": "Un amico"
+  },
+  "menu": {
+    "offline": "Gioca offline",
+    "offlineSub": "Da solo o in due su questo dispositivo",
+    "online": "Gioca online",
+    "onlineSub": "Sfida un amico in diretta o in differita",
+    "tournaments": "Tornei online tra amici",
+    "tournamentsSub": "Organizza un torneo o segui quelli in corso",
+    "friends": "Amici",
+    "settings": "Impostazioni",
+    "notifications": "Notifiche",
+    "notificationsCount_one": "Notifiche, {{count}} nuova",
+    "notificationsCount_other": "Notifiche, {{count}} nuove",
+    "profile": "Profilo"
+  },
+  "offline": {
+    "newMatch": "Nuova partita",
+    "solo": "Da solo",
+    "soloSub": "Allenamento: 60 secondi, più parole possibili",
+    "soloSubBest": "Allenamento · record {{curve}}: {{count}}",
+    "two": "Due giocatori",
+    "twoSub": "Schermo diviso, a turno sullo stesso dispositivo",
+    "tournament": "Torneo",
+    "tournamentSub": "Da 3 a 16 giocatori su questo dispositivo"
+  },
+  "onlineMenu": {
+    "friends": "Con un amico",
+    "friendDuel": "Duello con un amico",
+    "friendDuelSub": "Scegli l'amico, poi in diretta o in differita",
+    "yours": "Le tue partite",
+    "matches": "Partite",
+    "matchesSub": "Da giocare, in attesa e concluse",
+    "code": "Entra con un codice",
+    "codeSub": "Crea una stanza o entra in quella di un amico"
+  },
+  "solo": {
+    "intro": "Allenati: 60 secondi, più parole possibili. Qui scegli tu la difficoltà.",
+    "play": "Gioca",
+    "playSubBest": "{{curve}} · record {{count}}",
+    "record": "record",
+    "voiceUnsupported": "Questo browser non supporta le risposte a voce.",
+    "curveSub": {
+      "facile": "Parole comuni, definizioni dirette",
+      "progressiva": "Si parte facile e sale a ogni parola",
+      "difficile": "Parole rare e definizioni da cruciverba"
+    }
+  },
+  "hotseat": {
+    "intro": "Giocate a turno sullo stesso dispositivo: lo schermo si divide in due metà, una per giocatore."
+  },
+  "settings": {
+    "game": "Partita",
+    "account": "Account",
+    "accountSub": "Accedi, registrati, cambia nome"
   }
 }

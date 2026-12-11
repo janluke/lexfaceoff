@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Linking, Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { colors } from '../theme';
+import { colors, fonts, radius } from '../theme';
 
 /**
  * Inviti per chi non ha l'app: WhatsApp, Telegram, condivisione di sistema e copia del link,
@@ -43,7 +43,7 @@ export function ShareButtons({ url, message, title }: { url: string; message: st
 
 function Btn({ label, onPress, color }: { label: string; onPress: () => void; color?: string }) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.btn, color && { borderColor: color }, pressed && { opacity: 0.7 }]}>
+    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [styles.btn, color && { borderColor: color }, pressed && { opacity: 0.7 }]}>
       <Text style={[styles.label, color && { color }]}>{label}</Text>
     </Pressable>
   );
@@ -51,8 +51,9 @@ function Btn({ label, onPress, color }: { label: string; onPress: () => void; co
 
 const styles = StyleSheet.create({
   wrap: { gap: 8 },
-  title: { color: colors.muted, fontSize: 14 },
+  title: { color: colors.muted, fontSize: 13, fontFamily: fonts.bodySemi },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  btn: { flexGrow: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: colors.panel, alignItems: 'center' },
-  label: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  btn: { flexGrow: 1, minHeight: 44, borderWidth: 1, borderColor: colors.line, borderRadius: radius.md, paddingVertical: 10, paddingHorizontal: 14,
+    backgroundColor: colors.panel, alignItems: 'center', justifyContent: 'center' },
+  label: { color: colors.text, fontSize: 15, fontFamily: fonts.bodySemi },
 });

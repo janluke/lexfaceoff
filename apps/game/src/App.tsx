@@ -3,6 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold } from '@expo-google-fonts/lexend';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { useTranslation } from 'react-i18next';
 import { buildDeck, compareScores, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
 import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
@@ -19,10 +22,15 @@ import {
 } from './game/api';
 import { createRoom } from './game/online';
 import { FriendsScreen } from './screens/FriendsScreen';
+import { OfflineScreen } from './screens/OfflineScreen';
+import { OnlineMenuScreen } from './screens/OnlineMenuScreen';
+import { SoloSetupScreen } from './screens/SoloSetupScreen';
+import { HotseatSetupScreen } from './screens/HotseatSetupScreen';
+import { SettingsScreen } from './screens/SettingsScreen';
 import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
 import { AccountScreen } from './screens/AccountScreen';
 import { shortId } from '@lexfaceoff/quiz-data';
-import { Button, ui } from './components/ui';
+import { Body, Button, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
 import { prepareMic } from './voice';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
@@ -30,6 +38,11 @@ import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, ty
 type Screen =
   | { kind: 'loading' }
   | { kind: 'home' }
+  | { kind: 'offline' }
+  | { kind: 'soloSetup' }
+  | { kind: 'hotseatSetup' }
+  | { kind: 'onlineMenu' }
+  | { kind: 'settings' }
   | { kind: 'challengeIntro'; challenge: Challenge }
   | { kind: 'online'; code?: string }
   | { kind: 'challenges' }
@@ -57,6 +70,10 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [settings, setSettings] = useState<Settings | null>(null);
   const [bests, setBests] = useState<Bests>({});
+  // Fonts are bundled with the app; if loading fails we still render with system fonts.
+  const [fontsLoaded, fontError] = useFonts({
+    Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold,
+  });
 
   useEffect(() => {
     void (async () => {
@@ -172,23 +189,35 @@ export default function App() {
   }, []);
 
   let body: React.ReactNode = null;
-  if (screen.kind === 'loading' || !settings) body = null;
+  if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
   else if (screen.kind === 'home') {
     body = (
-      <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}
-        onHotseat={startHotseat} onOnline={() => setScreen({ kind: 'online' })} onlineAvailable={!!serverUrl()}
-        onChallenges={() => setScreen({ kind: 'challenges' })} onAccount={() => setScreen({ kind: 'account' })}
-        onFriends={() => setScreen({ kind: 'friends' })} friendsBadge={pending} />
+      <HomeScreen name={settings.names[0]} onlineAvailable={!!serverUrl()} notifications={pending} friendsBadge={pending}
+        onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => setScreen({ kind: 'onlineMenu' })}
+        onNotifications={() => setScreen({ kind: 'friends' })} onProfile={() => setScreen({ kind: 'account' })}
+        onFriends={() => setScreen({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
     );
+  } else if (screen.kind === 'offline') {
+    body = <OfflineScreen curve={settings.curve} bests={bests} onSolo={() => setScreen({ kind: 'soloSetup' })}
+      onTwoPlayers={() => setScreen({ kind: 'hotseatSetup' })} onBack={goHome} />;
+  } else if (screen.kind === 'soloSetup') {
+    body = <SoloSetupScreen settings={settings} bests={bests} onSettings={updateSettings} onPlay={() => void startSolo()}
+      onBack={() => setScreen({ kind: 'offline' })} />;
+  } else if (screen.kind === 'hotseatSetup') {
+    body = <HotseatSetupScreen settings={settings} onSettings={updateSettings} onPlay={() => void startHotseat()}
+      onBack={() => setScreen({ kind: 'offline' })} />;
+  } else if (screen.kind === 'onlineMenu') {
+    body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'challenges' })}
+      onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome} />;
+  } else if (screen.kind === 'settings') {
+    body = <SettingsScreen settings={settings} onSettings={updateSettings} onAccount={serverUrl() ? () => setScreen({ kind: 'account' }) : undefined} onBack={goHome} />;
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
     body = (
-      <View style={ui.screen}>
-        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('challenge.title', { name: c.name })}</Text>
-        <Text style={ui.text}>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Text>
-        <Button label={t('challenge.accept')} primary onPress={() => void startSolo(c)} />
-        <Button label={t('results.home')} onPress={goHome} />
-      </View>
+      <Screen footer={<Button variant="primary" size="lg" label={t('challenge.accept')} onPress={() => void startSolo(c)} />}>
+        <ScreenHeader title={t('challenge.title', { name: c.name })} onBack={goHome} />
+        <Body>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Body>
+      </Screen>
     );
   } else if (screen.kind === 'challenges') {
     body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;
@@ -262,15 +291,12 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
     return fixed ? prefixDeck(quizzesByShortIds(fixed), rest) : rest;
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
-  const header = (
-    <Text style={ui.muted}>
-      {game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
-        : game.server ? t('challenge.title', { name: game.server.creator.name }) : t(`home.curve.${game.curve}`)}
-    </Text>
-  );
+  const label = game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
+    : game.server ? t('challenge.title', { name: game.server.creator.name })
+      : game.players.length === 1 ? t(`home.curve.${game.curve}`) : undefined;
   return (
     <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' ? onQuit() : ctl.quit()) }} voice={voice}
-      onFinished={(s) => onFinished(game, s)} header={header} />
+      onFinished={(s) => onFinished(game, s)} label={label} />
   );
 }
 

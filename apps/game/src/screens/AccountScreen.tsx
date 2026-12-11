@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, Text, TextInput } from 'react-native';
+
 import { useTranslation } from 'react-i18next';
-import { Button, ui } from '../components/ui';
-import { colors } from '../theme';
+import { Button, Card, Muted, Notice, Screen, ScreenHeader, TextField, Body } from '../components/ui';
 import { ageOn } from '@lexfaceoff/game-core';
 import { getMe, signIn, signOut, signUp, updateName, type Me } from '../game/api';
 
@@ -34,34 +33,29 @@ export function AccountScreen({ onName, onBack }: { onName: (n: string) => void;
 
   const registered = me && !me.isAnonymous;
   return (
-    <ScrollView contentContainerStyle={ui.screen} keyboardShouldPersistTaps="handled">
-      <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('account.title')}</Text>
+    <Screen>
+      <ScreenHeader title={t('account.title')} onBack={onBack} />
       {registered ? (
         <>
-          <Text style={ui.text}>{t('account.signedIn', { email: me.email })}</Text>
-          <Text style={ui.muted}>{t('players.name')}</Text>
-          <TextInput style={ui.input} value={name} onChangeText={setName} maxLength={20} />
-          <Button label={t('account.saveName')} onPress={() => run(async () => { await updateName(name); onName(name); })} />
+          <Card><Body>{t('account.signedIn', { email: me.email })}</Body></Card>
+          <TextField label={t('players.name')} value={name} onChangeText={setName} maxLength={20} />
+          <Button variant="primary" label={t('account.saveName')} onPress={() => run(async () => { await updateName(name); onName(name); })} />
           <Button label={t('account.signOut')} onPress={() => run(signOut)} />
         </>
       ) : (
         <>
-          <Text style={ui.muted}>{t('account.why')}</Text>
-          <TextInput style={ui.input} value={name} onChangeText={setName} placeholder={t('players.name')} placeholderTextColor={colors.muted} maxLength={20} />
-          <TextInput style={ui.input} value={email} onChangeText={setEmail} placeholder="Email" placeholderTextColor={colors.muted}
-            autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-          <TextInput style={ui.input} value={password} onChangeText={setPassword} placeholder={t('account.password')} placeholderTextColor={colors.muted}
-            secureTextEntry autoComplete="password" />
-          <TextInput style={ui.input} value={birth} onChangeText={setBirth} placeholder={t('account.birth')} placeholderTextColor={colors.muted}
-            keyboardType="numbers-and-punctuation" maxLength={10} />
-          <Text style={ui.muted}>{t('account.birthWhy')}</Text>
-          <Button label={t('account.signUp')} primary disabled={!email || password.length < 8 || !name || !birthIso}
+          <Muted>{t('account.why')}</Muted>
+          <TextField label={t('players.name')} value={name} onChangeText={setName} maxLength={20} autoComplete="nickname" />
+          <TextField label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
+          <TextField label={t('account.password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" />
+          <TextField label={t('account.birth')} value={birth} onChangeText={setBirth} keyboardType="numbers-and-punctuation" maxLength={10} placeholder="GG/MM/AAAA" />
+          <Muted style={{ fontSize: 13 }}>{t('account.birthWhy')}</Muted>
+          <Button variant="primary" size="lg" label={t('account.signUp')} disabled={!email || password.length < 8 || !name || !birthIso}
             onPress={() => run(async () => { await signUp(email, password, name, birthIso!); onName(name); })} />
           <Button label={t('account.signIn')} disabled={!email || !password} onPress={() => run(() => signIn(email, password))} />
         </>
       )}
-      {!!msg && <Text style={[ui.muted, { color: colors.bad }]}>{msg}</Text>}
-      <Button label={t('common.back')} onPress={onBack} />
-    </ScrollView>
+      {!!msg && <Notice tone="error">{msg}</Notice>}
+    </Screen>
   );
 }
