@@ -1,4 +1,5 @@
 import type { Pool } from 'pg';
+import type { FriendPresence } from '@lexfaceoff/game-core';
 import type { User } from './challenges';
 
 /** Un invito a un duello scade presto: la stanza è "adesso". */
@@ -29,7 +30,7 @@ export async function touchProfile(db: Pool, user: User): Promise<string> {
 /**
  * Friends, requests and open invites. `isOnline` gives live presence (UserHub); without it nobody is shown online.
  */
-export async function friendsOverview(db: Pool, user: User, isOnline: (ids: string[]) => Promise<Record<string, boolean>> = async () => ({})) {
+export async function friendsOverview(db: Pool, user: User, presence: () => Promise<Record<string, FriendPresence>> = async () => ({})) {
   const code = await touchProfile(db, user);
   const { rows } = await db.query(
     `SELECT CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END AS id, u.name, f.status, f.requested_by = $1 AS sent
@@ -38,7 +39,7 @@ export async function friendsOverview(db: Pool, user: User, isOnline: (ids: stri
      WHERE f.user_a = $1 OR f.user_b = $1
      ORDER BY u.name`, [user.id]);
   const accepted = rows.filter((r) => r.status === 'accepted');
-  const online = await isOnline(accepted.map((r) => r.id));
+  const live = await presence();
   const me = await db.query('SELECT hide_presence FROM profile WHERE user_id = $1', [user.id]);
   const invites = await db.query(
     `SELECT i.id, i.kind, i.ref, i.created_at, i.from_user, u.name AS from_name,
@@ -50,8 +51,10 @@ export async function friendsOverview(db: Pool, user: User, isOnline: (ids: stri
     code,
     hidePresence: !!me.rows[0]?.hide_presence,
     // Online friends first, then by name.
-    friends: accepted.map((r) => ({ id: r.id, name: r.name, online: !!online[r.id] }))
-      .sort((a, b) => Number(b.online) - Number(a.online)),
+    friends: accepted.map((r) => {
+      const p = live[r.id] ?? { status: 'offline' as const, lastSeen: null };
+      return { id: r.id, name: r.name, online: p.status !== 'offline', presence: p };
+    }).sort((a, b) => Number(b.online) - Number(a.online)),
     incoming: rows.filter((r) => r.status === 'pending' && !r.sent).map((r) => ({ id: r.id, name: r.name })),
     outgoing: rows.filter((r) => r.status === 'pending' && r.sent).map((r) => ({ id: r.id, name: r.name })),
     invites: invites.rows.filter((r) => !r.done).map((r) => ({

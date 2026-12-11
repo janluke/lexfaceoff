@@ -14,14 +14,23 @@ export interface LiveInvite {
   at: string;
 }
 
+/** What friends see: online, in a live duel, or offline (also when the status is hidden). */
+export type PresenceStatus = 'online' | 'playing' | 'offline';
+
+export interface FriendPresence {
+  status: PresenceStatus;
+  /** When an offline friend was last online (ISO), unless they hide their status. */
+  lastSeen?: string | null;
+}
+
 export type InviteCloseReason = 'accepted' | 'declined' | 'cancelled';
 
 /** Messages from the server to the app. */
 export type LiveEvent =
   /** Full snapshot of which friends are online (sent on connect and on `sync`). */
-  | { t: 'presence-all'; online: Record<string, boolean> }
-  /** A friend went online or offline. */
-  | { t: 'presence'; id: string; online: boolean }
+  | { t: 'presence-all'; friends: Record<string, FriendPresence> }
+  /** A friend's presence changed. */
+  | { t: 'presence'; id: string; presence: FriendPresence }
   /** A friend invited you. */
   | { t: 'invite'; invite: LiveInvite }
   /** An invite you sent or received is no longer open. */

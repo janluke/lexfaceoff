@@ -4,6 +4,7 @@ import { getQuizzes } from '@lexfaceoff/quiz-data';
 import { Pool } from 'pg';
 import type { Env } from './env';
 import { videoAllowed } from './safety';
+import { hub } from './live';
 
 /** A room stays alive at most this long after the last activity. */
 const IDLE_TTL_MS = 2 * 60 * 60 * 1000;
@@ -130,6 +131,9 @@ export class DuelRoom extends DurableObject<Env> {
     const now = Date.now();
     const lastActive = (await this.ctx.storage.get<number>('touched')) ?? now;
     if (now - lastActive > IDLE_TTL_MS && !this.ctx.getWebSockets().length) {
+      if (await this.ctx.storage.get<boolean>('playing')) {
+        for (const p of room.snap.players) if (p.uid) await hub(this.env, p.uid).setPlaying(false).catch(() => {});
+      }
       await this.ctx.storage.deleteAll();
       this.room = null;
       return;
@@ -155,8 +159,22 @@ export class DuelRoom extends DurableObject<Env> {
     }
   }
 
+  /** Tells the players' hubs whether they are in a live match (friends see "in partita"). */
+  private async syncPlaying() {
+    const room = this.room;
+    if (!room) return;
+    const m = room.snap.match;
+    const playing = !!m && m.phase !== 'over';
+    if (((await this.ctx.storage.get<boolean>('playing')) ?? false) === playing) return;
+    await this.ctx.storage.put('playing', playing);
+    for (const p of room.snap.players) {
+      if (p.uid) this.ctx.waitUntil(hub(this.env, p.uid).setPlaying(playing).catch(() => {}));
+    }
+  }
+
   private async save(touch = true) {
     if (!this.room) return;
+    await this.syncPlaying();
     await this.ctx.storage.put('snap', this.room.snap);
     if (touch) await this.ctx.storage.put('touched', Date.now());
     const next = this.room.nextAlarm() ?? Date.now() + IDLE_TTL_MS;

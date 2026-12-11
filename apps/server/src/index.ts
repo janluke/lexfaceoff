@@ -12,7 +12,7 @@ import { ogFor, rewriteOg } from './og';
 import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
-import { hub, onlineMap, pushTo } from './live';
+import { hub, presenceMap, pushTo } from './live';
 
 export { DuelRoom } from './duel-room';
 export { UserHub } from './live';
