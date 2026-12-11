@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Animated, Platform, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -221,23 +221,42 @@ function Countdown({ s, now, color }: { s: MatchState; now: number; color: strin
   );
 }
 
-/** Definition plus tiles on a card. `width` is the space available for the tiles. */
-function ClueCard({ s, now, width, compact, split, glow }: { s: MatchState; now: number; width: number; compact?: boolean; split?: boolean; glow: string }) {
+/**
+ * The word and, below it, its definition in a separate box of fixed size with the text centred
+ * both ways (as viewers know it from TV), so the box never jumps when the next word comes.
+ * The definition stays visible after the word is solved. `width` is the space for the tiles.
+ */
+function WordBoard({ s, now, width, compact, split, glow, fade }: {
+  s: MatchState; now: number; width: number; compact?: boolean; split?: boolean; glow: string;
+  /** Opacity of the content (not of the box): the duel fades it while the box changes half. */
+  fade?: Animated.Value;
+}) {
   const view = wordView(s, now);
-  const { t } = useTranslation();
   if (!view) return null;
-  const clue = s.phase === 'feedback' && s.last
-    ? t(s.last.result.outcome === 'solved' ? 'game.solved' : 'game.timeoutWas')
-    : s.word?.quiz.clue ?? '';
-  const solved = s.phase === 'feedback' && s.last?.result.outcome === 'solved';
+  const clue = s.word?.quiz.clue ?? '';
+  const long = clue.length > 60;
+  const size = compact ? (long ? 15 : 17) : (long ? 18 : 20);
   return (
-    <View style={[styles.card, split && styles.cardSplit, compact && styles.cardCompact]}>
-      <Text style={[styles.clue, compact && { fontSize: 18 }, s.phase === 'feedback' && { color: solved ? colors.good : colors.soft, fontFamily: fonts.bodySemi }]}
-        accessibilityLiveRegion="polite">{clue}</Text>
-      <Tiles letters={view.letters} tone={view.tone} width={width - (compact ? 24 : 32)} maxSize={compact ? 44 : 56} glow={glow} />
+    <View style={[styles.board, compact && { gap: 10 }]}>
+      <Animated.View style={{ opacity: fade ?? 1 }}>
+        <Tiles letters={view.letters} tone={view.tone} width={width} maxSize={compact ? 44 : 56} glow={glow} />
+      </Animated.View>
+      <View style={[styles.clueBox, split && styles.clueBoxSplit, { height: compact ? CLUE_BOX_COMPACT : CLUE_BOX }]}>
+        <Animated.Text style={[styles.clue, { fontSize: size, lineHeight: Math.round(size * 1.34), opacity: fade ?? 1 }]} numberOfLines={3}
+          accessibilityLiveRegion="polite">{clue}</Animated.Text>
+      </View>
     </View>
   );
 }
+
+/** Fixed heights of the definition box: three lines of text plus padding. */
+const CLUE_BOX = 116;
+const CLUE_BOX_COMPACT = 92;
+
+/** Duel: how long the solved word stays in the solver's half before the box moves on. */
+const SOLVED_HOLD_MS = 450;
+/** Duel: duration of the box moving from one half to the other. */
+const HANDOVER_MS = 350;
 
 // ---------------------------------------------------------------------------------------------
 // Solo
@@ -267,13 +286,13 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
       {s.phase === 'countdown' ? (
         <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
       ) : (
-        <ClueCard s={s} now={now} width={w - 24} glow={color} />
+        <WordBoard s={s} now={now} width={w - 24} glow={color} />
       )}
       {input.pill && <VoicePill status={input.pill} color={color} />}
       {input.micDenied && <Text style={styles.note}>{t('game.micDenied')}</Text>}
       {voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} />}
       <View style={{ flex: 1 }} />
-      <TypedText text={input.typed} color={color} wrong={input.typedWrong > 0} nonce={input.typedWrong} />
+      <TypedText text={input.playing ? input.typed : ''} color={color} wrong={input.typedWrong > 0} nonce={input.typedWrong} />
       {showKeyboard && <Keyboard onKey={input.onKey} disabled={!input.playing} />}
     </View>
   );
@@ -290,14 +309,36 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   const { width } = useWindowDimensions();
   const wide = width >= WIDE_BREAKPOINT;
   const [kbCollapsed, setKbCollapsed] = useState(false);
+  const [area, setArea] = useState({ w: width, h: 600 });
   const online = !!video;
   // Online: you are always the first half (left / bottom near the keyboard is the second half on phones).
   const me = video?.you ?? 0;
   const order = wide ? (online ? [me, 1 - me] : [0, 1]) : (online ? [1 - me, me] : [0, 1]);
-  const halfWidth = wide ? width / 2 : width;
-  const localTurn = ctl.local.includes(s.active);
+  const gap = 3;
+  const half = wide ? { w: (area.w - gap) / 2, h: area.h } : { w: area.w, h: (area.h - gap) / 2 };
   const showKeyboard = Platform.OS !== 'web' || !wide;
   const cameraOn = !!video && video.camera && !!video.local;
+  const turn = useTurnHandover(s);
+  const localTurn = ctl.local.includes(s.active);
+  const localOwner = ctl.local.includes(turn.owner);
+  const ownerColor = PLAYER_COLORS[turn.owner]!;
+
+  // The word box lives above both halves and slides from one to the other on a hand-over.
+  const slot = order.indexOf(turn.owner);
+  const pos = useRef(new Animated.Value(slot)).current;
+  const fade = useRef(new Animated.Value(1)).current;
+  const movedAt = useRef(slot);
+  useEffect(() => {
+    if (movedAt.current === slot || prefersReducedMotion()) { pos.setValue(slot); movedAt.current = slot; return; }
+    movedAt.current = slot;
+    Animated.timing(pos, { toValue: slot, duration: HANDOVER_MS, easing: Easing.inOut(Easing.cubic), useNativeDriver: nativeDriver }).start();
+  }, [slot, pos]);
+  // Content fades out while the box moves and the next word fades in when it arrives.
+  const contentKey = s.phase === 'feedback' && turn.moving ? 'leaving' : `${s.word?.deckIndex ?? -1}`;
+  useEffect(() => {
+    if (prefersReducedMotion()) { fade.setValue(1); return; }
+    Animated.timing(fade, { toValue: contentKey === 'leaving' ? 0 : 1, duration: contentKey === 'leaving' ? HANDOVER_MS / 2 : 160, useNativeDriver: nativeDriver }).start();
+  }, [contentKey, fade]);
 
   const exit = <IconButton icon={X} label={t('game.quit')} onPress={ctl.quit} translucent />;
   const mediaControls = video?.supported ? (
@@ -309,36 +350,42 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
     </View>
   ) : null;
 
+  const playing = s.phase === 'playing';
+  const showBoard = s.phase !== 'countdown';
+  const translate = pos.interpolate({ inputRange: [0, 1], outputRange: [0, (wide ? half.w : half.h) + gap] });
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: 3 }}>
-        {order.map((i, pos) => {
+      <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap }}
+        onLayout={(e: LayoutChangeEvent) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+        {order.map((i, p) => {
           const stream = video ? (i === me ? (video.camera ? video.local : null) : video.remote) : null;
-          const isActive = i === s.active && s.phase !== 'over';
-          const topLeft: ReactNode = wide ? null : pos === 0 ? exit : online ? mediaControls : null;
+          const isActive = i === turn.owner && s.phase !== 'over';
+          const topLeft: ReactNode = wide ? null : p === 0 ? exit : online ? mediaControls : null;
           const defaultName = t(i ? 'players.p2' : 'players.p1');
-          const answerHere = isActive && s.phase !== 'countdown';
           const localHalf = ctl.local.includes(i);
-          const noCamera = !cameraOn;
           return (
-            <Half key={i} name={s.players[i]!.name} color={PLAYER_COLORS[i]!} active={isActive} stream={stream} mirror={i === me}
-              muted={i === me} topLeft={topLeft} pillLeft={wide && pos === 0}
+            <Half key={i} name={s.players[i]!.name} color={PLAYER_COLORS[i]!} active={isActive} hideMark={!wide && isActive && showBoard} stream={stream} mirror={i === me}
+              muted={i === me} topLeft={topLeft} pillLeft={wide && p === 0}
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
               pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
                 solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
-              {answerHere && (
-                <View style={{ gap: 4 }}>
-                  {localHalf && voice && noCamera && input.pill && <VoicePill status={input.pill} color={PLAYER_COLORS[i]!} />}
-                  {localHalf && voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} size={wide ? 34 : 26} />}
-                  {localHalf && <TypedText text={input.typed} color={PLAYER_COLORS[i]!} size={wide ? 30 : 24} wrong={input.typedWrong > 0} nonce={input.typedWrong} />}
-                  <ClueCard s={s} now={now} width={halfWidth - 20} compact={!wide} split glow={PLAYER_COLORS[i]!} />
-                </View>
-              )}
             </Half>
           );
         })}
+        {showBoard && (
+          <Animated.View pointerEvents="box-none" style={[styles.boardLayer, { width: half.w, height: half.h,
+            transform: [wide ? { translateX: translate } : { translateY: translate }] }]}>
+            <View style={{ gap: 4 }}>
+              {playing && localOwner && voice && !cameraOn && input.pill && <VoicePill status={input.pill} color={ownerColor} />}
+              {playing && localOwner && voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} size={wide ? 34 : 26} />}
+              {playing && localOwner && <TypedText text={input.typed} color={ownerColor} size={wide ? 30 : 24} wrong={input.typedWrong > 0} nonce={input.typedWrong} />}
+              <WordBoard s={s} now={now} width={half.w - 20} compact={!wide} split glow={ownerColor} fade={fade} />
+            </View>
+          </Animated.View>
+        )}
       </View>
       {wide && (
         <View style={styles.wideControls} pointerEvents="box-none">{online && mediaControls}{exit}</View>
@@ -353,8 +400,28 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   );
 }
 
-function Half({ name, letter, color, active, stream, mirror, muted, topLeft, pill, pillLeft, onReport, children }: {
+/**
+ * Whose half shows the word. After a solved word the state already names the next player, but
+ * the solved word first stays with who found it for SOLVED_HOLD_MS; then the box moves on.
+ */
+function useTurnHandover(s: MatchState): { owner: number; moving: boolean } {
+  const solver = s.phase === 'feedback' && s.last ? s.last.player : null;
+  const handover = solver !== null && solver !== s.active;
+  const key = handover ? `${s.last!.result.quizId}:${solver}` : '';
+  const [released, setReleased] = useState('');
+  useEffect(() => {
+    if (!key) return;
+    const id = setTimeout(() => setReleased(key), prefersReducedMotion() ? 0 : SOLVED_HOLD_MS);
+    return () => clearTimeout(id);
+  }, [key]);
+  const holding = handover && released !== key;
+  return { owner: holding ? solver! : s.active, moving: handover && !holding };
+}
+
+function Half({ name, letter, color, active, hideMark, stream, mirror, muted, topLeft, pill, pillLeft, onReport, children }: {
   name: string; letter?: string; color: string; active: boolean; stream: unknown; mirror: boolean; muted: boolean;
+  /** Phones: the word box covers the half, so the monogram placeholder steps aside. */
+  hideMark?: boolean;
   topLeft: ReactNode; pill: ReactNode; pillLeft?: boolean; onReport?: () => void; children: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -362,11 +429,15 @@ function Half({ name, letter, color, active, stream, mirror, muted, topLeft, pil
   useEffect(() => {
     Animated.timing(glow, { toValue: active ? 1 : 0, duration: 250, useNativeDriver: false }).start();
   }, [active, glow]);
+  const mark = useRef(new Animated.Value(hideMark ? 0 : 0.8)).current;
+  useEffect(() => {
+    Animated.timing(mark, { toValue: hideMark ? 0 : 0.8, duration: HANDOVER_MS, useNativeDriver: nativeDriver }).start();
+  }, [hideMark, mark]);
   return (
     <View style={[styles.half, { backgroundColor: color === PLAYER_COLORS[0] ? '#1C1730' : '#141B2C' }]}>
       {stream ? <VideoView stream={stream} mirror={mirror} muted={muted} style={StyleSheet.absoluteFill} /> : (
         <View style={[StyleSheet.absoluteFill, styles.center]}>
-          <View style={{ opacity: 0.8 }}><Monogram name={letter ?? name} color={color} size={120} /></View>
+          <Animated.View style={{ opacity: mark }}><Monogram name={letter ?? name} color={color} size={120} /></Animated.View>
         </View>
       )}
       {!active && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(13,11,30,0.35)' }]} pointerEvents="none" />}
@@ -391,14 +462,15 @@ const styles = StyleSheet.create({
   scoreNum: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 18 },
   countdownBox: { minHeight: 170, alignItems: 'center', justifyContent: 'center' },
   countdown: { fontFamily: fonts.displayHeavy, fontSize: 72, textAlign: 'center' },
-  card: { backgroundColor: colors.panel, borderRadius: radius.xl, paddingVertical: 18, paddingHorizontal: 16, alignItems: 'center', gap: 18 },
-  cardSplit: { backgroundColor: 'rgba(13,11,30,0.92)' },
-  cardCompact: { paddingVertical: 12, paddingHorizontal: 12, gap: 12 },
-  clue: { color: colors.text, fontFamily: fonts.bodyMedium, fontSize: 21, lineHeight: 28, textAlign: 'center' },
+  board: { alignItems: 'center', gap: 14, alignSelf: 'stretch' },
+  clueBox: { alignSelf: 'stretch', backgroundColor: colors.panel, borderRadius: radius.xl, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
+  clueBoxSplit: { backgroundColor: 'rgba(13,11,30,0.92)' },
+  clue: { color: colors.text, fontFamily: fonts.bodyMedium, textAlign: 'center' },
   note: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },
   half: { flex: 1, overflow: 'hidden' },
   center: { alignItems: 'center', justifyContent: 'center' },
   halfTop: { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
   wideControls: { position: 'absolute', top: 16, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8 },
   halfBottom: { position: 'absolute', left: 10, right: 10, bottom: 10, alignItems: 'stretch' },
+  boardLayer: { position: 'absolute', left: 0, top: 0, justifyContent: 'flex-end', padding: 10 },
 });
