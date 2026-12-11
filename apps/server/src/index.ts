@@ -10,6 +10,9 @@ import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from '
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
 import { acceptFriend, addFriend, friendsOverview, markInviteSeen, removeFriend, sendInvites } from './friends';
+import {
+  cancelTournament, createTournamentFor, getMatchToPlay, getTournament, myTournaments, respondToInvite, startTournament, submitMatchEntry,
+} from './tournaments';
 
 export { DuelRoom } from './duel-room';
 
@@ -85,7 +88,7 @@ export default {
     // ---- Account e sfide asincrone (Postgres) ----
     if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && !path.startsWith('/api/friends')
       && !path.startsWith('/api/users/') && path !== '/api/me/blocked' && path !== '/api/me/video' && path !== '/api/turn'
-      && path !== '/api/me/challenges' && !path.startsWith('/api/invites')) {
+      && path !== '/api/me/challenges' && !path.startsWith('/api/invites') && !path.startsWith('/api/tournaments')) {
       return json({ error: 'not-found' }, { status: 404 }, h);
     }
     const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
@@ -141,6 +144,27 @@ export default {
         if (seen && req.method === 'POST') return send(await markInviteSeen(pool, user, Number(seen[1])));
         const f = path.match(/^\/api\/friends\/([A-Za-z0-9_-]{8,64})\/(accept|remove)$/);
         if (f && req.method === 'POST') return send(f[2] === 'accept' ? await acceptFriend(pool, user, f[1]!) : await removeFriend(pool, user, f[1]!));
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
+      // ---- Online tournaments between friends ----
+      if (path.startsWith('/api/tournaments')) {
+        if (!user) return needUser();
+        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+        const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
+        if (path === '/api/tournaments' && req.method === 'GET') return json(await myTournaments(pool, user), {}, h);
+        if (path === '/api/tournaments' && req.method === 'POST') return send(await createTournamentFor(pool, user, body));
+        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry)?)?$/);
+        if (!t) return json({ error: 'not-found' }, { status: 404 }, h);
+        const [, id, action, matchId, entry] = t as unknown as [string, string, string?, string?, string?];
+        if (!action && !matchId && req.method === 'GET') return send(await getTournament(pool, user, id));
+        if (action && req.method === 'POST') {
+          if (action === 'join' || action === 'decline') return send(await respondToInvite(pool, user, id, action === 'join'));
+          if (action === 'start') return send(await startTournament(pool, user, id));
+          return send(await cancelTournament(pool, user, id));
+        }
+        if (matchId && !entry && req.method === 'GET') return send(await getMatchToPlay(pool, user, id, matchId));
+        if (matchId && entry && req.method === 'POST') return send(await submitMatchEntry(pool, user, id, matchId, body));
         return json({ error: 'not-found' }, { status: 404 }, h);
       }
 
