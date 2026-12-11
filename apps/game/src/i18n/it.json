@@ -30,8 +30,7 @@
     "p1": "Giocatore 1",
     "p2": "Giocatore 2",
     "name": "Nome",
-    "you": "Tu",
-    "guest": "Ospite {{n}}"
+    "you": "Tu"
   },
   "game": {
     "ready": "Pronti…",
@@ -99,11 +98,15 @@
     "ready": "Pronto",
     "notReady": "non ancora pronto",
     "imReady": "Sono pronto",
-    "or": "oppure"
+    "or": "oppure",
+    "rematchWaiting": "Rivincita: aspetto l'altro"
   },
   "common": {
     "back": "Indietro",
-    "seconds": "{{s}} s"
+    "seconds": "{{s}} s",
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "save": "Salva"
   },
   "challenges": {
     "title": "Sfide con gli amici",
@@ -127,16 +130,56 @@
   },
   "account": {
     "title": "Account",
-    "why": "Stai giocando come ospite. Con un account le tue sfide restano e le ritrovi su altri dispositivi.",
-    "password": "Password (almeno 8 caratteri)",
-    "signUp": "Crea l'account",
-    "signIn": "Accedi",
     "signOut": "Esci dall'account",
-    "signedIn": "Accesso fatto come {{email}}",
-    "saveName": "Salva il nome",
-    "error": "Errore: {{error}}",
-    "birth": "Data di nascita (GG/MM/AAAA)",
-    "birthWhy": "Serve per il video nei duelli, riservato ai maggiorenni. Non si può cambiare dopo."
+    "fields": {
+      "name": "Nome in gioco",
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "Password (almeno 8 caratteri)"
+    },
+    "birth": {
+      "label": "Data di nascita",
+      "day": "Giorno",
+      "month": "Mese",
+      "year": "Anno",
+      "dayPlaceholder": "GG",
+      "monthPlaceholder": "MM",
+      "yearPlaceholder": "AAAA",
+      "why": "Serve per il video nei duelli, riservato ai maggiorenni. Non potrai cambiarla."
+    },
+    "sheet": {
+      "title": "Crea il tuo profilo",
+      "intro": "Per giocare online, sfidare gli amici e partecipare ai tornei ti serve un profilo. Ci vuole un minuto.",
+      "submit": "Crea il profilo e continua",
+      "google": "Continua con Google",
+      "or": "oppure",
+      "haveAccount": "Hai già un profilo?",
+      "toSignIn": "Accedi",
+      "noAccount": "Non hai ancora un profilo?",
+      "toSignUp": "Creane uno",
+      "signInTitle": "Accedi",
+      "signInIntro": "Bentornato! Entra con l'email e la password del tuo profilo.",
+      "signInSubmit": "Accedi e continua",
+      "completeTitle": "Completa il tuo profilo",
+      "completeIntro": "Manca solo la data di nascita: poi puoi giocare online.",
+      "completeSubmit": "Salva e continua"
+    },
+    "errors": {
+      "checkFields": "Controlla i campi evidenziati in rosso.",
+      "emailTaken": "Esiste già un profilo con questa email: accedi invece di crearne uno nuovo.",
+      "emailInvalid": "L'email non sembra valida.",
+      "wrongLogin": "Email o password non corrette.",
+      "wrongPassword": "La password non è corretta.",
+      "passwordShort": "La password deve avere almeno 8 caratteri.",
+      "passwordLong": "La password è troppo lunga.",
+      "sessionOld": "Per sicurezza esci, rientra e poi riprova.",
+      "nameInvalid": "Il nome deve avere da 2 a 20 caratteri.",
+      "birthInvalid": "La data di nascita non è valida.",
+      "birthLocked": "La data di nascita è già stata impostata e non si può cambiare.",
+      "noServer": "Il gioco online non è disponibile su questa versione.",
+      "network": "Il server non risponde. Controlla la connessione e riprova.",
+      "generic": "Qualcosa non ha funzionato. Riprova tra poco."
+    }
   },
   "friends": {
     "title": "Amici",
@@ -187,7 +230,6 @@
     "hidePip": "Nascondi",
     "showPip": "Mostra l'avversario",
     "denied": {
-      "guest": "Il video è solo per account registrati: tutti e due dovete avere un account.",
       "age": "Il video è riservato ai maggiorenni.",
       "not-friends": "Il video è solo tra amici: aggiungetevi prima.",
       "blocked": "Video non disponibile con questo giocatore.",
@@ -264,7 +306,49 @@
   "settings": {
     "game": "Partita",
     "account": "Account",
-    "accountSub": "Accedi, registrati, cambia nome"
+    "accountSub": "Profilo, esci, elimina l'account"
+  },
+  "profile": {
+    "title": "Profilo",
+    "editName": "Cambia il nome",
+    "level": "Livello {{rating}}",
+    "color": "Colore dell'avatar",
+    "colors": {
+      "violet": "Viola",
+      "fuchsia": "Fucsia",
+      "rose": "Rosa antico",
+      "pink": "Rosa",
+      "olive": "Oliva",
+      "green": "Verde",
+      "indigo": "Indaco",
+      "slate": "Grigio"
+    },
+    "online": "Partite online",
+    "games": "partite",
+    "solved": "parole indovinate",
+    "avgSeconds": "secondi in media",
+    "records": "Record da solo su questo dispositivo",
+    "recordsHint": "I record delle partite da solo restano su questo dispositivo.",
+    "words_one": "{{count}} parola",
+    "words_other": "{{count}} parole",
+    "videoTitle": "Video nei duelli con amici",
+    "videoOk": "Disponibile: puoi accenderlo nella sala d'attesa.",
+    "videoNo": "Non disponibile: il video è riservato ai maggiorenni.",
+    "birth": "Data di nascita: {{date}}",
+    "noAccountTitle": "Non hai ancora un profilo",
+    "noAccountText": "Su questo dispositivo giochi anche senza. Per giocare online, con gli amici e nei tornei crea il tuo profilo."
+  },
+  "accountSettings": {
+    "title": "Account",
+    "signedOut": "Serve per giocare online, con gli amici e nei tornei.",
+    "incomplete": "Profilo da completare: manca la data di nascita.",
+    "signOut": "Esci",
+    "signOutHint": "Su questo dispositivo continui a giocare offline.",
+    "delete": "Elimina l'account",
+    "deleteHint": "Cancella profilo, amici, partite e tornei online.",
+    "deleteConfirm": "Vuoi davvero eliminare l'account? Profilo, amici, partite e tornei online spariscono per sempre. I record da solo su questo dispositivo restano.",
+    "deleteGoogle": "Hai creato il profilo con Google: se l'accesso risale a più di un giorno fa ti verrà chiesto di rientrare.",
+    "deleteSubmit": "Elimina"
   },
   "notifications": {
     "title": "Notifiche",

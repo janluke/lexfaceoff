@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { isCorrect, type Curve, type RoomSnapshot, type SubmitResult } from '@lexfaceoff/game-core';
-import { Button, ui } from '../components/ui';
-import { colors } from '../theme';
+import { Button, Card, Label, Monogram, Muted, Notice, Screen, ScreenHeader, TextField } from '../components/ui';
+import { colors, fonts } from '../theme';
 import type { MatchController } from '../game/controller';
 import { connectRoom, createRoom, type Connection } from '../game/online';
 import { devicePlayerId } from '../storage';
@@ -18,12 +18,11 @@ import { VideoView } from '../video/VideoView';
 import { prepareMic, releaseMic } from '../voice';
 
 /** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
-export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }: {
+export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
   name: string;
   curve: Curve;
   voice: boolean;
   initialCode?: string;
-  onName: (n: string) => void;
   onExit: () => void;
 }) {
   const { t } = useTranslation();
@@ -43,7 +42,8 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
     setJoined(c);
     conn.current?.close();
     const token = await getToken().catch(() => null);
-    conn.current = connectRoom(c, pid, name || t('players.guest', { n: parseInt(pid.slice(0, 4), 36) % 1000 }), token, {
+    // The server shows the account name; `name` is only a fallback.
+    conn.current = connectRoom(c, pid, name, token, {
       onMessage: (msg) => {
         if (msg.t === 'rtc') onSignal.current(msg.data);
         else if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
@@ -129,27 +129,33 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
     const other = room.players[1 - you];
     return (
       <ResultsScreen state={match} onHome={leave}
-        againLabel={me?.ready ? `${t('online.rematch')} ✓` : t('online.rematch')}
+        againLabel={me?.ready ? t('online.rematchWaiting') : t('online.rematch')}
         onAgain={() => void sendReady()}
-        footer={other && !other.connected ? <Text style={[ui.muted, { color: colors.bad }]}>{t('online.opponentLeft')}</Text> : null} />
+        footer={other && !other.connected ? <Notice tone="error">{t('online.opponentLeft')}</Notice> : null} />
     );
   }
 
-  // Sala d'attesa
+  // Waiting room (the full lobby with presence and video choice comes from the lobby work).
   if (joined && room) {
     return (
-      <ScrollView contentContainerStyle={ui.screen}>
-        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
-        <Text style={ui.muted}>{t('online.code')}</Text>
-        <Text style={[ui.title, { letterSpacing: 6, color: colors.accent }]}>{joined}</Text>
+      <Screen footer={<Button variant="primary" size="lg" label={me?.ready ? t('online.ready') : t('online.imReady')} disabled={me?.ready}
+        onPress={() => void sendReady()} />}>
+        <ScreenHeader title={t('online.title')} onBack={leave} />
+        <Card style={{ alignItems: 'center', gap: 4 }}>
+          <Label style={{ marginTop: 0 }}>{t('online.code')}</Label>
+          <Text style={styles.code} selectable>{joined}</Text>
+        </Card>
         {room.players.length < 2 && <ShareButtons url={link} title={t('share.duelTitle')} message={t('share.duelMsg', { code: joined })} />}
         {room.players.map((p, i) => (
-          <View key={p.pid} style={ui.row}>
-            <Text style={[ui.text, { color: PLAYER_COLORS[i] }]}>{p.name}{i === you ? ` (${t('players.you')})` : ''}</Text>
-            <Text style={ui.muted}>{!p.connected ? t('online.offline') : p.ready ? t('online.ready') : t('online.notReady')}</Text>
-          </View>
+          <Card key={p.pid} style={styles.player}>
+            <Monogram name={p.name} color={PLAYER_COLORS[i]} />
+            <Text style={[styles.playerName, { color: PLAYER_COLORS[i] }]} numberOfLines={1}>{p.name}{i === you ? ` (${t('players.you')})` : ''}</Text>
+            <Text style={[styles.state, p.ready && { color: colors.good }]}>
+              {!p.connected ? t('online.offline') : p.ready ? t('online.ready') : t('online.notReady')}
+            </Text>
+          </Card>
         ))}
-        {room.players.length < 2 && <Text style={ui.muted}>{t('online.waiting')}</Text>}
+        {room.players.length < 2 && <Notice>{t('online.waiting', { code: joined })}</Notice>}
         <VideoBar video={video} opponentUid={room.players[1 - you]?.uid} />
         {video.active && (
           <View style={{ flexDirection: 'row', gap: 8, height: 160 }}>
@@ -157,37 +163,38 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
             <VideoView stream={video.remote} style={{ flex: 1, borderRadius: 12 }} />
           </View>
         )}
-        <Button label={me?.ready ? `${t('online.ready')} ✓` : t('online.imReady')} primary disabled={me?.ready}
-          onPress={() => void sendReady()} />
-        {!!status && <Text style={ui.muted}>{status}</Text>}
-        <Button label={t('common.back')} onPress={leave} />
-      </ScrollView>
+        {!!status && <Notice tone="error">{status}</Notice>}
+      </Screen>
     );
   }
 
   if (joined) {
     return (
-      <View style={ui.screen}>
-        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
-        <Text style={ui.muted}>{status || t('online.connecting')}</Text>
-        <Button label={t('common.back')} onPress={() => { conn.current?.close(); setJoined(null); setStatus(''); }} />
-      </View>
+      <Screen>
+        <ScreenHeader title={t('online.title')} onBack={() => { conn.current?.close(); setJoined(null); setStatus(''); }} />
+        <Notice tone={status ? 'error' : 'info'}>{status || t('online.connecting')}</Notice>
+      </Screen>
     );
   }
 
-  // Crea o entra
+  // Create or join a room by code
   return (
-    <ScrollView contentContainerStyle={ui.screen} keyboardShouldPersistTaps="handled">
-      <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('online.title')}</Text>
-      <Text style={ui.muted}>{t('players.name')}</Text>
-      <TextInput style={ui.input} value={name} onChangeText={onName} maxLength={20} placeholder={t('players.you')} placeholderTextColor={colors.muted} />
-      <Button label={t('online.create')} primary onPress={create} disabled={busy} />
-      <Text style={[ui.muted, { textAlign: 'center' }]}>{t('online.or')}</Text>
-      <TextInput style={[ui.input, { letterSpacing: 4, textAlign: 'center' }]} value={code} autoCapitalize="characters" maxLength={8}
-        onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ''))} placeholder={t('online.code')} placeholderTextColor={colors.muted} />
+    <Screen>
+      <ScreenHeader title={t('onlineMenu.code')} onBack={leave} />
+      <Button variant="primary" size="lg" label={t('online.create')} onPress={create} loading={busy} />
+      <Muted style={{ textAlign: 'center' }}>{t('online.or')}</Muted>
+      <TextField label={t('online.code')} style={styles.codeInput} value={code} autoCapitalize="characters" maxLength={8}
+        onChangeText={(v) => setCode(v.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
       <Button label={t('online.join')} onPress={() => void join(code)} disabled={code.length < 4} />
-      {!!status && <Text style={ui.muted}>{status}</Text>}
-      <Button label={t('common.back')} onPress={leave} />
-    </ScrollView>
+      {!!status && <Notice tone="error">{status}</Notice>}
+    </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  code: { color: colors.accentText, fontFamily: fonts.displayHeavy, fontSize: 36, letterSpacing: 6 },
+  codeInput: { letterSpacing: 4, textAlign: 'center', fontFamily: fonts.display, fontSize: 20 },
+  player: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  playerName: { flex: 1, fontFamily: fonts.display, fontSize: 17 },
+  state: { color: colors.muted, fontFamily: fonts.body, fontSize: 13 },
+});

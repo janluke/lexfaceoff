@@ -1,13 +1,21 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import type { Curve, EntryWord, NotificationsResponse, Score } from '@lexfaceoff/game-core';
 import { serverUrl } from './online';
 
-/** Client minimo per account (Better Auth, token bearer) e sfide asincrone. */
+/** Client for accounts (Better Auth, bearer token) and every online feature. There are no guests. */
 const TOKEN_KEY = 'lfo.token';
 let token: string | null = null;
 let loaded = false;
 
-export interface Me { id: string; name: string; email: string; isAnonymous: boolean }
+export interface Me {
+  id: string;
+  name: string;
+  email: string;
+  /** "YYYY-MM-DD"; missing right after a Google sign-up, until the player completes the profile. */
+  birthDate?: string | null;
+  avatarColor?: string | null;
+}
 
 export async function getToken() {
   if (!loaded) { token = await AsyncStorage.getItem(TOKEN_KEY); loaded = true; }
@@ -24,6 +32,10 @@ export class ApiError extends Error {
   constructor(public status: number, public code: string) { super(code); }
 }
 
+/** Server error codes that mean "open the account sheet" rather than "show an error". */
+export const isAccountError = (e: unknown) =>
+  e instanceof ApiError && (e.code === 'unauthorized' || e.code === 'profile-incomplete');
+
 async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const base = serverUrl();
   if (!base) throw new ApiError(0, 'no-server');
@@ -32,6 +44,8 @@ async function call<T>(path: string, init: { method?: string; body?: unknown } =
     method: init.method ?? 'GET',
     headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: `Bearer ${t}` } : {}) },
     body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    // On the web the Google sign-in leaves a session cookie: send it so the token can be picked up.
+    credentials: Platform.OS === 'web' ? 'include' : undefined,
   });
   const newToken = res.headers.get('set-auth-token');
   if (newToken) await setToken(newToken);
@@ -40,29 +54,58 @@ async function call<T>(path: string, init: { method?: string; body?: unknown } =
   return data as T;
 }
 
+/** Current account, or null when signed out. A web session cookie (Google) is turned into a token. */
 export async function getMe(): Promise<Me | null> {
-  if (!(await getToken())) return null;
-  const s = await call<{ user: Me } | null>('/api/auth/get-session').catch(() => null);
-  return s?.user ?? null;
+  const hadToken = !!(await getToken());
+  if (!hadToken && Platform.OS !== 'web') return null;
+  const s = await call<{ user: Me; session: { token: string } } | null>('/api/auth/get-session');
+  if (!s?.user) {
+    if (hadToken) await setToken(null);
+    return null;
+  }
+  if (!hadToken && s.session?.token) await setToken(s.session.token);
+  return s.user;
 }
 
-/** Sessione garantita: se non c'è, entra come ospite. */
-export async function ensureMe(): Promise<Me> {
-  const me = await getMe();
-  if (me) return me;
-  const r = await call<{ user: Me }>('/api/auth/sign-in/anonymous', { method: 'POST', body: {} });
-  return r.user;
-}
+/** What the server offers for signing in (Google only when configured on the server). */
+export const serverInfo = () => call<{ ok: boolean; google?: boolean }>('/api/health');
 
-export const signUp = (email: string, password: string, name: string, birthDate: string) =>
-  call<{ user: Me }>('/api/auth/sign-up/email', { method: 'POST', body: { email, password, name, birthDate } });
+export const signUp = (p: { email: string; password: string; name: string; birthDate: string; avatarColor?: string }) =>
+  call<{ user: Me }>('/api/auth/sign-up/email', { method: 'POST', body: p });
 export const signIn = (email: string, password: string) =>
-  call<{ user: Me }>('/api/auth/sign-in/email', { method: 'POST', body: { email, password } });
+  call<{ user: Me }>('/api/auth/sign-in/email', { method: 'POST', body: { email, password, rememberMe: true } });
+
+/** Web only: starts the Google sign-in; the page comes back to `returnTo` with a session cookie. */
+export async function googleSignInUrl(returnTo: string) {
+  const r = await call<{ url: string }>('/api/auth/sign-in/social', {
+    method: 'POST', body: { provider: 'google', callbackURL: returnTo, errorCallbackURL: returnTo, disableRedirect: true },
+  });
+  return r.url;
+}
+
 export async function signOut() {
   await call('/api/auth/sign-out', { method: 'POST', body: {} }).catch(() => {});
   await setToken(null);
 }
-export const updateName = (name: string) => call('/api/auth/update-user', { method: 'POST', body: { name } });
+
+/** Name, avatar color and (once only, if missing) birth date. */
+export const updateProfile = (p: { name?: string; avatarColor?: string; birthDate?: string }) =>
+  call<{ status: boolean }>('/api/auth/update-user', { method: 'POST', body: p });
+
+/** Deletes the account and everything linked to it. Email accounts confirm with the password. */
+export async function deleteAccount(password?: string) {
+  await call('/api/auth/delete-user', { method: 'POST', body: password ? { password } : {} });
+  await setToken(null);
+}
+
+/** Sign-in methods of the account ("credential" = email and password, "google"). */
+export const listAccounts = () => call<{ providerId: string }[]>('/api/auth/list-accounts');
+
+export interface OnlineStats { games: number; solved: number; avgSolveMs: number | null }
+export const onlineStats = () => call<OnlineStats>('/api/me/stats');
+
+/** Creates a live duel room (needs an account). */
+export const createRoom = (curve: Curve) => call<{ code: string }>('/api/rooms', { method: 'POST', body: { curve } }).then((r) => r.code);
 
 export interface ChallengeEntry { name: string; solved: number; tiebreakMs: number; me: boolean; words?: EntryWord[] }
 export interface ServerChallenge {
@@ -76,11 +119,12 @@ export interface ChallengeSummary {
 
 export const createChallenge = (curve: Curve) => call<{ id: string; curve: Curve; seed: number; quizIds: string[] }>('/api/challenges', { method: 'POST', body: { curve } });
 export const getChallenge = (id: string) => call<ServerChallenge>(`/api/challenges/${id}`);
-export const submitEntry = (id: string, name: string, words: EntryWord[]) =>
-  call<{ solved: number; tiebreakMs: number }>(`/api/challenges/${id}/entries`, { method: 'POST', body: { name, words } });
+/** Saves the result of a server challenge (the leaderboard shows the account name). */
+export const submitEntry = (id: string, words: EntryWord[]) =>
+  call<{ solved: number; tiebreakMs: number }>(`/api/challenges/${id}/entries`, { method: 'POST', body: { words } });
 export const myChallenges = () => call<ChallengeSummary[]>('/api/me/challenges');
 
-// ---- Amici ----
+// ---- Friends ----
 export interface Friend { id: string; name: string; online?: boolean }
 export interface Invite { id: number; kind: 'challenge' | 'duel'; ref: string; from: Friend; at: string }
 export interface FriendsOverview { code: string; friends: Friend[]; incoming: Friend[]; outgoing: Friend[]; invites: Invite[] }
@@ -93,15 +137,14 @@ export const sendInvites = (to: string[], kind: Invite['kind'], ref: string) =>
   call<{ sent: number }>('/api/invites', { method: 'POST', body: { to, kind, ref } });
 export const markInviteSeen = (id: number) => call(`/api/invites/${id}/seen`, { method: 'POST', body: {} });
 
-// ---- Sicurezza e video ----
-export const videoStatus = () => call<{ ok: boolean; reason?: 'guest' | 'age' }>('/api/me/video');
+// ---- Safety and video ----
+export const videoStatus = () => call<{ ok: boolean; reason?: 'age' }>('/api/me/video');
 export const turnServers = () => call<{ iceServers: RTCIceServer[] }>('/api/turn');
 export const blockUser = (id: string) => call(`/api/users/${id}/block`, { method: 'POST', body: {} });
 export const unblockUser = (id: string) => call(`/api/users/${id}/unblock`, { method: 'POST', body: {} });
 export const reportUser = (id: string, reason: string, context?: string) =>
   call(`/api/users/${id}/report`, { method: 'POST', body: { reason, context } });
 export const listBlocked = () => call<Friend[]>('/api/me/blocked');
-
 // ---- Notifications (bell) ----
 export type { AppNotification, NotificationsResponse } from '@lexfaceoff/game-core';
 export const getNotifications = () => call<NotificationsResponse>('/api/me/notifications');

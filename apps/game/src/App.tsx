@@ -19,7 +19,7 @@ import { ResultsScreen } from './screens/ResultsScreen';
 import { OnlineScreen } from './screens/OnlineScreen';
 import { serverUrl } from './game/online';
 import {
-  createChallenge, ensureMe, getChallenge, getMe, markInviteSeen, sendInvites, submitEntry,
+  createChallenge, getChallenge, markInviteSeen, sendInvites, submitEntry,
   type ChallengeEntry, type Friend, type Invite, type ServerChallenge,
 } from './game/api';
 import { createRoom } from './game/online';
@@ -30,9 +30,11 @@ import { SoloSetupScreen } from './screens/SoloSetupScreen';
 import { HotseatSetupScreen } from './screens/HotseatSetupScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
-import { AccountScreen } from './screens/AccountScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { AccountProvider, useAccount } from './account/AccountContext';
+import { AccountSettingsSection } from './account/AccountSettingsSection';
 import { shortId } from '@lexfaceoff/quiz-data';
-import { Button, ui } from './components/ui';
+import { Body, Button, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
 import { prepareMic } from './voice';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
@@ -49,7 +51,7 @@ type Screen =
   | { kind: 'online'; code?: string }
   | { kind: 'challenges' }
   | { kind: 'challengeDetail'; id: string }
-  | { kind: 'account' }
+  | { kind: 'profile' }
   | { kind: 'friends'; code?: string }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string };
@@ -68,10 +70,27 @@ interface LocalGameSpec {
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 export default function App() {
+  return (
+    <AccountProvider>
+      <Main />
+    </AccountProvider>
+  );
+}
+
+/** Screens that talk to the server: entering one needs an account (no guests online). */
+type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' }>;
+
+function Main() {
   const { t } = useTranslation();
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [settings, setSettings] = useState<Settings | null>(null);
   const [bests, setBests] = useState<Bests>({});
+  const account = useAccount();
+  const { requireAccount, takeResume } = account;
+  // Online sections ask for the account first; closing the sheet leaves the player where they were.
+  const goOnline = useCallback((target: OnlineScreenSpec) => {
+    requireAccount(() => setScreen(target), JSON.stringify(target));
+  }, [requireAccount]);
   // Fonts are bundled with the app; if loading fails we still render with system fonts.
   const [fontsLoaded, fontError] = useFonts({
     Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold,
@@ -86,30 +105,32 @@ export default function App() {
       const room = new URLSearchParams(search).get('stanza');
       const sfida = new URLSearchParams(search).get('sfida');
       const amico = new URLSearchParams(search).get('amico');
-      if (amico && serverUrl()) setScreen({ kind: 'friends', code: amico.toUpperCase() });
-      else if (sfida && serverUrl()) setScreen({ kind: 'challengeDetail', id: sfida });
-      else if (ch) setScreen({ kind: 'challengeIntro', challenge: ch });
-      else if (room && serverUrl()) setScreen({ kind: 'online', code: room.toUpperCase() });
+      // Invite links open an online screen: the menu stays underneath, so closing the account sheet
+      // lands on the menu. After a Google sign-in the page reloads and resumes the saved destination.
+      const resume = takeResume();
+      let target: OnlineScreenSpec | null = null;
+      if (resume) {
+        try { target = JSON.parse(resume) as OnlineScreenSpec; } catch { target = null; }
+      }
+      if (!target && amico && serverUrl()) target = { kind: 'friends', code: amico.toUpperCase() };
+      else if (!target && sfida && serverUrl()) target = { kind: 'challengeDetail', id: sfida };
+      else if (!target && room && serverUrl()) target = { kind: 'online', code: room.toUpperCase() };
+      if (ch && !target) setScreen({ kind: 'challengeIntro', challenge: ch });
       else setScreen({ kind: 'home' });
+      if (target) goOnline(target);
     })();
-  }, []);
+  }, []); // runs once at startup
 
-  // Notifications need a registered account; checked again every time the menu is shown.
-  const [hasAccount, setHasAccount] = useState(false);
-  useEffect(() => {
-    if (screen.kind !== 'home' || !serverUrl()) return;
-    getMe().then((me) => setHasAccount(!!me && !me.isAnonymous), () => {});
-  }, [screen.kind]);
-  // Polling pauses during a match; the list is kept for when the menu comes back.
-  const notifications = useNotifications(hasAccount, { paused: screen.kind === 'local' });
+  // Notifications need a complete account; polling pauses during a match and keeps the list.
+  const notifications = useNotifications(!!serverUrl() && account.ready, { paused: screen.kind === 'local' });
 
   const openNotification = useCallback((n: AppNotification) => {
     if (n.kind === 'duel-invite') {
       void markInviteSeen(Number(n.id.replace('invite:', ''))).catch(() => {});
-      setScreen({ kind: 'online', code: n.ref });
-    } else if (n.kind === 'challenge-invite') setScreen({ kind: 'challengeDetail', id: n.ref });
-    else if (n.kind === 'match-turn') setScreen({ kind: 'challenges' });
-  }, []);
+      goOnline({ kind: 'online', code: n.ref });
+    } else if (n.kind === 'challenge-invite') goOnline({ kind: 'challengeDetail', id: n.ref });
+    else if (n.kind === 'match-turn') goOnline({ kind: 'challenges' });
+  }, [goOnline]);
 
   const updateSettings = useCallback((s: Settings) => {
     setSettings(s);
@@ -182,7 +203,7 @@ export default function App() {
     if (game.server) {
       const id = game.server.id;
       const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
-      submitEntry(id, settings?.names[0] ?? '', words)
+      submitEntry(id, words)
         .then(() => getChallenge(id))
         .then((c) => c.entries, (e: Error) => e.message)
         .then((leaderboard) => setTimeout(() => setScreen((cur) => (cur.kind === 'results' && cur.game === game ? { ...cur, leaderboard } : cur)), 950));
@@ -198,12 +219,12 @@ export default function App() {
   if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
   else if (screen.kind === 'home') {
     body = (
-      <HomeScreen name={settings.names[0]} onlineAvailable={!!serverUrl()} friendsBadge={notifications.counts.friends}
-        bell={hasAccount ? <NotificationCenter notifications={notifications} onOpen={openNotification} /> : undefined}
+      <HomeScreen me={account.me ?? null} onlineAvailable={!!serverUrl()} friendsBadge={notifications.counts.friends}
+        bell={account.ready ? <NotificationCenter notifications={notifications} onOpen={openNotification} /> : undefined}
         badges={notifications.counts}
-        onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => setScreen({ kind: 'onlineMenu' })}
-        onProfile={() => setScreen({ kind: 'account' })}
-        onFriends={() => setScreen({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
+        onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => goOnline({ kind: 'onlineMenu' })}
+        onProfile={() => setScreen({ kind: 'profile' })}
+        onFriends={() => goOnline({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
     );
   } else if (screen.kind === 'offline') {
     body = <OfflineScreen curve={settings.curve} bests={bests} onSolo={() => setScreen({ kind: 'soloSetup' })}
@@ -218,30 +239,26 @@ export default function App() {
     body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'challenges' })}
       onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome} />;
   } else if (screen.kind === 'settings') {
-    body = <SettingsScreen settings={settings} onSettings={updateSettings} onAccount={serverUrl() ? () => setScreen({ kind: 'account' }) : undefined} onBack={goHome} />;
+    body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
     body = (
-      <View style={ui.screen}>
-        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('challenge.title', { name: c.name })}</Text>
-        <Text style={ui.text}>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Text>
-        <Button label={t('challenge.accept')} primary onPress={() => void startSolo(c)} />
-        <Button label={t('results.home')} onPress={goHome} />
-      </View>
+      <Screen footer={<Button variant="primary" size="lg" label={t('challenge.accept')} onPress={() => void startSolo(c)} />}>
+        <ScreenHeader title={t('challenge.title', { name: c.name })} onBack={goHome} />
+        <Body>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Body>
+      </Screen>
     );
   } else if (screen.kind === 'challenges') {
     body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;
   } else if (screen.kind === 'challengeDetail') {
-    body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); setScreen({ kind: 'challenges' }); }} />;
+    body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); goOnline({ kind: 'challenges' }); }} />;
   } else if (screen.kind === 'friends') {
     const challengeFriend = async (f: Friend) => {
-      await ensureMe();
       const c = await createChallenge(settings.curve);
       await sendInvites([f.id], 'challenge', c.id);
       startServerChallenge(await getChallenge(c.id));
     };
     const duelFriend = async (f: Friend) => {
-      await ensureMe();
       const code = await createRoom(settings.curve);
       await sendInvites([f.id], 'duel', code);
       setScreen({ kind: 'online', code });
@@ -251,16 +268,14 @@ export default function App() {
       setScreen(i.kind === 'duel' ? { kind: 'online', code: i.ref } : { kind: 'challengeDetail', id: i.ref });
     };
     body = (
-      <FriendsScreen name={settings.names[0]} initialCode={screen.code}
-        onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })}
+      <FriendsScreen initialCode={screen.code}
         onChallenge={challengeFriend} onDuel={duelFriend} onInvite={openInvite} onBack={goHome} />
     );
-  } else if (screen.kind === 'account') {
-    body = <AccountScreen onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onBack={goHome} />;
+  } else if (screen.kind === 'profile') {
+    body = <ProfileScreen bests={bests} onBack={goHome} />;
   } else if (screen.kind === 'online') {
     body = (
-      <OnlineScreen name={settings.names[0]} curve={settings.curve} voice={settings.voice} initialCode={screen.code}
-        onName={(n) => updateSettings({ ...settings, names: [n, settings.names[1]] })} onExit={goHome} />
+      <OnlineScreen name={account.me?.name ?? ''} curve={settings.curve} voice={settings.voice} initialCode={screen.code} onExit={goHome} />
     );
   } else if (screen.kind === 'local') {
     body = <LocalGame key={screen.game.key} game={screen.game} voice={settings.voice} onFinished={finished} onQuit={goHome} />;

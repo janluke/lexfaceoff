@@ -2,14 +2,17 @@
 
 | Percorso | Cosa fa | Dove vive lo stato |
 |---|---|---|
-| `POST /api/rooms`, `GET /api/rooms/:code/ws` | Duelli online in tempo reale | Un Durable Object per stanza (`DuelRoom`), stessa logica dell'app (`game-core/src/room.ts`) |
-| `/api/auth/*` | Account (Better Auth): ospite, email e password, Google se configurato | Postgres |
+| `POST /api/rooms`, `GET /api/rooms/:code/ws?token=` | Duelli online in tempo reale | Un Durable Object per stanza (`DuelRoom`), stessa logica dell'app (`game-core/src/room.ts`) |
+| `/api/auth/*` | Account (Better Auth): email e password, Google se configurato; data di nascita e colore dell'avatar, eliminazione dell'account | Postgres |
+| `GET /api/me/stats` | Statistiche del profilo (partite online, parole indovinate, tempo medio) | Postgres |
 | `GET/POST /api/friends`, `POST /api/friends/:id/accept\|remove`, `POST /api/invites`, `POST /api/invites/:id/seen` | Amici: codice amico, richieste, chi è online (visto negli ultimi 2 minuti), inviti a sfide e duelli | Postgres |
 | `POST /api/users/:id/block\|unblock\|report`, `GET /api/me/blocked`, `GET /api/me/video`, `GET /api/turn` | Sicurezza e video: blocchi, segnalazioni (coda da controllare a mano), stato del video, server STUN/TURN | Postgres |
 | `POST /api/challenges`, `GET /api/challenges/:id`, `POST /api/challenges/:id/entries`, `GET /api/me/challenges` | Sfide asincrone: stesse parole per tutti, classifica | Postgres |
 
 L'app usa un token bearer (header `Authorization`), niente cookie, così funziona uguale sul web e nell'app nativa.
-Chi gioca da ospite e poi crea l'account si porta dietro sfide, amici e codice amico.
+Non ci sono ospiti: ogni percorso `/api/` tranne `/api/auth/*` e `/api/health` richiede un account con il profilo completo
+(`401 unauthorized` senza sessione, `403 profile-incomplete` se manca la data di nascita, per esempio dopo l'iscrizione con Google).
+La data di nascita si dichiara una volta sola e non si cambia più (il video è solo per maggiorenni).
 
 ## App web e anteprime dei link
 

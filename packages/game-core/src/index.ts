@@ -8,4 +8,5 @@ export * from './deck';
 export * from './room';
 export * from './challenge';
 export * from './age';
+export * from './profile';
 export * from './notifications';

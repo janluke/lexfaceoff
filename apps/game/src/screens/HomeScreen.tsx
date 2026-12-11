@@ -2,16 +2,19 @@ import type { ReactNode } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 'lucide-react-native';
-import { Badge, Card, IconButton, IconTile, Monogram, Screen } from '../components/ui';
+import { Badge, Card, IconTile, Monogram, Screen } from '../components/ui';
 import { colors, fonts, space } from '../theme';
 import { useEntrance } from '../components/motion';
+import { Avatar } from '../account/Avatar';
+import type { Me } from '../game/api';
 
 /**
  * Main menu: three sections with the same weight (offline, online, tournaments), the bell for
  * notifications and the avatar in the header, friends and settings at the bottom.
  */
-export function HomeScreen({ name, onlineAvailable, bell, badges, friendsBadge, onOffline, onOnline, onTournaments, onProfile, onFriends, onSettings }: {
-  name: string;
+export function HomeScreen({ me, onlineAvailable, bell, badges, friendsBadge, onOffline, onOnline, onTournaments, onProfile, onFriends, onSettings }: {
+  /** Signed-in player (their avatar in the header), or null. */
+  me: Me | null;
   onlineAvailable: boolean;
   /** Notification bell with its panel (only with an account). */
   bell?: ReactNode;
@@ -50,7 +53,7 @@ export function HomeScreen({ name, onlineAvailable, bell, badges, friendsBadge, 
         <View style={styles.headerRight}>
           {onlineAvailable && bell}
           <Card onPress={onProfile} accessibilityLabel={t('menu.profile')} style={styles.avatarBtn}>
-            <Monogram name={name || t('players.you')} color={colors.p1} size={44} />
+            {me ? <Avatar me={me} size={44} /> : <Monogram name="?" color={colors.accentText} size={44} />}
           </Card>
         </View>
       </View>
