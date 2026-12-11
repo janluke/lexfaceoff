@@ -225,7 +225,7 @@ export default {
         if (path === '/api/duels/seek/cancel' && req.method === 'POST') return send(await cancelSeek(pool, user));
         if (path === '/api/duels' && req.method === 'POST') {
           const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
-          if (body.mode === 'random') return send(await startRandomDuel(pool, user, paired));
+          if (body.mode === 'random') return send(await startRandomDuel(pool, user, body.range, paired));
           if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
           return json({ error: 'bad-request' }, { status: 400 }, h);
         }

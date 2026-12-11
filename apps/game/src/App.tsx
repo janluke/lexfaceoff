@@ -11,6 +11,7 @@ import { buildDeck, compareScores, decideMatch, playerScore, prefixDeck, type Cu
 import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
 import { useLocalMatch } from './game/useLocalMatch';
 import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from './game/challenge';
+import { AsyncSearchScreen } from './screens/AsyncSearchScreen';
 import { GameScreen } from './screens/GameScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
@@ -71,6 +72,7 @@ type Screen =
   | { kind: 'friends'; code?: string }
   | { kind: 'matches' }
   | { kind: 'liveSearch' }
+  | { kind: 'asyncSearch' }
   | { kind: 'duelResult'; id: string; saving: boolean; saveError?: string | null }
   | { kind: 'localTournaments' }
   | { kind: 'localTournament'; entry: LocalTournament }
@@ -270,7 +272,7 @@ function Main() {
     setStartingDuel(true);
     setOnlineError(null);
     try {
-      await seekRandomDuel();
+      await seekRandomDuel(settings?.asyncRange ?? null);
       setScreen({ kind: 'matches' });
     } catch (e) {
       if (isAccountError(e)) return requireAccount(() => setScreen({ kind: 'onlineMenu' }), JSON.stringify({ kind: 'onlineMenu' }));
@@ -279,7 +281,7 @@ function Main() {
     } finally {
       setStartingDuel(false);
     }
-  }, [requireAccount, t]);
+  }, [requireAccount, t, settings?.asyncRange]);
 
   const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
     if (game.duel) {
@@ -423,18 +425,22 @@ function Main() {
       onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome}
       extra={<>
         <RandomOpponentSection name={account.me?.name ?? ''} level={level} busy={startingDuel} seeking={seeking}
-          onAsync={() => (seeking ? setScreen({ kind: 'matches' }) : void seekRandom())} onLive={() => setScreen({ kind: 'liveSearch' })} />
+          onAsync={() => setScreen({ kind: seeking ? 'matches' : 'asyncSearch' })} onLive={() => setScreen({ kind: 'liveSearch' })} />
         {onlineError && <Notice tone="error">{onlineError}</Notice>}
       </>} />;
   } else if (screen.kind === 'matches') {
     body = <MatchesScreen onPlay={(d) => void startDuel(() => playDuel(d.id))} onOpen={(d) => setScreen({ kind: 'duelResult', id: d.id, saving: false })}
       onChallenges={() => setScreen({ kind: 'challenges' })} onBack={() => setScreen({ kind: 'onlineMenu' })} />;
+  } else if (screen.kind === 'asyncSearch') {
+    body = <AsyncSearchScreen name={account.me?.name ?? ''} level={level} range={settings.asyncRange} busy={startingDuel}
+      onRange={(asyncRange) => updateSettings({ ...settings, asyncRange })} onSearch={() => void seekRandom()}
+      onBack={() => setScreen({ kind: 'onlineMenu' })} />;
   } else if (screen.kind === 'liveSearch') {
     body = <LiveSearchScreen name={account.me?.name ?? ''} rating={level?.rating ?? null} onRoom={(code) => setScreen({ kind: 'online', code })}
       onBack={() => setScreen({ kind: 'onlineMenu' })} />;
   } else if (screen.kind === 'duelResult') {
     body = <DuelResultScreen id={screen.id} name={account.me?.name || t('players.you')} saving={screen.saving} saveError={screen.saveError}
-      onAgain={(d) => void (d.kind === 'friend' && d.opponent ? startDuel(() => startFriendDuel(d.opponent!.id)) : seekRandom())}
+      onAgain={(d) => (d.kind === 'friend' && d.opponent ? void startDuel(() => startFriendDuel(d.opponent!.id)) : setScreen({ kind: 'asyncSearch' }))}
       onMatches={() => setScreen({ kind: 'matches' })} onHome={goHome} />;
   } else if (screen.kind === 'settings') {
     body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;

@@ -8,7 +8,7 @@
  */
 import type { Pool, PoolClient } from 'pg';
 import {
-  asyncRatingWindow, buildDeck, CHALLENGE_WORDS, curveForRating, DEFAULT_MATCH_RULES, DEFAULT_RATING,
+  ASYNC_RANGES, asyncCompatible, buildDeck, CHALLENGE_WORDS, curveForRating, DEFAULT_MATCH_RULES, DEFAULT_RATING,
   duelOutcome, ratingDeltas, scoreEntry,
 } from '@lexfaceoff/game-core';
 import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
@@ -77,15 +77,20 @@ async function userName(db: Pool | PoolClient, id: string): Promise<string> {
 /**
  * "Avversario casuale, in differita": joins the queue of players looking for an opponent and is paired
  * right away if someone suitable is waiting (closest level first, the accepted gap widens with waiting
- * time). Nobody plays before knowing who they face: the paired duel lands in "Da giocare" for both.
+ * time, unless the player asked for a fixed `range`). Choosing a random opponent accepts whoever is paired:
+ * nobody plays before knowing who they face, and the paired duel lands in "Da giocare" for both.
  * `onPaired` is told about the other player, who may be waiting with the app open.
  */
-export async function startRandomDuel(db: Pool, user: User, onPaired?: (otherId: string) => void): Promise<Res> {
+export async function startRandomDuel(db: Pool, user: User, range: unknown, onPaired?: (otherId: string) => void): Promise<Res> {
+  if (range !== undefined && range !== null && !(ASYNC_RANGES as readonly unknown[]).includes(range)) {
+    return { status: 400, body: { error: 'bad-request' } };
+  }
   await settleStale(db, user.id);
   const me = await getRating(db, user.id);
   await db.query(
-    `INSERT INTO duel_seek (user_id, rating) VALUES ($1, $2) ON CONFLICT (user_id) DO UPDATE SET rating = EXCLUDED.rating`,
-    [user.id, me.rating]);
+    `INSERT INTO duel_seek (user_id, rating, range) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id) DO UPDATE SET rating = EXCLUDED.rating, range = EXCLUDED.range`,
+    [user.id, me.rating, range ?? null]);
   const paired = await pairSeek(db, user.id);
   if (paired) {
     onPaired?.(paired.other);
@@ -100,31 +105,33 @@ export async function cancelSeek(db: Pool, user: User): Promise<Res> {
   return { status: 200, body: { ok: true } };
 }
 
-async function seekOf(db: Pool | PoolClient, userId: string): Promise<{ since: string } | null> {
-  const { rows } = await db.query('SELECT created_at FROM duel_seek WHERE user_id = $1', [userId]);
-  return rows[0] ? { since: (rows[0].created_at as Date).toISOString() } : null;
+/** Waiting in the queue: since when, at which level, with which range (null = automatic). */
+async function seekOf(db: Pool | PoolClient, userId: string): Promise<{ since: string; rating: number; range: number | null } | null> {
+  const { rows } = await db.query('SELECT created_at, rating, range FROM duel_seek WHERE user_id = $1', [userId]);
+  return rows[0] ? { since: (rows[0].created_at as Date).toISOString(), rating: rows[0].rating, range: rows[0].range } : null;
 }
 
 /**
- * Pairs the waiting player `userId` with another one in the queue, if any is acceptable: the gap must fit the
- * window of whichever of the two has waited longer. Creates the duel (nobody has played yet) and empties both
+ * Pairs the waiting player `userId` with another one in the queue, if any is acceptable (asyncCompatible:
+ * each player's range, or the automatic window of whichever has waited longer); the closest level first. Creates the duel (nobody has played yet) and empties both
  * seats. Pairings are serialized with an advisory lock so two players can't both end up waiting.
  */
 async function pairSeek(db: Pool, userId: string): Promise<{ id: string; other: string } | null> {
   return tx(db, async (c) => {
     await c.query(`SELECT pg_advisory_xact_lock(hashtext('duel_seek'))`);
-    const mine = await c.query('SELECT rating, created_at FROM duel_seek WHERE user_id = $1', [userId]);
+    const mine = await c.query('SELECT rating, range, created_at FROM duel_seek WHERE user_id = $1', [userId]);
     const me = mine.rows[0];
     if (!me) return null;
     const { rows } = await c.query(
-      `SELECT s.user_id, s.rating, s.created_at FROM duel_seek s
+      `SELECT s.user_id, s.rating, s.range, s.created_at FROM duel_seek s
        WHERE s.user_id <> $1
          AND NOT EXISTS (SELECT 1 FROM block WHERE (blocker = $1 AND blocked = s.user_id) OR (blocker = s.user_id AND blocked = $1))
        ORDER BY abs(s.rating - $2), s.created_at LIMIT 50`, [userId, me.rating]);
     const now = Date.now();
     const waited = (t: Date) => now - t.getTime();
-    const pick = rows.find((r) => Math.abs(r.rating - me.rating)
-      <= asyncRatingWindow(Math.max(waited(r.created_at), waited(me.created_at))));
+    const pick = rows.find((r) => asyncCompatible(
+      { rating: me.rating, range: me.range, waitMs: waited(me.created_at) },
+      { rating: r.rating, range: r.range, waitMs: waited(r.created_at) }));
     if (!pick) return null;
     await c.query('DELETE FROM duel_seek WHERE user_id = ANY($1)', [[userId, pick.user_id]]);
     // The one who waited longer is player A; the words follow the level of both.

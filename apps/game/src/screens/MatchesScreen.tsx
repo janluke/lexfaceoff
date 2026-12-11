@@ -143,6 +143,8 @@ function SeekingCard({ seeking, t, onCancel }: { seeking: Seeking; t: TFunction;
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={styles.name} accessibilityLiveRegion="polite">{t('duels.seeking')}</Text>
           <Muted style={styles.small}>{t('duels.seekingSub', { wait })}</Muted>
+          <Muted style={styles.small}>{seeking.range === null ? t('duels.seekingRangeAuto')
+            : t('duels.seekingRange', { min: Math.max(0, seeking.rating - seeking.range), max: seeking.rating + seeking.range })}</Muted>
         </View>
       </View>
       <View style={styles.actions}>

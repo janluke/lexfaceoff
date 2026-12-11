@@ -3,6 +3,8 @@ CREATE TABLE IF NOT EXISTS duel_seek (
   user_id    text PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE,
   -- level when the search started: pairing prefers the closest one
   rating     integer NOT NULL,
+  -- level range the player requires (± points), NULL = automatic window that widens with waiting time
+  range      integer,
   created_at timestamptz NOT NULL DEFAULT now()
 );
 

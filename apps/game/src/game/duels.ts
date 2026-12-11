@@ -44,7 +44,7 @@ export interface DuelDetail extends DuelItem {
 }
 
 /** You are in the queue for a random opponent in differita, since this time. */
-export interface Seeking { since: string }
+export interface Seeking { since: string; rating: number; range: number | null }
 
 export interface MyDuels { rating: Level; seeking: Seeking | null; toPlay: DuelItem[]; waiting: DuelItem[]; finished: DuelItem[] }
 
@@ -53,7 +53,8 @@ export type SeekResult = { status: 'paired'; id: string } | { status: 'searching
 
 export const myDuels = () => call<MyDuels>('/api/me/duels');
 export const getDuel = (id: string) => call<DuelDetail>(`/api/duels/${id}`);
-export const seekRandomDuel = () => call<SeekResult>('/api/duels', { method: 'POST', body: { mode: 'random' } });
+/** Joins the random queue; `range` = level range required (± points), null = automatic. */
+export const seekRandomDuel = (range: number | null) => call<SeekResult>('/api/duels', { method: 'POST', body: { mode: 'random', range } });
 export const cancelSeek = () => call('/api/duels/seek/cancel', { method: 'POST', body: {} });
 export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });

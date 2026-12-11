@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  asyncRatingWindow, curveForRating, duelOutcome, expectedScore, liveRatingWindow, MIN_RATING, pairQueue, ratingDeltas,
+  asyncCompatible, asyncRatingWindow, curveForRating, duelOutcome, expectedScore, liveRatingWindow, MIN_RATING, pairQueue, ratingDeltas,
 } from '../src';
 
 describe('duelOutcome', () => {
@@ -44,6 +44,17 @@ describe('windows and curves', () => {
     expect(asyncRatingWindow(9 * 60_000)).toBe(150);
     expect(asyncRatingWindow(25 * 60_000)).toBe(450);
     expect(asyncRatingWindow(60 * 60_000)).toBe(Infinity);
+  });
+  it('respects the level range each player asked for', () => {
+    const p = (rating: number, range: number | null, waitMs = 0) => ({ rating, range, waitMs });
+    expect(asyncCompatible(p(1200, null), p(1300, null))).toBe(true);
+    expect(asyncCompatible(p(1200, null), p(1400, null))).toBe(false);
+    // the automatic window widens with the longer wait of the two
+    expect(asyncCompatible(p(1200, null, 61 * 60_000), p(1900, null))).toBe(true);
+    // an explicit range is a hard condition, even after a long wait
+    expect(asyncCompatible(p(1200, 100, 61 * 60_000), p(1350, null))).toBe(false);
+    expect(asyncCompatible(p(1200, 400), p(1350, null, 61 * 60_000))).toBe(true);
+    expect(asyncCompatible(p(1200, 400), p(1350, 100))).toBe(false);
   });
   it('maps rating to word difficulty', () => {
     expect(curveForRating(900)).toBe('facile');

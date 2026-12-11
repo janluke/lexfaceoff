@@ -62,6 +62,23 @@ export function asyncRatingWindow(waitMs: number): number {
   const steps = Math.floor(Math.max(0, waitMs) / ASYNC_WIDEN_MS);
   return waitMs >= ASYNC_ANYONE_MS ? Infinity : 150 + 150 * steps;
 }
+/**
+ * Level ranges a player can require when looking for a random opponent in differita: only opponents within
+ * ± this many points of their level (both players' conditions must hold). Without one, the window widens.
+ */
+export const ASYNC_RANGES = [100, 200, 400] as const;
+export type AsyncRange = (typeof ASYNC_RANGES)[number];
+
+/** Can two players in the async queue be paired? `range` null = automatic window, which widens with waiting. */
+export function asyncCompatible(
+  a: { rating: number; range: number | null; waitMs: number },
+  b: { rating: number; range: number | null; waitMs: number },
+): boolean {
+  const gap = Math.abs(a.rating - b.rating);
+  const auto = asyncRatingWindow(Math.max(a.waitMs, b.waitMs));
+  return gap <= (a.range ?? auto) && gap <= (b.range ?? auto);
+}
+
 /** The asynchronous window widens by 150 every this long... */
 export const ASYNC_WIDEN_MS = 10 * 60_000;
 /** ...and accepts anyone after this long. */
