@@ -1,5 +1,7 @@
 export interface Env {
   DUEL_ROOM: DurableObjectNamespace;
+  /** Live random-opponent search (one instance). */
+  MATCHMAKER: DurableObjectNamespace;
   /** File dell'app web (apps/game/dist), se il Worker la serve. */
   ASSETS?: Fetcher;
   /** Postgres (Neon in produzione, locale in sviluppo) tramite Hyperdrive. */
