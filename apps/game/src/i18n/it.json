@@ -499,7 +499,9 @@
     "outcome": {
       "win": "Hai vinto {{me}} a {{them}}",
       "loss": "Hai perso {{me}} a {{them}}",
-      "draw": "Pareggio {{me}} a {{them}}"
+      "draw": "Pareggio {{me}} a {{them}}",
+      "abandonedWin": "Ha abbandonato: hai vinto",
+      "abandonedLoss": "Hai abbandonato: hai perso"
     },
     "deltaA11y": "Livello {{delta}}",
     "play": "Gioca",
@@ -511,7 +513,10 @@
       "draw": "Pareggio",
       "waiting": "Tocca a {{name}}",
       "searching": "Cerco un avversario del tuo livello",
-      "later": "Il risultato arriva quando ha giocato anche l'altro: lo trovi in Partite."
+      "later": "Il risultato arriva quando ha giocato anche l'altro: lo trovi in Partite.",
+      "abandonedWin": "Hai vinto: ha abbandonato",
+      "abandonedLoss": "Hai abbandonato",
+      "discarded": "Duello annullato"
     },
     "notPlayed": "non ha ancora giocato",
     "tiebreak": "{{s}} s all'ultima parola",
@@ -523,10 +528,15 @@
     "vsRandom": "In differita · avversario casuale",
     "vsFriend": "In differita contro {{name}}",
     "vsOpponent": "In differita contro {{name}} ({{count}} parole)",
-    "tooMany": "Hai già 5 duelli in attesa di un avversario: aspetta che qualcuno li giochi.",
     "startError": "Non sono riuscito ad avviare il duello. Riprova.",
     "linkChallenges": "Sfide con link",
-    "linkChallengesSub": "Più giocatori, stesse parole, classifica"
+    "linkChallengesSub": "Più giocatori, stesse parole, classifica",
+    "vsAbandoned": "In differita contro {{name}}, che ha abbandonato: finisci la partita e vinci",
+    "discarded": "Annullato: avete abbandonato entrambi",
+    "theyAbandoned": "Ha abbandonato",
+    "youAbandonedWait": "Hai abbandonato · tocca a {{name}}",
+    "youAbandonedSearch": "Hai abbandonato · cerco un avversario",
+    "abandoned": "abbandonato"
   },
   "arena": {
     "title": "Avversario in diretta",

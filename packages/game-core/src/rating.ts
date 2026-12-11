@@ -13,10 +13,16 @@ export const MIN_RATING = 100;
 export interface DuelScore {
   solved: number;
   tiebreakMs: number;
+  /** The player left the game (quit, or never sent it): they lose whatever their words. */
+  abandoned?: boolean;
 }
 
-/** 1 if `a` wins, 0 if `b` wins, 0.5 on a perfect tie (same words, same time left at the last solve). */
-export function duelOutcome(a: DuelScore, b: DuelScore): 0 | 0.5 | 1 {
+/**
+ * 1 if `a` wins, 0 if `b` wins, 0.5 on a perfect tie (same words, same time left at the last solve).
+ * Whoever abandoned loses; null when both abandoned (the duel is discarded).
+ */
+export function duelOutcome(a: DuelScore, b: DuelScore): 0 | 0.5 | 1 | null {
+  if (a.abandoned || b.abandoned) return a.abandoned && b.abandoned ? null : a.abandoned ? 0 : 1;
   if (a.solved !== b.solved) return a.solved > b.solved ? 1 : 0;
   if (a.tiebreakMs !== b.tiebreakMs) return a.tiebreakMs > b.tiebreakMs ? 1 : 0;
   return 0.5;

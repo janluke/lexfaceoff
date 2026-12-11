@@ -9,6 +9,11 @@ describe('duelOutcome', () => {
     expect(duelOutcome({ solved: 4, tiebreakMs: 1000 }, { solved: 4, tiebreakMs: 2000 })).toBe(0);
     expect(duelOutcome({ solved: 4, tiebreakMs: 1000 }, { solved: 4, tiebreakMs: 1000 })).toBe(0.5);
   });
+  it('gives the win to whoever did not abandon, and discards the duel if both did', () => {
+    expect(duelOutcome({ solved: 9, tiebreakMs: 0, abandoned: true }, { solved: 1, tiebreakMs: 0 })).toBe(0);
+    expect(duelOutcome({ solved: 0, tiebreakMs: 0 }, { solved: 5, tiebreakMs: 0, abandoned: true })).toBe(1);
+    expect(duelOutcome({ solved: 3, tiebreakMs: 0, abandoned: true }, { solved: 3, tiebreakMs: 0, abandoned: true })).toBeNull();
+  });
 });
 
 describe('ratingDeltas', () => {

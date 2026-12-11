@@ -254,7 +254,7 @@ function Main() {
     } catch (e) {
       if (isAccountError(e)) return requireAccount(() => setScreen({ kind: 'onlineMenu' }), JSON.stringify({ kind: 'onlineMenu' }));
       const code = e instanceof ApiError ? e.code : '';
-      setOnlineError(code === 'too-many-waiting' ? t('duels.tooMany') : t('duels.startError'));
+      setOnlineError(t('duels.startError'));
       setScreen((cur) => (cur.kind === 'local' ? cur : { kind: 'onlineMenu' }));
     } finally {
       setStartingDuel(false);
@@ -266,7 +266,9 @@ function Main() {
       const id = game.duel.id;
       const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
       setTimeout(() => setScreen({ kind: 'duelResult', id, saving: true }), 900);
-      const saveError = words.length ? await submitDuel(id, words).then(() => null, (e: Error) => e.message) : null;
+      // Time left on the clock means the player quit: the duel records the abandonment.
+      const abandoned = state.players[0]!.remainingMs > 0;
+      const saveError = await submitDuel(id, words, abandoned).then(() => null, (e: Error) => e.message);
       setTimeout(() => setScreen((cur) => (cur.kind === 'duelResult' && cur.id === id ? { ...cur, saving: false, saveError } : cur)), 950);
       return;
     }
@@ -504,12 +506,13 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
   const opp = game.duel?.opponent;
-  const label = game.duel ? (opp ? (typeof opp.solved === 'number' ? t('duels.vsOpponent', { name: opp.name, count: opp.solved }) : t('duels.vsFriend', { name: opp.name })) : t('duels.vsRandom'))
+  const label = game.duel ? (opp ? (opp.abandoned ? t('duels.vsAbandoned', { name: opp.name }) : typeof opp.solved === 'number' ? t('duels.vsOpponent', { name: opp.name, count: opp.solved }) : t('duels.vsFriend', { name: opp.name })) : t('duels.vsRandom'))
     : game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
     : game.server ? t('challenge.title', { name: game.server.creator.name })
       : game.players.length === 1 ? t(`home.curve.${game.curve}`) : undefined;
   return (
-    <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' ? onQuit() : ctl.quit()) }} voice={voice}
+    // A duel in differita has already handed out its words: leaving, even during the countdown, is an abandonment.
+    <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' && !game.duel ? onQuit() : ctl.quit()) }} voice={voice}
       onFinished={(s) => onFinished(game, s)} label={label} />
   );
 }

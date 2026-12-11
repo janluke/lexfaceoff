@@ -55,7 +55,10 @@ export function DuelResultScreen({ id, name, saving, saveError, onAgain, onMatch
   }, [d]);
 
   const done = d?.status === 'finished';
-  const headline = !d ? '' : done && d.outcome ? t(`duels.result.${d.outcome}`)
+  const headline = !d ? '' : done && d.them?.abandoned && d.outcome === 'win' ? t('duels.result.abandonedWin')
+    : done && d.me?.abandoned && d.outcome === 'loss' ? t('duels.result.abandonedLoss')
+      : done && d.outcome ? t(`duels.result.${d.outcome}`)
+    : d.status === 'cancelled' ? t('duels.result.discarded')
     : d.status === 'declined' ? t('duels.declined') : d.status === 'expired' ? t('duels.expired')
       : d.opponent ? t('duels.result.waiting', { name: d.opponent.name }) : t('duels.result.searching');
 
@@ -77,8 +80,8 @@ export function DuelResultScreen({ id, name, saving, saveError, onAgain, onMatch
         <>
           <Text style={styles.headline} accessibilityRole="header" accessibilityLiveRegion="polite">{headline}</Text>
           <View style={styles.scores}>
-            <ScoreBox name={name} solved={d.me?.solved} tiebreakMs={d.me?.tiebreakMs} color={PLAYER_COLORS[0]} />
-            <ScoreBox name={d.opponent?.name ?? '?'} solved={d.them?.solved} tiebreakMs={d.them?.tiebreakMs} color={PLAYER_COLORS[1]} />
+            <ScoreBox name={name} solved={d.me?.solved} tiebreakMs={d.me?.tiebreakMs} abandoned={d.me?.abandoned} color={PLAYER_COLORS[0]} />
+            <ScoreBox name={d.opponent?.name ?? '?'} solved={d.them?.solved} tiebreakMs={d.them?.tiebreakMs} abandoned={d.them?.abandoned} color={PLAYER_COLORS[1]} />
           </View>
           {done && d.delta !== null ? <LevelChange delta={d.delta} rating={d.rating.rating} />
             : d.status === 'open' ? <Muted style={{ textAlign: 'center' }}>{t('duels.result.later')}</Muted> : null}
@@ -102,7 +105,9 @@ export function DuelResultScreen({ id, name, saving, saveError, onAgain, onMatch
   );
 }
 
-function ScoreBox({ name, solved, tiebreakMs, color }: { name: string; solved?: number; tiebreakMs?: number; color: string }) {
+function ScoreBox({ name, solved, tiebreakMs, abandoned, color }: {
+  name: string; solved?: number; tiebreakMs?: number; abandoned?: boolean; color: string;
+}) {
   const { t } = useTranslation();
   return (
     <View style={styles.scoreBox}>
@@ -110,7 +115,7 @@ function ScoreBox({ name, solved, tiebreakMs, color }: { name: string; solved?: 
       <Text style={[styles.scoreName, { color }]} numberOfLines={1}>{name}</Text>
       <Text style={styles.big}>{solved ?? '—'}</Text>
       <Muted style={{ fontSize: 12, textAlign: 'center' }}>
-        {solved === undefined ? t('duels.notPlayed') : solved > 0 ? t('duels.tiebreak', { s: secs(tiebreakMs ?? 0) }) : ' '}
+        {solved === undefined ? t('duels.notPlayed') : abandoned ? t('duels.abandoned') : solved > 0 ? t('duels.tiebreak', { s: secs(tiebreakMs ?? 0) }) : ' '}
       </Muted>
     </View>
   );
