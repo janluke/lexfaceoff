@@ -136,3 +136,14 @@ describe('tournament room', () => {
     expect(room.snap.players.every((p) => !p.ready)).toBe(true);
   });
 });
+
+describe('random room', () => {
+  it('never turns a camera on between strangers', () => {
+    const room = Room.create(pool, 'ABCDE', 'progressiva', undefined, { random: true });
+    room.join('a', 'A', 'u1');
+    room.join('b', 'B', 'u2');
+    expect(room.snap.random).toBe(true);
+    expect(room.setMedia('a', { camera: true })).toBe(false);
+    expect(room.snap.players.some((p) => p.camera)).toBe(false);
+  });
+});

@@ -452,5 +452,106 @@
       "blocked": "Microfono bloccato: consentilo nelle impostazioni del browser o del telefono."
     },
     "declinedNote": "{{name}} ora non può giocare: riprova più tardi o sfida un altro amico."
+  },
+  "duels": {
+    "random": "Avversario casuale",
+    "async": "In differita",
+    "asyncSub": "Conta per il livello",
+    "live": "In diretta",
+    "liveSub": "Adesso, senza video",
+    "level": "Il tuo livello",
+    "levelA11y": "Il tuo livello: {{rating}}",
+    "levelShort": "liv. {{rating}}",
+    "levelNew": "Si calcola dai duelli in differita",
+    "thisWeek": "questa settimana",
+    "matches": "Partite",
+    "tab": {
+      "toPlay": "Da giocare",
+      "waiting": "In attesa",
+      "finished": "Concluse"
+    },
+    "empty": {
+      "toPlay": "Niente da giocare. Quando un amico ti sfida in differita, il duello compare qui.",
+      "waiting": "Nessun duello in attesa.",
+      "finished": "Nessun duello concluso negli ultimi 60 giorni."
+    },
+    "loadError": "Non riesco a caricare le partite. Controlla la connessione.",
+    "saveError": "Non sono riuscito a inviare il tuo risultato. Riprova più tardi da Partite.",
+    "lookingFor": "Cerco un avversario",
+    "kindFriend": "Duello con amico in differita · conta per il livello",
+    "kindRandom": "Avversario casuale in differita · conta per il livello",
+    "theyScored_one": "Ha fatto {{count}} parola",
+    "theyScored_other": "Ha fatto {{count}} parole",
+    "expires": "scade {{when}}",
+    "when": {
+      "today": "oggi alle {{hour}}",
+      "tomorrow": "domani alle {{hour}}",
+      "days_one": "tra {{count}} giorno",
+      "days_other": "tra {{count}} giorni"
+    },
+    "inProgress": "Partita iniziata, risultato non ancora arrivato",
+    "youScoredWait_one": "Hai fatto {{count}} parola · tocca a {{name}}",
+    "youScoredWait_other": "Hai fatto {{count}} parole · tocca a {{name}}",
+    "youScoredSearch_one": "Hai fatto {{count}} parola · cerco un avversario del tuo livello",
+    "youScoredSearch_other": "Hai fatto {{count}} parole · cerco un avversario del tuo livello",
+    "declined": "Ha rifiutato il duello",
+    "expired": "Scaduto: nessuno l'ha giocato in tempo",
+    "outcome": {
+      "win": "Hai vinto {{me}} a {{them}}",
+      "loss": "Hai perso {{me}} a {{them}}",
+      "draw": "Pareggio {{me}} a {{them}}"
+    },
+    "deltaA11y": "Livello {{delta}}",
+    "play": "Gioca",
+    "decline": "Rifiuta",
+    "resultTitle": "Duello in differita",
+    "result": {
+      "win": "Hai vinto!",
+      "loss": "Hai perso",
+      "draw": "Pareggio",
+      "waiting": "Tocca a {{name}}",
+      "searching": "Cerco un avversario del tuo livello",
+      "later": "Il risultato arriva quando ha giocato anche l'altro: lo trovi in Partite."
+    },
+    "notPlayed": "non ha ancora giocato",
+    "tiebreak": "{{s}} s all'ultima parola",
+    "newLevel": "livello {{rating}}",
+    "levelChangeA11y": "Livello {{delta}}, ora {{rating}}",
+    "words": "Le parole",
+    "rematch": "Rivincita",
+    "again": "Gioca ancora",
+    "vsRandom": "In differita · avversario casuale",
+    "vsFriend": "In differita contro {{name}}",
+    "vsOpponent": "In differita contro {{name}} ({{count}} parole)",
+    "tooMany": "Hai già 5 duelli in attesa di un avversario: aspetta che qualcuno li giochi.",
+    "startError": "Non sono riuscito ad avviare il duello. Riprova.",
+    "linkChallenges": "Sfide con link",
+    "linkChallengesSub": "Più giocatori, stesse parole, classifica"
+  },
+  "arena": {
+    "title": "Avversario in diretta",
+    "searching": "Cerco un avversario…",
+    "range": "livello tra {{from}} e {{to}} · {{time}}",
+    "notice": {
+      "requeued": "L'avversario ha rinunciato: cerco ancora.",
+      "busy": "Il server è occupato: cerco ancora."
+    },
+    "found": "Avversario trovato",
+    "noLevel": "In diretta, senza video. Non conta per il livello.",
+    "acceptWithin_one": "Accetta entro {{count}} secondo",
+    "acceptWithin_other": "Accetta entro {{count}} secondi",
+    "accept": "Gioca",
+    "decline": "Rifiuta",
+    "waitingThem": "Aspetto {{name}}…",
+    "waitingThemLong": "Hai accettato. Aspetto che accetti anche {{name}}…",
+    "theyAccepted": "Ha accettato",
+    "expired": "Tempo scaduto",
+    "expiredSub": "Non hai accettato in tempo, la ricerca si è fermata.",
+    "searchAgain": "Cerca ancora",
+    "cancel": "Annulla",
+    "error": {
+      "unauthorized": "Serve l'account per giocare online.",
+      "disconnected": "Connessione persa. Riprova."
+    }
   }
 }

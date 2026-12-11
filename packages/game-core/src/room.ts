@@ -81,7 +81,7 @@ export class Room {
   constructor(private pool: readonly GameQuiz[], public snap: RoomSnapshot, private random: () => number = Math.random) {}
 
   static create(pool: readonly GameQuiz[], code: string, curve: Curve = 'progressiva', random?: () => number,
-    extra?: Pick<RoomSnapshot, 'tournament'>): Room {
+    extra?: Pick<RoomSnapshot, 'tournament' | 'random'>): Room {
     return new Room(pool, { code, curve, players: [], match: null, deckSeed: 0, games: 0, ...extra }, random);
   }
 

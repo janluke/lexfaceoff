@@ -1,5 +1,7 @@
 export interface Env {
   DUEL_ROOM: DurableObjectNamespace;
+  /** Live random-opponent search (one instance). */
+  MATCHMAKER: DurableObjectNamespace;
   /** One live hub per user: presence and real-time invites. */
   USER_HUB: DurableObjectNamespace<import('./live').UserHub>;
   /** File dell'app web (apps/game/dist), se il Worker la serve. */

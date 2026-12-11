@@ -1,0 +1,120 @@
+import type { Curve, EntryWord, MatchClientMsg, MatchServerMsg } from '@lexfaceoff/game-core';
+import { call, getToken } from './api';
+import { serverUrl } from './online';
+
+/** Client for asynchronous duels ("in differita"), the level, and the live random-opponent search. */
+
+export interface Level { rating: number; games: number; wins: number; draws: number; losses: number; week: number }
+export interface DuelScore { solved: number; tiebreakMs: number }
+export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null }
+
+/** A duel you can play now: the words and, if known, who you are playing against. */
+export interface DuelStart {
+  id: string;
+  kind: 'random' | 'friend';
+  curve: Curve;
+  quizIds: string[];
+  /** null while a random duel waits for someone to take it. */
+  opponent: DuelOpponent | null;
+}
+
+export interface DuelItem {
+  id: string;
+  kind: 'random' | 'friend';
+  status: 'open' | 'finished' | 'declined' | 'expired';
+  opponent: { id: string; name: string; rating: number } | null;
+  createdAt: string;
+  since: string;
+  expiresAt: string | null;
+  me: DuelScore | null;
+  them: DuelScore | null;
+  outcome: 'win' | 'loss' | 'draw' | null;
+  delta: number | null;
+  inProgress: boolean;
+}
+
+export interface DuelDetail extends DuelItem {
+  quizIds?: string[];
+  myWords?: EntryWord[];
+  theirWords?: EntryWord[];
+  rating: Omit<Level, 'week'>;
+}
+
+export interface MyDuels { rating: Level; toPlay: DuelItem[]; waiting: DuelItem[]; finished: DuelItem[] }
+
+export const myDuels = () => call<MyDuels>('/api/me/duels');
+export const getDuel = (id: string) => call<DuelDetail>(`/api/duels/${id}`);
+export const startRandomDuel = () => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'random' } });
+export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
+export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
+export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });
+export const submitDuel = (id: string, words: EntryWord[]) =>
+  call<DuelScore>(`/api/duels/${id}/entry`, { method: 'POST', body: { words } });
+
+export type SearchStatus = 'connecting' | 'searching' | 'found' | 'error';
+
+export interface Search {
+  accept(): void;
+  decline(): void;
+  /** Stops searching (closing the screen, "Annulla"). */
+  cancel(): void;
+}
+
+/**
+ * Live random-opponent search. Stays open while the screen is visible; `onStart` receives the room
+ * code once both players accept. Reconnects a few times if the network drops while searching.
+ */
+export function searchOpponent(handlers: {
+  onMessage(msg: MatchServerMsg, offset: number): void;
+  onError(code: 'unauthorized' | 'disconnected'): void;
+}): Search {
+  let ws: WebSocket | null = null;
+  let done = false;
+  let retries = 0;
+  let offset = 0;
+  const send = (m: MatchClientMsg) => ws?.readyState === 1 && ws.send(JSON.stringify(m));
+
+  const open = async () => {
+    const token = await getToken();
+    const base = serverUrl();
+    if (!token || !base) return handlers.onError('unauthorized');
+    if (done) return;
+    ws = new WebSocket(`${base.replace(/^http/, 'ws')}/api/matchmaking/ws?token=${encodeURIComponent(token)}`);
+    ws.onopen = () => {
+      retries = 0;
+      send({ t: 'ping', c: Date.now() });
+    };
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(String(e.data)) as MatchServerMsg;
+      if (msg.t === 'pong') {
+        offset = msg.s - (msg.c + (Date.now() - msg.c) / 2);
+        return;
+      }
+      if (msg.t === 'start' || msg.t === 'expired') done = true;
+      handlers.onMessage(msg, offset);
+    };
+    ws.onclose = (e) => {
+      if (done) return;
+      // The server closes 4000 when the same account searches elsewhere, and 4008 on an expired offer.
+      if (e.code === 4000 || e.code === 4008 || e.code === 1000) {
+        done = true;
+        return;
+      }
+      if (retries++ < 5) setTimeout(() => void open(), Math.min(4000, 600 * retries));
+      else handlers.onError('disconnected');
+    };
+  };
+  void open();
+
+  return {
+    accept: () => send({ t: 'accept' }),
+    decline() {
+      send({ t: 'decline' });
+      done = true;
+    },
+    cancel() {
+      done = true;
+      ws?.close();
+    },
+  };
+}

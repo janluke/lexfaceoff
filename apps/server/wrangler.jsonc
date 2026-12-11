@@ -15,12 +15,14 @@
   "durable_objects": {
     "bindings": [
       { "name": "DUEL_ROOM", "class_name": "DuelRoom" },
+      { "name": "MATCHMAKER", "class_name": "Matchmaker" },
       { "name": "USER_HUB", "class_name": "UserHub" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["DuelRoom"] },
-    { "tag": "v2-user-hub", "new_sqlite_classes": ["UserHub"] }
+    { "tag": "v2-user-hub", "new_sqlite_classes": ["UserHub"] },
+    { "tag": "v3-matchmaker", "new_sqlite_classes": ["Matchmaker"] }
   ],
   "hyperdrive": [
     {

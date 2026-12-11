@@ -9,6 +9,7 @@ import { guardAuthRequest, onlineStats, profileHooks, requireAccount, type Sessi
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
+import { declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
 import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
@@ -20,6 +21,7 @@ import {
 
 export { DuelRoom } from './duel-room';
 export { UserHub } from './live';
+export { Matchmaker } from './matchmaker';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
@@ -81,8 +83,9 @@ export default {
       }
       // The room WebSocket: the browser cannot send headers there, so the token comes in the query.
       const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
+      const matchmaking = path === '/api/matchmaking/ws';
       const liveSocket = path === '/api/live';
-      const token = room || liveSocket ? url.searchParams.get('token') : null;
+      const token = room || liveSocket || matchmaking ? url.searchParams.get('token') : null;
       const check = await requireAccount(auth, token ? new Headers({ Authorization: `Bearer ${token}` }) : req.headers);
       if (!check.ok) return json({ error: check.error }, { status: check.status }, h);
       const user: User = check.user;
@@ -102,6 +105,19 @@ export default {
         headers.set('X-User-Id', user.id);
         headers.set('X-User-Name', encodeURIComponent(user.name));
         return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
+      }
+      // ---- Live random opponent: one matchmaker for everyone; level and blocks come from the database ----
+      if (matchmaking) {
+        if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'websocket' }, { status: 426 }, h);
+        const rating = await getRating(pool, user.id);
+        const blocks = await pool.query(
+          'SELECT CASE WHEN blocker = $1 THEN blocked ELSE blocker END AS id FROM block WHERE blocker = $1 OR blocked = $1', [user.id]);
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', user.id);
+        headers.set('X-User-Name', encodeURIComponent(user.name));
+        headers.set('X-User-Rating', String(rating.rating));
+        headers.set('X-User-Avoid', JSON.stringify(blocks.rows.map((r) => r.id)));
+        return env.MATCHMAKER.get(env.MATCHMAKER.idFromName('global')).fetch(new Request(req, { headers }));
       }
       if (path === '/api/rooms' && req.method === 'POST') {
         const body = await req.json<{ curve?: Curve }>().catch(() => ({} as { curve?: Curve }));
@@ -181,6 +197,25 @@ export default {
       }
 
       if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);
+
+      // ---- Asynchronous duels ("in differita") and level ----
+      if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
+        if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user), {}, h);
+        if (path === '/api/duels' && req.method === 'POST') {
+          const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+          if (body.mode === 'random') return send(await startRandomDuel(pool, user));
+          if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
+          return json({ error: 'bad-request' }, { status: 400 }, h);
+        }
+        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|decline|entry))?$/);
+        if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
+        if (d && d[2] && req.method === 'POST') {
+          if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
+          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!));
+          return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
 
       // ---- Online tournaments between friends ----
       if (path.startsWith('/api/tournaments')) {

@@ -31,9 +31,11 @@ export class DuelRoom extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/init') {
-      const { code, curve, tournament } = await req.json<{ code: string; curve: RoomSnapshot['curve']; tournament?: RoomSnapshot['tournament'] }>();
+      const { code, curve, tournament, random } = await req.json<{
+        code: string; curve: RoomSnapshot['curve']; tournament?: RoomSnapshot['tournament']; random?: boolean;
+      }>();
       if (this.room) return new Response('exists', { status: 409 });
-      this.room = Room.create(getQuizzes('it'), code, curve, undefined, tournament ? { tournament } : undefined);
+      this.room = Room.create(getQuizzes('it'), code, curve, undefined, tournament ? { tournament } : random ? { random: true } : undefined);
       await this.save();
       return new Response('ok');
     }

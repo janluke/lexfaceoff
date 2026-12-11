@@ -17,6 +17,7 @@
  * scheduler: every read that touches a tournament settles it first (`settle`), so expired
  * deadlines and new rounds are applied lazily. Online tournaments never change the ELO level.
  */
+import { ratingsOf } from './duels';
 import type { Pool, PoolClient } from 'pg';
 import {
   buildDeck, CHALLENGE_WORDS, createTournament, currentRound, decideMatch, DEFAULT_MATCH_RULES, playableMatches,
@@ -66,12 +67,9 @@ async function inTransaction<T>(db: Pool, fn: (c: PoolClient) => Promise<T>): Pr
 
 /**
  * Players' level, used to give the knockout byes to the strongest players.
- * TODO: read the ELO rating once it exists; until then every player has the same level
- * and the order among equals is drawn at random.
+ * Players who never played a rated duel have the starting level; ties are drawn at random.
  */
-async function levelsOf(_db: Pool | PoolClient, ids: string[]): Promise<Map<string, number>> {
-  return new Map(ids.map((id) => [id, 0]));
-}
+const levelsOf = ratingsOf;
 
 /** Seed order for an online tournament: highest level first, ties drawn at random. */
 async function seedOrder(db: PoolClient, players: { id: string; name: string }[]) {

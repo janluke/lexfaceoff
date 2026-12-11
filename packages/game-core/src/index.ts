@@ -10,4 +10,6 @@ export * from './challenge';
 export * from './age';
 export * from './tournament';
 export * from './profile';
+export * from './rating';
+export * from './matchmaking';
 export * from './live';

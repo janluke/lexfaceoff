@@ -13,7 +13,7 @@ type Mode = 'live' | 'async';
 
 /**
  * "Duello con un amico": pick the friend (online ones first), then in diretta (waiting room, optional video)
- * or in differita (same words, each when they like). `onAsync` is absent until the in-differita duel exists.
+ * or in differita (same words, each when they like). The in-differita duel counts for the level.
  */
 export function FriendDuelScreen({ initialFriend, onLive, onAsync, onFriends, onBack }: {
   initialFriend?: Friend;
