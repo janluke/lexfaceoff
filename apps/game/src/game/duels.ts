@@ -6,7 +6,7 @@ import { serverUrl } from './online';
 
 export interface Level { rating: number; games: number; wins: number; draws: number; losses: number; week: number }
 export interface DuelScore { solved: number; tiebreakMs: number; abandoned?: boolean }
-export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null; abandoned?: boolean }
+export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null }
 
 /** A duel you can play now: the words and, if known, who you are playing against. */
 export interface DuelStart {
@@ -21,7 +21,7 @@ export interface DuelStart {
 export interface DuelItem {
   id: string;
   kind: 'random' | 'friend';
-  /** cancelled = both abandoned: discarded. */
+  /** cancelled = abandoned by both, or by one before the other started: no result. */
   status: 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
   opponent: { id: string; name: string; rating: number } | null;
   createdAt: string;

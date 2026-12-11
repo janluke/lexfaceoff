@@ -541,11 +541,10 @@
     "startError": "Non sono riuscito ad avviare il duello. Riprova.",
     "linkChallenges": "Sfide con link",
     "linkChallengesSub": "Più giocatori, stesse parole, classifica",
-    "vsAbandoned": "In differita contro {{name}}, che ha abbandonato: finisci la partita e vinci",
     "discarded": "Annullato: avete abbandonato entrambi",
-    "theyAbandoned": "Ha abbandonato",
+    "discardedYou": "Annullato: hai abbandonato prima che l'avversario iniziasse",
+    "discardedThem": "Annullato: {{name}} ha abbandonato",
     "youAbandonedWait": "Hai abbandonato · tocca a {{name}}",
-    "youAbandonedSearch": "Hai abbandonato · cerco un avversario",
     "abandoned": "abbandonato"
   },
   "arena": {
