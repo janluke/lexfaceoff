@@ -35,6 +35,16 @@ const byId = new Map(lots.flatMap((l) => l.quizzes.map((q) => [q.id, q] as const
 
 // Solo i quiz ancora con la definizione verificata (se nel frattempo è cambiata, l'esito non vale più).
 const current = [...flagged.values()].filter((r) => byId.get(r.id)?.clue === r.clue);
+// Un nuovo controllo (es. con più ragionamento) che dà "ok" toglie la segnalazione di un controllo precedente,
+// ma non tocca le correzioni già applicate.
+let cleared = 0;
+for (const r of results) {
+  const q = byId.get(r.id);
+  if (r.verdict === 'ok' && q?.clue === r.clue && q.factcheck && !q.factcheck.previousClue) {
+    delete q.factcheck;
+    cleared++;
+  }
+}
 const errors = current.filter((r) => r.verdict === 'errore');
 console.log(`${flagged.size} segnalazioni (${errors.length} errori, ${current.length - errors.length} dubbi); verifico le correzioni degli errori`);
 
@@ -98,5 +108,5 @@ if (!dryRun) {
   }
 }
 
-console.log(`Corrette: ${applied.length}; da rivedere: ${review.length}; spesa verifica correzioni $${usage.dollars.toFixed(2)}`);
+console.log(`Corrette: ${applied.length}; da rivedere: ${review.length}; segnalazioni rientrate: ${cleared}; spesa verifica correzioni $${usage.dollars.toFixed(2)}`);
 console.log(`File: ${join(fromDir, 'corrette.csv')}, ${join(fromDir, 'da-rivedere.csv')}${dryRun ? ' (prova, lotti non modificati)' : ''}`);

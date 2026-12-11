@@ -1,5 +1,5 @@
 // Controlla i fatti nelle definizioni già generate (tutti i lotti in batches/) con Claude.
-// Uso: pnpm factcheck --sample 500 [--seed 1] | --all
+// Uso: pnpm factcheck --sample 500 [--seed 1] | --all | --only <csv con colonna id>
 //        [--model claude-opus-5-5] [--effort low] [--per-request 25] [--no-batch-api] [--resume-batch msgbatch_...] [--out <cartella>] [--dry-run]
 // Scrive factcheck.json (tutti gli esiti), factcheck-review.csv (solo errori e dubbi) e report.md.
 // Non modifica i lotti: le correzioni si applicano dopo averle riviste.
@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, readdirSync, existsSync, writeFileSync } from 
 import { join } from 'node:path';
 import { Usage, createClient, runJsonRequests, type Effort } from '../claude';
 import { OUT_DIR, PACKAGE_DIR, parseArgs } from '../config';
-import { toCsv } from '../csv';
+import { parseCsv, toCsv } from '../csv';
 import { FACTCHECK_SYSTEM, factcheckRequests, type FactcheckInput, type FactcheckItem } from '../factcheck';
 import { mulberry32, shuffle } from '../random';
 import type { Quiz } from '../types';
@@ -21,8 +21,18 @@ const perRequest = Number(str('per-request', '25'));
 const batchApi = args['no-batch-api'] !== true;
 const all = args.all === true;
 const sample = Number(str('sample', '500'));
-const label = all ? 'tutti' : `campione-${sample}-seme-${seed}`;
+// --only: ricontrolla solo i quiz elencati in un CSV con una colonna "id" (es. da-rivedere.csv).
+const only = typeof args.only === 'string' ? (args.only as string) : undefined;
+const onlyIds = only ? idsFromCsv(only) : undefined;
+const label = all ? 'tutti' : onlyIds ? `selezione-${effort}` : `campione-${sample}-seme-${seed}`;
 const outDir = str('out', join(OUT_DIR, `factcheck-${label}`));
+
+function idsFromCsv(path: string): Set<string> {
+  const rows = parseCsv(readFileSync(path, 'utf8'));
+  const col = rows[0]?.indexOf('id') ?? -1;
+  if (col < 0) throw new Error(`Colonna "id" mancante in ${path}`);
+  return new Set(rows.slice(1).map((r) => r[col]!).filter(Boolean));
+}
 
 const batchesDir = join(PACKAGE_DIR, 'batches');
 const quizzes: Quiz[] = [];
@@ -30,7 +40,7 @@ for (const b of readdirSync(batchesDir).sort()) {
   const f = join(batchesDir, b, 'quizzes.json');
   if (existsSync(f)) quizzes.push(...(JSON.parse(readFileSync(f, 'utf8')) as Quiz[]));
 }
-const chosen = all ? quizzes : shuffle(quizzes, mulberry32(seed)).slice(0, sample);
+const chosen = all ? quizzes : onlyIds ? quizzes.filter((q) => onlyIds.has(q.id)) : shuffle(quizzes, mulberry32(seed)).slice(0, sample);
 const byId = new Map(chosen.map((q) => [q.id, q]));
 
 const inputs: FactcheckInput[] = chosen.map((q) => ({ id: q.id, word: q.word, sense: q.sense, clue: q.clue }));
