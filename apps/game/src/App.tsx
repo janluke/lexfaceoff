@@ -30,7 +30,7 @@ import { SettingsScreen } from './screens/SettingsScreen';
 import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
 import { AccountScreen } from './screens/AccountScreen';
 import { shortId } from '@lexfaceoff/quiz-data';
-import { Button, ui } from './components/ui';
+import { Body, Button, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
 import { prepareMic } from './voice';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
@@ -214,12 +214,10 @@ export default function App() {
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
     body = (
-      <View style={ui.screen}>
-        <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('challenge.title', { name: c.name })}</Text>
-        <Text style={ui.text}>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Text>
-        <Button label={t('challenge.accept')} primary onPress={() => void startSolo(c)} />
-        <Button label={t('results.home')} onPress={goHome} />
-      </View>
+      <Screen footer={<Button variant="primary" size="lg" label={t('challenge.accept')} onPress={() => void startSolo(c)} />}>
+        <ScreenHeader title={t('challenge.title', { name: c.name })} onBack={goHome} />
+        <Body>{t('challenge.text', { name: c.name, solved: c.score.solved })}</Body>
+      </Screen>
     );
   } else if (screen.kind === 'challenges') {
     body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;

@@ -99,7 +99,8 @@
     "ready": "Pronto",
     "notReady": "non ancora pronto",
     "imReady": "Sono pronto",
-    "or": "oppure"
+    "or": "oppure",
+    "rematchWaiting": "Rivincita: aspetto l'altro"
   },
   "common": {
     "back": "Indietro",

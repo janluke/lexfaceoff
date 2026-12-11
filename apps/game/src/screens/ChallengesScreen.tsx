@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { Curve } from '@lexfaceoff/game-core';
-import { Button, ui } from '../components/ui';
+import { Button, Label, ListRow, Muted, Notice, Screen, ScreenHeader } from '../components/ui';
+import { Swords } from 'lucide-react-native';
 import { Leaderboard } from '../components/Leaderboard';
-import { colors } from '../theme';
 import { createChallenge, ensureMe, getChallenge, myChallenges, type ChallengeSummary, type ServerChallenge } from '../game/api';
 import { webBaseUrl } from '../game/challenge';
 import { ShareButtons } from '../components/ShareButtons';
@@ -40,27 +40,20 @@ export function ChallengesScreen({ curve, onOpen, onPlay, onBack }: {
   }, [curve, onPlay]);
 
   return (
-    <ScrollView contentContainerStyle={ui.screen}>
-      <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('challenges.title')}</Text>
-      <Text style={ui.muted}>{t('challenges.intro')}</Text>
-      <Button label={t('challenges.new', { curve: t(`home.curve.${curve}`) })} primary onPress={create} disabled={busy} />
-      {!!error && <Text style={[ui.muted, { color: colors.bad }]}>{t('online.error', { error })}</Text>}
-      {list?.length === 0 && <Text style={ui.muted}>{t('challenges.empty')}</Text>}
+    <Screen footer={<Button variant="primary" size="lg" label={t('challenges.new', { curve: t(`home.curve.${curve}`) })} onPress={create} loading={busy} />}>
+      <ScreenHeader title={t('challenges.title')} onBack={onBack} />
+      <Muted>{t('challenges.intro')}</Muted>
+      {!!error && <Notice tone="error">{t('online.error', { error })}</Notice>}
+      {list === null && !error && <Notice>{t('online.connecting')}</Notice>}
+      {list?.length === 0 && <Notice>{t('challenges.empty')}</Notice>}
       {list?.map((c) => (
-        <Pressable key={c.id} onPress={() => onOpen(c.id)} style={{ backgroundColor: colors.panel, borderRadius: 12, padding: 14, gap: 4 }}>
-          <View style={ui.row}>
-            <Text style={ui.text}>{c.mine ? t('challenges.mine') : t('challenges.from', { name: c.creatorName })}</Text>
-            <Text style={ui.muted}>{new Date(c.createdAt).toLocaleDateString('it-IT')}</Text>
-          </View>
-          <Text style={ui.muted}>
-            {t(`home.curve.${c.curve}`)} · {t('challenges.players', { count: c.players })}
-            {c.my ? ` · ${t('challenges.yourScore', { count: c.my.solved })}` : ` · ${t('challenges.toPlay')}`}
-            {c.leader ? ` · ${t('challenges.leader', { name: c.leader.name, count: c.leader.solved })}` : ''}
-          </Text>
-        </Pressable>
+        <ListRow key={c.id} icon={Swords} onPress={() => onOpen(c.id)}
+          title={c.mine ? t('challenges.mine') : t('challenges.from', { name: c.creatorName })}
+          subtitle={`${t(`home.curve.${c.curve}`)} · ${new Date(c.createdAt).toLocaleDateString('it-IT')} · ${t('challenges.players', { count: c.players })}`
+            + (c.my ? ` · ${t('challenges.yourScore', { count: c.my.solved })}` : ` · ${t('challenges.toPlay')}`)
+            + (c.leader ? ` · ${t('challenges.leader', { name: c.leader.name, count: c.leader.solved })}` : '')} />
       ))}
-      <Button label={t('common.back')} onPress={onBack} />
-    </ScrollView>
+    </Screen>
   );
 }
 
@@ -74,28 +67,25 @@ export function ChallengeDetail({ id, onPlay, onBack }: { id: string; onPlay: (c
   }, [id]);
   if (!c) {
     return (
-      <View style={ui.screen}>
-        <Text style={ui.muted}>{error ? t('online.error', { error }) : t('online.connecting')}</Text>
-        <Button label={t('common.back')} onPress={onBack} />
-      </View>
+      <Screen>
+        <ScreenHeader title={t('challenges.title')} onBack={onBack} />
+        {error ? <Notice tone="error">{t('online.error', { error })}</Notice> : <Notice>{t('online.connecting')}</Notice>}
+      </Screen>
     );
   }
   const leader = c.entries[0];
   const myEntry = c.entries.find((e) => e.me);
   return (
-    <ScrollView contentContainerStyle={ui.screen}>
-      <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>
-        {c.creator.me ? t('challenges.mine') : t('challenge.title', { name: c.creator.name })}
-      </Text>
-      <Text style={ui.muted}>
+    <Screen footer={!c.played ? <Button variant="primary" size="lg" label={t('challenge.accept')} onPress={() => onPlay(c)} /> : undefined}>
+      <ScreenHeader title={c.creator.me ? t('challenges.mine') : t('challenge.title', { name: c.creator.name })} onBack={onBack} />
+      <Muted>
         {t(`home.curve.${c.curve}`)}{leader && !c.played ? ` · ${t('challenges.leader', { name: leader.name, count: leader.solved })}` : ''}
-      </Text>
-      {!c.played && <Button label={t('challenge.accept')} primary onPress={() => onPlay(c)} />}
+      </Muted>
       <ShareButtons url={challengeLink(c.id)} title={t('share.challengeTitle')}
         message={myEntry ? t('share.challengeMsg', { name: myEntry.name, count: myEntry.solved }) : t('share.challengeOpenMsg', { name: c.creator.name })} />
-      <Text style={ui.h2}>{t('challenges.ranking')}</Text>
-      {c.played ? <Leaderboard entries={c.entries} /> : <Text style={ui.muted}>{t('challenges.hidden', { count: c.entries.length })}</Text>}
-      <Button label={t('common.back')} onPress={onBack} />
-    </ScrollView>
+      <Label>{t('challenges.ranking')}</Label>
+      {c.played ? <Leaderboard entries={c.entries} /> : <Notice>{t('challenges.hidden', { count: c.entries.length })}</Notice>}
+      <View />
+    </Screen>
   );
 }
