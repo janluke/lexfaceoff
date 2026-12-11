@@ -8,5 +8,6 @@ export * from './deck';
 export * from './room';
 export * from './challenge';
 export * from './age';
+export * from './tournament';
 export * from './profile';
 export * from './live';

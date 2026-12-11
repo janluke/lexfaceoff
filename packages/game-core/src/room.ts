@@ -40,6 +40,11 @@ export interface RoomSnapshot {
   avDenied?: string | null;
   /** Room created by the live random matchmaking: players are strangers, so there is no video. */
   random?: boolean;
+  /**
+   * Live match of an online tournament: only its two players may join, it is played once
+   * (no rematch) and the server records the result in the tournament.
+   */
+  tournament?: { id: string; matchId: string; uids: string[] };
 }
 
 /** Who can see and hear whom: the call is up when it is allowed, both are connected and at least one camera is on. */
@@ -75,8 +80,9 @@ export class Room {
 
   constructor(private pool: readonly GameQuiz[], public snap: RoomSnapshot, private random: () => number = Math.random) {}
 
-  static create(pool: readonly GameQuiz[], code: string, curve: Curve = 'progressiva', random?: () => number): Room {
-    return new Room(pool, { code, curve, players: [], match: null, deckSeed: 0, games: 0 }, random);
+  static create(pool: readonly GameQuiz[], code: string, curve: Curve = 'progressiva', random?: () => number,
+    extra?: Pick<RoomSnapshot, 'tournament'>): Room {
+    return new Room(pool, { code, curve, players: [], match: null, deckSeed: 0, games: 0, ...extra }, random);
   }
 
   private get deck(): Deck {
@@ -92,6 +98,8 @@ export class Room {
   /** Entra (o rientra) nella stanza. Restituisce l'indice del giocatore o null se piena. */
   join(pid: string, name: string, uid?: string, mic?: boolean): number | null {
     const clean = name.trim().slice(0, MAX_NAME) || 'Giocatore';
+    // A tournament room is reserved to the two players of that match.
+    if (this.snap.tournament && (!uid || !this.snap.tournament.uids.includes(uid))) return null;
     const i = this.indexOf(pid);
     if (i >= 0) {
       const p = this.snap.players[i]!;
@@ -151,6 +159,8 @@ export class Room {
     if (i < 0) return;
     const m = this.snap.match;
     if (m && m.phase !== 'over') return;
+    // A tournament match is played once: no rematch.
+    if (this.snap.tournament && this.snap.games > 0) return;
     this.snap.players[i]!.ready = true;
     if (this.snap.players.length === 2 && this.snap.players.every((p) => p.ready)) this.begin(now);
   }

@@ -13,6 +13,10 @@ import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
 import { hub, presenceMap, pushTo } from './live';
+import {
+  cancelTournament, createTournamentFor, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
+  submitMatchEntry,
+} from './tournaments';
 
 export { DuelRoom } from './duel-room';
 export { UserHub } from './live';
@@ -177,6 +181,50 @@ export default {
       }
 
       if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);
+
+      // ---- Online tournaments between friends ----
+      if (path.startsWith('/api/tournaments')) {
+        const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
+        if (path === '/api/tournaments' && req.method === 'GET') return json(await myTournaments(pool, user), {}, h);
+        if (path === '/api/tournaments' && req.method === 'POST') return send(await createTournamentFor(pool, user, body));
+        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry|\/live)?)?$/);
+        if (!t) return json({ error: 'not-found' }, { status: 404 }, h);
+        const [, id, action, matchId, entry] = t as unknown as [string, string, string?, string?, string?];
+        if (!action && !matchId && req.method === 'GET') return send(await getTournament(pool, user, id));
+        if (action && req.method === 'POST') {
+          if (action === 'join' || action === 'decline') return send(await respondToInvite(pool, user, id, action === 'join'));
+          if (action === 'start') return send(await startTournament(pool, user, id));
+          return send(await cancelTournament(pool, user, id));
+        }
+        if (matchId && !entry && req.method === 'GET') return send(await getMatchToPlay(pool, user, id, matchId));
+        if (matchId && entry === '/entry' && req.method === 'POST') return send(await submitMatchEntry(pool, user, id, matchId, body));
+        if (matchId && entry === '/live' && req.method === 'POST') {
+          // Live: a duel room reserved to the two players, then the usual live invite to the opponent.
+          const r = await startLiveMatch(pool, user, id, matchId, async (uids) => {
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const code = roomCode();
+              const res = await env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(code)).fetch('https://room/init', {
+                method: 'POST', body: JSON.stringify({ code, curve: 'progressiva', tournament: { id, matchId, uids } }),
+              });
+              if (res.ok) return code;
+            }
+            throw new Error('busy');
+          });
+          if (r.invite) {
+            const inv = await sendInvites(pool, user, { to: [r.invite], kind: 'duel', ref: (r.body as { code: string }).code });
+            if (inv.sent) {
+              const { kind, ref, created } = inv.sent;
+              ctx.waitUntil(Promise.all(created.map((c) => pushTo(env, c.to, {
+                t: 'invite', invite: { id: c.id, kind, ref, from: { id: user.id, name: user.name }, at: new Date(c.at).toISOString() },
+              }))));
+              (r.body as Record<string, unknown>).inviteId = created[0]?.id;
+            }
+          }
+          return send(r);
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
+      }
+
       if (path === '/api/me/challenges' && req.method === 'GET') {
         return json(await myChallenges(pool, user), {}, h);
       }

@@ -157,8 +157,8 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
       <>
         {audio}
         <ResultsScreen state={match} onHome={leave}
-          againLabel={me?.ready ? t('online.rematchWaiting') : t('online.rematch')}
-          onAgain={() => void sendReady()}
+          againLabel={room.tournament ? t('tournaments.continue') : me?.ready ? t('online.rematchWaiting') : t('online.rematch')}
+          onAgain={room.tournament ? leave : () => void sendReady()}
           footer={other && !other.connected ? <Notice tone="error">{t('online.opponentLeft')}</Notice> : null} />
       </>
     );

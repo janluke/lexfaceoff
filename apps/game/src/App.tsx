@@ -7,7 +7,7 @@ import { useFonts } from 'expo-font';
 import { Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold } from '@expo-google-fonts/lexend';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { useTranslation } from 'react-i18next';
-import { buildDeck, compareScores, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
+import { buildDeck, compareScores, decideMatch, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
 import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
 import { useLocalMatch } from './game/useLocalMatch';
 import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from './game/challenge';
@@ -38,6 +38,14 @@ import { shortId } from '@lexfaceoff/quiz-data';
 import { Body, Button, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
 import { prepareMic } from './voice';
+import { LocalTournamentsScreen } from './tournaments/LocalTournamentsScreen';
+import { LocalTournamentScreen } from './tournaments/LocalTournamentScreen';
+import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
+import { OrganizeTournamentScreen } from './tournaments/OrganizeTournamentScreen';
+import { OnlineTournamentScreen } from './tournaments/OnlineTournamentScreen';
+import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
+import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
+import { Notice } from './components/ui';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
 type Screen =
@@ -49,14 +57,24 @@ type Screen =
   | { kind: 'onlineMenu' }
   | { kind: 'settings' }
   | { kind: 'challengeIntro'; challenge: Challenge }
-  | { kind: 'online'; code?: string; invite?: SentInvite }
+  | { kind: 'online'; code?: string; invite?: SentInvite; /** Live match of this online tournament: leaving goes back to it. */ tournamentId?: string }
   | { kind: 'friendDuel'; friend?: Friend }
   | { kind: 'challenges' }
   | { kind: 'challengeDetail'; id: string }
   | { kind: 'profile' }
   | { kind: 'friends'; code?: string }
+  | { kind: 'localTournaments' }
+  | { kind: 'localTournament'; entry: LocalTournament }
+  | { kind: 'onlineTournaments' }
+  | { kind: 'organizeTournament' }
+  | { kind: 'onlineTournament'; id: string }
   | { kind: 'local'; game: LocalGameSpec }
-  | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string };
+  | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string; saved?: 'saving' | 'saved' | string };
+
+/** A tournament match: on this device (split screen) or online (in differita, on fixed words). */
+type TournamentMatchRef =
+  | { kind: 'local'; entryId: string; matchId: string }
+  | { kind: 'online'; tournamentId: string; matchId: string; quizIds: string[] };
 
 interface LocalGameSpec {
   key: number;
@@ -67,6 +85,7 @@ interface LocalGameSpec {
   /** Sfida salvata sul server. */
   server?: ServerChallenge;
   seen?: ReadonlySet<string>;
+  tournament?: TournamentMatchRef;
 }
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -80,7 +99,7 @@ export default function App() {
 }
 
 /** Screens that talk to the server: entering one needs an account (no guests online). */
-type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' | 'friendDuel' }>;
+type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' | 'friendDuel' | 'onlineTournaments' | 'organizeTournament' | 'onlineTournament' }>;
 
 function Main() {
   const { t } = useTranslation();
@@ -193,7 +212,8 @@ function Main() {
 
   const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
     let newBest = false;
-    if (state.players.length === 1) {
+    // Tournament matches use their own words: they don't set records or mark words as seen.
+    if (state.players.length === 1 && !game.tournament) {
       const score = playerScore(state.players[0]!);
       const prev = bests[game.curve];
       if (score.solved > 0 && (!prev || compareScores(score, prev) > 0)) {
@@ -204,8 +224,30 @@ function Main() {
       }
       void addSeen(state.players[0]!.results.map((r) => r.quizId));
     }
+    const tm = game.tournament;
+    if (tm?.kind === 'local') {
+      // Saved straight away, so the tournament can be resumed even if the app closes now.
+      const entry = await loadLocalTournament(tm.entryId);
+      if (entry) {
+        const [a, b] = state.players;
+        const sa = playerScore(a!);
+        const sb = playerScore(b!);
+        const winner = state.winner === null ? null : state.players[state.winner]!.id;
+        await saveLocalResult(entry, tm.matchId, winner
+          ? { winner, a: sa, b: sb }
+          : decideMatch(entry.t, { a: a!.id, b: b!.id }, sa, sb));
+      }
+    }
     // Lascia vedere l'ultima parola un attimo prima dei risultati.
-    setTimeout(() => setScreen({ kind: 'results', game, state, newBest, leaderboard: game.server ? null : undefined }), 900);
+    setTimeout(() => setScreen({
+      kind: 'results', game, state, newBest, leaderboard: game.server ? null : undefined, saved: tm?.kind === 'online' ? 'saving' : undefined,
+    }), 900);
+    if (tm?.kind === 'online') {
+      const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
+      submitMatchEntry(tm.tournamentId, tm.matchId, words)
+        .then(() => 'saved' as const, (e: Error) => e.message)
+        .then((saved) => setTimeout(() => setScreen((cur) => (cur.kind === 'results' && cur.game === game ? { ...cur, saved } : cur)), 950));
+    }
     if (game.server) {
       const id = game.server.id;
       const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
@@ -215,6 +257,37 @@ function Main() {
         .then((leaderboard) => setTimeout(() => setScreen((cur) => (cur.kind === 'results' && cur.game === game ? { ...cur, leaderboard } : cur)), 950));
     }
   }, [bests, settings]);
+
+  const startLocalTournamentMatch = useCallback(async (entry: LocalTournament, m: { id: string; a: { id: string; name: string }; b: { id: string; name: string } }) => {
+    await readyMic();
+    setScreen({
+      kind: 'local',
+      game: {
+        key: Date.now(), players: [m.a, m.b], seed: newSeed(), curve: 'progressiva',
+        tournament: { kind: 'local', entryId: entry.id, matchId: m.id },
+      },
+    });
+  }, [readyMic]);
+
+  const startOnlineTournamentMatch = useCallback(async (tournamentId: string, matchId: string) => {
+    if (!settings) return;
+    const m = await getMatchToPlay(tournamentId, matchId);
+    await readyMic();
+    setScreen({
+      kind: 'local',
+      game: {
+        key: Date.now(), players: [{ id: 'p0', name: settings.names[0] || t('players.you') }], seed: m.seed, curve: 'progressiva',
+        tournament: { kind: 'online', tournamentId, matchId, quizIds: m.quizIds },
+      },
+    });
+  }, [settings, t, readyMic]);
+
+  /** Back to the tournament a match belongs to (after the results or when leaving before it starts). */
+  const backToTournament = useCallback(async (tm: TournamentMatchRef) => {
+    if (tm.kind === 'online') return setScreen({ kind: 'onlineTournament', id: tm.tournamentId });
+    const entry = await loadLocalTournament(tm.entryId);
+    setScreen(entry ? { kind: 'localTournament', entry } : { kind: 'localTournaments' });
+  }, []);
 
   const goHome = useCallback(() => {
     if (Platform.OS === 'web' && typeof history !== 'undefined' && location.search) history.replaceState(null, '', location.pathname);
@@ -227,12 +300,35 @@ function Main() {
     body = (
       <HomeScreen me={account.me ?? null} onlineAvailable={!!serverUrl()} notifications={pending} friendsBadge={pending}
         onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => goOnline({ kind: 'onlineMenu' })}
+        onTournaments={() => goOnline({ kind: 'onlineTournaments' })}
         onNotifications={() => goOnline({ kind: 'friends' })} onProfile={() => setScreen({ kind: 'profile' })}
         onFriends={() => goOnline({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
     );
   } else if (screen.kind === 'offline') {
     body = <OfflineScreen curve={settings.curve} bests={bests} onSolo={() => setScreen({ kind: 'soloSetup' })}
-      onTwoPlayers={() => setScreen({ kind: 'hotseatSetup' })} onBack={goHome} />;
+      onTwoPlayers={() => setScreen({ kind: 'hotseatSetup' })} onTournament={() => setScreen({ kind: 'localTournaments' })} onBack={goHome} />;
+  } else if (screen.kind === 'localTournaments') {
+    body = <LocalTournamentsScreen initialNames={settings.names} onBack={() => setScreen({ kind: 'offline' })}
+      onOpen={(entry) => setScreen({ kind: 'localTournament', entry })} />;
+  } else if (screen.kind === 'localTournament') {
+    body = <LocalTournamentScreen entry={screen.entry} onChange={(entry) => setScreen({ kind: 'localTournament', entry })}
+      onPlay={(entry, m) => void startLocalTournamentMatch(entry, m)} onBack={() => setScreen({ kind: 'localTournaments' })} onMenu={goHome} />;
+  } else if (screen.kind === 'onlineTournaments') {
+    body = <OnlineTournamentsScreen onBack={goHome} onOrganize={() => setScreen({ kind: 'organizeTournament' })}
+      onOpen={(id) => setScreen({ kind: 'onlineTournament', id })} onAccount={() => goOnline({ kind: 'onlineTournaments' })} />;
+  } else if (screen.kind === 'organizeTournament') {
+    body = <OrganizeTournamentScreen onBack={() => setScreen({ kind: 'onlineTournaments' })}
+      onCreated={(id) => setScreen({ kind: 'onlineTournament', id })} />;
+  } else if (screen.kind === 'onlineTournament') {
+    body = <OnlineTournamentScreen id={screen.id} onBack={() => setScreen({ kind: 'onlineTournaments' })}
+      onPlay={(tid, mid) => startOnlineTournamentMatch(tid, mid)}
+      onLive={async (tid, mid) => {
+        const r = await startLiveMatch(tid, mid);
+        setScreen({
+          kind: 'online', code: r.code, tournamentId: tid,
+          invite: r.inviteId ? { id: r.inviteId, friend: r.opponent } : undefined,
+        });
+      }} />;
   } else if (screen.kind === 'soloSetup') {
     body = <SoloSetupScreen settings={settings} bests={bests} onSettings={updateSettings} onPlay={() => void startSolo()}
       onBack={() => setScreen({ kind: 'offline' })} />;
@@ -282,21 +378,29 @@ function Main() {
   } else if (screen.kind === 'online') {
     body = (
       <OnlineScreen key={screen.code ?? 'new'} name={account.me?.name ?? ''} curve={settings.curve} voice={settings.voice}
-        initialCode={screen.code} invite={screen.invite} onExit={goHome} />
+        initialCode={screen.code} invite={screen.invite}
+        onExit={screen.tournamentId ? () => setScreen({ kind: 'onlineTournament', id: screen.tournamentId! }) : goHome} />
     );
   } else if (screen.kind === 'local') {
-    body = <LocalGame key={screen.game.key} game={screen.game} voice={settings.voice} onFinished={finished} onQuit={goHome} />;
+    const tm = screen.game.tournament;
+    body = <LocalGame key={screen.game.key} game={screen.game} voice={settings.voice} onFinished={finished}
+      onQuit={tm ? () => void backToTournament(tm) : goHome} />;
   } else if (screen.kind === 'results') {
     const { game, state } = screen;
     const solo = state.players.length === 1;
     body = (
       <ResultsScreen state={state} newBest={screen.newBest}
         opponent={game.challenge && { name: game.challenge.name, score: game.challenge.score }}
-        shareUrl={game.server ? challengeLink(game.server.id)
+        shareUrl={game.tournament ? undefined : game.server ? challengeLink(game.server.id)
           : solo && state.players[0]!.results.length
             ? challengeUrl({ ...challengeFromMatch(state, game.curve), name: settings.names[0] || t('share.someone') }) : undefined}
         leaderboard={screen.leaderboard}
-        onAgain={game.server ? undefined : () => void (solo ? startSolo() : startHotseat())} onHome={goHome} />
+        footer={screen.saved && screen.saved !== 'saved'
+          ? <Notice tone={screen.saved === 'saving' ? 'info' : 'error'}>{screen.saved === 'saving' ? t('tournaments.saving') : t('tournaments.saveError')}</Notice>
+          : undefined}
+        againLabel={game.tournament ? t('tournaments.continue') : undefined}
+        onAgain={game.tournament ? () => void backToTournament(game.tournament!)
+          : game.server ? undefined : () => void (solo ? startSolo() : startHotseat())} onHome={goHome} />
     );
   }
 
@@ -323,7 +427,7 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
   const { t } = useTranslation();
   const deck = useMemo(() => {
     const rest = buildDeck(getQuizzes('it'), game.seed, game.curve, game.seen);
-    const fixed = game.server?.quizIds ?? game.challenge?.ids;
+    const fixed = game.server?.quizIds ?? game.challenge?.ids ?? (game.tournament?.kind === 'online' ? game.tournament.quizIds : undefined);
     return fixed ? prefixDeck(quizzesByShortIds(fixed), rest) : rest;
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });

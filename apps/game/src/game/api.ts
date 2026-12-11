@@ -36,7 +36,7 @@ export class ApiError extends Error {
 export const isAccountError = (e: unknown) =>
   e instanceof ApiError && (e.code === 'unauthorized' || e.code === 'profile-incomplete');
 
-async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+export async function call<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const base = serverUrl();
   if (!base) throw new ApiError(0, 'no-server');
   const t = await getToken();
