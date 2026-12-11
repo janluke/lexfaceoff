@@ -11,7 +11,7 @@ export interface DuelOpponent { id: string; name: string; rating: number; solved
 /** A duel you can play now: the words and, if known, who you are playing against. */
 export interface DuelStart {
   id: string;
-  kind: 'random' | 'friend';
+  kind: 'random' | 'friend' | 'challenge';
   curve: Curve;
   quizIds: string[];
   /** null while a random duel waits for someone to take it. */
@@ -20,9 +20,14 @@ export interface DuelStart {
 
 export interface DuelItem {
   id: string;
-  kind: 'random' | 'friend';
+  kind: 'random' | 'friend' | 'challenge';
   /** cancelled = abandoned by both, or by one before the other started: no result. */
-  status: 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
+  /** proposed = a challenge waiting for an answer. */
+  status: 'proposed' | 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
+  /** You were challenged: you accept or decline. */
+  incoming: boolean;
+  /** A challenge withdrawn by whoever sent it. */
+  cancelledBy: 'me' | 'them' | null;
   opponent: { id: string; name: string; rating: number } | null;
   createdAt: string;
   since: string;
@@ -46,7 +51,24 @@ export interface DuelDetail extends DuelItem {
 /** You are in the queue for a random opponent in differita, since this time. */
 export interface Seeking { since: string; rating: number; range: number | null }
 
-export interface MyDuels { rating: Level; seeking: Seeking | null; toPlay: DuelItem[]; waiting: DuelItem[]; finished: DuelItem[] }
+export interface MyDuels {
+  rating: Level;
+  seeking: Seeking | null;
+  /** Challenges in differita waiting for an answer, received and sent. */
+  challenges: DuelItem[];
+  toPlay: DuelItem[];
+  waiting: DuelItem[];
+  finished: DuelItem[];
+}
+
+export interface OnlinePlayer { id: string; name: string; rating: number; friend: boolean }
+
+/** Players online now, closest level first; `range` (± points from yours) filters them. */
+export const onlinePlayers = (range: number | null) =>
+  call<{ rating: number; players: OnlinePlayer[] }>(`/api/players${range ? `?range=${range}` : ''}`);
+/** Challenges a player in differita: they accept or decline; once accepted nobody can cancel. */
+export const startChallenge = (to: string) => call<{ id: string }>('/api/duels', { method: 'POST', body: { mode: 'challenge', to } });
+export const acceptChallenge = (id: string) => call(`/api/duels/${id}/accept`, { method: 'POST', body: {} });
 
 /** Joining the random queue: paired right away with someone waiting, or waiting for someone to come. */
 export type SeekResult = { status: 'paired'; id: string } | { status: 'searching'; seeking: Seeking };
@@ -58,6 +80,7 @@ export const seekRandomDuel = (range: number | null) => call<SeekResult>('/api/d
 export const cancelSeek = () => call('/api/duels/seek/cancel', { method: 'POST', body: {} });
 export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
+/** Declines a friend duel or a challenge, or withdraws a challenge you sent (before it's accepted). */
 export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });
 /** Sends your game; `abandoned` when you left it before the end (you lose unless the opponent abandons too). */
 export const submitDuel = (id: string, words: EntryWord[], abandoned = false) =>

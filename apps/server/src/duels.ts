@@ -21,8 +21,12 @@ export const ABANDON_MS = DEFAULT_MATCH_RULES.playerTimeMs + 15 * 60_000;
  * Random duel (from pairing): whoever hasn't played by then loses if the other has played; if neither has, it expires.
  */
 export const DUEL_EXPIRY_MS = 7 * 24 * 3_600_000;
+/** A challenge to a chosen player waits this long for an answer, then expires. */
+export const CHALLENGE_ANSWER_MS = 24 * 3_600_000;
+/** Challenges you can have waiting for an answer at the same time (anti-spam). */
+export const MAX_PENDING_CHALLENGES = 5;
 
-type Kind = 'random' | 'friend';
+type Kind = 'random' | 'friend' | 'challenge';
 type Res = { status: number; body: unknown };
 
 interface DuelRow {
@@ -31,7 +35,7 @@ interface DuelRow {
   a_started_at: Date | null; b_started_at: Date | null;
   a_solved: number | null; a_tiebreak_ms: number | null; a_words: unknown; a_finished_at: Date | null;
   b_solved: number | null; b_tiebreak_ms: number | null; b_words: unknown; b_finished_at: Date | null;
-  a_abandoned: boolean; b_abandoned: boolean;
+  a_abandoned: boolean; b_abandoned: boolean; cancelled_by: string | null;
   a_delta: number | null; b_delta: number | null; created_at: Date; finished_at: Date | null;
 }
 
@@ -174,6 +178,44 @@ export async function startFriendDuel(db: Pool, user: User, friendId: unknown): 
 }
 
 /**
+ * "Sfida un giocatore", in differita: a proposal to a chosen player (friend or not). Nobody plays until they
+ * accept; then it works like a paired random duel (both play in any order, it counts for the level).
+ * `onSent` is told about the challenged player.
+ */
+export async function startChallenge(db: Pool, user: User, to: unknown, onSent?: (otherId: string) => void): Promise<Res> {
+  if (typeof to !== 'string' || to === user.id) return { status: 400, body: { error: 'bad-request' } };
+  const ok = await db.query(
+    `SELECT 1 FROM "user" u WHERE u.id = $2
+       AND NOT EXISTS (SELECT 1 FROM block WHERE (blocker = $1 AND blocked = $2) OR (blocker = $2 AND blocked = $1))`, [user.id, to]);
+  if (!ok.rowCount) return { status: 404, body: { error: 'not-found' } };
+  await settleStale(db, user.id);
+  const pending = await db.query(
+    `SELECT player_b FROM duel WHERE player_a = $1 AND kind = 'challenge' AND status = 'proposed'`, [user.id]);
+  if (pending.rows.some((r) => r.player_b === to)) return { status: 409, body: { error: 'already-challenged' } };
+  if (pending.rowCount! >= MAX_PENDING_CHALLENGES) return { status: 429, body: { error: 'too-many' } };
+  const me = await getRating(db, user.id);
+  const them = await getRating(db, to);
+  const w = newWords(Math.round((me.rating + them.rating) / 2));
+  const id = newId();
+  await db.query(
+    `INSERT INTO duel (id, kind, status, curve, seed, quiz_ids, player_a, player_b, a_rating)
+     VALUES ($1, 'challenge', 'proposed', $2, $3, $4, $5, $6, $7)`, [id, w.curve, w.seed, w.quizIds, user.id, to, me.rating]);
+  onSent?.(to);
+  return { status: 200, body: { id } };
+}
+
+/** The challenged player accepts: the duel opens for both and from now on it can't be cancelled. */
+export async function acceptChallenge(db: Pool, user: User, id: string, onAccepted?: (otherId: string) => void): Promise<Res> {
+  await settleStale(db, user.id);
+  const { rows } = await db.query(
+    `UPDATE duel SET status = 'open', created_at = now()
+     WHERE id = $1 AND kind = 'challenge' AND status = 'proposed' AND player_b = $2 RETURNING player_a`, [id, user.id]);
+  if (!rows[0]) return { status: 409, body: { error: 'not-playable' } };
+  onAccepted?.(rows[0].player_a);
+  return { status: 200, body: { ok: true } };
+}
+
+/**
  * Starts your game in a duel where it's your turn: the words are sent once, and from now on the game counts.
  * Random duels can be played by both sides in any order; in a friend duel the invited friend plays after the creator.
  */
@@ -185,7 +227,7 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
        b_started_at = CASE WHEN player_b = $2 THEN now() ELSE b_started_at END
      WHERE id = $1 AND status = 'open' AND (
        (player_a = $2 AND a_started_at IS NULL)
-       OR (player_b = $2 AND b_started_at IS NULL AND (kind = 'random' OR a_finished_at IS NOT NULL)))
+       OR (player_b = $2 AND b_started_at IS NULL AND (kind <> 'friend' OR a_finished_at IS NOT NULL)))
      RETURNING id, kind, curve, quiz_ids, player_a, player_b, a_solved, b_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
@@ -201,12 +243,22 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
   };
 }
 
-/** The invited friend declines before playing. */
-export async function declineDuel(db: Pool, user: User, id: string): Promise<Res> {
-  const r = await db.query(
-    `UPDATE duel SET status = 'declined', finished_at = now()
-     WHERE id = $1 AND player_b = $2 AND kind = 'friend' AND status = 'open' AND b_started_at IS NULL`, [id, user.id]);
-  return r.rowCount ? { status: 200, body: { ok: true } } : { status: 409, body: { error: 'not-playable' } };
+/**
+ * Says no before anything is played: the invited friend declines a friend duel, the challenged player declines
+ * a challenge, the challenger withdraws it while it's unanswered. `onClosed` is told about the other player.
+ */
+export async function declineDuel(db: Pool, user: User, id: string, onClosed?: (otherId: string) => void): Promise<Res> {
+  const { rows } = await db.query(
+    `UPDATE duel SET
+       status = CASE WHEN player_a = $2 THEN 'cancelled' ELSE 'declined' END,
+       cancelled_by = CASE WHEN player_a = $2 THEN $2 END, finished_at = now()
+     WHERE id = $1 AND (
+       (kind = 'friend' AND status = 'open' AND player_b = $2 AND b_started_at IS NULL)
+       OR (kind = 'challenge' AND status = 'proposed' AND (player_a = $2 OR player_b = $2)))
+     RETURNING CASE WHEN player_a = $2 THEN player_b ELSE player_a END AS other`, [id, user.id]);
+  if (!rows[0]) return { status: 409, body: { error: 'not-playable' } };
+  onClosed?.(rows[0].other);
+  return { status: 200, body: { ok: true } };
 }
 
 /**
@@ -287,16 +339,20 @@ async function settle(c: PoolClient, d: DuelRow) {
  *   loses if the other played, and it expires if neither did.
  */
 export async function settleStale(db: Pool, userId: string) {
+  await db.query(
+    `UPDATE duel SET status = 'expired', finished_at = now()
+     WHERE (player_a = $1 OR player_b = $1) AND status = 'proposed'
+       AND created_at < now() - make_interval(secs => ${CHALLENGE_ANSWER_MS / 1000})`, [userId]);
   const abandon = `now() - make_interval(secs => ${ABANDON_MS / 1000})`;
   const expiry = `now() - make_interval(secs => ${DUEL_EXPIRY_MS / 1000})`;
   await db.query(
     `UPDATE duel SET status = 'expired', finished_at = now()
      WHERE (player_a = $1 OR player_b = $1) AND status = 'open' AND b_started_at IS NULL AND (
-       (kind = 'friend' AND a_finished_at < ${expiry}) OR (kind = 'random' AND created_at < ${expiry} AND a_started_at IS NULL))`, [userId]);
+       (kind = 'friend' AND a_finished_at < ${expiry}) OR (kind <> 'friend' AND created_at < ${expiry} AND a_started_at IS NULL))`, [userId]);
   const { rows } = await db.query(
     `SELECT id FROM duel WHERE (player_a = $1 OR player_b = $1) AND status = 'open'
        AND ((a_started_at < ${abandon} AND a_finished_at IS NULL) OR (b_started_at < ${abandon} AND b_finished_at IS NULL)
-         OR (kind = 'random' AND created_at < ${expiry} AND (a_started_at IS NULL OR b_started_at IS NULL)))
+         OR (kind <> 'friend' AND created_at < ${expiry} AND (a_started_at IS NULL OR b_started_at IS NULL)))
      LIMIT 20`, [userId]);
   for (const { id } of rows) {
     await tx(db, async (c) => {
@@ -304,7 +360,7 @@ export async function settleStale(db: Pool, userId: string) {
       const d = r.rows[0] as DuelRow | undefined;
       if (!d) return;
       const late = (t: Date | null) => !!t && Date.now() - t.getTime() > ABANDON_MS;
-      const expired = d.kind === 'random' && Date.now() - d.created_at.getTime() > DUEL_EXPIRY_MS;
+      const expired = d.kind !== 'friend' && Date.now() - d.created_at.getTime() > DUEL_EXPIRY_MS;
       const side = !d.a_finished_at && (late(d.a_started_at) || (expired && !d.a_started_at && d.b_finished_at)) ? 'a'
         : !d.b_finished_at && (late(d.b_started_at) || (expired && !d.b_started_at && d.a_finished_at)) ? 'b' : null;
       if (side) await finishSide(c, d, side, { solved: 0, tiebreakMs: 0, words: [], abandoned: true });
@@ -316,7 +372,15 @@ export type DuelListItem = {
   id: string;
   kind: Kind;
   /** cancelled = abandoned by both, or by one before the other started: no result. */
-  status: 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
+  /**
+   * proposed = challenge waiting for an answer; cancelled = withdrawn before the answer, abandoned by both,
+   * or by one before the other started: no result.
+   */
+  status: 'proposed' | 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
+  /** You were challenged (you are player B of a challenge): you answer it. */
+  incoming: boolean;
+  /** Withdrawn by its challenger before the answer. */
+  cancelledBy: 'me' | 'them' | null;
   /** The opponent with their current level; null while a random duel waits for one. */
   opponent: { id: string; name: string; rating: number } | null;
   createdAt: string;
@@ -359,13 +423,14 @@ function toItem(r: ListRow, me: string): DuelListItem {
   const oppLevel = mine === 'a' ? r.b_level : r.a_level;
   const finished = r.status === 'finished';
   const score = finished && myRes && theirRes ? duelOutcome(myRes, theirRes) : null;
-  const openSince = r.kind === 'random' ? r.created_at : r.a_finished_at ?? r.created_at;
+  const openSince = r.kind !== 'friend' ? r.created_at : r.a_finished_at ?? r.created_at;
   const myLevel = mine === 'a' ? r.a_level : r.b_level;
-  const stakes = r.status === 'open' && oppId
+  const stakes = (r.status === 'open' || r.status === 'proposed') && oppId
     ? { win: ratingDeltas(myLevel, oppLevel, 1)[0], draw: ratingDeltas(myLevel, oppLevel, 0.5)[0], loss: ratingDeltas(myLevel, oppLevel, 0)[0] }
     : null;
-  const expiresAt = r.status !== 'open' ? null
-    : r.kind === 'random' ? (myRes ? null : new Date(r.created_at.getTime() + DUEL_EXPIRY_MS))
+  const expiresAt = r.status === 'proposed' ? new Date(r.created_at.getTime() + CHALLENGE_ANSWER_MS)
+    : r.status !== 'open' ? null
+    : r.kind !== 'friend' ? (myRes ? null : new Date(r.created_at.getTime() + DUEL_EXPIRY_MS))
       : r.a_finished_at && !r.b_started_at ? new Date(r.a_finished_at.getTime() + DUEL_EXPIRY_MS) : null;
   return {
     id: r.id,
@@ -377,6 +442,8 @@ function toItem(r: ListRow, me: string): DuelListItem {
     expiresAt: expiresAt?.toISOString() ?? null,
     me: myRes,
     them: theirRes,
+    incoming: r.kind === 'challenge' && mine === 'b',
+    cancelledBy: r.cancelled_by ? (r.cancelled_by === me ? 'me' : 'them') : null,
     outcome: score === null ? null : score === 1 ? 'win' : score === 0 ? 'loss' : 'draw',
     delta: finished ? r[`${mine}_delta`] : null,
     stakes,
@@ -393,23 +460,26 @@ export async function myDuels(db: Pool, user: User, onPaired?: (otherId: string)
   const other = await retrySeek(db, user.id);
   if (other) onPaired?.(other);
   const { rows } = await db.query(listSql(
-    `(d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired', 'cancelled') AND d.finished_at > now() - interval '60 days'))`), [user.id]);
+    `(d.status IN ('proposed', 'open') OR (d.status IN ('finished', 'declined', 'expired', 'cancelled') AND d.finished_at > now() - interval '60 days'))`), [user.id]);
   const items = rows.map((r) => toItem(r, user.id));
+  const challenges = items.filter((i) => i.status === 'proposed');
   const toPlay = items.filter((i) => i.status === 'open' && !i.me && !i.inProgress);
   const waiting = items.filter((i) => i.status === 'open' && (i.me || i.inProgress));
-  const finished = items.filter((i) => i.status !== 'open');
+  const finished = items.filter((i) => i.status !== 'open' && i.status !== 'proposed');
   const week = await db.query(
     `SELECT coalesce(sum(CASE WHEN player_a = $1 THEN a_delta ELSE b_delta END), 0)::int AS d FROM duel
      WHERE (player_a = $1 OR player_b = $1) AND status = 'finished' AND finished_at > now() - interval '7 days'`, [user.id]);
   return {
     rating: { ...(await getRating(db, user.id)), week: week.rows[0].d as number },
-    seeking: await seekOf(db, user.id), toPlay, waiting, finished,
+    seeking: await seekOf(db, user.id), challenges, toPlay, waiting, finished,
   };
 }
 
 export interface DuelToPlay {
   id: string;
   kind: Kind;
+  /** A challenge waiting for your answer (else: it's your turn to play). */
+  challenge?: boolean;
   opponent: { id: string; name: string };
   since: string;
   expiresAt: string | null;
@@ -422,18 +492,26 @@ export interface DuelToPlay {
 export async function duelsToPlay(db: Pool, userId: string): Promise<DuelToPlay[]> {
   const { rows } = await db.query(
     `SELECT d.id, d.kind, o.id AS opp_id, o.name AS opp_name,
-       CASE WHEN d.kind = 'random' THEN d.created_at ELSE d.a_finished_at END AS since
+       CASE WHEN d.kind <> 'friend' THEN d.created_at ELSE d.a_finished_at END AS since
      FROM duel d JOIN "user" o ON o.id = CASE WHEN d.player_a = $1 THEN d.player_b ELSE d.player_a END
      WHERE d.status = 'open' AND (
-       (d.kind = 'random' AND ((d.player_a = $1 AND d.a_started_at IS NULL) OR (d.player_b = $1 AND d.b_started_at IS NULL)))
+       (d.kind <> 'friend' AND d.status = 'open' AND ((d.player_a = $1 AND d.a_started_at IS NULL) OR (d.player_b = $1 AND d.b_started_at IS NULL)))
        OR (d.kind = 'friend' AND d.player_b = $1 AND d.b_started_at IS NULL AND d.a_finished_at IS NOT NULL))
      ORDER BY since DESC LIMIT 50`, [userId]);
-  return rows
+  const incoming = await db.query(
+    `SELECT d.id, o.id AS opp_id, o.name AS opp_name, d.created_at FROM duel d JOIN "user" o ON o.id = d.player_a
+     WHERE d.kind = 'challenge' AND d.status = 'proposed' AND d.player_b = $1
+       AND d.created_at > now() - make_interval(secs => ${CHALLENGE_ANSWER_MS / 1000})`, [userId]);
+  const asked: DuelToPlay[] = incoming.rows.map((r) => ({
+    id: r.id, kind: 'challenge', challenge: true, opponent: { id: r.opp_id, name: r.opp_name },
+    since: r.created_at.toISOString(), expiresAt: new Date(r.created_at.getTime() + CHALLENGE_ANSWER_MS).toISOString(),
+  }));
+  return [...asked, ...rows
     .map((r) => ({
       id: r.id, kind: r.kind, opponent: { id: r.opp_id, name: r.opp_name },
       since: r.since.toISOString(), expiresAt: new Date(r.since.getTime() + DUEL_EXPIRY_MS).toISOString(),
     }))
-    .filter((d) => Date.parse(d.expiresAt) > Date.now());
+    .filter((d) => Date.parse(d.expiresAt) > Date.now())];
 }
 
 /** One duel, with both games word by word once you have played (for the results screen). */

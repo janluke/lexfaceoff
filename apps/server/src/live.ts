@@ -33,6 +33,8 @@ export class UserHub extends DurableObject<Env> {
     this.ctx.waitUntil(this.withDb(async (db) => {
       const { rows } = await db.query('SELECT hide_presence FROM profile WHERE user_id = $1', [uid]);
       await this.ctx.storage.put('hidden', !!rows[0]?.hide_presence);
+      // Listed among the players you can challenge (unless the status is hidden, see players.ts).
+      await db.query('INSERT INTO online_player (user_id) VALUES ($1) ON CONFLICT (user_id) DO NOTHING', [uid]);
       await this.announce(db);
       await this.sendSnapshot(server, db);
     }));
@@ -61,7 +63,9 @@ export class UserHub extends DurableObject<Env> {
   async alarm() {
     if (this.ctx.getWebSockets().length) return;
     await this.withDb(async (db) => {
-      await db.query('UPDATE profile SET last_seen = now() WHERE user_id = $1', [await this.uid()]);
+      const uid = await this.uid();
+      await db.query('UPDATE profile SET last_seen = now() WHERE user_id = $1', [uid]);
+      await db.query('DELETE FROM online_player WHERE user_id = $1', [uid]);
       await this.announce(db);
     });
   }

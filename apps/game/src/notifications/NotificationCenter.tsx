@@ -234,7 +234,8 @@ function primaryAction(n: AppNotification): 'join' | 'play' | 'open' | null {
     case 'challenge-invite':
     case 'match-turn':
     case 'tournament-turn': return 'play';
-    case 'tournament-invite': return 'open';
+    case 'tournament-invite':
+    case 'duel-challenge': return 'open';
     default: return null;
   }
 }

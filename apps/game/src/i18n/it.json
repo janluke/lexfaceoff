@@ -313,7 +313,9 @@
     "tournamentSub": "Da 3 a 16 giocatori su questo dispositivo"
   },
   "onlineMenu": {
-    "friends": "Con un amico",
+    "friends": "Scegli tu l'avversario",
+    "players": "Sfida un giocatore",
+    "playersSub": "Chi è online ora, con il suo livello",
     "friendDuel": "Duello con un amico",
     "friendDuelSub": "Scegli l'amico, poi in diretta o in differita",
     "yours": "Le tue partite",
@@ -403,6 +405,22 @@
     "accept": "Accetta",
     "decline": "Rifiuta"
   },
+  "players": {
+    "intro": "Giocatori online adesso, dal livello più vicino al tuo. Scegli chi sfidare.",
+    "filter": "Livello",
+    "all": "Tutti",
+    "range": "±{{range}}",
+    "empty": "Nessuno online in questa fascia. Allarga il filtro o riprova più tardi.",
+    "friend": "amico",
+    "how": "Come volete giocare",
+    "liveSub": "Adesso: entra in sala d'attesa e aspetta che accetti. Niente video con chi non è tuo amico; non conta per il livello.",
+    "liveSubFriend": "Adesso: sala d'attesa, video facoltativo. Non conta per il livello.",
+    "asyncSub": "Stesse parole, ognuno quando vuole. Se accetta, la sfida non si annulla più e conta per il livello.",
+    "go": "Sfida {{name}}",
+    "sent": "Sfida inviata a {{name}}: la trovi in Partite.",
+    "already": "Hai già sfidato {{name}}: aspetta la risposta.",
+    "tooMany": "Hai già 5 sfide in attesa di risposta."
+  },
   "friendDuel": {
     "pick": "Scegli l'amico da sfidare.",
     "noFriends": "Non hai ancora amici: invitali con il tuo link o il tuo codice.",
@@ -476,6 +494,16 @@
       "hours_other": "{{count}} ore"
     },
     "cancelSeek": "Annulla ricerca",
+    "kindChallenge": "Sfida in differita · conta per il livello",
+    "challengeIn": "Ti sfida",
+    "challengeOut": "Hai sfidato",
+    "answerBy": "risposta entro {{when}}",
+    "accept": "Accetta",
+    "withdraw": "Ritira",
+    "withdrawn": "Sfida ritirata",
+    "youDeclined": "Hai rifiutato la sfida",
+    "withdrawnThem": "{{name}} ha ritirato la sfida",
+    "waitingAnswer": "Aspetto la risposta",
     "searchTitle": "Casuale in differita",
     "searchIntro": "Giochi contro il primo avversario compatibile che cerca anche lui: il duello compare in Partite con l'ELO in palio e conta per il livello.",
     "search": "Cerca avversario",
@@ -606,6 +634,7 @@
       "duel-invite": "Ti sfida a un duello in diretta",
       "challenge-invite": "Ti ha mandato una sfida",
       "match-turn": "Tocca a te nel vostro duello",
+      "duel-challenge": "Ti sfida a un duello in differita",
       "tournament-invite": "Ti invita al torneo «{{title}}»",
       "tournament-turn": "Tocca a te nel torneo «{{title}}»",
       "tournament-turn_one": "Tocca a te nel torneo «{{title}}»",

@@ -65,7 +65,7 @@ export function DuelResultScreen({ id, name, saving, saveError, onAgain, onMatch
   return (
     <Screen footer={
       <View style={{ gap: space.sm }}>
-        {onAgain && d && <Button label={t(d.kind === 'friend' ? 'duels.rematch' : 'duels.again')} variant="primary" size="lg" onPress={() => onAgain(d)} />}
+        {onAgain && d && <Button label={t(d.kind === 'random' ? 'duels.again' : 'duels.rematch')} variant="primary" size="lg" onPress={() => onAgain(d)} />}
         <View style={{ flexDirection: 'row', gap: space.sm }}>
           <Button label={t('duels.matches')} style={{ flex: 1 }} onPress={onMatches} />
           <Button label={t('results.home')} variant="ghost" style={{ flex: 1 }} onPress={onHome} />
