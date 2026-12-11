@@ -47,3 +47,10 @@ describe('timeDistance', () => {
     expect(timeDistance(t0, t0 + 50 * 3_600_000)).toEqual({ unit: 'days', count: 2 });
   });
 });
+
+describe('grouped notifications', () => {
+  it('count every match of a grouped tournament entry in the badge', () => {
+    const n: AppNotification = { ...base, id: 't', kind: 'tournament-turn', at: now.toISOString(), unread: true, count: 4, title: 'Coppa' };
+    expect(countByArea([n]).tournaments).toBe(4);
+  });
+});

@@ -33,6 +33,8 @@ export interface AppNotification {
   ref: string;
   /** Tournament name, for tournament notifications. */
   title?: string;
+  /** How many things this entry stands for (e.g. tournament matches to play), when more than one. */
+  count?: number;
   /** Newer than the last time the panel was opened. */
   unread: boolean;
 }
@@ -76,7 +78,7 @@ export function finalizeNotifications(
 /** How many notifications belong to each menu area (for the badges on the cards). */
 export function countByArea(items: readonly AppNotification[]): Record<NotificationArea, number> {
   const out: Record<NotificationArea, number> = { online: 0, tournaments: 0, friends: 0 };
-  for (const n of items) out[NOTIFICATION_AREA[n.kind]]++;
+  for (const n of items) out[NOTIFICATION_AREA[n.kind]] += n.count ?? 1;
   return out;
 }
 

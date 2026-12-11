@@ -281,7 +281,9 @@
       "challenge-invite": "Ti ha mandato una sfida",
       "match-turn": "Tocca a te nel vostro duello",
       "tournament-invite": "Ti invita al torneo «{{title}}»",
-      "tournament-turn": "Tocca a te nel torneo «{{title}}»"
+      "tournament-turn": "Tocca a te nel torneo «{{title}}»",
+      "tournament-turn_one": "Tocca a te nel torneo «{{title}}»",
+      "tournament-turn_other": "{{count}} incontri da giocare nel torneo «{{title}}»"
     },
     "action": {
       "accept": "Accetta",

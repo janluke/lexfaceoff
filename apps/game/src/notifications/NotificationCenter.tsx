@@ -193,12 +193,12 @@ function NotificationRow({ n, now, onAct, onOpen }: {
   const primary = primaryAction(n);
 
   return (
-    <View style={[s.row, n.unread && s.rowUnread]} accessibilityLabel={`${name}. ${t(`notifications.kind.${n.kind}`, { title: n.title })}. ${meta}`}>
+    <View style={[s.row, n.unread && s.rowUnread]} accessibilityLabel={`${name}. ${t(`notifications.kind.${n.kind}`, { title: n.title, count: n.count ?? 1 })}. ${meta}`}>
       <View style={s.rowTop}>
         <Monogram name={name} color={colors.accentText} size={40} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={s.name} numberOfLines={1}>{name}</Text>
-          <Text style={s.what} numberOfLines={2}>{t(`notifications.kind.${n.kind}`, { title: n.title })}</Text>
+          <Text style={s.what} numberOfLines={2}>{t(`notifications.kind.${n.kind}`, { title: n.title, count: n.count ?? 1 })}</Text>
           <Text style={s.meta}>
             {when}
             {expText ? <Text style={urgent ? s.urgent : undefined}>{` · ${expText}`}</Text> : null}
