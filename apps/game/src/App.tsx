@@ -14,11 +14,14 @@ import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from
 import { GameScreen } from './screens/GameScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
-import { OnlineScreen } from './screens/OnlineScreen';
+import { OnlineScreen, type SentInvite } from './screens/OnlineScreen';
+import { FriendDuelScreen } from './screens/FriendDuelScreen';
+import { InviteSheet } from './components/InviteSheet';
+import { useLiveChannel } from './live/live';
 import { serverUrl } from './game/online';
 import {
-  createChallenge, friendsOverview, getChallenge, markInviteSeen, sendInvites, submitEntry,
-  type ChallengeEntry, type Friend, type Invite, type ServerChallenge,
+  createChallenge, friendsOverview, getChallenge, sendInvites, submitEntry,
+  type ChallengeEntry, type Friend, type ServerChallenge,
 } from './game/api';
 import { createRoom } from './game/online';
 import { FriendsScreen } from './screens/FriendsScreen';
@@ -54,7 +57,8 @@ type Screen =
   | { kind: 'onlineMenu' }
   | { kind: 'settings' }
   | { kind: 'challengeIntro'; challenge: Challenge }
-  | { kind: 'online'; code?: string }
+  | { kind: 'online'; code?: string; invite?: SentInvite }
+  | { kind: 'friendDuel'; friend?: Friend }
   | { kind: 'challenges' }
   | { kind: 'challengeDetail'; id: string }
   | { kind: 'profile' }
@@ -95,7 +99,7 @@ export default function App() {
 }
 
 /** Screens that talk to the server: entering one needs an account (no guests online). */
-type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' | 'onlineTournaments' | 'organizeTournament' | 'onlineTournament' }>;
+type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' | 'friendDuel' | 'onlineTournaments' | 'organizeTournament' | 'onlineTournament' }>;
 
 function Main() {
   const { t } = useTranslation();
@@ -137,6 +141,9 @@ function Main() {
       if (target) goOnline(target);
     })();
   }, []); // runs once at startup
+
+  // Live channel (friends' presence, real-time invites): opens when there is an account session.
+  useLiveChannel(!!serverUrl() && account.ready);
 
   // Richieste e inviti degli amici in attesa (badge sul menu), solo se c'è già una sessione.
   const [pending, setPending] = useState(0);
@@ -322,7 +329,7 @@ function Main() {
     body = <HotseatSetupScreen settings={settings} onSettings={updateSettings} onPlay={() => void startHotseat()}
       onBack={() => setScreen({ kind: 'offline' })} />;
   } else if (screen.kind === 'onlineMenu') {
-    body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'challenges' })}
+    body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friendDuel' })} onMatches={() => setScreen({ kind: 'challenges' })}
       onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome} />;
   } else if (screen.kind === 'settings') {
     body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;
@@ -339,29 +346,32 @@ function Main() {
   } else if (screen.kind === 'challengeDetail') {
     body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); goOnline({ kind: 'challenges' }); }} />;
   } else if (screen.kind === 'friends') {
+    body = <FriendsScreen initialCode={screen.code} onChallenge={(f) => setScreen({ kind: 'friendDuel', friend: f })} onBack={goHome} />;
+  } else if (screen.kind === 'friendDuel') {
+    // In differita: for now the existing same-words challenge, until the in-differita duel replaces it.
     const challengeFriend = async (f: Friend) => {
       const c = await createChallenge(settings.curve);
       await sendInvites([f.id], 'challenge', c.id);
-      startServerChallenge(await getChallenge(c.id));
+      await startServerChallenge(await getChallenge(c.id));
     };
-    const duelFriend = async (f: Friend) => {
+    // In diretta: a room, the live invite, then the waiting room.
+    const liveDuel = async (f: Friend) => {
       const code = await createRoom(settings.curve);
-      await sendInvites([f.id], 'duel', code);
-      setScreen({ kind: 'online', code });
-    };
-    const openInvite = (i: Invite) => {
-      void markInviteSeen(i.id).catch(() => {});
-      setScreen(i.kind === 'duel' ? { kind: 'online', code: i.ref } : { kind: 'challengeDetail', id: i.ref });
+      const r = await sendInvites([f.id], 'duel', code);
+      const id = r.invites[0]?.id;
+      setScreen({ kind: 'online', code, invite: id ? { id, friend: { id: f.id, name: f.name } } : undefined });
     };
     body = (
-      <FriendsScreen initialCode={screen.code}
-        onChallenge={challengeFriend} onDuel={duelFriend} onInvite={openInvite} onBack={goHome} />
+      <FriendDuelScreen initialFriend={screen.friend} onLive={liveDuel} onAsync={challengeFriend}
+        onFriends={() => setScreen({ kind: 'friends' })}
+        onBack={() => setScreen(screen.friend ? { kind: 'friends' } : { kind: 'onlineMenu' })} />
     );
   } else if (screen.kind === 'profile') {
     body = <ProfileScreen bests={bests} onBack={goHome} />;
   } else if (screen.kind === 'online') {
     body = (
-      <OnlineScreen name={account.me?.name ?? ''} curve={settings.curve} voice={settings.voice} initialCode={screen.code} onExit={goHome} />
+      <OnlineScreen key={screen.code ?? 'new'} name={account.me?.name ?? ''} curve={settings.curve} voice={settings.voice}
+        initialCode={screen.code} invite={screen.invite} onExit={goHome} />
     );
   } else if (screen.kind === 'local') {
     const tm = screen.game.tournament;
@@ -391,6 +401,10 @@ function Main() {
       <SafeAreaView style={styles.root}>
         <StatusBar style="light" />
         {body}
+        {!!serverUrl() && (
+          <InviteSheet suppressed={screen.kind === 'local' || screen.kind === 'online'}
+            onAccept={(i) => setScreen({ kind: 'online', code: i.ref })} />
+        )}
       </SafeAreaView>
     </SafeAreaProvider>
   );

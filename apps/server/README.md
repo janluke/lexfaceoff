@@ -5,7 +5,8 @@
 | `POST /api/rooms`, `GET /api/rooms/:code/ws?token=` | Duelli online in tempo reale | Un Durable Object per stanza (`DuelRoom`), stessa logica dell'app (`game-core/src/room.ts`) |
 | `/api/auth/*` | Account (Better Auth): email e password, Google se configurato; data di nascita e colore dell'avatar, eliminazione dell'account | Postgres |
 | `GET /api/me/stats` | Statistiche del profilo (partite online, parole indovinate, tempo medio) | Postgres |
-| `GET/POST /api/friends`, `POST /api/friends/:id/accept\|remove`, `POST /api/invites`, `POST /api/invites/:id/seen` | Amici: codice amico, richieste, chi è online (visto negli ultimi 2 minuti), inviti a sfide e duelli | Postgres |
+| `GET/POST /api/friends`, `POST /api/friends/:id/accept\|remove`, `POST /api/invites`, `POST /api/invites/:id/seen\|accept\|decline\|cancel`, `POST /api/me/presence` | Amici: codice amico, richieste, presenza (online, in partita, visto X fa, stato nascosto), inviti a sfide e duelli | Postgres + `UserHub` |
+| `GET /api/live?token=` | Canale live dell'app: presenza degli amici e inviti in tempo reale (rifiuto e annullo compresi) | Un Durable Object per utente (`UserHub`) |
 | `POST /api/users/:id/block\|unblock\|report`, `GET /api/me/blocked`, `GET /api/me/video`, `GET /api/turn` | Sicurezza e video: blocchi, segnalazioni (coda da controllare a mano), stato del video, server STUN/TURN | Postgres |
 | `POST /api/challenges`, `GET /api/challenges/:id`, `POST /api/challenges/:id/entries`, `GET /api/me/challenges` | Sfide asincrone: stesse parole per tutti, classifica | Postgres |
 
@@ -56,15 +57,24 @@ I duelli online funzionano anche senza Postgres; account e sfide no.
 ## Video nel duello
 
 WebRTC diretto tra i due browser; la stanza del duello fa da segnalazione (messaggi `rtc` girati all'altro giocatore).
-Il video si accende solo se entrambi lo chiedono e il server lo permette: due account registrati, entrambi maggiorenni
-(data di nascita all'iscrizione, poi non modificabile), amici accettati, nessun blocco. Spento di default, niente registrazioni.
+Ognuno decide per sé camera e microfono nella sala d'attesa: non serve che li accendano entrambi. La chiamata parte
+quando almeno uno ha la camera accesa e il server lo permette (amici accettati, entrambi maggiorenni con data di nascita
+non modificabile, nessun blocco, mai con avversari casuali); chi non accende niente vede e sente l'altro senza mandare nulla.
+In partita la camera si può solo mettere in pausa, e solo da chi l'aveva accesa prima di iniziare. Spenta di default, niente registrazioni.
+
+## Presenza e inviti in tempo reale
+
+L'app tiene aperto un WebSocket (`/api/live`) verso il proprio `UserHub`: online = almeno un'app aperta (sul telefono
+solo in primo piano), "in partita" lo segnala la stanza del duello, offline dopo 10 s senza connessioni (così un
+ricaricamento non fa lampeggiare lo stato). Chi nasconde il proprio stato risulta sempre non in linea. Gli inviti a un
+duello arrivano subito all'amico con l'app aperta (Accetta/Rifiuta); chi invita sa subito se l'amico ha rifiutato.
 "Segnala e blocca" salva la segnalazione nella tabella `report` e blocca il giocatore. Nell'app Android il video usa
 `react-native-webrtc` (stesso codice del browser): serve una build nativa (`npx expo run:android` o EAS), non Expo Go.
 
 ## Limiti noti
 
-- Gli inviti si vedono solo aprendo l'app (la schermata Amici si aggiorna ogni 10 s, il menu mostra il numero ogni 15 s):
-  per avvisare a app chiusa serviranno le notifiche push (Expo Notifications su Android, Web Push per la PWA).
+- Gli inviti arrivano in tempo reale solo con l'app aperta: per avvisare a app chiusa serviranno le notifiche push
+  (Expo Notifications su Android, Web Push per la PWA).
 
 - Il server manda ai client la parola in gioco (serve per il controllo immediato e per la voce). Tra amici va bene;
   per tornei o classifiche pubbliche andrà tenuta sul server.
