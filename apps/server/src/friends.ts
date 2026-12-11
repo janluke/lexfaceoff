@@ -1,8 +1,7 @@
 import type { Pool } from 'pg';
+import type { FriendPresence } from '@lexfaceoff/game-core';
 import type { User } from './challenges';
 
-/** Online = visto negli ultimi 2 minuti (l'app aggiorna last_seen quando legge gli amici). */
-const ONLINE_SECONDS = 120;
 /** Un invito a un duello scade presto: la stanza è "adesso". */
 const DUEL_INVITE_MINUTES = 15;
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -28,16 +27,20 @@ export async function touchProfile(db: Pool, user: User): Promise<string> {
   throw new Error('code');
 }
 
-export async function friendsOverview(db: Pool, user: User) {
+/**
+ * Friends, requests and open invites. `isOnline` gives live presence (UserHub); without it nobody is shown online.
+ */
+export async function friendsOverview(db: Pool, user: User, presence: () => Promise<Record<string, FriendPresence>> = async () => ({})) {
   const code = await touchProfile(db, user);
   const { rows } = await db.query(
-    `SELECT CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END AS id, u.name, f.status, f.requested_by = $1 AS sent,
-       p.last_seen > now() - make_interval(secs => $2) AS online
+    `SELECT CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END AS id, u.name, f.status, f.requested_by = $1 AS sent
      FROM friendship f
      JOIN "user" u ON u.id = CASE WHEN f.user_a = $1 THEN f.user_b ELSE f.user_a END
-     LEFT JOIN profile p ON p.user_id = u.id
      WHERE f.user_a = $1 OR f.user_b = $1
-     ORDER BY online DESC NULLS LAST, u.name`, [user.id, ONLINE_SECONDS]);
+     ORDER BY u.name`, [user.id]);
+  const accepted = rows.filter((r) => r.status === 'accepted');
+  const live = await presence();
+  const me = await db.query('SELECT hide_presence FROM profile WHERE user_id = $1', [user.id]);
   const invites = await db.query(
     `SELECT i.id, i.kind, i.ref, i.created_at, i.from_user, u.name AS from_name,
        (i.kind = 'challenge' AND EXISTS (SELECT 1 FROM challenge_entry e WHERE e.challenge_id = i.ref AND e.user_id = $1)) AS done
@@ -46,7 +49,12 @@ export async function friendsOverview(db: Pool, user: User) {
      ORDER BY i.created_at DESC LIMIT 30`, [user.id, DUEL_INVITE_MINUTES]);
   return {
     code,
-    friends: rows.filter((r) => r.status === 'accepted').map((r) => ({ id: r.id, name: r.name, online: !!r.online })),
+    hidePresence: !!me.rows[0]?.hide_presence,
+    // Online friends first, then by name.
+    friends: accepted.map((r) => {
+      const p = live[r.id] ?? { status: 'offline' as const, lastSeen: null };
+      return { id: r.id, name: r.name, online: p.status !== 'offline', presence: p };
+    }).sort((a, b) => Number(b.online) - Number(a.online)),
     incoming: rows.filter((r) => r.status === 'pending' && !r.sent).map((r) => ({ id: r.id, name: r.name })),
     outgoing: rows.filter((r) => r.status === 'pending' && r.sent).map((r) => ({ id: r.id, name: r.name })),
     invites: invites.rows.filter((r) => !r.done).map((r) => ({
@@ -72,7 +80,7 @@ export async function addFriend(db: Pool, user: User, code: unknown) {
        WHERE friendship.status = 'pending' AND friendship.requested_by <> $3
      RETURNING status`, [a, b, user.id]);
   const status = r.rows[0]?.status ?? (await db.query('SELECT status FROM friendship WHERE user_a = $1 AND user_b = $2', [a, b])).rows[0]?.status;
-  return { status: 200, body: { status } };
+  return { status: 200, body: { status }, other };
 }
 
 export async function acceptFriend(db: Pool, user: User, other: string) {
@@ -97,8 +105,11 @@ export async function areFriends(db: Pool, x: string, y: string): Promise<boolea
 }
 
 /** Invita amici a una sfida (id) o a un duello (codice stanza). */
-export async function sendInvites(db: Pool, user: User, body: { to?: unknown; kind?: unknown; ref?: unknown }) {
-  const kind = body.kind === 'duel' ? 'duel' : body.kind === 'challenge' ? 'challenge' : null;
+export interface SentInvites { kind: 'challenge' | 'duel'; ref: string; created: { id: number; to: string; at: string }[] }
+
+export async function sendInvites(db: Pool, user: User, body: { to?: unknown; kind?: unknown; ref?: unknown })
+  : Promise<{ status: number; body: Record<string, unknown>; sent?: SentInvites }> {
+  const kind: SentInvites['kind'] | null = body.kind === 'duel' ? 'duel' : body.kind === 'challenge' ? 'challenge' : null;
   const ref = typeof body.ref === 'string' ? body.ref.slice(0, 32) : '';
   const to = Array.isArray(body.to) ? body.to.filter((x): x is string => typeof x === 'string').slice(0, 50) : [];
   if (!kind || !ref || !to.length) return { status: 400, body: { error: 'bad-request' } };
@@ -106,19 +117,42 @@ export async function sendInvites(db: Pool, user: User, body: { to?: unknown; ki
     const c = await db.query('SELECT 1 FROM challenge WHERE id = $1', [ref]);
     if (!c.rowCount) return { status: 404, body: { error: 'not-found' } };
   }
-  let sent = 0;
+  const created: { id: number; to: string; at: string }[] = [];
   for (const other of to) {
     if (!(await areFriends(db, user.id, other))) continue;
     const r = await db.query(
       `INSERT INTO invite (from_user, to_user, kind, ref) VALUES ($1, $2, $3, $4)
-       ON CONFLICT (from_user, to_user, kind, ref) DO UPDATE SET created_at = now(), seen = false`, [user.id, other, kind, ref]);
-    sent += r.rowCount ?? 0;
+       ON CONFLICT (from_user, to_user, kind, ref) DO UPDATE SET created_at = now(), seen = false
+       RETURNING id, created_at`, [user.id, other, kind, ref]);
+    if (r.rows[0]) created.push({ id: Number(r.rows[0].id), to: other, at: r.rows[0].created_at });
   }
-  return { status: 200, body: { sent } };
+  return { status: 200, body: { sent: created.length, invites: created.map(({ id, to }) => ({ id, to })) }, sent: { kind, ref, created } };
+}
+
+/**
+ * Closes an invite: the recipient accepts or declines it, the sender cancels it.
+ * Returns the other person to notify, or null if the invite does not exist for this user.
+ */
+export async function closeInvite(db: Pool, user: User, id: number, action: 'accept' | 'decline' | 'cancel') {
+  const mine = action === 'cancel' ? 'from_user' : 'to_user';
+  const other = action === 'cancel' ? 'to_user' : 'from_user';
+  const sql = action === 'cancel'
+    ? `DELETE FROM invite WHERE id = $1 AND ${mine} = $2 RETURNING ${other} AS other, ref`
+    : `UPDATE invite SET seen = true WHERE id = $1 AND ${mine} = $2 RETURNING ${other} AS other, ref`;
+  const { rows } = await db.query(sql, [id, user.id]);
+  return rows[0] ? { other: rows[0].other as string, ref: rows[0].ref as string } : null;
 }
 
 /** Invito aperto: quelli ai duelli spariscono dall'elenco. */
 export async function markInviteSeen(db: Pool, user: User, id: number) {
   await db.query('UPDATE invite SET seen = true WHERE id = $1 AND to_user = $2', [id, user.id]);
   return { status: 200, body: { ok: true } };
+}
+
+/** Hides or shows the own online status (the caller tells the UserHub). */
+export async function setHidePresence(db: Pool, user: User, hidden: unknown) {
+  if (typeof hidden !== 'boolean') return { status: 400, body: { error: 'bad-request' } };
+  await touchProfile(db, user);
+  await db.query('UPDATE profile SET hide_presence = $2 WHERE user_id = $1', [user.id, hidden]);
+  return { status: 200, body: { hidden } };
 }

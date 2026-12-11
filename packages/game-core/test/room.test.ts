@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Room, roomCode, seededRandom, type GameQuiz } from '../src';
+import { Room, callActive, roomCode, seededRandom, type GameQuiz } from '../src';
 
 const pool: GameQuiz[] = ['sera', 'anno', 'naso', 'mare', 'pane', 'luna'].flatMap((w, i) =>
   [1, 2, 3, 4, 5].map((level) => ({ id: `${w}-${level}-${i}`, word: w, clue: w, level })));
@@ -60,16 +60,57 @@ describe('stanza online', () => {
     expect(copy.submit(copy.snap.match!.players[copy.snap.match!.active]!.id, w, 4000)).toBe('correct');
   });
 
-  it('video: serve che lo vogliano entrambi, e si spegne se uno esce', () => {
-    const room = Room.create(pool, 'X');
-    room.join('a', 'A'); room.join('b', 'B');
-    expect(room.setVideo('a', true)).toBe(false);
-    expect(room.setVideo('b', true)).toBe(true);
-    room.snap.videoActive = true;
+  it('audio/video: each player decides, the call needs one camera and the server verdict', () => {
+    const room = Room.create(pool, 'X', 'progressiva', seededRandom(4));
+    room.join('a', 'A', 'ua', true);
+    expect(room.needsAvCheck()).toBe(false);
+    room.join('b', 'B', 'ub', false);
+    expect(room.snap.players.map((p) => [p.camera, p.mic])).toEqual([[false, true], [false, false]]);
+    expect(room.needsAvCheck()).toBe(true);
+    room.setAvVerdict(true);
+    expect(callActive(room.snap)).toBe(false);
+    // Only one camera is enough: the other player sees and hears without turning anything on.
+    expect(room.setMedia('a', { camera: true })).toBe(true);
+    expect(callActive(room.snap)).toBe(true);
     room.disconnect('b');
-    expect(room.snap.videoActive).toBe(false);
-    room.join('b', 'B');
-    expect(room.setVideo('a', false)).toBe(false);
+    expect(callActive(room.snap)).toBe(false);
+    room.join('b', 'B', 'ub');
+    expect(callActive(room.snap)).toBe(true);
+    expect(room.setMedia('a', { camera: true })).toBe(false);
+  });
+
+  it('audio/video denied: cameras go off and cannot be turned on', () => {
+    const room = Room.create(pool, 'X');
+    room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');
+    room.setMedia('a', { camera: true });
+    room.setAvVerdict(false, 'age');
+    expect(room.snap.players[0]!.camera).toBe(false);
+    expect(room.setMedia('a', { camera: true })).toBe(false);
+    expect(room.setMedia('a', { mic: true })).toBe(true);
+    expect(room.snap.avDenied).toBe('age');
+  });
+
+  it('random opponents: no camera at all', () => {
+    const room = Room.create(pool, 'X');
+    room.snap.random = true;
+    room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');
+    expect(room.setMedia('a', { camera: true })).toBe(false);
+    expect(room.setMedia('a', { mic: true })).toBe(true);
+    expect(callActive(room.snap)).toBe(false);
+  });
+
+  it('the camera is decided before the match: during it only who started with it can toggle it', () => {
+    const room = Room.create(pool, 'X', 'progressiva', seededRandom(6));
+    room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');
+    room.setAvVerdict(true);
+    room.setMedia('a', { camera: true });
+    room.ready('a', 0); room.ready('b', 0);
+    expect(room.setMedia('b', { camera: true })).toBe(false);
+    expect(room.setMedia('a', { camera: false })).toBe(true);
+    expect(room.setMedia('a', { camera: true })).toBe(true);
+    room.quit('a');
+    // Match over: back in the waiting room everyone can decide again.
+    expect(room.setMedia('b', { camera: true })).toBe(true);
   });
 
   it('codici stanza', () => {
