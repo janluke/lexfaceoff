@@ -22,6 +22,11 @@ import {
 } from './game/api';
 import { createRoom } from './game/online';
 import { FriendsScreen } from './screens/FriendsScreen';
+import { OfflineScreen } from './screens/OfflineScreen';
+import { OnlineMenuScreen } from './screens/OnlineMenuScreen';
+import { SoloSetupScreen } from './screens/SoloSetupScreen';
+import { HotseatSetupScreen } from './screens/HotseatSetupScreen';
+import { SettingsScreen } from './screens/SettingsScreen';
 import { ChallengeDetail, ChallengesScreen, challengeLink } from './screens/ChallengesScreen';
 import { AccountScreen } from './screens/AccountScreen';
 import { shortId } from '@lexfaceoff/quiz-data';
@@ -33,6 +38,11 @@ import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, ty
 type Screen =
   | { kind: 'loading' }
   | { kind: 'home' }
+  | { kind: 'offline' }
+  | { kind: 'soloSetup' }
+  | { kind: 'hotseatSetup' }
+  | { kind: 'onlineMenu' }
+  | { kind: 'settings' }
   | { kind: 'challengeIntro'; challenge: Challenge }
   | { kind: 'online'; code?: string }
   | { kind: 'challenges' }
@@ -182,11 +192,25 @@ export default function App() {
   if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
   else if (screen.kind === 'home') {
     body = (
-      <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}
-        onHotseat={startHotseat} onOnline={() => setScreen({ kind: 'online' })} onlineAvailable={!!serverUrl()}
-        onChallenges={() => setScreen({ kind: 'challenges' })} onAccount={() => setScreen({ kind: 'account' })}
-        onFriends={() => setScreen({ kind: 'friends' })} friendsBadge={pending} />
+      <HomeScreen name={settings.names[0]} onlineAvailable={!!serverUrl()} notifications={pending} friendsBadge={pending}
+        onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => setScreen({ kind: 'onlineMenu' })}
+        onNotifications={() => setScreen({ kind: 'friends' })} onProfile={() => setScreen({ kind: 'account' })}
+        onFriends={() => setScreen({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
     );
+  } else if (screen.kind === 'offline') {
+    body = <OfflineScreen curve={settings.curve} bests={bests} onSolo={() => setScreen({ kind: 'soloSetup' })}
+      onTwoPlayers={() => setScreen({ kind: 'hotseatSetup' })} onBack={goHome} />;
+  } else if (screen.kind === 'soloSetup') {
+    body = <SoloSetupScreen settings={settings} bests={bests} onSettings={updateSettings} onPlay={() => void startSolo()}
+      onBack={() => setScreen({ kind: 'offline' })} />;
+  } else if (screen.kind === 'hotseatSetup') {
+    body = <HotseatSetupScreen settings={settings} onSettings={updateSettings} onPlay={() => void startHotseat()}
+      onBack={() => setScreen({ kind: 'offline' })} />;
+  } else if (screen.kind === 'onlineMenu') {
+    body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'challenges' })}
+      onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome} />;
+  } else if (screen.kind === 'settings') {
+    body = <SettingsScreen settings={settings} onSettings={updateSettings} onAccount={serverUrl() ? () => setScreen({ kind: 'account' }) : undefined} onBack={goHome} />;
   } else if (screen.kind === 'challengeIntro') {
     const c = screen.challenge;
     body = (

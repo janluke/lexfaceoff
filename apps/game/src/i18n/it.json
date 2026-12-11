@@ -196,5 +196,59 @@
     "duelTitle": "Invita l'avversario",
     "duelMsg": "Duello a LexFaceOff, adesso! Entra con questo link (codice {{code}}). Si gioca nel browser, niente da installare.",
     "someone": "Un amico"
+  },
+  "menu": {
+    "offline": "Gioca offline",
+    "offlineSub": "Da solo o in due su questo dispositivo",
+    "online": "Gioca online",
+    "onlineSub": "Sfida un amico in diretta o in differita",
+    "tournaments": "Tornei online tra amici",
+    "tournamentsSub": "Organizza un torneo o segui quelli in corso",
+    "friends": "Amici",
+    "settings": "Impostazioni",
+    "notifications": "Notifiche",
+    "notificationsCount_one": "Notifiche, {{count}} nuova",
+    "notificationsCount_other": "Notifiche, {{count}} nuove",
+    "profile": "Profilo"
+  },
+  "offline": {
+    "newMatch": "Nuova partita",
+    "solo": "Da solo",
+    "soloSub": "Allenamento: 60 secondi, più parole possibili",
+    "soloSubBest": "Allenamento · record {{curve}}: {{count}}",
+    "two": "Due giocatori",
+    "twoSub": "Schermo diviso, a turno sullo stesso dispositivo",
+    "tournament": "Torneo",
+    "tournamentSub": "Da 3 a 16 giocatori su questo dispositivo"
+  },
+  "onlineMenu": {
+    "friends": "Con un amico",
+    "friendDuel": "Duello con un amico",
+    "friendDuelSub": "Scegli l'amico, poi in diretta o in differita",
+    "yours": "Le tue partite",
+    "matches": "Partite",
+    "matchesSub": "Da giocare, in attesa e concluse",
+    "code": "Entra con un codice",
+    "codeSub": "Crea una stanza o entra in quella di un amico"
+  },
+  "solo": {
+    "intro": "Allenati: 60 secondi, più parole possibili. Qui scegli tu la difficoltà.",
+    "play": "Gioca",
+    "playSubBest": "{{curve}} · record {{count}}",
+    "record": "record",
+    "voiceUnsupported": "Questo browser non supporta le risposte a voce.",
+    "curveSub": {
+      "facile": "Parole comuni, definizioni dirette",
+      "progressiva": "Si parte facile e sale a ogni parola",
+      "difficile": "Parole rare e definizioni da cruciverba"
+    }
+  },
+  "hotseat": {
+    "intro": "Giocate a turno sullo stesso dispositivo: lo schermo si divide in due metà, una per giocatore."
+  },
+  "settings": {
+    "game": "Partita",
+    "account": "Account",
+    "accountSub": "Accedi, registrati, cambia nome"
   }
 }
