@@ -82,7 +82,7 @@ export async function startRandomDuel(db: Pool, user: User): Promise<Res> {
   const me = await getRating(db, user.id);
   const claimed = await tx(db, async (c) => {
     const { rows } = await c.query(
-      `SELECT d.id, d.player_a, d.a_rating, d.quiz_ids, d.curve, d.a_finished_at, d.a_solved, d.a_abandoned FROM duel d
+      `SELECT d.id, d.player_a, d.a_rating, d.quiz_ids, d.curve, d.a_finished_at, d.a_solved FROM duel d
        WHERE d.kind = 'random' AND d.status = 'open' AND d.player_b IS NULL AND d.a_finished_at IS NOT NULL
          AND d.player_a <> $1 AND NOT ${BLOCKED_SQL}
        ORDER BY abs(d.a_rating - $2), d.a_finished_at
@@ -94,7 +94,7 @@ export async function startRandomDuel(db: Pool, user: User): Promise<Res> {
     const them = await getRating(c, pick.player_a);
     return {
       id: pick.id as string, kind: 'random' as const, curve: pick.curve as string, quizIds: pick.quiz_ids as string[],
-      opponent: { id: pick.player_a as string, name: await userName(c, pick.player_a), rating: them.rating, solved: pick.a_solved as number, abandoned: pick.a_abandoned as boolean },
+      opponent: { id: pick.player_a as string, name: await userName(c, pick.player_a), rating: them.rating, solved: pick.a_solved as number },
     };
   });
   if (claimed) return { status: 200, body: claimed };
@@ -135,7 +135,7 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
   const { rows } = await db.query(
     `UPDATE duel SET b_started_at = now()
      WHERE id = $1 AND player_b = $2 AND status = 'open' AND b_started_at IS NULL AND a_finished_at IS NOT NULL
-     RETURNING id, kind, curve, quiz_ids, player_a, a_solved, a_abandoned`, [id, user.id]);
+     RETURNING id, kind, curve, quiz_ids, player_a, a_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
   const them = await getRating(db, d.player_a);
@@ -143,7 +143,7 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
     status: 200,
     body: {
       id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids,
-      opponent: { id: d.player_a, name: await userName(db, d.player_a), rating: them.rating, solved: d.a_solved, abandoned: d.a_abandoned },
+      opponent: { id: d.player_a, name: await userName(db, d.player_a), rating: them.rating, solved: d.a_solved },
     },
   };
 }
@@ -180,13 +180,19 @@ export async function submitDuelEntry(db: Pool, user: User, id: string, body: { 
   });
 }
 
-/** Stores one side's result (inside a transaction, duel row locked) and closes the duel if the other side has one. */
+/**
+ * Stores one side's result (inside a transaction, duel row locked) and closes the duel if the other side has one.
+ * An abandonment before the other player has started cancels the duel for both, without rating change.
+ */
 async function finishSide(c: PoolClient, d: DuelRow, side: 'a' | 'b',
   r: { solved: number; tiebreakMs: number; words: unknown[]; abandoned: boolean }) {
+  const other = side === 'a' ? 'b' : 'a';
+  const cancel = r.abandoned && !d[`${other}_started_at`];
   await c.query(
     `UPDATE duel SET ${side}_solved = $2, ${side}_tiebreak_ms = $3, ${side}_words = $4, ${side}_abandoned = $5, ${side}_finished_at = now()
+       ${cancel ? `, status = 'cancelled', finished_at = now()` : ''}
      WHERE id = $1`, [d.id, r.solved, r.tiebreakMs, JSON.stringify(r.words), r.abandoned]);
-  const other = side === 'a' ? 'b' : 'a';
+  if (cancel) return;
   if (d[`${other}_finished_at`]) {
     await settle(c, { ...d, [`${side}_solved`]: r.solved, [`${side}_tiebreak_ms`]: r.tiebreakMs, [`${side}_abandoned`]: r.abandoned });
   }
@@ -196,7 +202,7 @@ const scoreOf = (d: DuelRow, s: 'a' | 'b') => ({ solved: d[`${s}_solved`]!, tieb
 
 /**
  * Closes a duel where both players have a result and applies the rating change; if both abandoned,
- * the duel is discarded without rating change. Runs inside a transaction.
+ * the duel is cancelled without rating change. Runs inside a transaction.
  */
 async function settle(c: PoolClient, d: DuelRow) {
   const score = duelOutcome(scoreOf(d, 'a'), scoreOf(d, 'b'));
@@ -223,7 +229,7 @@ async function settle(c: PoolClient, d: DuelRow) {
 /**
  * Applies the time rules to the duels of one player (lazily, when they look at them):
  * - a player received the words and never sent the game within ABANDON_MS: they abandoned it
- *   (the other wins, or the duel is discarded if they abandoned too);
+ *   (the other wins; the duel is cancelled if they abandoned too or the other hadn't started);
  * - nobody played the open duel within DUEL_EXPIRY_MS: it expires without rating change.
  */
 export async function settleStale(db: Pool, userId: string) {
@@ -251,7 +257,7 @@ export async function settleStale(db: Pool, userId: string) {
 export type DuelListItem = {
   id: string;
   kind: Kind;
-  /** cancelled = both players abandoned: discarded. */
+  /** cancelled = abandoned by both, or by one before the other started: no result. */
   status: 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
   /** The opponent with their current level; null while a random duel waits for one. */
   opponent: { id: string; name: string; rating: number } | null;
@@ -315,8 +321,7 @@ function toItem(r: ListRow, me: string): DuelListItem {
 export async function myDuels(db: Pool, user: User) {
   await settleStale(db, user.id);
   const { rows } = await db.query(listSql(
-    `(d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired') AND d.finished_at > now() - interval '60 days')
-      OR (d.status = 'cancelled' AND d.a_abandoned AND d.b_abandoned AND d.finished_at > now() - interval '60 days'))`), [user.id]);
+    `(d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired', 'cancelled') AND d.finished_at > now() - interval '60 days'))`), [user.id]);
   const items = rows.map((r) => toItem(r, user.id));
   const toPlay = items.filter((i) => i.status === 'open' && !i.me && !i.inProgress);
   const waiting = items.filter((i) => i.status === 'open' && (i.me || i.inProgress));

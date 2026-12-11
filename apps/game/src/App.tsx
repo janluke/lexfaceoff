@@ -506,7 +506,7 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
   const opp = game.duel?.opponent;
-  const label = game.duel ? (opp ? (opp.abandoned ? t('duels.vsAbandoned', { name: opp.name }) : typeof opp.solved === 'number' ? t('duels.vsOpponent', { name: opp.name, count: opp.solved }) : t('duels.vsFriend', { name: opp.name })) : t('duels.vsRandom'))
+  const label = game.duel ? (opp ? (typeof opp.solved === 'number' ? t('duels.vsOpponent', { name: opp.name, count: opp.solved }) : t('duels.vsFriend', { name: opp.name })) : t('duels.vsRandom'))
     : game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
     : game.server ? t('challenge.title', { name: game.server.creator.name })
       : game.players.length === 1 ? t(`home.curve.${game.curve}`) : undefined;

@@ -75,16 +75,19 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
   const kind = t(d.kind === 'friend' ? 'duels.kindFriend' : 'duels.kindRandom');
   let detail = '';
   if (tab === 'toPlay') {
-    detail = [d.them && (d.them.abandoned ? t('duels.theyAbandoned') : t('duels.theyScored', { count: d.them.solved })), d.expiresAt && t('duels.expires', { when: when(d.expiresAt, t) })]
+    detail = [d.them && t('duels.theyScored', { count: d.them.solved }), d.expiresAt && t('duels.expires', { when: when(d.expiresAt, t) })]
       .filter(Boolean).join(' · ');
   } else if (tab === 'waiting') {
     detail = d.inProgress ? t('duels.inProgress')
-      : d.me?.abandoned ? (d.opponent ? t('duels.youAbandonedWait', { name: d.opponent.name }) : t('duels.youAbandonedSearch'))
+      : d.me?.abandoned && d.opponent ? t('duels.youAbandonedWait', { name: d.opponent.name })
         : d.opponent ? t('duels.youScoredWait', { count: d.me?.solved ?? 0, name: d.opponent.name })
           : t('duels.youScoredSearch', { count: d.me?.solved ?? 0 });
   } else if (d.status === 'declined') detail = t('duels.declined');
   else if (d.status === 'expired') detail = t('duels.expired');
-  else if (d.status === 'cancelled') detail = t('duels.discarded');
+  else if (d.status === 'cancelled') {
+    detail = d.me?.abandoned && d.them?.abandoned ? t('duels.discarded')
+      : d.me?.abandoned ? t('duels.discardedYou') : t('duels.discardedThem', { name: d.opponent?.name ?? '' });
+  }
   else if (d.them?.abandoned && d.outcome === 'win') detail = t('duels.outcome.abandonedWin');
   else if (d.me?.abandoned && d.outcome === 'loss') detail = t('duels.outcome.abandonedLoss');
   else if (d.outcome && d.me && d.them) detail = t(`duels.outcome.${d.outcome}`, { me: d.me.solved, them: d.them.solved });
