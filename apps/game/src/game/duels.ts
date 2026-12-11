@@ -5,8 +5,8 @@ import { serverUrl } from './online';
 /** Client for asynchronous duels ("in differita"), the level, and the live random-opponent search. */
 
 export interface Level { rating: number; games: number; wins: number; draws: number; losses: number; week: number }
-export interface DuelScore { solved: number; tiebreakMs: number }
-export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null }
+export interface DuelScore { solved: number; tiebreakMs: number; abandoned?: boolean }
+export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null; abandoned?: boolean }
 
 /** A duel you can play now: the words and, if known, who you are playing against. */
 export interface DuelStart {
@@ -21,7 +21,8 @@ export interface DuelStart {
 export interface DuelItem {
   id: string;
   kind: 'random' | 'friend';
-  status: 'open' | 'finished' | 'declined' | 'expired';
+  /** cancelled = both abandoned: discarded. */
+  status: 'open' | 'finished' | 'declined' | 'expired' | 'cancelled';
   opponent: { id: string; name: string; rating: number } | null;
   createdAt: string;
   since: string;
@@ -48,8 +49,9 @@ export const startRandomDuel = () => call<DuelStart>('/api/duels', { method: 'PO
 export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
 export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });
-export const submitDuel = (id: string, words: EntryWord[]) =>
-  call<DuelScore>(`/api/duels/${id}/entry`, { method: 'POST', body: { words } });
+/** Sends your game; `abandoned` when you left it before the end (you lose unless the opponent abandons too). */
+export const submitDuel = (id: string, words: EntryWord[], abandoned = false) =>
+  call<DuelScore>(`/api/duels/${id}/entry`, { method: 'POST', body: { words, abandoned } });
 
 export type SearchStatus = 'connecting' | 'searching' | 'found' | 'error';
 
