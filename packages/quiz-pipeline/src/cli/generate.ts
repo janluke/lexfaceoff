@@ -1,7 +1,7 @@
 // Genera un lotto di quiz con Claude e li verifica.
 // Uso: pnpm generate --batch lotto-003 --count 400 [--seed 1] [--model claude-opus-5-5]
 //        [--solver-model <come --model>] [--effort low] [--solver-effort low] [--levels 1,2,3,4,5]
-//        [--clues 1] [--no-batch-api] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
+//        [--clues 1] [--no-batch-api] [--no-factcheck] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
 import { join } from 'node:path';
 import { createClient, type Effort } from '../claude';
 import { LEXICON_PATH, OUT_DIR, PACKAGE_DIR, datasetsDir, parseArgs } from '../config';
@@ -58,6 +58,7 @@ const res = await runPipeline(words, {
   concurrency: Number(str('concurrency', '4')),
   clues,
   batchApi,
+  factcheck: args['no-factcheck'] !== true,
   log: (m) => console.log(m),
 });
 

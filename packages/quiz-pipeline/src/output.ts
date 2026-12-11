@@ -29,12 +29,21 @@ export function usedWords(dirs: string[]): Set<string> {
   return out;
 }
 
+/** Nota della verifica dei fatti per il CSV di revisione. */
+export function factNote(q: Quiz): string {
+  const f = q.factcheck;
+  if (!f) return '';
+  const prev = f.previousClue ? ` (prima: ${f.previousClue})` : '';
+  const prop = f.proposedFix ? ` (proposta: ${f.proposedFix})` : '';
+  return `${f.reason}${prev}${prop}`;
+}
+
 export function writeBatch(opts: {
   outDir: string;
   batch: string;
   quizzes: Quiz[];
   rejected: Rejected[];
-  usage: { generation: Usage; solver: Usage };
+  usage: { generation: Usage; solver: Usage; factcheck: Usage };
   tried: number;
   details: string[];
   startedAt: number;
@@ -47,7 +56,7 @@ export function writeBatch(opts: {
   writeFileSync(
     join(outDir, 'review.csv'),
     toCsv([
-      ['livello', 'parola', 'lettere', 'definizione', 'significato', 'livello_richiesto', 'livello_definizione', 'zipf', 'prima_risposta_giusta', 'id'],
+      ['livello', 'parola', 'lettere', 'definizione', 'significato', 'livello_richiesto', 'livello_definizione', 'zipf', 'prima_risposta_giusta', 'id', 'verifica_fatti', 'nota_fatti'],
       ...quizzes.map((q) => [
         q.difficulty.level,
         q.word,
@@ -59,11 +68,14 @@ export function writeBatch(opts: {
         q.zipf,
         q.verification.solvedFirst,
         q.id,
+        q.factcheck ? (q.factcheck.verdict === 'errore' ? 'corretta' : 'dubbio') : '',
+        factNote(q),
       ]),
     ]),
   );
   const g = opts.usage.generation;
   const s = opts.usage.solver;
+  const f = opts.usage.factcheck;
   const levels = [1, 2, 3, 4, 5].map((l) => `${l}: ${quizzes.filter((q) => q.difficulty.level === l).length}`).join(', ');
   const reasons = new Map<string, number>();
   for (const r of rejected) {
@@ -79,9 +91,10 @@ export function writeBatch(opts: {
 - Risolti alla prima risposta dal risolutore: ${quizzes.filter((q) => q.verification.solvedFirst).length}
 - Scartati: ${rejected.length} (${[...reasons].map(([k, v]) => `${k}: ${v}`).join('; ')})
 ${opts.details.map((d) => `- ${d}`).join('\n')}
-- Chiamate: ${g.calls} generazione, ${s.calls} verifica
-- Token: input ${g.input + s.input}, output ${g.output + s.output}, letti dalla cache ${g.cacheRead + s.cacheRead}
-- Spesa stimata: $${(g.dollars + s.dollars).toFixed(2)} (generazione $${g.dollars.toFixed(2)}, verifica $${s.dollars.toFixed(2)})
+- Verifica dei fatti: ${quizzes.filter((q) => q.factcheck?.verdict === 'errore').length} definizioni corrette, ${quizzes.filter((q) => q.factcheck?.verdict === 'dubbio').length} dubbi da rivedere
+- Chiamate: ${g.calls} generazione, ${s.calls} verifica, ${f.calls} fatti
+- Token: input ${g.input + s.input + f.input}, output ${g.output + s.output + f.output}, letti dalla cache ${g.cacheRead + s.cacheRead + f.cacheRead}
+- Spesa stimata: $${(g.dollars + s.dollars + f.dollars).toFixed(2)} (generazione $${g.dollars.toFixed(2)}, verifica $${s.dollars.toFixed(2)}, fatti $${f.dollars.toFixed(2)})
 - Tempo: ${((Date.now() - opts.startedAt) / 1000).toFixed(0)} s
 `;
   writeFileSync(join(outDir, 'report.md'), report);

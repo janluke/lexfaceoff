@@ -34,7 +34,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,paura,5,Fa battere i denti nei film horror,emozione di fronte al pericolo,1,1,5.54,true,it-paura-930b3b
 1,nulla,5,Ciò che resta quando si è perso tutto,niente,1,1,5.68,true,it-nulla-147194
 1,letto,5,"Lo si rifà ogni mattina, lenzuola comprese",mobile per dormire,1,1,5.55,true,it-letto-57c896
-1,certo,5,Meglio un uovo così che una gallina incerta,"sicuro, senza dubbi",1,1,6.03,true,it-certo-1d8dc7
+1,certo,5,Meglio un uovo così che una gallina dubbia,"sicuro, senza dubbi",1,1,6.03,true,it-certo-1d8dc7
 1,mamma,5,La prima parola di tanti bambini,madre,1,1,5.82,true,it-mamma-c489da
 1,tempo,5,Lo misurano clessidre e orologi,scorrere degli eventi,1,1,6.02,true,it-tempo-b145dd
 1,forse,5,Risposta di chi non dice né sì né no,avverbio di dubbio,1,1,6.04,true,it-forse-1eece2
@@ -51,7 +51,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,cuore,5,Batte nel petto e si spezza per amore,organo / sede dei sentimenti,1,1,5.41,true,it-cuore-efcede
 1,faro,4,Dalla costa guida le navi nella notte,torre luminosa sulla costa,1,1,5.28,true,it-faro-31d553
 1,messo,5,Quello comunale ti consegna gli atti a casa,chi notifica atti,1,1,5.41,true,it-messo-579727
-1,acqua,5,Si spegne il fuoco e si disseta il viandante,liquido H2O,1,1,5.38,true,it-acqua-64331c
+1,acqua,5,Spegne il fuoco e disseta il viandante,liquido H2O,1,1,5.38,true,it-acqua-64331c
 1,serio,5,Non ride alle battute e mantiene sempre il contegno,poco incline allo scherzo,1,1,5.38,true,it-serio-5c27a9
 1,sacco,5,Babbo Natale lo porta in spalla pieno di doni,contenitore di tela,1,1,5.35,true,it-sacco-b183ab
 1,moglie,6,Dice sì all'altare insieme al marito,donna sposata,1,1,5.6,true,it-moglie-945f8d
@@ -70,7 +70,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,allora,6,Lo dice il nonno pensando ai suoi tempi,in quel tempo,1,1,6.2,true,it-allora-3b5b87
 1,adesso,6,"Né prima né dopo, proprio in questo istante",in questo momento,1,1,5.94,true,it-adesso-0df011
 1,quanto,6,Si chiede al cassiere per sapere il conto,interrogativo di quantità,1,1,6,true,it-quanto-eaa2e1
-1,pronto,6,Si dice rispondendo al telefono,"preparato, disposto",1,1,5.58,true,it-pronto-6ca300
+1,pronto,6,Preparato e disposto a partire subito,"preparato, disposto",1,1,5.58,true,it-pronto-6ca300
 1,quello,6,"Non questo, ma l'altro laggiù",indica cosa lontana,1,1,6.29,true,it-quello-005c26
 1,troppo,6,"Quando è tale, stroppia",in eccesso,1,1,5.81,true,it-troppo-a224c5
 1,perché,6,La domanda preferita dei bambini curiosi,per quale motivo,1,1,6.23,true,it-perche-401bc3
@@ -131,7 +131,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,circa,5,Si aggiunge quando non si conosce la cifra esatta,più o meno,1,1,5.09,true,it-circa-3d167e
 1,successo,8,Lo insegue chi sogna fama e applausi,esito positivo,1,1,5.8,true,it-successo-f378d1
 1,sentire,7,Lo fanno le orecchie anche senza ascoltare,percepire con l'udito,1,1,5.36,true,it-sentire-a91563
-1,problema,8,Houston ne aveva uno con l'Apollo 13,situazione che richiede una soluzione,1,1,5.68,true,it-problema-99de1d
+1,problema,8,Dall'Apollo 13 ne segnalarono uno a Houston,situazione che richiede una soluzione,1,1,5.68,true,it-problema-99de1d
 1,facile,6,Lo è un gioco da ragazzi,che non richiede sforzo,1,1,5.23,true,it-facile-f14b35
 1,fondo,5,Lo tocca chi è caduto più in basso possibile,parte più bassa di un recipiente,1,1,5.08,true,it-fondo-7bf859
 1,comunque,8,"Vada come vada, in un solo avverbio",in ogni caso,1,1,5.52,true,it-comunque-f8411f
@@ -300,11 +300,11 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,destra,6,La mano con cui giura chi non è mancino,lato/direzione destra,1,1,4.84,true,it-destra-8c4874
 1,mostro,6,Quello di Loch Ness non si fa mai fotografare bene,creatura spaventosa,1,1,4.84,true,it-mostro-24979e
 1,lupo,4,Ulula alla luna e spaventa Cappuccetto Rosso,canide selvatico,1,1,4.55,true,it-lupo-6f6402
-1,scopo,5,Secondo Machiavelli giustifica i mezzi,"fine, obiettivo",1,1,4.7,true,it-scopo-f40baf
+1,scopo,5,Secondo un motto attribuito a Machiavelli giustifica i mezzi,"fine, obiettivo",1,1,4.7,true,it-scopo-f40baf
 1,pane,4,Il fornaio lo sforna ogni mattina,alimento da forno,1,1,4.55,true,it-pane-1e79b7
 1,semplice,8,Come bere un bicchiere d'acqua,privo di complicazioni,1,1,5.1,true,it-semplice-fea41b
 1,vestito,7,Il sarto lo cuce su misura,abito da indossare,1,1,4.96,true,it-vestito-0fec05
-1,seconda,7,La marcia che si inserisce appena partiti,marcia dopo la prima,1,1,4.96,true,it-seconda-fede3c
+1,seconda,7,La marcia che segue la prima,marcia dopo la prima,1,1,4.96,true,it-seconda-fede3c
 1,intorno,7,Ci si guarda prima di attraversare,nella zona circostante,1,1,4.98,true,it-intorno-6d0205
 1,affare,6,Lo fa chi compra a metà prezzo,operazione vantaggiosa,1,1,4.84,true,it-affare-1a37a3
 1,controllo,9,Quello del passaporto si fa in aeroporto,"verifica, accertamento",1,1,5.24,true,it-controllo-b90251
@@ -328,7 +328,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,salvare,7,Lo fa il bagnino con chi sta annegando,sottrarre a un pericolo,1,1,4.93,true,it-salvare-7d7d10
 1,suono,5,"Nel vuoto non si propaga, a differenza della luce",vibrazione udibile,1,1,4.62,true,it-suono-880001
 1,scelto,6,"Preso fra tanti, magari dopo lunga riflessione",preso tra più opzioni,1,1,4.92,true,it-scelto-385b0c
-1,governo,7,Lo forma il premier dopo il giuramento al Quirinale,potere esecutivo,1,1,4.9,true,it-governo-5a1247
+1,governo,7,Lo forma il premier prima del giuramento al Quirinale,potere esecutivo,1,1,4.9,true,it-governo-5a1247
 1,pollo,5,"Arrosto la domenica, o credulone da spennare",gallinaceo da carne / ingenuo,1,1,4.62,true,it-pollo-9bd88b
 1,team,4,"Squadra all'inglese, anche in ufficio",gruppo di lavoro,1,1,4.49,true,it-team-643f52
 1,pista,5,Ci sfrecciano i bolidi di Formula 1,percorso per gare,1,1,4.63,true,it-pista-7c504c
@@ -336,7 +336,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,cento,5,"Il voto massimo alla maturità, senza lode",numero 100,1,1,4.63,true,it-cento-bafd5b
 1,spada,5,Re Artù la estrasse dalla roccia,arma bianca,1,1,4.62,true,it-spada-67a70c
 1,esempio,7,Il buono va dato ai più piccoli,modello da imitare,1,1,4.9,true,it-esempio-2eb635
-1,diventare,9,Lo fa il bruco con la farfalla,trasformarsi,1,1,5.17,true,it-diventare-cad7f0
+1,diventare,9,Lo fa il bruco quando si trasforma in farfalla,trasformarsi,1,1,5.17,true,it-diventare-cad7f0
 1,sbagliato,9,Così è il calcolo che non torna,non corretto,1,1,5.17,true,it-sbagliato-8748cc
 1,media,5,La calcola lo studente prima della pagella,valore medio di un insieme di dati,1,1,4.62,true,it-media-e32c6d
 1,miss,4,Sfila con la fascia e la corona,reginetta di bellezza,1,1,4.69,true,it-miss-341d4d
@@ -377,7 +377,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,lezione,7,La tiene il professore davanti alla classe,ora di insegnamento,1,1,4.83,true,it-lezione-dbeac4
 1,calmo,5,Così è il mare senza onde,tranquillo,1,1,4.57,true,it-calmo-a32d10
 1,povero,6,Robin Hood gli dava ciò che toglieva ai ricchi,senza soldi,1,1,4.71,true,it-povero-2dbab9
-1,giudice,7,In tribunale batte il martelletto ed emette la sentenza,magistrato,1,1,4.84,true,it-giudice-c4ca02
+1,giudice,7,In tribunale presiede l'udienza ed emette la sentenza,magistrato,1,1,4.84,true,it-giudice-c4ca02
 1,cella,5,Ci dormono sia il carcerato sia il frate,stanza di detenuti o monaci,1,1,4.56,true,it-cella-df014f
 1,partire,7,Lo si fa con la valigia in mano,mettersi in viaggio,1,1,4.83,true,it-partire-040c9e
 1,pugno,5,"Il pugile lo sferra, la mano lo stringe",colpo a mano chiusa,1,1,4.56,true,it-pugno-ca4540
@@ -385,14 +385,14 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,lotta,5,Sport olimpico in cui si atterra l'avversario,combattimento corpo a corpo,1,1,4.55,true,it-lotta-78f485
 1,buongiorno,10,Si dice al barista insieme alla prima ordinazione,saluto mattutino,1,1,5.23,true,it-buongiorno-3eba1c
 1,azione,6,Si compra e si vende a Piazza Affari,titolo di borsa / gesto,1,1,4.69,true,it-azione-04ea75
-1,stampa,6,Gutenberg la rivoluzionò con i caratteri mobili,insieme dei giornali,1,1,4.69,true,it-stampa-aa1686
+1,stampa,6,"L'insieme dei giornali, detto anche quarto potere",insieme dei giornali,1,1,4.69,true,it-stampa-aa1686
 1,vice,4,Prende il posto del capo quando manca,chi sostituisce un titolare,1,1,4.41,true,it-vice-9f0473
 1,energia,7,"La bolletta la fa pagare, il caffè la restituisce",capacità di compiere lavoro,1,1,4.82,true,it-energia-349b4d
 1,solo,4,"Han, in Guerre stellari",senza compagnia,2,2,6.51,true,it-solo-2cf622
 1,caso,4,"Per Democrito governa il mondo, per altri è destino",evento fortuito,2,2,5.7,true,it-caso-ddc2a0
 1,meno,4,"Due di questi segni, moltiplicati, fanno più",segno della sottrazione,2,2,5.58,true,it-meno-910e77
 1,uomo,4,Per Plauto è lupo nei confronti dei suoi simili,essere umano maschio,2,2,5.94,true,it-uomo-d1c537
-1,capo,4,Quello di Buona Speranza era delle Tempeste,chi comanda,2,2,5.53,true,it-capo-957be7
+1,capo,4,Chi dà gli ordini in ufficio o nella tribù,chi comanda,2,2,5.53,true,it-capo-957be7
 1,vita,4,"Per Benigni, nel suo film, è bella",esistenza,1,2,6,true,it-vita-5928e1
 1,modo,4,"Indicativo o congiuntivo, per il grammatico",maniera; categoria verbale,2,2,5.86,true,it-modo-806a52
 1,sola,4,A Roma la rifila chi ti frega,"imbroglio, in romanesco",1,2,5.44,true,it-sola-f332d5
@@ -406,13 +406,13 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 1,stato,5,Per Luigi XIV coincideva con la sua persona,nazione / condizione,2,2,6.27,true,it-stato-957a28
 1,notte,5,Quella di San Lorenzo piove stelle,periodo tra tramonto e alba,2,2,5.64,true,it-notte-de7af0
 1,sotto,5,Dove si nasconde la polvere rispetto al tappeto,in basso,2,2,5.63,true,it-sotto-442336
-1,credo,5,La preghiera che si recita nel Simbolo niceno,professione di fede,1,2,6,true,it-credo-6f6e28
+1,credo,5,La preghiera detta anche Simbolo niceno,professione di fede,1,2,6,true,it-credo-6f6e28
 1,tutto,5,Chi lo vuole subito non accetta di aspettare,la totalità,1,2,6.46,true,it-tutto-18f8b5
 1,basta,5,Cucitura provvisoria del sarto prima della prova,imbastitura di prova del sarto,1,2,5.67,true,it-basta-65e0c7
 1,gente,5,"Quella mormora, secondo un vecchio detto",insieme di persone,2,2,5.72,true,it-gente-955012
 1,avere,5,Erich Fromm lo contrappone all'essere,possedere,1,2,5.79,true,it-avere-5654f0
 1,poco,4,"Meglio di niente, dice il proverbio",in scarsa quantità,2,2,5.36,true,it-poco-d118ea
-1,morte,5,Bergman le fa giocare a scacchi col cavaliere,fine della vita,2,2,5.5,true,it-morte-676bbb
+1,morte,5,Nel film di Bergman sfida a scacchi il cavaliere,fine della vita,2,2,5.5,true,it-morte-676bbb
 1,quale,5,Si domanda davanti a più opzioni tra cui scegliere,aggettivo interrogativo di scelta,2,2,5.47,true,it-quale-32f04f
 1,perso,5,Il tempo che Proust andava a cercare,smarrito,2,2,5.43,true,it-perso-2fb3f1
 1,cena,4,Quella di Leonardo è l'Ultima,pasto serale,2,2,5.24,true,it-cena-a8a3cf
@@ -432,7 +432,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,sapere,6,Socrate diceva di non farlo affatto,conoscere,1,2,5.73,true,it-sapere-3fa86f
 2,andata,6,Il girone che precede quello di ritorno,prima parte di un campionato,2,2,5.47,true,it-andata-29f292
 2,senso,5,"Il sesto è l'intuito, secondo un vecchio modo di dire",facoltà di percepire / significato,2,2,5.34,true,it-senso-be8a05
-2,festa,5,"Finito il santo, gabbato il santo dopo questa",festeggiamento,1,2,5.34,true,it-festa-7f5ab7
+2,festa,5,"Passata lei, gabbato lo santo",festeggiamento,1,2,5.34,true,it-festa-7f5ab7
 2,prova,5,Quella del nove verifica le moltiplicazioni,dimostrazione di un fatto,2,2,5.31,true,it-prova-1e2437
 2,verso,5,Va a capo anche se la frase non è finita,riga di una poesia,1,2,5.33,true,it-verso-e1d94e
 2,strada,6,Quella per l'inferno è lastricata di buone intenzioni,via di comunicazione,2,2,5.44,true,it-strada-3dc66c
@@ -445,7 +445,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,dietro,6,Dove si parla delle persone senza farsi sentire,posteriormente,1,2,5.36,true,it-dietro-ab2a11
 2,qualche,7,Vuole sempre il singolare anche se indica più cose,"alcuni, pochi",1,2,5.85,true,it-qualche-ae5474
 2,sentito,7,Così è il ringraziamento che viene dal cuore,"sincero, cordiale",2,2,5.65,true,it-sentito-359377
-2,bisogno,7,"Nel proverbio, chi è in quello si riconosce l'amico",necessità,2,2,5.92,true,it-bisogno-c395e9
+2,bisogno,7,"Nel proverbio, è lì che si riconosce l'amico",necessità,2,2,5.92,true,it-bisogno-c395e9
 2,jack,4,Ci s'infila la spina delle cuffie,connettore audio,2,2,5.18,true,it-jack-3167c5
 2,trovato,7,"Se non è vero, è ben così secondo il proverbio","ideato, inventato (ben trovato)",2,2,5.7,true,it-trovato-b39a76
 2,polizia,7,"Quella di Stato festeggia il suo santo, Michele",forza dell'ordine,2,2,5.56,true,it-polizia-d04a7e
@@ -465,7 +465,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,piccolo,7,Così era il principe di Saint-Exupéry,di dimensioni ridotte,1,2,5.41,true,it-piccolo-26a51c
 2,campo,5,Si scende in quello di gioco o politico,terreno di gioco o coltivato,2,2,5.13,true,it-campo-9c7ff4
 2,onore,5,Il delitto che il codice italiano abolì nel 1981,reputazione morale,2,2,5.12,true,it-onore-328324
-2,pensare,7,Lo fa Rodin seduto su un masso,elaborare pensieri,1,2,5.39,true,it-pensare-92c627
+2,pensare,7,Lo fa la celebre statua di Rodin seduta su un masso,elaborare pensieri,1,2,5.39,true,it-pensare-92c627
 2,passo,5,"Il primo, per Armstrong, fu piccolo per un uomo",movimento del piede,2,2,5.12,true,it-passo-00c4be
 2,bocca,5,Quella del lupo è un augurio prima dell'esame,orifizio orale,2,2,5.09,true,it-bocca-592276
 2,ultimo,6,"Secondo il Vangelo, sarà il primo",che sta alla fine,1,2,5.23,true,it-ultimo-8a1581
@@ -519,7 +519,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,henry,5,Unità di misura dell'induttanza elettrica,unità di induttanza,1,2,4.92,true,it-henry-452bc5
 2,dunque,6,Si viene a quello quando si arriva al sodo,il punto della questione,1,2,4.91,true,it-dunque-774ae6
 2,casino,6,"Lo combina chi fa un gran pasticcio, in gergo","baccano, confusione",2,2,4.91,true,it-casino-02f50b
-2,danno,5,Si aggiunge alla beffa nel proverbio,"pregiudizio, nocumento",2,2,4.78,true,it-danno-050045
+2,danno,5,"Oltre a esso, nel proverbio, arriva pure la beffa","pregiudizio, nocumento",2,2,4.78,true,it-danno-050045
 2,triste,6,Così è il pagliaccio quando cade il trucco,che prova tristezza,2,2,4.91,true,it-triste-f4cba9
 2,terzo,5,"Tra i due litiganti, è lui a godere","chi non è coinvolto, o ordinale",2,2,4.76,true,it-terzo-31ed38
 2,torta,5,Quella in faccia è un classico delle comiche,dolce da dividere in fette,2,2,4.75,true,it-torta-4875a1
@@ -552,7 +552,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,revisione,9,L'auto la fa ogni due anni in officina,verifica periodica,2,2,5.19,true,it-revisione-e3afd0
 2,genio,5,Esce dalla lampada di Aladino,"spirito, persona geniale",2,2,4.63,true,it-genio-29957d
 2,reso,4,Il pacco rispedito al negozio online,merce restituita,2,2,4.68,true,it-reso-523a74
-2,dubbio,6,Amleto ne fa un monologo con un teschio in mano,incertezza,2,2,4.76,true,it-dubbio-630299
+2,dubbio,6,Amleto lo esprime con «Essere o non essere»,incertezza,2,2,4.76,true,it-dubbio-630299
 2,piuttosto,9,Avverbio di chi preferisce morire che arrendersi,"più volentieri, invece",1,2,5.16,true,it-piuttosto-ce753e
 2,attacco,7,"La miglior difesa, secondo un vecchio adagio",azione offensiva,1,2,4.89,true,it-attacco-493111
 2,incontro,8,Ravvicinato quello del terzo tipo,il ritrovarsi di persone,1,2,5.02,true,it-incontro-579b3b
@@ -572,7 +572,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,estate,6,Quella di San Martino arriva a novembre,stagione calda,2,2,4.68,true,it-estate-ddef8b
 2,valore,6,Si premia con la medaglia d'oro al soldato,coraggio; pregio,2,2,4.66,true,it-valore-a10308
 2,scappare,8,"Lo fece Steve McQueen nella Grande fuga, invano",fuggire,2,2,4.94,true,it-scappare-821378
-2,saltare,7,Lo fa la corda sul ring per allenarsi,slanciarsi da terra,2,2,4.78,true,it-saltare-927b2a
+2,saltare,7,Lo fa il pugile con la corda per allenarsi,slanciarsi da terra,2,2,4.78,true,it-saltare-927b2a
 2,attesa,6,Quella di Godot non finisce mai,periodo prima di un evento,2,2,4.65,true,it-attesa-ff532a
 2,riso,4,Le mondine lo coltivavano nelle risaie,cereale,2,2,4.37,true,it-riso-fb8873
 2,dovere,6,"Prima viene lui, poi il piacere",obbligo morale,2,2,4.64,true,it-dovere-4fb4ef
@@ -586,7 +586,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,arresto,7,Scatta con le manette e la lettura dei diritti,cattura da parte delle forze dell'ordine,2,2,4.73,true,it-arresto-ff9a02
 2,scrivere,8,"Lo si fa con la penna, che ferisce più della spada",tracciare parole,2,2,4.88,true,it-scrivere-1ece14
 2,rabbia,6,Pasteur ne trovò il vaccino,forte irritazione; malattia,2,2,4.6,true,it-rabbia-1ecd8f
-2,coda,4,"Al cane si scodinzola, alle Poste si fa",fila di attesa / appendice animale,2,2,4.34,true,it-coda-c0b648
+2,coda,4,"Il cane la agita, alle Poste si fa",fila di attesa / appendice animale,2,2,4.34,true,it-coda-c0b648
 2,tornata,7,Quella elettorale porta gli italiani ai seggi,"seduta, sessione",2,2,4.9,true,it-tornata-2fa746
 2,compagnia,9,Quella dell'Anello partì da Gran Burrone,gruppo di persone,2,2,5,true,it-compagnia-5a55f5
 2,posizione,9,Il GPS la rileva sulla mappa,collocazione nello spazio,2,2,5,true,it-posizione-c98618
@@ -595,7 +595,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,relazione,9,"Clandestina, finisce sulle riviste di gossip",rapporto amoroso o resoconto,2,2,4.97,true,it-relazione-9d2971
 2,prete,5,Don Camillo lo era a Brescello,sacerdote cattolico,2,2,4.42,true,it-prete-985fb0
 2,coma,4,"Ci finisce chi è vittima di una sbronza epica, nel gergo etilico",stato di incoscienza profonda,2,2,4.26,true,it-coma-89c7be
-2,tirare,6,"Lo fa la corda nella gara di forza, o il calciatore in porta",lanciare / trascinare,2,2,4.52,true,it-tirare-52c4e9
+2,tirare,6,"Lo si fa con la fune, o in porta",lanciare / trascinare,2,2,4.52,true,it-tirare-52c4e9
 2,torre,5,"Quella di Pisa pende, quella di Babele cadde",costruzione alta; pezzo degli scacchi,2,2,4.37,true,it-torre-31a3e9
 2,alice,5,Pesciolino azzurro che finisce sulla pizza napoletana,acciuga,2,2,4.61,true,it-alice-afd876
 2,sfida,5,Si lanciava gettando il guanto,provocazione a competere,2,2,4.37,true,it-sfida-fcb565
@@ -712,7 +712,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,zucca,5,Cenerentola ci andò al ballo come carrozza,ortaggio; testa,2,2,3.88,true,it-zucca-95d6cd
 2,cancello,8,Quello automatico si apre col telecomando,chiusura d'ingresso in ferro,2,2,4.28,true,it-cancello-ed4882
 2,fuso,4,Con quello si punse la Bella Addormentata,strumento per filare,2,2,3.75,true,it-fuso-53cf0a
-2,ultimamente,11,"Negli ultimi tempi, detto con un solo avverbio",di recente,3,2,4.7,true,it-ultimamente-b4ca44
+2,ultimamente,11,"Di recente, in questo periodo, detto con un avverbio",di recente,3,2,4.7,true,it-ultimamente-b4ca44
 2,dozzina,7,Quella di uova si compra in un cartone,gruppo di dodici,2,2,4.15,true,it-dozzina-7e7e54
 2,puntata,7,La aspettano col fiato sospeso i fan delle serie,episodio,2,2,4.15,true,it-puntata-312c31
 2,ridotto,7,Il biglietto a prezzo agevolato per studenti e anziani,biglietto scontato,2,2,4.15,true,it-ridotto-26b6f1
@@ -810,10 +810,10 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,vocale,6,Messaggio su WhatsApp che non si legge,messaggio audio; suono della lingua,2,2,3.72,true,it-vocale-ef4b67
 2,movente,7,Il commissario lo cerca insieme all'arma,causa di un delitto,2,2,4.2,true,it-movente-e82013
 2,superficie,10,Ci si ferma chi non va mai a fondo,estensione esterna di un corpo o area,2,2,4.28,true,it-superficie-6df974
-2,saggezza,8,Il dente che spunta per ultimo ne porta il nome,capacità di giudicare con equilibrio,2,2,4.01,true,it-saggezza-908e86
+2,saggezza,8,Quella di Salomone era proverbiale,capacità di giudicare con equilibrio,2,2,4.01,true,it-saggezza-908e86
 2,meteo,5,Lo si guarda in TV prima di partire per il weekend,previsioni del tempo,3,2,3.59,true,it-meteo-8b463c
 2,griglia,7,In Formula 1 quella di partenza si decide al sabato,graticola / schieramento di partenza,2,2,3.86,true,it-griglia-beaaa0
-2,tremendo,8,"Così era Ivan, il primo zar di Russia","terribile, spaventoso",2,2,4,true,it-tremendo-d8f5ce
+2,tremendo,8,"Spaventoso, da incutere vero terrore","terribile, spaventoso",2,2,4,true,it-tremendo-d8f5ce
 2,ranch,5,Ci lavorano i cowboy nei film western,fattoria americana per bestiame,2,2,3.97,true,it-ranch-d02db2
 2,gemelli,7,Chiudono i polsini delle camicie eleganti,ornamenti per polsini di camicia,2,2,4.18,true,it-gemelli-67d944
 2,imbarazzante,12,Così è il silenzio che fa arrossire tutti in ascensore,che mette a disagio,2,2,4.52,true,it-imbarazzante-4f6379
@@ -855,7 +855,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,discesa,7,La libera è la gara regina dello sci alpino,percorso in pendenza verso il basso,2,2,3.74,true,it-discesa-b01da4
 2,rapa,4,"Non se ne cava sangue, né da certi testoni",ortaggio; persona ottusa,2,2,3.32,true,it-rapa-f453cd
 2,barone,6,Quello rampante di Calvino viveva sugli alberi,titolo nobiliare; docente potente,2,2,3.97,true,it-barone-933d0b
-2,meccanico,9,"Il gommista Fantozzi non lo è, ma gli somiglia: ripara motori",autoriparatore,2,2,4.01,true,it-meccanico-1ddd60
+2,meccanico,9,"Ripara motori in officina, con le mani unte di grasso",autoriparatore,2,2,4.01,true,it-meccanico-1ddd60
 2,compagna,8,"Lei, per chi convive senza fede nuziale",partner femminile,2,2,4.19,true,it-compagna-c4d39a
 2,cristallo,9,Quello di Boemia è pregiato e tintinna nei brindisi,vetro pregiato,2,2,4.01,true,it-cristallo-e8c36a
 2,protesta,8,La alzano i manifestanti con cartelli e slogan,manifestazione di dissenso,2,2,3.88,true,it-protesta-9264ec
@@ -915,14 +915,14 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,blocco,6,Quello dello scrittore gli fa fissare il foglio bianco,impedimento psicologico; massa compatta,3,3,4.36,true,it-blocco-fa4a98
 3,giornale,8,Invecchia già la sera e finisce a incartare il pesce,quotidiano di notizie,3,3,4.6,true,it-giornale-5a9334
 3,monte,5,Ci vanno i progetti che saltano all'ultimo,"rilievo; anche cumulo, mandar a monte",3,3,4.2,true,it-monte-ce0060
-3,spettacolo,10,Per il Sommo Poeta il mondo è un palcoscenico: deve continuare,rappresentazione per un pubblico,3,3,4.88,true,it-spettacolo-cc232e
+3,spettacolo,10,Per il Bardo il mondo intero lo è; deve continuare,rappresentazione per un pubblico,3,3,4.88,true,it-spettacolo-cc232e
 3,obiettivo,9,Lo puntano sia il fotografo sia lo stratega,"fine, meta; anche imparziale",3,3,4.71,true,it-obiettivo-a33f52
 3,riga,4,Quella dei capelli divide in due la testa,"linea, righello",3,3,4.03,true,it-riga-271987
 3,attraverso,10,Come si guarda chi non ci va a genio,"di traverso, obliquamente",3,3,4.86,true,it-attraverso-e2e32b
 3,fallito,7,Lo diventa l'imprenditore portato in tribunale dai creditori,che non è riuscito,3,3,4.45,true,it-fallito-4a4462
 3,preferito,9,"Il cocco della maestra, tra tutti gli alunni",prediletto,3,3,4.72,true,it-preferito-4a631b
 3,esperto,7,Quello d'arte giura che il quadro è autentico,competente,3,3,4.45,true,it-esperto-062ab5
-3,disturbo,8,Lo si chiede scusa di arrecare entrando in casa altrui,"fastidio, interferenza",3,3,4.55,true,it-disturbo-f41a29
+3,disturbo,8,Ci si scusa di arrecarlo entrando in casa altrui,"fastidio, interferenza",3,3,4.55,true,it-disturbo-f41a29
 3,sociale,7,"Lo è l'ape, a differenza del leopardo",relativo alla società,3,3,4.4,true,it-sociale-842da1
 3,branco,6,Il lupo solitario ne è uscito,gruppo di animali,3,3,4.26,true,it-branco-fa9f92
 3,sincero,7,Così si firma l'amico che dice in faccia ciò che pensa,privo di finzione,3,3,4.41,true,it-sincero-6d9263
@@ -958,10 +958,10 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,struttura,9,"Lo scheletro, per un edificio",insieme di parti portanti,3,3,4.39,true,it-struttura-831756
 3,scia,4,Ci si mette dietro chi segue il successo altrui,traccia lasciata da una nave o da qualcosa che passa,3,3,3.71,true,it-scia-1b8d46
 3,panna,5,Per i puristi non va mai nella carbonara,crema del latte,3,3,3.85,true,it-panna-51165f
-3,valere,6,"Lo fa la candela, per il gioco, secondo il proverbio",avere pregio o valore,3,3,3.96,true,it-valere-7204d8
-3,banana,6,La sbuccia Warhol sulla copertina dei Velvet Underground,frutto giallo,3,3,3.96,true,it-banana-4187e8
+3,valere,6,"Non lo fa il gioco con la candela, secondo il proverbio",avere pregio o valore,3,3,3.96,true,it-valere-7204d8
+3,banana,6,Warhol la disegnò sulla copertina dei Velvet Underground,frutto giallo,3,3,3.96,true,it-banana-4187e8
 3,standard,8,"Il jazzista lo reinterpreta, l'ingegnere lo rispetta",modello di riferimento,3,3,4.24,true,it-standard-113887
-3,chance,6,Al casinò di Montecarlo è anche una casella delle regole,possibilità,3,3,4.26,true,it-chance-910e49
+3,chance,6,Nel Monopoly inglese corrisponde agli Imprevisti,possibilità,3,3,4.26,true,it-chance-910e49
 3,agenda,6,Quella rossa di Borsellino non fu mai ritrovata,taccuino / programma,3,3,3.95,true,it-agenda-384d6a
 3,spaziale,8,Così è la stazione che ospitò Samantha Cristoforetti,relativo allo spazio cosmico,3,3,4.2,true,it-spaziale-1024cd
 3,asino,5,Lo diventa Lucignolo nel Paese dei Balocchi,animale / alunno ignorante,3,3,3.8,true,it-asino-3bf2e5
@@ -985,7 +985,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,fulmine,7,Zeus lo scagliava dall'Olimpo contro i nemici,scarica elettrica,3,3,3.96,true,it-fulmine-9b0699
 3,galleria,8,Al Frejus o al Gottardo buca la montagna,traforo stradale o ferroviario,3,3,4.1,true,it-galleria-f0d302
 3,bingo,5,"Lo si grida quando si fa centro, anche fuori dalla sala",gioco simile alla tombola,3,3,4.06,true,it-bingo-e11b5c
-3,temporale,9,Rossini lo mette nell'ouverture del Barbiere,burrasca con tuoni e fulmini,2,3,4.22,true,it-temporale-a9f709
+3,temporale,9,Rossini lo scatena nel secondo atto del Barbiere,burrasca con tuoni e fulmini,2,3,4.22,true,it-temporale-a9f709
 3,duello,6,"Puškin e Galois ne morirono, per onore",sfida tra due avversari,3,3,3.81,true,it-duello-20aeae
 3,ente,4,Lo è il Coni come il Supremo dei filosofi,istituzione o ciò che è,3,3,3.53,true,it-ente-b0f273
 3,aborto,6,La legge 194 lo regola in Italia,interruzione della gravidanza,3,3,3.81,true,it-aborto-65c234
@@ -1018,7 +1018,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,melissa,7,Erba al profumo di limone amata dalle api,erba aromatica,3,3,4.12,true,it-melissa-afaff9
 3,chirurgia,9,Quella estetica rifà nasi e zigomi,branca della medicina operatoria,3,3,4.05,true,it-chirurgia-216e4d
 3,mosso,5,Lo è il mare quando il traghetto balla,"agitato, in movimento",3,3,3.89,true,it-mosso-888049
-3,alloggio,8,Con il vitto completa la paga del convittore,luogo dove abitare,3,3,3.91,true,it-alloggio-28e37a
+3,alloggio,8,"Con il vitto, talvolta completa la paga del bracciante",luogo dove abitare,3,3,3.91,true,it-alloggio-28e37a
 3,modesto,7,Si schermisce davanti ai complimenti,senza presunzione,3,3,3.77,true,it-modesto-c30976
 3,scampo,6,"Senza, la situazione è disperata; con, il risotto è di mare",via di salvezza / crostaceo,2,3,3.64,true,it-scampo-3397df
 3,scaricare,9,Lo fa il camionista al magazzino e il fidanzato stufo,togliere il carico; anche liberarsi di qualcuno,3,3,4.01,true,it-scaricare-626665
@@ -1035,7 +1035,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,fedeltà,7,Penelope la mantenne per vent'anni tessendo e disfacendo,"lealtà, anche coniugale",3,3,3.7,true,it-fedelta-b49b1c
 3,sfortuna,8,La chiamano un gatto nero o uno specchio rotto,sorte avversa,3,3,4.17,true,it-sfortuna-87f775
 3,muscolo,7,"Il cuore lo è, e non smette mai di lavorare",organo contrattile,3,3,3.7,true,it-muscolo-c0ea8e
-3,bicicletta,10,Coppi e Bartali se la passavano con la borraccia,velocipede,4,3,4.12,true,it-bicicletta-a42f14
+3,bicicletta,10,In sella ad essa Coppi e Bartali si passarono la borraccia,velocipede,4,3,4.12,true,it-bicicletta-a42f14
 3,parrucca,8,"Incipriata, distingueva i nobili del Settecento",capelli posticci,3,3,3.82,true,it-parrucca-8e157d
 3,trapianto,9,Barnard ne eseguì uno storico a Città del Capo,intervento con organo donato,3,3,3.93,true,it-trapianto-44ee77
 3,delusione,9,La si prova quando il regalo tanto atteso è un paio di calzini,sentimento per aspettative mancate,3,3,3.93,true,it-delusione-3aa9f0
@@ -1233,7 +1233,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,resort,6,"Vacanza con piscina e spa, dove si torna a ripararsi",struttura turistica di lusso,4,3,3.35,true,it-resort-b48b6b
 3,invocare,8,Lo fa l'aedo con la Musa all'inizio del poema,"chiamare in aiuto, implorare",3,3,3.07,true,it-invocare-456b88
 3,corriera,8,Porta in paese chi non ha l'auto,autobus di linea extraurbano,3,3,3.07,true,it-corriera-af27f1
-3,metano,6,Lo liberano in abbondanza le flatulenze bovine,gas combustibile,3,3,3.34,true,it-metano-1e0d4a
+3,metano,6,Lo liberano in abbondanza i rutti dei bovini,gas combustibile,3,3,3.34,true,it-metano-1e0d4a
 3,ingrediente,11,Quello segreto rende unica la ricetta della nonna,componente di una ricetta,3,3,3.49,true,it-ingrediente-01ae27
 3,mediante,8,In musica sta tra tonica e dominante,terzo grado della scala diatonica,3,3,3.07,true,it-mediante-18eab0
 3,melma,5,Ci sguazzano gli iracondi nella palude dello Stige,fango vischioso,3,3,3.23,true,it-melma-ddb6a8
@@ -1284,7 +1284,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,trapezio,8,"Al circo si vola, sulle spalle fa male",attrezzo/figura/muscolo,3,3,2.9,true,it-trapezio-557db5
 3,stock,5,Fondi di magazzino venduti in blocco a prezzo stracciato,riserva di merci,3,3,3.09,true,it-stock-1b004d
 3,gelateria,9,Ci si sceglie tra cono e coppetta,negozio di gelati,3,3,3.04,true,it-gelateria-9a9b74
-3,bermuda,7,Calzoni estivi che prendono nome da un triangolo misterioso,pantaloni corti,3,3,3.3,true,it-bermuda-0394b6
+3,bermuda,7,Calzoni estivi che prendono nome da un arcipelago atlantico,pantaloni corti,3,3,3.3,true,it-bermuda-0394b6
 3,mojito,6,Hemingway lo beveva alla Bodeguita dell'Avana,cocktail cubano,3,3,3.2,true,it-mojito-3533ba
 3,casting,7,Lo affrontano gli aspiranti divi prima del ciak,selezione di attori,4,3,3.29,true,it-casting-abe3fb
 3,prescelto,9,"Neo, per Morpheus, lo è in Matrix",chi è stato preferito,3,3,3.51,true,it-prescelto-fc1e59
@@ -1356,7 +1356,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 3,suggestivo,10,Il tramonto da cartolina lo è per definizione,"affascinante, evocativo",4,3,2.49,true,it-suggestivo-350136
 3,solstizio,9,A giugno regala la notte più breve,giorno o notte più lunghi dell'anno,4,3,2.98,true,it-solstizio-4c6935
 3,smentita,8,Il politico la diffonde dopo l'intervista più scomoda,dichiarazione che nega una notizia,4,3,2.86,true,it-smentita-492bfc
-3,minotauro,9,Teseo trovò la strada per lui grazie a un gomitolo,mostro del labirinto,4,3,2.95,true,it-minotauro-73faff
+3,minotauro,9,Teseo lo uccise e uscì dal labirinto seguendo un filo,mostro del labirinto,4,3,2.95,true,it-minotauro-73faff
 3,fuliggine,9,Lo spazzacamino ne torna coperto,polvere nera dei camini,4,3,2.95,true,it-fuliggine-282414
 3,montante,8,Pugno che sale verso il mento,colpo di pugilato dal basso,5,3,2.84,true,it-montante-872a2c
 3,rabbiosi,8,Così sono i cani che schiumano dalla bocca,plurale di rabbioso,4,3,2.82,true,it-rabbiosi-731fce
@@ -1396,7 +1396,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,attraente,9,"Come una calamita, ma per lo sguardo altrui","di bella presenza, che attira",4,4,4.29,true,it-attraente-8f9495
 4,sbarra,6,Ferma le auto al casello e fa volteggiare i ginnasti,barriera che chiude il passaggio / attrezzo ginnico,4,4,3.58,true,it-sbarra-c8ec93
 4,evadere,7,Lo fa il fisco-furbo come il galeotto,fuggire o non pagare tasse,4,4,3.66,true,it-evadere-674823
-4,gamma,5,"Raggi letali per Hulk, ma anche modelli in listino","lettera greca, assortimento, raggi",4,4,3.82,true,it-gamma-4f336c
+4,gamma,5,"Raggi che crearono Hulk, ma anche modelli in listino","lettera greca, assortimento, raggi",4,4,3.82,true,it-gamma-4f336c
 4,duecento,8,Il secolo di Giotto e del Dolce Stil Novo,il numero 200,4,4,3.81,true,it-duecento-16c7df
 4,attivare,8,Si fa con l'allarme prima di uscire,mettere in funzione,4,4,3.78,true,it-attivare-93f168
 4,soffitta,8,"Ci finisce ciò che non serve più, sopra tutti",vano sotto il tetto,4,4,3.78,true,it-soffitta-da27ff
@@ -1413,7 +1413,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,idraulico,9,"Il mestiere di Super Mario, prima dei funghi",artigiano degli impianti d'acqua,4,4,3.78,true,it-idraulico-73c144
 4,nuca,4,Ci si vede solo con due specchi,parte posteriore del collo,4,4,3.59,true,it-nuca-4449e0
 4,contenere,9,Lo fa la diga con l'acqua e il calmo con la rabbia,racchiudere; trattenere,4,4,3.77,true,it-contenere-edb111
-4,brodo,5,Ci si va in giuggiole o ci si cuoce da soli,liquido di cottura,4,4,3.67,true,it-brodo-57c560
+4,brodo,5,"Ci si va di giuggiole, o ci si cuoce nel proprio",liquido di cottura,4,4,3.67,true,it-brodo-57c560
 4,ricovero,8,Comincia col pronto soccorso e finisce con le dimissioni,ingresso in ospedale,4,4,3.57,true,it-ricovero-8a6f5b
 4,bentornato,10,Lo si dice a chi non è più via,saluto a chi ritorna,4,4,4.16,true,it-bentornato-6a7463
 4,isolamento,10,Il cappotto termico lo dà alla casa,separazione,4,4,4.15,true,it-isolamento-cae0b7
@@ -1432,9 +1432,9 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,magnetico,9,Lo è uno sguardo che ti attira a sé,"che attrae, affascinante",4,4,3.54,true,it-magnetico-f38261
 4,normalità,9,Tornarci è il sogno dopo ogni emergenza,stato abituale,4,4,3.55,true,it-normalita-a70f98
 4,tracciare,9,"Lo fa il righello, ma anche il GPS con un pacco",segnare una linea / seguire le tracce,4,4,3.55,true,it-tracciare-3ff3ab
-4,guinzaglio,10,Ce l'ha corto chi è tenuto sotto stretto controllo,corda per tenere il cane,4,4,3.69,true,it-guinzaglio-687229
+4,guinzaglio,10,Chi è controllato da vicino è tenuto a quello corto,corda per tenere il cane,4,4,3.69,true,it-guinzaglio-687229
 4,costata,7,Alla fiorentina va servita al sangue,taglio di carne con l'osso,4,4,3.7,true,it-costata-62d1af
-4,artificiale,11,"Intelligente, la chiamano ChatGPT",non naturale,4,4,3.8,true,it-artificiale-611b91
+4,artificiale,11,Lo è l'intelligenza di ChatGPT,non naturale,4,4,3.8,true,it-artificiale-611b91
 4,quotidiano,10,Invecchia in ventiquattr'ore e finisce a incartare il pesce,giornale,4,4,3.66,true,it-quotidiano-26d18a
 4,comunione,9,"La prima si fa in abito bianco, quella dei beni dal notaio",sacramento / proprietà condivisa,4,4,3.53,true,it-comunione-a4fee1
 4,alterare,8,Lo fa il vino coi nervi e il falsario coi documenti,"modificare, falsare",4,4,3.38,true,it-alterare-2e6cf1
@@ -1469,7 +1469,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,scalino,7,Si sale uno alla volta verso il successo,gradino,4,4,2.98,true,it-scalino-b1d3f4
 4,conciato,8,Lo è chi torna a casa ridotto da far pena,ridotto male,4,4,3.59,true,it-conciato-30870b
 4,maxwell,7,Il suo diavoletto smista molecole veloci e lente,unità di flusso magnetico / fisico,4,4,3.47,true,it-maxwell-f3849a
-4,tanga,5,"Copre poco, ma vanta un nome da ballo brasiliano",slip molto sgambato,4,4,3.24,true,it-tanga-82b4ac
+4,tanga,5,Copre poco e ha un nome di origine indigena brasiliana,slip molto sgambato,4,4,3.24,true,it-tanga-82b4ac
 4,cosmico,7,Fa ridere quando il ridicolo è senza limiti,che riguarda l'universo,4,4,3.46,true,it-cosmico-66604e
 4,competente,10,Lo è il tribunale a cui spetta la causa,che ha la giusta preparazione o autorità,4,4,3.36,true,it-competente-9ab773
 4,onnipotente,11,Bruce lo diventa per una settimana al cinema,che può tutto,4,4,3.87,true,it-onnipotente-6795bf
@@ -1586,7 +1586,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,sminuire,8,"Lo fa chi dice: ma sì, roba da poco",far apparire meno importante,4,4,3.09,true,it-sminuire-0560e3
 4,cabala,6,Trasforma i sogni in numeri da giocare al lotto,arte di trarre numeri da sogni e simboli,4,4,2.85,true,it-cabala-ae6554
 4,devastare,9,"Lo fanno gli Unni passando, senza lasciare erba",distruggere completamente,4,4,2.6,true,it-devastare-f608b1
-4,patogeno,8,Così è l'ospite che ci fa ammalare,che causa malattie,4,4,3.08,true,it-patogeno-e31c5a
+4,patogeno,8,Così è il microbo che ci fa ammalare,che causa malattie,4,4,3.08,true,it-patogeno-e31c5a
 4,estone,6,"Parla una lingua cugina del finlandese, a Tallinn",abitante o lingua dell'Estonia,5,4,2.19,true,it-estone-2b84a9
 4,provetta,8,"Ci nasceva il bambino della fecondazione assistita, secondo i giornali",tubetto di vetro da laboratorio,4,4,3.07,true,it-provetta-7becb7
 4,dietetico,9,Leggero come un menù pensato per la bilancia,adatto alla dieta,5,4,2.61,true,it-dietetico-60530c
@@ -1595,7 +1595,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,tassare,7,Lo fece Vespasiano persino con l'urina,imporre tributi,4,4,2.31,true,it-tassare-6c28ec
 4,indire,6,"Si fa con le elezioni, non con la festa",proclamare ufficialmente,4,4,2.84,true,it-indire-c973fb
 4,pechinese,9,Come l'anatra laccata o il cagnolino degli imperatori,di Pechino,5,4,2.59,true,it-pechinese-138978
-4,platano,7,Fa ombra ai viali e somiglia a una banana,albero dei viali,4,4,2.31,true,it-platano-5f4218
+4,platano,7,Fa ombra ai viali e ha la corteccia a chiazze,albero dei viali,4,4,2.31,true,it-platano-5f4218
 4,addormentare,12,"Ci riesce la ninna nanna, ma anche un oratore noioso",far dormire,4,4,3.49,true,it-addormentare-9df983
 4,sensazionale,12,Così è lo scoop che fa gridare gli strilloni,che fa scalpore,5,4,3.49,true,it-sensazionale-e1bd8b
 4,ossuto,6,Ha lo scheletro in bella vista,con le ossa sporgenti,4,4,2.82,true,it-ossuto-eeb308
@@ -1603,7 +1603,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,intravedere,11,Lo si fa con la luce in fondo al tunnel,vedere vagamente,4,4,2.83,true,it-intravedere-6efc5f
 4,nasone,6,A Roma disseta i turisti con il becco ricurvo,fontanella pubblica romana,5,4,2.83,true,it-nasone-dbcb68
 4,sartoria,8,Bottega dove si prendono le misure senza righello,laboratorio dove si confezionano abiti,4,4,3.05,true,it-sartoria-9bfbae
-4,coltivazione,12,Vi si mette radici per farne raccolto,il coltivare la terra,4,4,2.96,true,it-coltivazione-31d065
+4,coltivazione,12,Si cura nei campi per ottenerne un raccolto,il coltivare la terra,4,4,2.96,true,it-coltivazione-31d065
 4,revoca,6,Toglie la patente senza bisogno di vigili,annullamento,4,4,2.81,true,it-revoca-bed7fc
 4,shunt,5,Devia la corrente all'elettricista e il sangue al chirurgo,derivazione elettrica o chirurgica,4,4,2.69,true,it-shunt-12a969
 4,ammontare,9,La cifra che si legge in fondo al conto,importo complessivo,4,4,3.13,true,it-ammontare-7c1836
@@ -1656,7 +1656,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,suscettibile,12,"Ha la pelle sottile, ma non per motivi dermatologici",che si offende facilmente,4,4,3.3,true,it-suscettibile-6fcf84
 4,anagrafe,8,"Lì si nasce e si muore, ma solo sulla carta",registro della popolazione,4,4,2.87,true,it-anagrafe-50c4b5
 4,intrattenere,12,Shahrazād lo fece per mille e una notte,tenere occupato piacevolmente,4,4,3.31,true,it-intrattenere-728c1d
-4,casale,6,Lo ristrutta in Toscana l'inglese innamorato,casa di campagna,4,4,2.65,true,it-casale-4003f9
+4,casale,6,Lo ristruttura in Toscana l'inglese innamorato,casa di campagna,4,4,2.65,true,it-casale-4003f9
 4,sfilato,7,Ricamo che si fa togliendo invece di aggiungere,ricamo a fili tolti,4,4,2.75,true,it-sfilato-2287fa
 4,manetta,7,Il pilota la dà tutta per andare a tavoletta,leva dell'acceleratore; bracciale per i polsi,4,4,2.75,true,it-manetta-d87495
 4,sofferente,10,Ha l'aria di chi porta una croce,che patisce dolore,4,4,3.08,true,it-sofferente-4370ac
@@ -1710,9 +1710,9 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,agave,5,Dal suo cuore nasce la tequila,pianta succulenta,5,4,2.41,true,it-agave-1b71a7
 4,moderazione,11,La virtù che Aristotele mette tra due vizi,"misura, non eccedere",5,4,3.08,true,it-moderazione-3f5494
 4,kippah,6,Piccolo cerchio di stoffa per lo shabbat,copricapo ebraico,4,4,2.52,true,it-kippah-215230
-4,calcagno,8,Lo tiene alle costole chi ti sta addosso,osso del tallone,5,4,2.05,true,it-calcagno-08c505
+4,calcagno,8,Le sue forme plurali le ha addosso chi è inseguito,osso del tallone,5,4,2.05,true,it-calcagno-08c505
 4,nitido,6,Così è il ricordo che il tempo non sfoca,"chiaro, ben definito",4,4,2.53,true,it-nitido-d5b8d4
-4,cinquantina,11,Quella degli anni si porta con le nozze d'oro,gruppo di circa cinquanta,5,4,3.07,true,it-cinquantina-1eafa1
+4,cinquantina,11,Quella degli anni di matrimonio vale le nozze d'oro,gruppo di circa cinquanta,5,4,3.07,true,it-cinquantina-1eafa1
 4,tardivo,7,Così è il pentimento di chi si sveglia dopo il danno,che arriva in ritardo,5,4,2.64,true,it-tardivo-fcb6d9
 4,hentai,6,Il manga che non si lascia leggere ai bambini,fumetto erotico giapponese,4,4,2.52,true,it-hentai-85384a
 4,indennizzo,10,"Il sinistro lo fa arrivare, se la polizza è in regola",somma che risarcisce un danno,5,4,2.96,true,it-indennizzo-0b56f8
@@ -1841,7 +1841,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,sottozero,9,Dove scende il mercurio quando gela,temperatura sotto lo zero,5,4,2.53,true,it-sottozero-b16995
 4,trentasette,11,Si ha la febbre appena lo si supera,numero,5,4,2.74,true,it-trentasette-39d4ea
 4,squama,6,Una tessera del mosaico che riveste la sardina,placca sulla pelle di pesci e rettili,5,4,2.19,true,it-squama-477884
-4,famelico,8,Come il lupo che Dante incontra magro e bramoso,affamato,5,4,2.42,true,it-famelico-e77bdd
+4,famelico,8,Come un lupo che non mangia da giorni,affamato,5,4,2.42,true,it-famelico-e77bdd
 4,scorrazzare,11,"Andare su e giù senza meta, come puledri nel prato",correre qua e là,5,4,2.73,true,it-scorrazzare-065dde
 4,natività,8,La dipinse Caravaggio e a Palermo la rubarono,"nascita di Gesù, soggetto pittorico",5,4,2.4,true,it-nativita-8f8cca
 4,sordità,7,Non impedì a Beethoven di scrivere la Nona,perdita dell'udito,5,4,2.26,true,it-sordita-25fb22
@@ -1858,7 +1858,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,carrucola,9,"Ha la gola ma non mangia, e cigola sul pozzo",macchina semplice per sollevare carichi,5,4,2.45,true,it-carrucola-f91222
 4,vulcanico,9,Così è chi erutta idee senza sosta,ricco di creatività e idee,5,4,2.45,true,it-vulcanico-85796d
 4,nuore,5,"Le eterne rivali delle suocere, secondo le barzellette",plurale di nuora,5,4,1.97,true,it-nuore-c6e107
-4,ammorbidire,11,Lo fa il diplomatico con i toni e l'acqua con il bucato,rendere più morbido,5,4,2.66,true,it-ammorbidire-d3b1e2
+4,ammorbidire,11,Lo fa il diplomatico con i toni e il balsamo coi capelli,rendere più morbido,5,4,2.66,true,it-ammorbidire-d3b1e2
 4,sfrontatezza,12,La si ha con la faccia tosta,impudenza,5,4,2.77,true,it-sfrontatezza-940328
 4,carbonella,10,La brace minuta che arrossa la griglia di Ferragosto,carbone di legna minuta,5,4,2.53,true,it-carbonella-9f0598
 4,filantropia,11,La virtù dei Rockefeller quando firmavano assegni,amore per il genere umano,5,4,2.64,true,it-filantropia-bc2795
@@ -1912,7 +1912,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,macchiolina,11,"Un neo sul vestito buono, ma piccolo piccolo",piccola macchia,5,4,2.39,true,it-macchiolina-68fc24
 4,carapace,8,Corazza che l'astice si porta sulla schiena,scudo di crostacei e tartarughe,5,4,2.05,true,it-carapace-08a08d
 4,strafottente,12,"Se ne infischia di tutti, e te lo fa vedere",arrogante e menefreghista,5,4,2.48,true,it-strafottente-ce9c32
-4,tronchese,9,Lo scassinatore la usa per far saltare il lucchetto,utensile per tagliare fili metallici,5,4,2.16,true,it-tronchese-43c05f
+4,tronchese,9,Lo scassinatore lo usa per far saltare il lucchetto,utensile per tagliare fili metallici,5,4,2.16,true,it-tronchese-43c05f
 4,bizzarria,9,Capriccio d'estro che fa alzare più di un sopracciglio,"stravaganza, capriccio",5,4,2.15,true,it-bizzarria-d8b02d
 4,virologia,9,Nel 2020 tutti in TV ne parlavano da esperti,scienza dei virus,5,4,2.13,true,it-virologia-cd34e7
 4,abrogato,8,Lo è l'articolo che il referendum ha cancellato,"revocato, detto di una norma",5,4,2.01,true,it-abrogato-17e2ca
@@ -2016,7 +2016,7 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 5,tropo,5,"La metafora ne è il re, secondo i retori antichi",figura retorica di significato traslato,5,5,2.36,true,it-tropo-6ccfe4
 5,parka,5,Giacca eschimese adottata dai mod inglesi,giaccone col cappuccio,5,5,2.36,true,it-parka-285f6f
 5,inebriante,10,Fa girare la testa senza un goccio di vino,"che dà ebbrezza, esaltante",5,5,2.89,true,it-inebriante-390d32
-5,verza,5,Fa da camicia agli involtini della cassoeula,cavolo crespo,5,5,2.31,true,it-verza-a0ca73
+5,verza,5,Cavolo crespo che accompagna le cotenne nella cassoeula,cavolo crespo,5,5,2.31,true,it-verza-a0ca73
 5,metrica,7,Conta i piedi senza guardare le scarpe,struttura ritmica dei versi,5,5,2.52,true,it-metrica-bcdc23
 5,spianata,8,Pianura piccante da affettare in Calabria,salume piccante calabrese; terreno piano,5,5,2.61,true,it-spianata-0d2690
 5,tubero,6,Il tartufo lo è solo per modo di dire,fusto sotterraneo ingrossato di riserva,5,5,2.39,true,it-tubero-f8a09e
