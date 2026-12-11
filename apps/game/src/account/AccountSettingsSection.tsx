@@ -58,7 +58,7 @@ export function AccountSettingsSection() {
         <Card style={{ gap: space.md }}>
           <Body>{t('accountSettings.deleteConfirm')}</Body>
           {hasPassword
-            ? <TextField label={t('account.fields.password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
+            ? <TextField label={t('account.fields.password')} accessibilityLabel={t('account.fields.password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" />
             : <Muted style={{ fontSize: 13 }}>{t('accountSettings.deleteGoogle')}</Muted>}
           {!!error && <Notice tone="error">{error}</Notice>}
           <View style={{ flexDirection: 'row', gap: space.sm }}>

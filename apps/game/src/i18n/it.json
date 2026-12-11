@@ -348,6 +348,6 @@
     "deleteHint": "Cancella profilo, amici, partite e tornei online.",
     "deleteConfirm": "Vuoi davvero eliminare l'account? Profilo, amici, partite e tornei online spariscono per sempre. I record da solo su questo dispositivo restano.",
     "deleteGoogle": "Hai creato il profilo con Google: se l'accesso risale a più di un giorno fa ti verrà chiesto di rientrare.",
-    "deleteSubmit": "Elimina per sempre"
+    "deleteSubmit": "Elimina"
   }
 }
