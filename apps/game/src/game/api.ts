@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
-import type { Curve, EntryWord, FriendPresence, Score } from '@lexfaceoff/game-core';
+import type { Curve, EntryWord, FriendPresence, NotificationsResponse, Score } from '@lexfaceoff/game-core';
 import { serverUrl } from './online';
 
 /** Client for accounts (Better Auth, bearer token) and every online feature. There are no guests. */
@@ -152,3 +152,8 @@ export const unblockUser = (id: string) => call(`/api/users/${id}/unblock`, { me
 export const reportUser = (id: string, reason: string, context?: string) =>
   call(`/api/users/${id}/report`, { method: 'POST', body: { reason, context } });
 export const listBlocked = () => call<Friend[]>('/api/me/blocked');
+// ---- Notifications (bell) ----
+export type { AppNotification, NotificationsResponse } from '@lexfaceoff/game-core';
+export const getNotifications = () => call<NotificationsResponse>('/api/me/notifications');
+export const markNotificationsSeen = () => call('/api/me/notifications/seen', { method: 'POST', body: {} });
+export const dismissNotification = (id: string) => call('/api/me/notifications/dismiss', { method: 'POST', body: { id } });

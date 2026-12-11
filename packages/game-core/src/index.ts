@@ -13,3 +13,4 @@ export * from './profile';
 export * from './rating';
 export * from './matchmaking';
 export * from './live';
+export * from './notifications';

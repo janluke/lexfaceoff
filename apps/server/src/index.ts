@@ -14,6 +14,7 @@ import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
 import { hub, presenceMap, pushTo } from './live';
+import { dismissNotification, listNotifications, markNotificationsSeen } from './notifications';
 import {
   cancelTournament, createTournamentFor, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
   submitMatchEntry,
@@ -194,6 +195,17 @@ export default {
         const r = await setHidePresence(pool, user, (await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>))).hidden);
         if (r.status === 200) await hub(env, user.id).setHidden(r.body.hidden as boolean);
         return json(r.body, { status: r.status }, h);
+      }
+
+      // ---- Notifications (bell on the main menu) ----
+      if (path.startsWith('/api/me/notifications')) {
+        if (path === '/api/me/notifications' && req.method === 'GET') return json(await listNotifications(pool, user), {}, h);
+        if (path === '/api/me/notifications/seen' && req.method === 'POST') return send(await markNotificationsSeen(pool, user));
+        if (path === '/api/me/notifications/dismiss' && req.method === 'POST') {
+          const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+          return send(await dismissNotification(pool, user, body.id));
+        }
+        return json({ error: 'not-found' }, { status: 404 }, h);
       }
 
       if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);

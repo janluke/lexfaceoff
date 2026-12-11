@@ -17,10 +17,12 @@ import { ResultsScreen } from './screens/ResultsScreen';
 import { OnlineScreen, type SentInvite } from './screens/OnlineScreen';
 import { FriendDuelScreen } from './screens/FriendDuelScreen';
 import { InviteSheet } from './components/InviteSheet';
-import { useLiveChannel } from './live/live';
+import { useLiveChannel, useLiveEvents } from './live/live';
+import { NotificationCenter, useNotifications } from './notifications';
+import type { AppNotification } from '@lexfaceoff/game-core';
 import { serverUrl } from './game/online';
 import {
-  ApiError, createChallenge, friendsOverview, getChallenge, isAccountError, sendInvites, submitEntry,
+  ApiError, closeInvite, createChallenge, getChallenge, isAccountError, sendInvites, submitEntry,
   type ChallengeEntry, type Friend, type ServerChallenge,
 } from './game/api';
 import { createRoom } from './game/online';
@@ -154,17 +156,21 @@ function Main() {
   // Live channel (friends' presence, real-time invites): opens when there is an account session.
   useLiveChannel(!!serverUrl() && account.ready);
 
-  // Richieste e inviti degli amici in attesa (badge sul menu), solo se c'è già una sessione.
-  const [pending, setPending] = useState(0);
-  useEffect(() => {
-    if (screen.kind !== 'home' || !serverUrl() || !account.ready) { setPending(0); return; }
-    const check = () => friendsOverview()
-      .then((o) => setPending(o.incoming.length + o.invites.length))
-      .catch(() => {});
-    check();
-    const id = setInterval(check, 15_000);
-    return () => clearInterval(id);
-  }, [screen.kind, account.ready]);
+  // Notifications need a complete account; polling pauses during a match and keeps the list.
+  const notifications = useNotifications(!!serverUrl() && account.ready, { paused: screen.kind === 'local' });
+  // Any live event (invite, friend request, presence change...) may change the bell: refresh at once.
+  const refreshNotifications = notifications.refresh;
+  useLiveEvents((e) => { if (e.t !== 'presence' && e.t !== 'presence-all') void refreshNotifications(); });
+
+  const openNotification = useCallback((n: AppNotification) => {
+    const inviteId = Number(n.id.replace('invite:', ''));
+    if (n.kind === 'duel-invite') {
+      void closeInvite(inviteId, 'accept').catch(() => {});
+      goOnline({ kind: 'online', code: n.ref });
+    } else if (n.kind === 'challenge-invite') goOnline({ kind: 'challengeDetail', id: n.ref });
+    else if (n.kind === 'match-turn') goOnline({ kind: 'matches' });
+    else if (n.kind === 'tournament-invite' || n.kind === 'tournament-turn') goOnline({ kind: 'onlineTournament', id: n.ref });
+  }, [goOnline]);
 
   const updateSettings = useCallback((s: Settings) => {
     setSettings(s);
@@ -351,10 +357,12 @@ function Main() {
   if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
   else if (screen.kind === 'home') {
     body = (
-      <HomeScreen me={account.me ?? null} onlineAvailable={!!serverUrl()} notifications={pending} friendsBadge={pending}
+      <HomeScreen me={account.me ?? null} onlineAvailable={!!serverUrl()} friendsBadge={notifications.counts.friends}
+        bell={account.ready ? <NotificationCenter notifications={notifications} onOpen={openNotification} /> : undefined}
+        badges={notifications.counts}
         onOffline={() => setScreen({ kind: 'offline' })} onOnline={() => goOnline({ kind: 'onlineMenu' })}
         onTournaments={() => goOnline({ kind: 'onlineTournaments' })}
-        onNotifications={() => goOnline({ kind: 'friends' })} onProfile={() => setScreen({ kind: 'profile' })}
+        onProfile={() => setScreen({ kind: 'profile' })}
         onFriends={() => goOnline({ kind: 'friends' })} onSettings={() => setScreen({ kind: 'settings' })} />
     );
   } else if (screen.kind === 'offline') {

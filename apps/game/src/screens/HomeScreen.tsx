@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { Animated, Platform, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Bell, Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 'lucide-react-native';
-import { Badge, Card, IconButton, IconTile, Monogram, Screen } from '../components/ui';
+import { Settings, Smartphone, Trophy, Users, Zap, type LucideIcon } from 'lucide-react-native';
+import { Badge, Card, IconTile, Monogram, Screen } from '../components/ui';
 import { colors, fonts, space } from '../theme';
 import { useEntrance } from '../components/motion';
 import { Avatar } from '../account/Avatar';
@@ -11,29 +12,34 @@ import type { Me } from '../game/api';
  * Main menu: three sections with the same weight (offline, online, tournaments), the bell for
  * notifications and the avatar in the header, friends and settings at the bottom.
  */
-export function HomeScreen({ me, onlineAvailable, notifications, friendsBadge, onOffline, onOnline, onTournaments, onNotifications, onProfile, onFriends, onSettings }: {
+export function HomeScreen({ me, onlineAvailable, bell, badges, friendsBadge, onOffline, onOnline, onTournaments, onProfile, onFriends, onSettings }: {
   /** Signed-in player (their avatar in the header), or null. */
   me: Me | null;
   onlineAvailable: boolean;
-  /** Unread notifications (bell badge). */
-  notifications: number;
+  /** Notification bell with its panel (only with an account). */
+  bell?: ReactNode;
+  /** Things waiting in each section, shown as a small badge on its card ("2 da giocare"). */
+  badges?: { online?: number; tournaments?: number };
   /** Pending friend requests. */
   friendsBadge: number;
   onOffline: () => void;
   onOnline: () => void;
   /** Online tournaments among friends: the card is shown once the section exists. */
   onTournaments?: () => void;
-  onNotifications: () => void;
   onProfile: () => void;
   onFriends: () => void;
   onSettings: () => void;
 }) {
   const { t } = useTranslation();
-  const cards: { key: string; icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean }[] = [
+  const badge = (area: 'online' | 'tournaments') => {
+    const count = onlineAvailable ? badges?.[area] ?? 0 : 0;
+    return count ? t(`notifications.area.${area}`, { count }) : undefined;
+  };
+  const cards: { key: string; icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; badge?: string }[] = [
     { key: 'offline', icon: Smartphone, title: t('menu.offline'), subtitle: t('menu.offlineSub'), onPress: onOffline },
-    { key: 'online', icon: Zap, title: t('menu.online'), subtitle: onlineAvailable ? t('menu.onlineSub') : t('online.unavailable'), onPress: onOnline, disabled: !onlineAvailable },
+    { key: 'online', icon: Zap, title: t('menu.online'), subtitle: onlineAvailable ? t('menu.onlineSub') : t('online.unavailable'), onPress: onOnline, disabled: !onlineAvailable, badge: badge('online') },
   ];
-  if (onTournaments) cards.push({ key: 'tournaments', icon: Trophy, title: t('menu.tournaments'), subtitle: t('menu.tournamentsSub'), onPress: onTournaments, disabled: !onlineAvailable });
+  if (onTournaments) cards.push({ key: 'tournaments', icon: Trophy, title: t('menu.tournaments'), subtitle: t('menu.tournamentsSub'), onPress: onTournaments, disabled: !onlineAvailable, badge: badge('tournaments') });
 
   return (
     <Screen footer={
@@ -45,12 +51,7 @@ export function HomeScreen({ me, onlineAvailable, notifications, friendsBadge, o
       <View style={styles.header}>
         <Text style={styles.logo} accessibilityRole="header">LEX<Text style={{ color: colors.accentText }}>FACE</Text>OFF</Text>
         <View style={styles.headerRight}>
-          {onlineAvailable && (
-            <View>
-              <IconButton icon={Bell} label={notifications ? t('menu.notificationsCount', { count: notifications }) : t('menu.notifications')} onPress={onNotifications} />
-              {notifications > 0 && <View style={styles.bellBadge} pointerEvents="none"><Badge tone="bad">{notifications > 9 ? '9+' : notifications}</Badge></View>}
-            </View>
-          )}
+          {onlineAvailable && bell}
           <Card onPress={onProfile} accessibilityLabel={t('menu.profile')} style={styles.avatarBtn}>
             {me ? <Avatar me={me} size={44} /> : <Monogram name="?" color={colors.accentText} size={44} />}
           </Card>
@@ -63,14 +64,18 @@ export function HomeScreen({ me, onlineAvailable, notifications, friendsBadge, o
   );
 }
 
-function MenuCard({ icon, title, subtitle, onPress, disabled, index }: {
-  icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; index: number;
+function MenuCard({ icon, title, subtitle, onPress, disabled, index, badge }: {
+  icon: LucideIcon; title: string; subtitle: string; onPress: () => void; disabled?: boolean; index: number; badge?: string;
 }) {
   const anim = useEntrance(index * 70);
   return (
     <Animated.View style={[{ flex: 1, minHeight: 120, maxHeight: 230 }, anim]}>
-      <Card onPress={disabled ? undefined : onPress} accessibilityLabel={`${title}. ${subtitle}`} style={[styles.card, disabled && { opacity: 0.5 }]}>
-        <IconTile icon={icon} size={48} />
+      <Card onPress={disabled ? undefined : onPress} accessibilityLabel={badge ? `${title}. ${badge}. ${subtitle}` : `${title}. ${subtitle}`}
+        style={[styles.card, disabled && { opacity: 0.5 }]}>
+        <View style={styles.cardTop}>
+          <IconTile icon={icon} size={48} />
+          {badge && <Badge>{badge}</Badge>}
+        </View>
         <View style={{ gap: 4 }}>
           <Text style={styles.cardTitle}>{title}</Text>
           <Text style={styles.cardSub}>{subtitle}</Text>
@@ -94,10 +99,10 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: space.sm },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   logo: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 24, letterSpacing: 0.5 },
-  bellBadge: { position: 'absolute', top: -6, right: -6 },
   avatarBtn: { padding: 0, borderRadius: 22, backgroundColor: 'transparent' },
   cards: { flex: 1, gap: space.md, justifyContent: 'center', ...(Platform.OS === 'web' ? { minHeight: 400 } : null) },
   card: { flex: 1, justifyContent: 'space-between', gap: space.md, padding: 18 },
+  cardTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: space.sm },
   cardTitle: { color: colors.text, fontFamily: fonts.display, fontSize: 24 },
   cardSub: { color: colors.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },
   bottom: { flexDirection: 'row', gap: space.sm },
