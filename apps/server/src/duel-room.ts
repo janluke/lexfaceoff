@@ -144,6 +144,7 @@ export class DuelRoom extends DurableObject<Env> {
 
   /** Asks the database whether the two players may see and hear each other (adult friends, no block). */
   private async checkAv(room: Room) {
+    if (room.snap.random) return room.setAvVerdict(false, 'random');
     const [a, b] = room.snap.players.map((p) => p.uid);
     if (!a || !b) return room.setAvVerdict(false, 'guest');
     const pool = new Pool({ connectionString: this.env.HYPERDRIVE.connectionString, max: 1 });

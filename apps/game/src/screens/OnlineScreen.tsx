@@ -145,7 +145,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
           cameraAvailable: media.supported && media.allowed === true && !!me?.cameraInMatch,
           onCamera: () => void media.setCamera(!media.camera),
           onMic: () => void media.setMic(!media.mic),
-          onReport: other?.uid && media.allowed ? () => void report('inappropriate') : undefined,
+          onReport: other?.uid ? () => void report('inappropriate') : undefined,
         }} />
       </>
     );

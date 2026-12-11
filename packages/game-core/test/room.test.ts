@@ -90,6 +90,15 @@ describe('stanza online', () => {
     expect(room.snap.avDenied).toBe('age');
   });
 
+  it('random opponents: no camera at all', () => {
+    const room = Room.create(pool, 'X');
+    room.snap.random = true;
+    room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');
+    expect(room.setMedia('a', { camera: true })).toBe(false);
+    expect(room.setMedia('a', { mic: true })).toBe(true);
+    expect(callActive(room.snap)).toBe(false);
+  });
+
   it('the camera is decided before the match: during it only who started with it can toggle it', () => {
     const room = Room.create(pool, 'X', 'progressiva', seededRandom(6));
     room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');

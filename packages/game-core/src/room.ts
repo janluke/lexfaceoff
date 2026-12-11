@@ -38,6 +38,8 @@ export interface RoomSnapshot {
   avAllowed?: boolean;
   /** Why the server does not allow audio/video, if it denied it. */
   avDenied?: string | null;
+  /** Room created by the live random matchmaking: players are strangers, so there is no video. */
+  random?: boolean;
 }
 
 /** Who can see and hear whom: the call is up when it is allowed, both are connected and at least one camera is on. */
@@ -122,7 +124,7 @@ export class Room {
     }
     if (typeof media.camera === 'boolean' && media.camera !== !!p.camera) {
       const playing = !!this.snap.match && this.snap.match.phase !== 'over';
-      const canTurnOn = this.snap.avAllowed !== false && (!playing || !!p.cameraInMatch);
+      const canTurnOn = !this.snap.random && this.snap.avAllowed !== false && (!playing || !!p.cameraInMatch);
       if (!media.camera || canTurnOn) {
         p.camera = media.camera;
         changed = true;

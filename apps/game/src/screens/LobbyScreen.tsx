@@ -115,7 +115,7 @@ export function LobbyScreen({ room, you, media, otherName, away, shareUrl, statu
         </Card>
       )}
       {!!status && <Notice tone="error">{status}</Notice>}
-      {onReport && other?.uid && media.allowed && <ReportButton name={name} onReport={onReport} />}
+      {onReport && other?.uid && <ReportButton name={name} onReport={onReport} />}
     </Screen>
   );
 }
