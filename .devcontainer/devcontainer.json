@@ -1,5 +1,5 @@
 // Ambiente di sviluppo in container: VS Code (estensione Dev Containers) apre la repo dentro un container
-// con Node 22 e pnpm, e Postgres gira a fianco con le tabelle già create. In locale serve solo Docker.
+// con Node 26 e pnpm, e Postgres gira a fianco con le tabelle già create. In locale serve solo Docker.
 {
   "name": "LexFaceOff",
   "dockerComposeFile": "compose.yml",

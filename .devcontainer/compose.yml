@@ -2,7 +2,7 @@
 # Per la prova rapida del gioco resta il docker-compose.yml nella radice.
 services:
   dev:
-    image: mcr.microsoft.com/devcontainers/javascript-node:22-bookworm
+    image: mcr.microsoft.com/devcontainers/javascript-node:26-bookworm
     command: sleep infinity
     volumes:
       - ..:/workspaces/lexfaceoff:cached
