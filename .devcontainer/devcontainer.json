@@ -12,6 +12,9 @@
     "8081": { "label": "app (pnpm game)", "onAutoForward": "notify" },
     "8787": { "label": "server (pnpm run server)", "onAutoForward": "silent" }
   },
+  // Every other port opened in the container (Postgres 5432, the wrangler/workerd inspector and
+  // internal ports, Expo/Metro helpers...) is not forwarded automatically: only the two above.
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
   // Dipendenze, segreti locali del Worker e migrazioni (si possono ripetere: non toccano i dati).
   "postCreateCommand": "bash .devcontainer/setup.sh"
 }
