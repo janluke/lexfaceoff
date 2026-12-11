@@ -219,7 +219,7 @@ export default {
 
       // ---- Asynchronous duels ("in differita") and level ----
       if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
-        // The opponent's duels changed (paired from the queue, or a duel cancelled): their open app refreshes.
+        // A player waiting in the queue was just paired: their open app refreshes duels and notifications.
         const paired = (other: string) => ctx.waitUntil(pushTo(env, other, { t: 'duels' }));
         if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user, paired), {}, h);
         if (path === '/api/duels/seek/cancel' && req.method === 'POST') return send(await cancelSeek(pool, user));
@@ -233,7 +233,7 @@ export default {
         if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
         if (d && d[2] && req.method === 'POST') {
           if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
-          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!, paired));
+          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!));
           return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
         }
         return json({ error: 'not-found' }, { status: 404 }, h);

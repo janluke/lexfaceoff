@@ -9,6 +9,3 @@ CREATE TABLE IF NOT EXISTS duel_seek (
 -- Random duels created by the old flow (played first, opponent later) and still without an opponent are dropped.
 UPDATE duel SET status = 'cancelled', finished_at = now()
 WHERE kind = 'random' AND status = 'open' AND player_b IS NULL;
-
--- Who cancelled a random duel before playing it (no consequences for anyone).
-ALTER TABLE duel ADD COLUMN IF NOT EXISTS cancelled_by text REFERENCES "user"(id) ON DELETE SET NULL;

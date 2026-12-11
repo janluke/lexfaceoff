@@ -31,7 +31,7 @@ interface DuelRow {
   a_started_at: Date | null; b_started_at: Date | null;
   a_solved: number | null; a_tiebreak_ms: number | null; a_words: unknown; a_finished_at: Date | null;
   b_solved: number | null; b_tiebreak_ms: number | null; b_words: unknown; b_finished_at: Date | null;
-  a_abandoned: boolean; b_abandoned: boolean; cancelled_by: string | null;
+  a_abandoned: boolean; b_abandoned: boolean;
   a_delta: number | null; b_delta: number | null; created_at: Date; finished_at: Date | null;
 }
 
@@ -179,39 +179,27 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
      WHERE id = $1 AND status = 'open' AND (
        (player_a = $2 AND a_started_at IS NULL)
        OR (player_b = $2 AND b_started_at IS NULL AND (kind = 'random' OR a_finished_at IS NOT NULL)))
-     RETURNING id, kind, curve, quiz_ids, player_a, player_b`, [id, user.id]);
+     RETURNING id, kind, curve, quiz_ids, player_a, player_b, a_solved, b_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
   const oppId: string = d.player_a === user.id ? d.player_b : d.player_a;
+  const solved = d.player_a === user.id ? d.b_solved : d.a_solved;
   const them = await getRating(db, oppId);
   return {
     status: 200,
     body: {
       id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids,
-      // The opponent's score stays hidden until you have played (see toItem).
-      opponent: { id: oppId, name: await userName(db, oppId), rating: them.rating },
+      opponent: { id: oppId, name: await userName(db, oppId), rating: them.rating, solved },
     },
   };
 }
 
-/**
- * Gives up a duel before playing it, without consequences: the invited friend declines a friend duel, and
- * either player cancels a random duel they haven't started (even if the other has played). Once your game
- * has started you can't withdraw: leaving counts as abandoning. `onCancelled` is told about the opponent.
- */
-export async function declineDuel(db: Pool, user: User, id: string, onCancelled?: (otherId: string) => void): Promise<Res> {
-  const friend = await db.query(
+/** The invited friend declines before playing. */
+export async function declineDuel(db: Pool, user: User, id: string): Promise<Res> {
+  const r = await db.query(
     `UPDATE duel SET status = 'declined', finished_at = now()
      WHERE id = $1 AND player_b = $2 AND kind = 'friend' AND status = 'open' AND b_started_at IS NULL`, [id, user.id]);
-  if (friend.rowCount) return { status: 200, body: { ok: true } };
-  const random = await db.query(
-    `UPDATE duel SET status = 'cancelled', cancelled_by = $2, finished_at = now()
-     WHERE id = $1 AND kind = 'random' AND status = 'open'
-       AND ((player_a = $2 AND a_started_at IS NULL) OR (player_b = $2 AND b_started_at IS NULL))
-     RETURNING CASE WHEN player_a = $2 THEN player_b ELSE player_a END AS other`, [id, user.id]);
-  if (!random.rowCount) return { status: 409, body: { error: 'not-playable' } };
-  onCancelled?.(random.rows[0].other);
-  return { status: 200, body: { ok: true } };
+  return r.rowCount ? { status: 200, body: { ok: true } } : { status: 409, body: { error: 'not-playable' } };
 }
 
 /**
@@ -330,10 +318,8 @@ export type DuelListItem = {
   /** When an open duel expires, if nobody plays it. */
   expiresAt: string | null;
   me: { solved: number; tiebreakMs: number; abandoned: boolean } | null;
-  /** The opponent's result, only once you have played or the duel is over (so nobody cancels after seeing it). */
+  /** The opponent's result (score only: their words are shown once you have played). */
   them: { solved: number; tiebreakMs: number; abandoned: boolean } | null;
-  /** A random duel cancelled before playing: by you or by the opponent. */
-  cancelledBy: 'me' | 'them' | null;
   outcome: 'win' | 'loss' | 'draw' | null;
   delta: number | null;
   /** While the duel is open: your level change if you win, draw or lose against the opponent's current level. */
@@ -360,7 +346,7 @@ function toItem(r: ListRow, me: string): DuelListItem {
   const theirs = mine === 'a' ? 'b' : 'a';
   const res = (s: 'a' | 'b') => (r[`${s}_finished_at`] ? scoreOf(r, s) : null);
   const myRes = res(mine);
-  const theirRes = myRes || r.status !== 'open' ? res(theirs) : null;
+  const theirRes = res(theirs);
   const oppId = mine === 'a' ? r.player_b : r.player_a;
   const oppName = mine === 'a' ? r.b_name : r.a_name;
   const oppLevel = mine === 'a' ? r.b_level : r.a_level;
@@ -384,7 +370,6 @@ function toItem(r: ListRow, me: string): DuelListItem {
     expiresAt: expiresAt?.toISOString() ?? null,
     me: myRes,
     them: theirRes,
-    cancelledBy: r.cancelled_by ? (r.cancelled_by === me ? 'me' : 'them') : null,
     outcome: score === null ? null : score === 1 ? 'win' : score === 0 ? 'loss' : 'draw',
     delta: finished ? r[`${mine}_delta`] : null,
     stakes,

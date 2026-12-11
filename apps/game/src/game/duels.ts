@@ -6,7 +6,7 @@ import { serverUrl } from './online';
 
 export interface Level { rating: number; games: number; wins: number; draws: number; losses: number; week: number }
 export interface DuelScore { solved: number; tiebreakMs: number; abandoned?: boolean }
-export interface DuelOpponent { id: string; name: string; rating: number }
+export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null }
 
 /** A duel you can play now: the words and, if known, who you are playing against. */
 export interface DuelStart {
@@ -31,8 +31,6 @@ export interface DuelItem {
   them: DuelScore | null;
   outcome: 'win' | 'loss' | 'draw' | null;
   delta: number | null;
-  /** A random duel cancelled before playing. */
-  cancelledBy: 'me' | 'them' | null;
   /** While open: your level change if you win, draw or lose. */
   stakes: { win: number; draw: number; loss: number } | null;
   inProgress: boolean;
@@ -59,7 +57,6 @@ export const seekRandomDuel = () => call<SeekResult>('/api/duels', { method: 'PO
 export const cancelSeek = () => call('/api/duels/seek/cancel', { method: 'POST', body: {} });
 export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
-/** Declines a friend duel or cancels a random one, before playing it (no consequences). */
 export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });
 /** Sends your game; `abandoned` when you left it before the end (you lose unless the opponent abandons too). */
 export const submitDuel = (id: string, words: EntryWord[], abandoned = false) =>
