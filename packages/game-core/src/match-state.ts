@@ -90,7 +90,7 @@ export interface MatchRules extends GameRules {
 
 export const DEFAULT_MATCH_RULES: MatchRules = {
   ...DEFAULT_RULES,
-  feedbackMs: 800,
+  feedbackMs: 600,
   countdownMs: 3000,
 };
 

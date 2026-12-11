@@ -254,9 +254,9 @@ const CLUE_BOX = 116;
 const CLUE_BOX_COMPACT = 92;
 
 /** Duel: how long the solved word stays in the solver's half before the box moves on. */
-const SOLVED_HOLD_MS = 450;
+const SOLVED_HOLD_MS = 300;
 /** Duel: duration of the box moving from one half to the other. */
-const HANDOVER_MS = 350;
+const HANDOVER_MS = 240;
 
 // ---------------------------------------------------------------------------------------------
 // Solo
@@ -337,7 +337,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   const contentKey = s.phase === 'feedback' && turn.moving ? 'leaving' : `${s.word?.deckIndex ?? -1}`;
   useEffect(() => {
     if (prefersReducedMotion()) { fade.setValue(1); return; }
-    Animated.timing(fade, { toValue: contentKey === 'leaving' ? 0 : 1, duration: contentKey === 'leaving' ? HANDOVER_MS / 2 : 160, useNativeDriver: nativeDriver }).start();
+    Animated.timing(fade, { toValue: contentKey === 'leaving' ? 0 : 1, duration: contentKey === 'leaving' ? HANDOVER_MS / 2 : 120, useNativeDriver: nativeDriver }).start();
   }, [contentKey, fade]);
 
   const exit = <IconButton icon={X} label={t('game.quit')} onPress={ctl.quit} translucent />;

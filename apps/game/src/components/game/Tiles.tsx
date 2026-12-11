@@ -28,14 +28,15 @@ function Tile({ letter, tone, size, glow, swell }: { letter: string | null; tone
   const shown = !!letter;
   useEffect(() => {
     if (!shown) { flip.setValue(0); return; }
-    if (prefersReducedMotion()) { flip.setValue(1); return; }
-    Animated.timing(flip, { toValue: 1, duration: 260, useNativeDriver: nativeDriver }).start();
-  }, [shown, flip]);
+    // Letters still hidden when the word is solved appear at once: only the swell plays.
+    if (prefersReducedMotion() || tone === 'good') { flip.setValue(1); return; }
+    Animated.timing(flip, { toValue: 1, duration: 180, useNativeDriver: nativeDriver }).start();
+  }, [shown, tone, flip]);
   useEffect(() => {
     if (tone !== 'good' || prefersReducedMotion()) return;
     Animated.sequence([
-      Animated.timing(pop, { toValue: swell, duration: 120, easing: Easing.out(Easing.quad), useNativeDriver: nativeDriver }),
-      Animated.timing(pop, { toValue: 1, duration: 200, easing: Easing.inOut(Easing.quad), useNativeDriver: nativeDriver }),
+      Animated.timing(pop, { toValue: swell, duration: 80, easing: Easing.out(Easing.quad), useNativeDriver: nativeDriver }),
+      Animated.timing(pop, { toValue: 1, duration: 140, easing: Easing.inOut(Easing.quad), useNativeDriver: nativeDriver }),
     ]).start();
   }, [tone, swell, pop]);
 
