@@ -9,7 +9,8 @@
     "android": "expo run:android",
     "build:web": "node scripts/prepare-web.mjs && EXPO_OFFLINE=1 expo export --platform web",
     "prepare:web": "node scripts/prepare-web.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "^15.0.2",

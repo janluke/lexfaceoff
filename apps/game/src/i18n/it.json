@@ -31,21 +31,7 @@
     "p2": "Giocatore 2",
     "name": "Nome",
     "you": "Tu",
-    "guest": "Ospite {{n}}",
-    "intro": "Giocatori online adesso, dal livello più vicino al tuo. Scegli chi sfidare.",
-    "filter": "Livello",
-    "all": "Tutti",
-    "range": "±{{range}}",
-    "empty": "Nessuno online in questa fascia. Allarga il filtro o riprova più tardi.",
-    "friend": "amico",
-    "how": "Come volete giocare",
-    "liveSub": "Adesso: entra in sala d'attesa e aspetta che accetti. Niente video con chi non è tuo amico; non conta per il livello.",
-    "liveSubFriend": "Adesso: sala d'attesa, video facoltativo. Non conta per il livello.",
-    "asyncSub": "Stesse parole, ognuno quando vuole. Se accetta, la sfida non si annulla più e conta per il livello.",
-    "go": "Sfida {{name}}",
-    "sent": "Sfida inviata a {{name}}: la trovi in Partite.",
-    "already": "Hai già sfidato {{name}}: aspetta la risposta.",
-    "tooMany": "Hai già 5 sfide in attesa di risposta."
+    "guest": "Ospite {{n}}"
   },
   "game": {
     "ready": "Pronti…",
@@ -418,6 +404,22 @@
     "sub": "Un duello adesso: entri nella sala d'attesa.",
     "accept": "Accetta",
     "decline": "Rifiuta"
+  },
+  "playerList": {
+    "intro": "Giocatori online adesso, dal livello più vicino al tuo. Scegli chi sfidare.",
+    "filter": "Livello",
+    "all": "Tutti",
+    "range": "±{{range}}",
+    "empty": "Nessuno online in questa fascia. Allarga il filtro o riprova più tardi.",
+    "friend": "amico",
+    "how": "Come volete giocare",
+    "liveSub": "Adesso: entra in sala d'attesa e aspetta che accetti. Niente video con chi non è tuo amico; non conta per il livello.",
+    "liveSubFriend": "Adesso: sala d'attesa, video facoltativo. Non conta per il livello.",
+    "asyncSub": "Stesse parole, ognuno quando vuole. Se accetta, la sfida non si annulla più e conta per il livello.",
+    "go": "Sfida {{name}}",
+    "sent": "Sfida inviata a {{name}}: la trovi in Partite.",
+    "already": "Hai già sfidato {{name}}: aspetta la risposta.",
+    "tooMany": "Hai già 5 sfide in attesa di risposta."
   },
   "friendDuel": {
     "pick": "Scegli l'amico da sfidare.",
