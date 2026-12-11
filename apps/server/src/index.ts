@@ -5,7 +5,7 @@ import type { Env } from './env';
 import { cors, json } from './http';
 import { authOptions } from './auth-config';
 import { createChallenge, getChallenge, myChallenges, submitEntry, type User } from './challenges';
-import { ageOn } from '@lexfaceoff/game-core';
+import { guardAuthRequest, onlineStats, profileHooks, requireAccount, type SessionUser } from './account';
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
@@ -18,13 +18,13 @@ const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 function makeAuth(env: Env, pool: Pool, req: Request) {
   const allowed = env.ALLOWED_ORIGINS.split(',').map((s) => s.trim());
   const origin = req.headers.get('Origin');
-  return betterAuth(authOptions(pool, {
+  return betterAuth({ ...authOptions(pool, {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.PUBLIC_URL,
-    // "*" (solo in sviluppo) accetta l'origine della richiesta.
+    // "*" (development only) accepts the request origin.
     trustedOrigins: allowed.includes('*') ? (origin ? [origin] : []) : allowed,
     google: env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET } : undefined,
-  }));
+  }), databaseHooks: profileHooks });
 }
 
 export default {
@@ -34,10 +34,11 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     const path = url.pathname;
 
-    if (path === '/api/health') return json({ ok: true }, {}, h);
+    // Also tells the app which sign-in methods exist (Google only when configured).
+    if (path === '/api/health') return json({ ok: true, google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET) }, {}, h);
 
-    // App web (se il Worker la serve: assets in wrangler.jsonc). La pagina principale
-    // riceve l'anteprima del link d'invito; tutto il resto sono file statici.
+    // Web app (when the Worker serves it: assets in wrangler.jsonc). The main page gets
+    // the invite link preview; everything else is static files.
     if (!path.startsWith('/api/') && env.ASSETS) {
       const res = await env.ASSETS.fetch(req);
       const isPage = (res.headers.get('Content-Type') ?? '').includes('text/html');
@@ -51,54 +52,18 @@ export default {
       }
     }
 
-    // ---- Duelli online (Durable Objects, nessun database) ----
-    if (path === '/api/rooms' && req.method === 'POST') {
-      const body = await req.json<{ curve?: Curve }>().catch(() => ({} as { curve?: Curve }));
-      const curve = CURVES.includes(body.curve as Curve) ? body.curve! : 'progressiva';
-      for (let attempt = 0; attempt < 5; attempt++) {
-        const code = roomCode();
-        const stub = env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(code));
-        const res = await stub.fetch('https://room/init', { method: 'POST', body: JSON.stringify({ code, curve }) });
-        if (res.ok) return json({ code }, {}, h);
-      }
-      return json({ error: 'busy' }, { status: 503 }, h);
-    }
-    const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
-    if (room) {
-      // Il browser non può mandare header sul WebSocket: il token (facoltativo) arriva nella query.
-      // Serve solo per il video: la stanza deve sapere chi sono i giocatori per controllare amicizia ed età.
-      const headers = new Headers(req.headers);
-      headers.delete('X-User-Id');
-      const token = url.searchParams.get('token');
-      if (token) {
-        const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
-        try {
-          const session = await makeAuth(env, pool, req).api.getSession({ headers: new Headers({ Authorization: `Bearer ${token}` }) });
-          if (session) headers.set('X-User-Id', session.user.id);
-        } catch { /* senza database il duello funziona lo stesso, senza video */ } finally {
-          ctx.waitUntil(pool.end());
-        }
-      }
-      return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
-    }
+    if (!path.startsWith('/api/')) return json({ error: 'not-found' }, { status: 404 }, h);
 
-    // ---- Account e sfide asincrone (Postgres) ----
-    if (!path.startsWith('/api/auth/') && !path.startsWith('/api/challenges') && !path.startsWith('/api/friends')
-      && !path.startsWith('/api/users/') && path !== '/api/me/blocked' && path !== '/api/me/video' && path !== '/api/turn'
-      && path !== '/api/me/challenges' && !path.startsWith('/api/invites')) {
-      return json({ error: 'not-found' }, { status: 404 }, h);
-    }
+    // ---- Everything online needs an account (Postgres) ----
     const pool = new Pool({ connectionString: env.HYPERDRIVE.connectionString, max: 1 });
     try {
       const auth = makeAuth(env, pool, req);
       if (path.startsWith('/api/auth/')) {
-        // Data di nascita: valida all'iscrizione, poi non si cambia più (il video è solo per maggiorenni).
-        if (req.method === 'POST' && (path === '/api/auth/sign-up/email' || path === '/api/auth/update-user')) {
+        if (req.method === 'POST') {
           const body = await req.clone().json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
-          if ('birthDate' in body) {
-            if (path === '/api/auth/update-user') return json({ error: 'birthdate-locked' }, { status: 400 }, h);
-            if (ageOn(String(body.birthDate)) === null) return json({ error: 'birthdate-invalid' }, { status: 400 }, h);
-          }
+          const current = async () => ((await auth.api.getSession({ headers: req.headers }))?.user as SessionUser | undefined) ?? null;
+          const bad = await guardAuthRequest(path, body, current);
+          if (bad) return json({ error: bad.error }, { status: bad.status }, h);
         }
         const res = await auth.handler(req);
         const out = new Response(res.body, res);
@@ -106,18 +71,39 @@ export default {
         out.headers.set('Access-Control-Expose-Headers', 'set-auth-token');
         return out;
       }
-      const session = await auth.api.getSession({ headers: req.headers });
-      const user: User | null = session ? { id: session.user.id, name: session.user.name } : null;
-      const needUser = () => json({ error: 'unauthorized' }, { status: 401 }, h);
+      // The room WebSocket: the browser cannot send headers there, so the token comes in the query.
+      const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
+      const token = room ? url.searchParams.get('token') : null;
+      const check = await requireAccount(auth, token ? new Headers({ Authorization: `Bearer ${token}` }) : req.headers);
+      if (!check.ok) return json({ error: check.error }, { status: check.status }, h);
+      const user: User = check.user;
+      const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
 
-      // ---- Sicurezza e video ----
+      // ---- Live duels (Durable Objects) ----
+      if (room) {
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', user.id);
+        headers.set('X-User-Name', encodeURIComponent(user.name));
+        return env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(room[1]!)).fetch(new Request(req, { headers }));
+      }
+      if (path === '/api/rooms' && req.method === 'POST') {
+        const body = await req.json<{ curve?: Curve }>().catch(() => ({} as { curve?: Curve }));
+        const curve = CURVES.includes(body.curve as Curve) ? body.curve! : 'progressiva';
+        for (let attempt = 0; attempt < 5; attempt++) {
+          const code = roomCode();
+          const stub = env.DUEL_ROOM.get(env.DUEL_ROOM.idFromName(code));
+          const res = await stub.fetch('https://room/init', { method: 'POST', body: JSON.stringify({ code, curve }) });
+          if (res.ok) return json({ code }, {}, h);
+        }
+        return json({ error: 'busy' }, { status: 503 }, h);
+      }
+
+      // ---- Safety and video ----
       if (path.startsWith('/api/users/') || path === '/api/me/blocked' || path === '/api/me/video' || path === '/api/turn') {
-        if (!user) return needUser();
-        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
         if (path === '/api/me/blocked') return json(await listBlocked(pool, user), {}, h);
-        if (path === '/api/me/video') return json(await myVideoStatus(pool, user), {}, h);
+        if (path === '/api/me/video') return json(myVideoStatus(check.account.birthDate), {}, h);
         if (path === '/api/turn') {
-          const st = await myVideoStatus(pool, user);
+          const st = myVideoStatus(check.account.birthDate);
           return st.ok ? json(await iceServers(env), {}, h) : json({ error: st.reason }, { status: 403 }, h);
         }
         const u = path.match(/^\/api\/users\/([A-Za-z0-9_-]{8,64})\/(block|unblock|report)$/);
@@ -129,11 +115,9 @@ export default {
         return json({ error: 'not-found' }, { status: 404 }, h);
       }
 
-      // ---- Amici ----
+      // ---- Friends ----
       if (path.startsWith('/api/friends') || path.startsWith('/api/invites')) {
-        if (!user) return needUser();
         const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
-        const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
         if (path === '/api/friends' && req.method === 'GET') return json(await friendsOverview(pool, user), {}, h);
         if (path === '/api/friends' && req.method === 'POST') return send(await addFriend(pool, user, body.code));
         if (path === '/api/invites' && req.method === 'POST') return send(await sendInvites(pool, user, body));
@@ -144,11 +128,11 @@ export default {
         return json({ error: 'not-found' }, { status: 404 }, h);
       }
 
+      if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);
       if (path === '/api/me/challenges' && req.method === 'GET') {
-        return user ? json(await myChallenges(pool, user), {}, h) : needUser();
+        return json(await myChallenges(pool, user), {}, h);
       }
       if (path === '/api/challenges' && req.method === 'POST') {
-        if (!user) return needUser();
         const body = await req.json<{ curve?: string }>().catch(() => ({} as { curve?: string }));
         return json(await createChallenge(pool, user, body.curve), {}, h);
       }
@@ -158,13 +142,12 @@ export default {
         return c ? json(c, {}, h) : json({ error: 'not-found' }, { status: 404 }, h);
       }
       if (m && m[2] && req.method === 'POST') {
-        if (!user) return needUser();
         const r = await submitEntry(pool, m[1]!, user, await req.json<Record<string, unknown>>().catch(() => ({})));
         return json(r.body, { status: r.status }, h);
       }
       return json({ error: 'not-found' }, { status: 404 }, h);
     } catch (e) {
-      // Errore interno (es. database non raggiungibile): risposta JSON con CORS, così l'app mostra l'errore.
+      // Internal error (e.g. database unreachable): JSON response with CORS, so the app can show it.
       console.error(e);
       return json({ error: 'server' }, { status: 500 }, h);
     } finally {

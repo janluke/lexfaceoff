@@ -4,7 +4,7 @@ import type { User } from './challenges';
 
 const REASONS = ['inappropriate', 'minor', 'harassment', 'other'] as const;
 
-/** Blocca un giocatore: toglie l'amicizia e gli inviti, impedisce nuove richieste e il video. */
+/** Blocks a player: removes friendship and invites, prevents new requests and video. */
 export async function blockUser(db: Pool, user: User, other: string) {
   if (other === user.id) return { status: 400, body: { error: 'self' } };
   await db.query('INSERT INTO block (blocker, blocked) VALUES ($1, $2) ON CONFLICT DO NOTHING', [user.id, other]);
@@ -24,7 +24,7 @@ export async function listBlocked(db: Pool, user: User) {
   return rows as { id: string; name: string }[];
 }
 
-/** Segnalazione (finisce in una coda da controllare a mano); blocca anche il giocatore. */
+/** Report (goes into a queue for manual review); also blocks the player. */
 export async function reportUser(db: Pool, user: User, other: string, body: { reason?: unknown; context?: unknown }) {
   const reason = REASONS.includes(body.reason as (typeof REASONS)[number]) ? String(body.reason) : 'other';
   const context = typeof body.context === 'string' ? body.context.slice(0, 500) : null;
@@ -40,12 +40,12 @@ export async function isBlockedEitherWay(db: Pool, x: string, y: string): Promis
   return !!r.rowCount;
 }
 
-export type VideoDenied = 'guest' | 'age' | 'not-friends' | 'blocked';
+export type VideoDenied = 'age' | 'not-friends' | 'blocked';
 
-/** Il video è permesso solo tra due account registrati, maggiorenni, amici e senza blocchi. */
+/** Video is allowed only between two adult accounts that are friends and have not blocked each other. */
 export async function videoAllowed(db: Pool, x: string, y: string): Promise<{ ok: true } | { ok: false; reason: VideoDenied }> {
-  const { rows } = await db.query('SELECT id, "isAnonymous" AS anon, "birthDate" AS birth FROM "user" WHERE id = ANY($1)', [[x, y]]);
-  if (rows.length !== 2 || rows.some((r) => r.anon)) return { ok: false, reason: 'guest' };
+  const { rows } = await db.query('SELECT id, "birthDate" AS birth FROM "user" WHERE id = ANY($1)', [[x, y]]);
+  if (rows.length !== 2) return { ok: false, reason: 'not-friends' };
   if (rows.some((r) => !isAdult(r.birth))) return { ok: false, reason: 'age' };
   if (await isBlockedEitherWay(db, x, y)) return { ok: false, reason: 'blocked' };
   const [a, b] = x < y ? [x, y] : [y, x];
@@ -53,11 +53,7 @@ export async function videoAllowed(db: Pool, x: string, y: string): Promise<{ ok
   return f.rowCount ? { ok: true } : { ok: false, reason: 'not-friends' };
 }
 
-/** Il proprio stato per il video (per spiegarlo nell'interfaccia). */
-export async function myVideoStatus(db: Pool, user: User): Promise<{ ok: boolean; reason?: 'guest' | 'age' }> {
-  const { rows } = await db.query('SELECT "isAnonymous" AS anon, "birthDate" AS birth FROM "user" WHERE id = $1', [user.id]);
-  const r = rows[0];
-  if (!r || r.anon) return { ok: false, reason: 'guest' };
-  if (!isAdult(r.birth)) return { ok: false, reason: 'age' };
-  return { ok: true };
+/** The player's own video eligibility (so the app can explain it). */
+export function myVideoStatus(birthDate: string | null | undefined): { ok: boolean; reason?: 'age' } {
+  return isAdult(birthDate) ? { ok: true } : { ok: false, reason: 'age' };
 }

@@ -5,7 +5,7 @@ import type { Curve } from '@lexfaceoff/game-core';
 import { Button, Label, ListRow, Muted, Notice, Screen, ScreenHeader } from '../components/ui';
 import { Swords } from 'lucide-react-native';
 import { Leaderboard } from '../components/Leaderboard';
-import { createChallenge, ensureMe, getChallenge, myChallenges, type ChallengeSummary, type ServerChallenge } from '../game/api';
+import { createChallenge, getChallenge, myChallenges, type ChallengeSummary, type ServerChallenge } from '../game/api';
 import { webBaseUrl } from '../game/challenge';
 import { ShareButtons } from '../components/ShareButtons';
 
@@ -24,13 +24,12 @@ export function ChallengesScreen({ curve, onOpen, onPlay, onBack }: {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    ensureMe().then(myChallenges).then(setList).catch((e) => setError(String(e.message)));
+    myChallenges().then(setList).catch((e: Error) => setError(String(e.message)));
   }, []);
 
   const create = useCallback(async () => {
     setBusy(true);
     try {
-      await ensureMe();
       const c = await createChallenge(curve);
       onPlay(await getChallenge(c.id));
     } catch (e) {
@@ -63,7 +62,7 @@ export function ChallengeDetail({ id, onPlay, onBack }: { id: string; onPlay: (c
   const [c, setC] = useState<ServerChallenge | null>(null);
   const [error, setError] = useState('');
   useEffect(() => {
-    ensureMe().then(() => getChallenge(id)).then(setC).catch((e) => setError(String(e.message)));
+    getChallenge(id).then(setC).catch((e: Error) => setError(String(e.message)));
   }, [id]);
   if (!c) {
     return (

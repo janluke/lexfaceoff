@@ -18,12 +18,11 @@ import { VideoView } from '../video/VideoView';
 import { prepareMic, releaseMic } from '../voice';
 
 /** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
-export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }: {
+export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
   name: string;
   curve: Curve;
   voice: boolean;
   initialCode?: string;
-  onName: (n: string) => void;
   onExit: () => void;
 }) {
   const { t } = useTranslation();
@@ -43,7 +42,8 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
     setJoined(c);
     conn.current?.close();
     const token = await getToken().catch(() => null);
-    conn.current = connectRoom(c, pid, name || t('players.guest', { n: parseInt(pid.slice(0, 4), 36) % 1000 }), token, {
+    // The server shows the account name; `name` is only a fallback.
+    conn.current = connectRoom(c, pid, name, token, {
       onMessage: (msg) => {
         if (msg.t === 'rtc') onSignal.current(msg.data);
         else if (msg.t === 'room') { setRoom(msg.room); setYou(msg.you); setStatus(''); }
@@ -181,7 +181,6 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
   return (
     <Screen>
       <ScreenHeader title={t('onlineMenu.code')} onBack={leave} />
-      <TextField label={t('players.name')} value={name} onChangeText={onName} maxLength={20} placeholder={t('players.you')} />
       <Button variant="primary" size="lg" label={t('online.create')} onPress={create} loading={busy} />
       <Muted style={{ textAlign: 'center' }}>{t('online.or')}</Muted>
       <TextField label={t('online.code')} style={styles.codeInput} value={code} autoCapitalize="characters" maxLength={8}

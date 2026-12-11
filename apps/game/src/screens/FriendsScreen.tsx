@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, ui } from '../components/ui';
 import { colors } from '../theme';
 import {
-  acceptFriend, addFriend, ensureMe, friendsOverview, removeFriend, updateName,
+  acceptFriend, addFriend, friendsOverview, removeFriend,
   type Friend, type FriendsOverview, type Invite,
 } from '../game/api';
 import { webBaseUrl } from '../game/challenge';
@@ -16,10 +16,8 @@ export const friendLink = (code: string) => `${webBaseUrl()}?amico=${code}`;
  * Amici: il proprio codice e il link d'invito, richieste da accettare, elenco con chi è online,
  * inviti ricevuti a sfide e duelli. Da qui si sfida o si invita a un duello un amico.
  */
-export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, onInvite, onBack }: {
-  name: string;
+export function FriendsScreen({ initialCode, onChallenge, onDuel, onInvite, onBack }: {
   initialCode?: string;
-  onName: (n: string) => void;
   onChallenge: (f: Friend) => Promise<void>;
   onDuel: (f: Friend) => Promise<void>;
   onInvite: (i: Invite) => void;
@@ -28,19 +26,16 @@ export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, 
   const { t } = useTranslation();
   const [data, setData] = useState<FriendsOverview | null>(null);
   const [code, setCode] = useState(initialCode ?? '');
-  const [myName, setMyName] = useState(name);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     try {
-      const me = await ensureMe();
-      if (!name && !me.isAnonymous) setMyName(me.name);
       setData(await friendsOverview());
     } catch (e) {
       setMsg(t('online.error', { error: (e as Error).message }));
     }
-  }, [name, t]);
+  }, [t]);
 
   useEffect(() => {
     void refresh();
@@ -72,13 +67,6 @@ export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, 
   return (
     <ScrollView contentContainerStyle={ui.screen} keyboardShouldPersistTaps="handled">
       <Text style={[ui.title, { fontSize: 28, marginTop: 24 }]}>{t('friends.title')}</Text>
-
-      <Text style={ui.muted}>{t('players.name')}</Text>
-      <View style={[ui.row, { flexWrap: 'nowrap' }]}>
-        <TextInput style={[ui.input, { flex: 1, minWidth: 0 }]} value={myName} onChangeText={setMyName} maxLength={20} placeholder={t('players.name')} placeholderTextColor={colors.muted} />
-        <Button label={t('account.saveName')} disabled={!myName.trim() || myName === name}
-          onPress={() => act('name', async () => { await updateName(myName.trim()); onName(myName.trim()); })} />
-      </View>
 
       {data && (
         <View style={{ backgroundColor: colors.panel, borderRadius: 12, padding: 14, gap: 8 }}>
