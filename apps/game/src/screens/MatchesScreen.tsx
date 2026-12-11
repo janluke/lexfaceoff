@@ -5,7 +5,7 @@ import type { TFunction } from 'i18next';
 import { Link2, Search } from 'lucide-react-native';
 import { Button, Card, ListRow, Monogram, Muted, Notice, Screen, ScreenHeader, Segmented } from '../components/ui';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
-import { cancelSeek, declineDuel, myDuels, type DuelItem, type MyDuels, type Seeking } from '../game/duels';
+import { acceptChallenge, cancelSeek, declineDuel, myDuels, type DuelItem, type MyDuels, type Seeking } from '../game/duels';
 import { useLiveEvents } from '../live/live';
 import { signed } from './RandomOpponentSection';
 
@@ -45,6 +45,10 @@ export function MatchesScreen({ initialTab, onPlay, onOpen, onChallenges, onBack
     await declineDuel(d.id).catch(() => {});
     void load();
   };
+  const accept = async (d: DuelItem) => {
+    await acceptChallenge(d.id).catch(() => {});
+    void load();
+  };
   const stopSeeking = async () => {
     await cancelSeek().catch(() => {});
     void load();
@@ -54,6 +58,9 @@ export function MatchesScreen({ initialTab, onPlay, onOpen, onChallenges, onBack
     <Screen>
       <ScreenHeader title={t('duels.matches')} onBack={onBack} />
       {data?.seeking && <SeekingCard seeking={data.seeking} t={t} onCancel={() => void stopSeeking()} />}
+      {data?.challenges.map((d) => (
+        <ChallengeCard key={d.id} d={d} t={t} onAccept={() => void accept(d)} onDecline={() => void decline(d)} />
+      ))}
       <Segmented<Tab> value={current} onChange={setTab} options={[
         { value: 'toPlay', label: t('duels.tab.toPlay') + count('toPlay') },
         { value: 'waiting', label: t('duels.tab.waiting') + count('waiting') },
@@ -80,7 +87,7 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
 }) {
   const name = d.opponent?.name ?? t('duels.lookingFor');
   const title = d.opponent && d.kind === 'random' ? `${name} · ${t('duels.levelShort', { rating: d.opponent.rating })}` : name;
-  const kind = t(d.kind === 'friend' ? 'duels.kindFriend' : 'duels.kindRandom');
+  const kind = t(d.kind === 'friend' ? 'duels.kindFriend' : d.kind === 'challenge' ? 'duels.kindChallenge' : 'duels.kindRandom');
   let detail = '';
   if (tab === 'toPlay') {
     detail = [
@@ -92,9 +99,11 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
     detail = d.inProgress ? t('duels.inProgress')
       : d.me?.abandoned && d.opponent ? t('duels.youAbandonedWait', { name: d.opponent.name })
         : t('duels.youScoredWait', { count: d.me?.solved ?? 0, name: d.opponent?.name ?? '' });
-  } else if (d.status === 'declined') detail = t('duels.declined');
+  } else if (d.status === 'declined') detail = d.incoming ? t('duels.youDeclined') : t('duels.declined');
   else if (d.status === 'expired') detail = t('duels.expired');
-  else if (d.status === 'cancelled') {
+  else if (d.status === 'cancelled' && d.cancelledBy) {
+    detail = d.cancelledBy === 'me' ? t('duels.withdrawn') : t('duels.withdrawnThem', { name: d.opponent?.name ?? '' });
+  } else if (d.status === 'cancelled') {
     detail = d.me?.abandoned && d.them?.abandoned ? t('duels.discarded')
       : d.me?.abandoned ? t('duels.discardedYou') : t('duels.discardedThem', { name: d.opponent?.name ?? '' });
   }
@@ -122,6 +131,38 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
           <Button label={t('duels.play')} variant="primary" size="sm" onPress={onPlay} style={{ minWidth: 110 }} />
         </View>
       )}
+    </Card>
+  );
+}
+
+/** A challenge in differita waiting for an answer: accept or decline it, or withdraw the one you sent. */
+function ChallengeCard({ d, t, onAccept, onDecline }: { d: DuelItem; t: TFunction; onAccept: () => void; onDecline: () => void }) {
+  const name = d.opponent?.name ?? '';
+  const detail = [
+    d.stakes && t('duels.stakes', { win: signed(d.stakes.win), loss: signed(d.stakes.loss) }),
+    d.incoming ? d.expiresAt && t('duels.answerBy', { when: when(d.expiresAt, t) }) : t('duels.waitingAnswer'),
+  ].filter(Boolean).join(' · ');
+  const head = t(d.incoming ? 'duels.challengeIn' : 'duels.challengeOut');
+  const title = `${name} · ${t('duels.levelShort', { rating: d.opponent?.rating ?? 0 })}`;
+  return (
+    <Card style={styles.seeking} accessibilityLabel={`${head}: ${title}. ${t('duels.kindChallenge')}. ${detail}`}>
+      <Muted style={styles.small}>{head}</Muted>
+      <View style={[styles.row, { marginTop: space.sm }]}>
+        <Monogram name={name || '?'} size={44} color={PLAYER_COLORS[1]} />
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={styles.name} numberOfLines={1}>{title}</Text>
+          <Muted style={styles.small} numberOfLines={1}>{t('duels.kindChallenge')}</Muted>
+          <Text style={styles.detail}>{detail}</Text>
+        </View>
+      </View>
+      <View style={styles.actions}>
+        {d.incoming ? (
+          <>
+            <Button label={t('duels.decline')} variant="ghost" size="sm" onPress={onDecline} />
+            <Button label={t('duels.accept')} variant="primary" size="sm" onPress={onAccept} style={{ minWidth: 110 }} />
+          </>
+        ) : <Button label={t('duels.withdraw')} variant="ghost" size="sm" onPress={onDecline} />}
+      </View>
     </Card>
   );
 }

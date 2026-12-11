@@ -9,7 +9,8 @@ import { guardAuthRequest, onlineStats, profileHooks, requireAccount, usernameAv
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
-import { cancelSeek, declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
+import { acceptChallenge, cancelSeek, declineDuel, getDuel, getRating, myDuels, playDuel, startChallenge, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
+import { onlinePlayers } from './players';
 import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
@@ -217,23 +218,31 @@ export default {
 
       if (path === '/api/me/stats' && req.method === 'GET') return json(await onlineStats(pool, user), {}, h);
 
+      // ---- Players online you can challenge ("Sfida un giocatore") ----
+      if (path === '/api/players' && req.method === 'GET') {
+        const r = Number(url.searchParams.get('range'));
+        return json(await onlinePlayers(pool, user, Number.isInteger(r) && r > 0 && r <= 2000 ? r : null), {}, h);
+      }
+
       // ---- Asynchronous duels ("in differita") and level ----
       if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
-        // A player waiting in the queue was just paired: their open app refreshes duels and notifications.
+        // The other player's duels changed (paired, challenged, answered): their open app refreshes.
         const paired = (other: string) => ctx.waitUntil(pushTo(env, other, { t: 'duels' }));
         if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user, paired), {}, h);
         if (path === '/api/duels/seek/cancel' && req.method === 'POST') return send(await cancelSeek(pool, user));
         if (path === '/api/duels' && req.method === 'POST') {
           const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
           if (body.mode === 'random') return send(await startRandomDuel(pool, user, body.range, paired));
+          if (body.mode === 'challenge') return send(await startChallenge(pool, user, body.to, paired));
           if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
           return json({ error: 'bad-request' }, { status: 400 }, h);
         }
-        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|decline|entry))?$/);
+        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|accept|decline|entry))?$/);
         if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
         if (d && d[2] && req.method === 'POST') {
           if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
-          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!));
+          if (d[2] === 'accept') return send(await acceptChallenge(pool, user, d[1]!, paired));
+          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!, paired));
           return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
         }
         return json({ error: 'not-found' }, { status: 404 }, h);

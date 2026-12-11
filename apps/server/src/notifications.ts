@@ -47,7 +47,7 @@ const invites: Source = async (db, user) => {
 
 /** Asynchronous duels where the opponent has played and it's now my turn. */
 const duelTurns: Source = async (db, user) => (await duelsToPlay(db, user.id)).map((d) => ({
-  id: `duel:${d.id}`, kind: 'match-turn', at: d.since, expiresAt: d.expiresAt ?? undefined, from: d.opponent, ref: d.id,
+  id: `duel:${d.id}`, kind: d.challenge ? 'duel-challenge' : 'match-turn', at: d.since, expiresAt: d.expiresAt ?? undefined, from: d.opponent, ref: d.id,
 }));
 
 /**

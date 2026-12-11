@@ -1,4 +1,5 @@
 import type { Pool } from 'pg';
+import { isChallengeable } from './players';
 import type { FriendPresence } from '@lexfaceoff/game-core';
 import type { User } from './challenges';
 
@@ -119,7 +120,8 @@ export async function sendInvites(db: Pool, user: User, body: { to?: unknown; ki
   }
   const created: { id: number; to: string; at: string }[] = [];
   for (const other of to) {
-    if (!(await areFriends(db, user.id, other))) continue;
+    // Live duels can also challenge a player from the online list ("Sfida un giocatore"), not only friends.
+    if (!(await areFriends(db, user.id, other)) && !(kind === 'duel' && (await isChallengeable(db, user.id, other)))) continue;
     const r = await db.query(
       `INSERT INTO invite (from_user, to_user, kind, ref) VALUES ($1, $2, $3, $4)
        ON CONFLICT (from_user, to_user, kind, ref) DO UPDATE SET created_at = now(), seen = false

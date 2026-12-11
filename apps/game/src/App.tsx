@@ -12,6 +12,7 @@ import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
 import { useLocalMatch } from './game/useLocalMatch';
 import { challengeFromMatch, challengeUrl, parseChallenge, type Challenge } from './game/challenge';
 import { AsyncSearchScreen } from './screens/AsyncSearchScreen';
+import { PlayersScreen } from './screens/PlayersScreen';
 import { GameScreen } from './screens/GameScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { ResultsScreen } from './screens/ResultsScreen';
@@ -45,7 +46,7 @@ import { MatchesScreen } from './screens/MatchesScreen';
 import { LiveSearchScreen } from './screens/LiveSearchScreen';
 import { DuelResultScreen } from './screens/DuelResultScreen';
 import { RandomOpponentSection } from './screens/RandomOpponentSection';
-import { myDuels, playDuel, seekRandomDuel, startFriendDuel, submitDuel, type DuelStart, type Level } from './game/duels';
+import { myDuels, playDuel, seekRandomDuel, startChallenge, startFriendDuel, submitDuel, type DuelStart, type Level } from './game/duels';
 import { LocalTournamentsScreen } from './tournaments/LocalTournamentsScreen';
 import { LocalTournamentScreen } from './tournaments/LocalTournamentScreen';
 import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
@@ -73,6 +74,7 @@ type Screen =
   | { kind: 'matches' }
   | { kind: 'liveSearch' }
   | { kind: 'asyncSearch' }
+  | { kind: 'players' }
   | { kind: 'duelResult'; id: string; saving: boolean; saveError?: string | null }
   | { kind: 'localTournaments' }
   | { kind: 'localTournament'; entry: LocalTournament }
@@ -170,7 +172,7 @@ function Main() {
       void closeInvite(inviteId, 'accept').catch(() => {});
       goOnline({ kind: 'online', code: n.ref });
     } else if (n.kind === 'challenge-invite') goOnline({ kind: 'challengeDetail', id: n.ref });
-    else if (n.kind === 'match-turn') goOnline({ kind: 'matches' });
+    else if (n.kind === 'match-turn' || n.kind === 'duel-challenge') goOnline({ kind: 'matches' });
     else if (n.kind === 'tournament-invite' || n.kind === 'tournament-turn') goOnline({ kind: 'onlineTournament', id: n.ref });
   }, [goOnline]);
 
@@ -421,7 +423,7 @@ function Main() {
     body = <HotseatSetupScreen settings={settings} onSettings={updateSettings} onPlay={() => void startHotseat()}
       onBack={() => setScreen({ kind: 'offline' })} />;
   } else if (screen.kind === 'onlineMenu') {
-    body = <OnlineMenuScreen toPlay={toPlay} onFriendDuel={() => setScreen({ kind: 'friendDuel' })} onMatches={() => setScreen({ kind: 'matches' })}
+    body = <OnlineMenuScreen toPlay={toPlay} onPlayers={() => setScreen({ kind: 'players' })} onFriendDuel={() => setScreen({ kind: 'friendDuel' })} onMatches={() => setScreen({ kind: 'matches' })}
       onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome}
       extra={<>
         <RandomOpponentSection name={account.me?.name ?? ''} level={level} busy={startingDuel} seeking={seeking}
@@ -431,6 +433,19 @@ function Main() {
   } else if (screen.kind === 'matches') {
     body = <MatchesScreen onPlay={(d) => void startDuel(() => playDuel(d.id))} onOpen={(d) => setScreen({ kind: 'duelResult', id: d.id, saving: false })}
       onChallenges={() => setScreen({ kind: 'challenges' })} onBack={() => setScreen({ kind: 'onlineMenu' })} />;
+  } else if (screen.kind === 'players') {
+    body = (
+      <PlayersScreen
+        onAsync={async (p) => { await startChallenge(p.id); setScreen({ kind: 'matches' }); }}
+        onLive={async (p) => {
+          // Same as a live duel with a friend: a room, the live invite, the waiting room (no video unless friends).
+          const code = await createRoom(settings.curve);
+          const r = await sendInvites([p.id], 'duel', code);
+          const id = r.invites[0]?.id;
+          setScreen({ kind: 'online', code, invite: id ? { id, friend: { id: p.id, name: p.name } } : undefined });
+        }}
+        onBack={() => setScreen({ kind: 'onlineMenu' })} />
+    );
   } else if (screen.kind === 'asyncSearch') {
     body = <AsyncSearchScreen name={account.me?.name ?? ''} level={level} range={settings.asyncRange} busy={startingDuel}
       onRange={(asyncRange) => updateSettings({ ...settings, asyncRange })} onSearch={() => void seekRandom()}
@@ -440,7 +455,9 @@ function Main() {
       onBack={() => setScreen({ kind: 'onlineMenu' })} />;
   } else if (screen.kind === 'duelResult') {
     body = <DuelResultScreen id={screen.id} name={account.me?.name || t('players.you')} saving={screen.saving} saveError={screen.saveError}
-      onAgain={(d) => (d.kind === 'friend' && d.opponent ? void startDuel(() => startFriendDuel(d.opponent!.id)) : setScreen({ kind: 'asyncSearch' }))}
+      onAgain={(d) => (d.kind === 'friend' && d.opponent ? void startDuel(() => startFriendDuel(d.opponent!.id))
+        : d.kind === 'challenge' && d.opponent ? void startChallenge(d.opponent.id).then(() => setScreen({ kind: 'matches' }), () => setScreen({ kind: 'matches' }))
+          : setScreen({ kind: 'asyncSearch' }))}
       onMatches={() => setScreen({ kind: 'matches' })} onHome={goHome} />;
   } else if (screen.kind === 'settings') {
     body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;

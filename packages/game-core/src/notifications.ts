@@ -12,6 +12,7 @@ export type NotificationKind =
   | 'duel-invite'
   | 'challenge-invite'
   | 'match-turn'
+  | 'duel-challenge'
   | 'tournament-invite'
   | 'tournament-turn';
 
@@ -49,6 +50,7 @@ export const NOTIFICATION_AREA: Record<NotificationKind, NotificationArea> = {
   'duel-invite': 'online',
   'challenge-invite': 'online',
   'match-turn': 'online',
+  'duel-challenge': 'online',
   'tournament-invite': 'tournaments',
   'tournament-turn': 'tournaments',
 };
