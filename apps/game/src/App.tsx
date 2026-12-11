@@ -44,7 +44,7 @@ import { MatchesScreen } from './screens/MatchesScreen';
 import { LiveSearchScreen } from './screens/LiveSearchScreen';
 import { DuelResultScreen } from './screens/DuelResultScreen';
 import { RandomOpponentSection } from './screens/RandomOpponentSection';
-import { myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuel, type DuelStart, type Level } from './game/duels';
+import { myDuels, playDuel, seekRandomDuel, startFriendDuel, submitDuel, type DuelStart, type Level } from './game/duels';
 import { LocalTournamentsScreen } from './tournaments/LocalTournamentsScreen';
 import { LocalTournamentScreen } from './tournaments/LocalTournamentScreen';
 import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
@@ -228,12 +228,13 @@ function Main() {
   // ---- Gioca online: level, random opponent, duels in differita ----
   const [level, setLevel] = useState<Level | null>(null);
   const [toPlay, setToPlay] = useState(0);
+  const [seeking, setSeeking] = useState(false);
   const [onlineError, setOnlineError] = useState<string | null>(null);
   const [startingDuel, setStartingDuel] = useState(false);
   useEffect(() => {
     if (screen.kind !== 'onlineMenu' || !serverUrl()) return;
     setOnlineError(null);
-    myDuels().then((d) => { setLevel(d.rating); setToPlay(d.toPlay.length); }, () => {});
+    myDuels().then((d) => { setLevel(d.rating); setToPlay(d.toPlay.length); setSeeking(!!d.seeking); }, () => {});
   }, [screen.kind]);
 
   const playDuelGame = useCallback(async (start: DuelStart) => {
@@ -260,6 +261,25 @@ function Main() {
       setStartingDuel(false);
     }
   }, [playDuelGame, requireAccount, t]);
+
+  /**
+   * "Avversario casuale, in differita": joins the queue and opens Partite, where the duel shows up
+   * (with opponent and stakes) as soon as someone is paired; nobody plays before that.
+   */
+  const seekRandom = useCallback(async () => {
+    setStartingDuel(true);
+    setOnlineError(null);
+    try {
+      await seekRandomDuel();
+      setScreen({ kind: 'matches' });
+    } catch (e) {
+      if (isAccountError(e)) return requireAccount(() => setScreen({ kind: 'onlineMenu' }), JSON.stringify({ kind: 'onlineMenu' }));
+      setOnlineError(t('duels.startError'));
+      setScreen({ kind: 'onlineMenu' });
+    } finally {
+      setStartingDuel(false);
+    }
+  }, [requireAccount, t]);
 
   const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
     if (game.duel) {
@@ -402,8 +422,8 @@ function Main() {
     body = <OnlineMenuScreen toPlay={toPlay} onFriendDuel={() => setScreen({ kind: 'friendDuel' })} onMatches={() => setScreen({ kind: 'matches' })}
       onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome}
       extra={<>
-        <RandomOpponentSection name={account.me?.name ?? ''} level={level} busy={startingDuel}
-          onAsync={() => void startDuel(startRandomDuel)} onLive={() => setScreen({ kind: 'liveSearch' })} />
+        <RandomOpponentSection name={account.me?.name ?? ''} level={level} busy={startingDuel} seeking={seeking}
+          onAsync={() => (seeking ? setScreen({ kind: 'matches' }) : void seekRandom())} onLive={() => setScreen({ kind: 'liveSearch' })} />
         {onlineError && <Notice tone="error">{onlineError}</Notice>}
       </>} />;
   } else if (screen.kind === 'matches') {
@@ -414,7 +434,7 @@ function Main() {
       onBack={() => setScreen({ kind: 'onlineMenu' })} />;
   } else if (screen.kind === 'duelResult') {
     body = <DuelResultScreen id={screen.id} name={account.me?.name || t('players.you')} saving={screen.saving} saveError={screen.saveError}
-      onAgain={(d) => void startDuel(d.kind === 'friend' && d.opponent ? () => startFriendDuel(d.opponent!.id) : startRandomDuel)}
+      onAgain={(d) => void (d.kind === 'friend' && d.opponent ? startDuel(() => startFriendDuel(d.opponent!.id)) : seekRandom())}
       onMatches={() => setScreen({ kind: 'matches' })} onHome={goHome} />;
   } else if (screen.kind === 'settings') {
     body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;

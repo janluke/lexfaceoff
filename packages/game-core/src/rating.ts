@@ -54,11 +54,18 @@ export function liveRatingWindow(waitMs: number): number {
   return Math.min(1000, 100 + 50 * Math.floor(Math.max(0, waitMs) / 5000));
 }
 
-/** Largest rating gap accepted when offering an asynchronous duel that has waited `ageMs` for an opponent. */
-export function asyncRatingWindow(ageMs: number): number {
-  const hours = Math.max(0, ageMs) / 3_600_000;
-  return hours >= 24 ? Infinity : Math.round(150 + 100 * hours);
+/**
+ * Largest rating gap accepted for an asynchronous pairing after waiting `waitMs` in the queue.
+ * The level is only a priority: with few players the window opens up to anyone within an hour.
+ */
+export function asyncRatingWindow(waitMs: number): number {
+  const steps = Math.floor(Math.max(0, waitMs) / ASYNC_WIDEN_MS);
+  return waitMs >= ASYNC_ANYONE_MS ? Infinity : 150 + 150 * steps;
 }
+/** The asynchronous window widens by 150 every this long... */
+export const ASYNC_WIDEN_MS = 10 * 60_000;
+/** ...and accepts anyone after this long. */
+export const ASYNC_ANYONE_MS = 60 * 60_000;
 
 export interface QueueEntry {
   uid: string;

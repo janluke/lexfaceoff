@@ -36,7 +36,9 @@ export type LiveEvent =
   /** An invite you sent or received is no longer open. */
   | { t: 'invite-closed'; id: number; ref: string; reason: InviteCloseReason; by: LivePerson }
   /** Your friends list changed (request, acceptance, removal, block). */
-  | { t: 'friends' };
+  | { t: 'friends' }
+  /** Your duels in differita changed (e.g. you were paired with a random opponent). */
+  | { t: 'duels' };
 
 /** Messages from the app to the server. Plain-text "ping" is also accepted as a keep-alive. */
 export type LiveClientMsg = { t: 'sync' };

@@ -41,7 +41,9 @@ describe('windows and curves', () => {
     expect(liveRatingWindow(20_000)).toBe(300);
     expect(liveRatingWindow(10 * 60_000)).toBe(1000);
     expect(asyncRatingWindow(0)).toBe(150);
-    expect(asyncRatingWindow(25 * 3_600_000)).toBe(Infinity);
+    expect(asyncRatingWindow(9 * 60_000)).toBe(150);
+    expect(asyncRatingWindow(25 * 60_000)).toBe(450);
+    expect(asyncRatingWindow(60 * 60_000)).toBe(Infinity);
   });
   it('maps rating to word difficulty', () => {
     expect(curveForRating(900)).toBe('facile');
