@@ -1,8 +1,9 @@
 # Server locale (Worker con wrangler dev) che serve anche l'app web già compilata.
 # Usato da docker-compose.yml: non serve per il deploy su Cloudflare.
-FROM node:22-bookworm-slim
+FROM node:26-bookworm-slim
 WORKDIR /app
-RUN corepack enable
+# Node 25+ no longer bundles corepack: install it from npm.
+RUN npm install -g corepack@0.37.0 && corepack enable
 COPY . .
 RUN pnpm install --frozen-lockfile
 # App web servita dal Worker allo stesso indirizzo delle API ("/" = stessa origine).

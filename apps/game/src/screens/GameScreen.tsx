@@ -13,7 +13,7 @@ import { Keyboard } from '../components/Keyboard';
 import { WordCells } from '../components/WordCells';
 import { colors } from '../theme';
 import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
-import type { VoiceSession, VoiceStatus } from '../voice/types';
+import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 
 export const PLAYER_COLORS = [colors.accent, colors.p2];
 
@@ -100,7 +100,6 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
     if (Platform.OS !== 'web') return;
     const h = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === ' ' || e.key === 'Tab') { e.preventDefault(); ctlRef.current.pass(); return; }
       if (e.key === 'Backspace' || e.key === 'Enter' || e.key.length === 1) { e.preventDefault(); onKey(e.key); }
     };
     window.addEventListener('keydown', h);
@@ -158,6 +157,7 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
   if (voice) {
     if (!voiceSupported) voiceLine = t('game.voiceError', { error: 'browser' });
     else if (voiceStatus === 'loading') voiceLine = t('game.voiceLoading');
+    else if (voiceError === MIC_DENIED) voiceLine = t('game.micDenied');
     else if (voiceStatus === 'error' || voiceError) voiceLine = t('game.voiceError', { error: voiceError });
     else if (heard) voiceLine = t('game.heard', { text: heard });
     else if (voiceStatus === 'listening') voiceLine = t('game.listening');
@@ -210,11 +210,6 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
       </View>
 
       <View style={styles.bottom}>
-        {s.rules.allowPass && (
-          <Pressable onPress={ctl.pass} disabled={!playing || !myTurn} style={[styles.pass, (!playing || !myTurn) && { opacity: 0.4 }]}>
-            <Text style={styles.passText}>{t('game.pass')}</Text>
-          </Pressable>
-        )}
         <Keyboard onKey={onKey} disabled={!playing || !myTurn} />
       </View>
     </View>
@@ -267,7 +262,5 @@ const styles = StyleSheet.create({
   outcome: { fontSize: 22, fontWeight: '700' },
   heard: { color: colors.muted, textAlign: 'center', minHeight: 20 },
   bottom: { gap: 10 },
-  pass: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 28, borderRadius: 20, borderWidth: 1, borderColor: colors.border },
-  passText: { color: colors.text, fontSize: 16 },
   muted: { color: colors.muted, fontSize: 15 },
 });

@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./lexicon-it.json": "./lexicon-it.json",
+    "./near-words-it.json": "./near-words-it.json",
     "./sample-quizzes.json": "./sample-quizzes.json"
   },
   "scripts": { "typecheck": "tsc --noEmit" },

@@ -98,7 +98,6 @@ export class DuelRoom extends DurableObject<Env> {
       if (!pid) return this.send(ws, { t: 'error', code: 'bad-request' });
       room.tick(now);
       if (msg.t === 'ready') room.ready(pid, now);
-      else if (msg.t === 'pass') room.pass(pid, now);
       else if (msg.t === 'quit') room.quit(pid);
       else if (msg.t === 'submit') {
         const result = room.submit(pid, msg.text, now);

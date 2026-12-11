@@ -13,7 +13,7 @@ export interface EntryWord {
 }
 
 export const CHALLENGE_WORDS = 40;
-const OUTCOMES: WordOutcome[] = ['solved', 'passed', 'timeout'];
+const OUTCOMES: WordOutcome[] = ['solved', 'timeout'];
 
 export function scoreEntry(words: unknown, expectedIds: readonly string[], playerTimeMs: number):
   { ok: true; solved: number; tiebreakMs: number; words: EntryWord[] } | { ok: false; error: string } {

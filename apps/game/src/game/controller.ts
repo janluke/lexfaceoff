@@ -11,6 +11,5 @@ export interface MatchController {
   /** Indici dei giocatori che usano questo dispositivo. */
   local: number[];
   submit(text: string): SubmitResult;
-  pass(): void;
   quit(): void;
 }

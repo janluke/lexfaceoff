@@ -6,7 +6,7 @@ describe('scoreEntry', () => {
   it('conta le parole e calcola lo spareggio', () => {
     const r = scoreEntry([
       { q: 'a1', outcome: 'solved', ms: 5000 },
-      { q: 'b2', outcome: 'passed', ms: 1000 },
+      { q: 'b2', outcome: 'timeout', ms: 1000 },
       { q: 'c3', outcome: 'solved', ms: 4000 },
       { q: 'zz', outcome: 'timeout', ms: 50_000 },
     ], ids, 60_000);

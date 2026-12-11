@@ -15,6 +15,7 @@ import { getToken } from '../game/api';
 import { useDuelVideo } from '../video/useDuelVideo';
 import { VideoBar } from '../video/VideoBar';
 import { VideoView } from '../video/VideoView';
+import { prepareMic, releaseMic } from '../voice';
 
 /** Duello online: crea o entra in una stanza, sala d'attesa, partita, rivincita. */
 export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }: {
@@ -89,15 +90,21 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
         c.send({ t: 'submit', text });
         return isCorrect(text, w.word, { accepted: w.accepted }) ? 'correct' : 'wrong';
       },
-      pass: () => c.send({ t: 'pass' }),
       quit: () => c.send({ t: 'quit' }),
     };
   }, [match, you]);
+
+  // "Pronto" fa partire la partita quando lo sono tutti: il permesso del microfono si chiede prima.
+  const sendReady = async () => {
+    if (voice) await prepareMic();
+    conn.current?.send({ t: 'ready' });
+  };
 
   const link = joined ? `${webBaseUrl()}?stanza=${joined}` : '';
 
   const leave = () => {
     conn.current?.close();
+    releaseMic();
     onExit();
   };
 
@@ -118,7 +125,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
     return (
       <ResultsScreen state={match} onHome={leave}
         againLabel={me?.ready ? `${t('online.rematch')} ✓` : t('online.rematch')}
-        onAgain={() => conn.current?.send({ t: 'ready' })}
+        onAgain={() => void sendReady()}
         footer={other && !other.connected ? <Text style={[ui.muted, { color: colors.bad }]}>{t('online.opponentLeft')}</Text> : null} />
     );
   }
@@ -146,7 +153,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, onName, onExit }
           </View>
         )}
         <Button label={me?.ready ? `${t('online.ready')} ✓` : t('online.imReady')} primary disabled={me?.ready}
-          onPress={() => conn.current?.send({ t: 'ready' })} />
+          onPress={() => void sendReady()} />
         {!!status && <Text style={ui.muted}>{status}</Text>}
         <Button label={t('common.back')} onPress={leave} />
       </ScrollView>

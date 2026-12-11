@@ -81,8 +81,8 @@ semplicemente non compaiono.
 
 ## Requisiti
 
-- Node.js 22 (`.nvmrc`)
-- pnpm, versione fissata in `package.json`: `corepack enable` la attiva da sola
+- Node.js 26 LTS (`.nvmrc`)
+- pnpm, versione fissata in `package.json`: `npm install -g corepack && corepack enable` la attiva da sola (da Node 25 corepack non è più incluso)
 - Docker, per avviare server e database in locale con `docker compose`
 
 Con il dev container basta Docker (più VS Code): Node e pnpm sono già dentro.
