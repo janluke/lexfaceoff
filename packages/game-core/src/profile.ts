@@ -1,7 +1,9 @@
 /** Rules for the player profile, shared by the app (form validation) and the server (enforcement). */
 
-export const NAME_MIN_LENGTH = 2;
-export const NAME_MAX_LENGTH = 20;
+/** Usernames: unique (case-insensitive), the only name other players ever see. */
+export const USERNAME_MIN_LENGTH = 3;
+export const USERNAME_MAX_LENGTH = 20;
+const USERNAME_RE = /^[A-Za-z0-9](?:[A-Za-z0-9_.]*[A-Za-z0-9_])?$/;
 
 /**
  * Avatar colors the player can choose from (the avatar is their initial on this color).
@@ -19,14 +21,21 @@ export function defaultAvatarColor(seed: string): AvatarColor {
   return AVATAR_COLORS[h % AVATAR_COLORS.length]!;
 }
 
-/** Trims and collapses inner whitespace; null if the name is too short, too long or has control characters. */
-export function normalizeName(v: unknown): string | null {
+/**
+ * Trimmed username, or null if it breaks the rules: 3-20 characters, ASCII letters, digits,
+ * underscore and dot; starts with a letter or digit, no trailing or repeated dots.
+ * Uniqueness is case-insensitive and checked by the server ("Anna" and "anna" are the same).
+ */
+export function normalizeUsername(v: unknown): string | null {
   if (typeof v !== 'string') return null;
-  const name = v.trim().replace(/\s+/g, ' ');
-  if (/[\u0000-\u001f\u007f]/.test(name)) return null;
-  const length = [...name].length;
-  return length >= NAME_MIN_LENGTH && length <= NAME_MAX_LENGTH ? name : null;
+  const name = v.trim();
+  if (name.length < USERNAME_MIN_LENGTH || name.length > USERNAME_MAX_LENGTH) return null;
+  if (!USERNAME_RE.test(name) || name.includes('..')) return null;
+  return name;
 }
+
+/** Key used for the uniqueness check. */
+export const usernameKey = (name: string) => name.toLowerCase();
 
 /** First letter of the name, uppercased, for the avatar. */
 export function initialOf(name: string): string {

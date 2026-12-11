@@ -1,11 +1,11 @@
 import { betterAuth } from 'better-auth';
 import { Pool } from 'pg';
-import { roomCode, type Curve } from '@lexfaceoff/game-core';
+import { normalizeUsername, roomCode, type Curve } from '@lexfaceoff/game-core';
 import type { Env } from './env';
 import { cors, json } from './http';
 import { authOptions } from './auth-config';
 import { createChallenge, getChallenge, myChallenges, submitEntry, type User } from './challenges';
-import { guardAuthRequest, onlineStats, profileHooks, requireAccount, type SessionUser } from './account';
+import { guardAuthRequest, onlineStats, profileHooks, requireAccount, usernameAvailable, type SessionUser } from './account';
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
@@ -73,7 +73,7 @@ export default {
         if (req.method === 'POST') {
           const body = await req.clone().json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
           const current = async () => ((await auth.api.getSession({ headers: req.headers }))?.user as SessionUser | undefined) ?? null;
-          const bad = await guardAuthRequest(path, body, current);
+          const bad = await guardAuthRequest(path, body, current, (name, except) => usernameAvailable(pool, name, except));
           if (bad) return json({ error: bad.error }, { status: bad.status }, h);
         }
         const res = await auth.handler(req);
@@ -81,6 +81,13 @@ export default {
         for (const [k, v] of Object.entries(h)) out.headers.set(k, v);
         out.headers.set('Access-Control-Expose-Headers', 'set-auth-token');
         return out;
+      }
+      // Username check while typing in the sign-up form, before there is an account.
+      if (path === '/api/username' && req.method === 'GET') {
+        const name = normalizeUsername(url.searchParams.get('name'));
+        if (!name) return json({ valid: false, available: false }, {}, h);
+        const session = await auth.api.getSession({ headers: req.headers });
+        return json({ valid: true, available: await usernameAvailable(pool, name, session?.user.id) }, {}, h);
       }
       // The room WebSocket: the browser cannot send headers there, so the token comes in the query.
       const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);

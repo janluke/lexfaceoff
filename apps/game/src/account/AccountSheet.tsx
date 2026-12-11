@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react-native';
-import { NAME_MAX_LENGTH, normalizeName } from '@lexfaceoff/game-core';
+import { ageOn, normalizeUsername } from '@lexfaceoff/game-core';
 import { Body, Button, IconButton, Muted, Notice, TextField, Title } from '../components/ui';
 import { colors, CONTENT_MAX_WIDTH, fonts, overlay, radius, space } from '../theme';
 import { googleSignInUrl, serverInfo, signIn, signUp, updateProfile, type Me } from '../game/api';
 import { BirthDateField } from './BirthDateField';
 import { GoogleButton } from './GoogleButton';
+import { UsernameField, type UsernameState } from './UsernameField';
 import { birthIso, type BirthParts } from './birthdate';
 import { accountErrorText } from './errors';
 
@@ -52,18 +53,25 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
     setTried(false);
     setPassword('');
     setGoogleBusy(false);
-    if (initialMode === 'complete' && me) setName(me.name);
+    // A Google account starts with a placeholder name: the field starts empty then.
+    setName(initialMode === 'complete' && me && normalizeUsername(me.name) ? me.name : '');
     slide.setValue(0);
     Animated.timing(slide, { toValue: 1, duration: 260, useNativeDriver: Platform.OS !== 'web' }).start();
     if (Platform.OS === 'web') serverInfo().then((i) => setGoogle(!!i.google), () => setGoogle(false));
   }, [visible, initialMode, me, slide]);
 
   const iso = birthIso(birth);
-  const cleanName = normalizeName(name);
+  const cleanName = normalizeUsername(name);
+  const [nameState, setNameState] = useState<UsernameState>('empty');
+  // Taken names block the form; if the check itself fails the server still has the last word.
+  const nameOk = !!cleanName && nameState !== 'taken';
+  // In "complete" mode ask only for what is missing (username, birth date or both).
+  const needsName = mode === 'signup' || (mode === 'complete' && !normalizeUsername(me?.name));
+  const needsBirth = mode === 'signup' || (mode === 'complete' && ageOn(me?.birthDate) === null);
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
   const valid = mode === 'signin' ? emailOk && password.length > 0
-    : mode === 'complete' ? !!cleanName && !!iso
-      : !!cleanName && emailOk && password.length >= 8 && !!iso;
+    : mode === 'complete' ? (!needsName || nameOk) && (!needsBirth || !!iso)
+      : nameOk && emailOk && password.length >= 8 && !!iso;
 
   const submit = async () => {
     setTried(true);
@@ -73,7 +81,7 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
     try {
       if (mode === 'signin') await signIn(email.trim(), password);
       else if (mode === 'signup') await signUp({ email: email.trim(), password, name: cleanName!, birthDate: iso! });
-      else await updateProfile({ birthDate: iso!, ...(cleanName !== me?.name ? { name: cleanName! } : {}) });
+      else await updateProfile({ ...(needsBirth ? { birthDate: iso! } : {}), ...(needsName ? { name: cleanName! } : {}) });
       await onDone();
     } catch (e) {
       setError(accountErrorText(e, t));
@@ -97,7 +105,9 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
 
   const fieldError = (ok: boolean) => tried && !ok;
   const title = mode === 'signin' ? t('account.sheet.signInTitle') : mode === 'complete' ? t('account.sheet.completeTitle') : t('account.sheet.title');
-  const intro = mode === 'signin' ? t('account.sheet.signInIntro') : mode === 'complete' ? t('account.sheet.completeIntro') : t('account.sheet.intro');
+  const intro = mode === 'signin' ? t('account.sheet.signInIntro')
+    : mode === 'complete' ? t(needsName && needsBirth ? 'account.sheet.completeIntroBoth' : needsName ? 'account.sheet.completeIntroName' : 'account.sheet.completeIntro')
+      : t('account.sheet.intro');
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel} statusBarTranslucent>
@@ -125,10 +135,9 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
                 </View>
               )}
 
-              {mode !== 'signin' && (
-                <TextField label={t('account.fields.name')} accessibilityLabel={t('account.fields.name')} value={name} onChangeText={setName} maxLength={NAME_MAX_LENGTH}
-                  autoComplete="nickname" autoCapitalize="words" returnKeyType="next"
-                  style={fieldError(!!cleanName) ? { borderColor: colors.bad } : undefined} />
+              {needsName && (
+                <UsernameField value={name} onChange={setName} onState={setNameState} error={tried && !nameOk}
+                  current={normalizeUsername(me?.name) ? me?.name : null} />
               )}
               {mode !== 'complete' && (
                 // Email and password side by side in the desktop dialog, so a laptop screen fits it without scrolling.
@@ -143,7 +152,7 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
                     style={fieldError(mode === 'signin' ? password.length > 0 : password.length >= 8) ? { borderColor: colors.bad } : undefined} />
                 </View>
               )}
-              {mode !== 'signin' && (
+              {needsBirth && (
                 <>
                   <BirthDateField value={birth} onChange={setBirth} error={fieldError(!!iso)} />
                   <Muted style={[s.note, { marginTop: -space.xs }]}>{t('account.birth.why')}</Muted>

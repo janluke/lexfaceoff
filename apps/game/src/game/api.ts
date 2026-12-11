@@ -12,6 +12,7 @@ export interface Me {
   id: string;
   name: string;
   email: string;
+  /** Unique username; a "~" placeholder right after a Google sign-up, until the player picks one. */
   /** "YYYY-MM-DD"; missing right after a Google sign-up, until the player completes the profile. */
   birthDate?: string | null;
   avatarColor?: string | null;
@@ -66,6 +67,10 @@ export async function getMe(): Promise<Me | null> {
   if (!hadToken && s.session?.token) await setToken(s.session.token);
   return s.user;
 }
+
+/** Whether a username is free (the player's own one counts as free). Works before signing up. */
+export const usernameStatus = (name: string) =>
+  call<{ valid: boolean; available: boolean }>(`/api/username?name=${encodeURIComponent(name)}`);
 
 /** What the server offers for signing in (Google only when configured on the server). */
 export const serverInfo = () => call<{ ok: boolean; google?: boolean }>('/api/health');
