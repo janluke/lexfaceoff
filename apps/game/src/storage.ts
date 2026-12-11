@@ -5,10 +5,12 @@ export interface Settings {
   voice: boolean;
   curve: Curve;
   names: [string, string];
+  /** Level range required for a random opponent in differita (± points); null = automatic. */
+  asyncRange: number | null;
 }
 
 const KEYS = { settings: 'lfo.settings', best: 'lfo.best', seen: 'lfo.seen' };
-const DEFAULT_SETTINGS: Settings = { voice: false, curve: 'progressiva', names: ['', ''] };
+const DEFAULT_SETTINGS: Settings = { voice: false, curve: 'progressiva', names: ['', ''], asyncRange: null };
 /** Quante parole già viste ricordare, per non riproporle subito. */
 const SEEN_LIMIT = 600;
 

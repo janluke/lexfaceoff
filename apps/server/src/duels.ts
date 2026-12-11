@@ -8,7 +8,7 @@
  */
 import type { Pool, PoolClient } from 'pg';
 import {
-  asyncRatingWindow, buildDeck, CHALLENGE_WORDS, curveForRating, DEFAULT_MATCH_RULES, DEFAULT_RATING,
+  ASYNC_RANGES, asyncCompatible, buildDeck, CHALLENGE_WORDS, curveForRating, DEFAULT_MATCH_RULES, DEFAULT_RATING,
   duelOutcome, ratingDeltas, scoreEntry,
 } from '@lexfaceoff/game-core';
 import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
@@ -16,7 +16,10 @@ import type { User } from './challenges';
 
 /** A game whose words were sent but whose result never arrived is abandoned after this time. */
 export const ABANDON_MS = DEFAULT_MATCH_RULES.playerTimeMs + 15 * 60_000;
-/** An open duel nobody plays expires after this time (no rating change). */
+/**
+ * Time to play an open duel. Friend duel: the friend has this long after the creator played, else it expires.
+ * Random duel (from pairing): whoever hasn't played by then loses if the other has played; if neither has, it expires.
+ */
 export const DUEL_EXPIRY_MS = 7 * 24 * 3_600_000;
 
 type Kind = 'random' | 'friend';
@@ -71,40 +74,81 @@ async function userName(db: Pool | PoolClient, id: string): Promise<string> {
   return rows[0]?.name ?? '';
 }
 
-const BLOCKED_SQL = `EXISTS (SELECT 1 FROM block WHERE (blocker = $1 AND blocked = d.player_a) OR (blocker = d.player_a AND blocked = $1))`;
-
 /**
- * "Avversario casuale, in differita": takes the waiting duel of the closest level, if any is close enough,
- * otherwise creates a new one that will be offered to someone else. Either way the caller plays now.
+ * "Avversario casuale, in differita": joins the queue of players looking for an opponent and is paired
+ * right away if someone suitable is waiting (closest level first, the accepted gap widens with waiting
+ * time, unless the player asked for a fixed `range`). Choosing a random opponent accepts whoever is paired:
+ * nobody plays before knowing who they face, and the paired duel lands in "Da giocare" for both.
+ * `onPaired` is told about the other player, who may be waiting with the app open.
  */
-export async function startRandomDuel(db: Pool, user: User): Promise<Res> {
+export async function startRandomDuel(db: Pool, user: User, range: unknown, onPaired?: (otherId: string) => void): Promise<Res> {
+  if (range !== undefined && range !== null && !(ASYNC_RANGES as readonly unknown[]).includes(range)) {
+    return { status: 400, body: { error: 'bad-request' } };
+  }
   await settleStale(db, user.id);
   const me = await getRating(db, user.id);
-  const claimed = await tx(db, async (c) => {
-    const { rows } = await c.query(
-      `SELECT d.id, d.player_a, d.a_rating, d.quiz_ids, d.curve, d.a_finished_at, d.a_solved FROM duel d
-       WHERE d.kind = 'random' AND d.status = 'open' AND d.player_b IS NULL AND d.a_finished_at IS NOT NULL
-         AND d.player_a <> $1 AND NOT ${BLOCKED_SQL}
-       ORDER BY abs(d.a_rating - $2), d.a_finished_at
-       LIMIT 20 FOR UPDATE SKIP LOCKED`, [user.id, me.rating]);
-    const now = Date.now();
-    const pick = rows.find((r) => Math.abs(r.a_rating - me.rating) <= asyncRatingWindow(now - new Date(r.a_finished_at).getTime()));
-    if (!pick) return null;
-    await c.query('UPDATE duel SET player_b = $2, b_started_at = now() WHERE id = $1', [pick.id, user.id]);
-    const them = await getRating(c, pick.player_a);
-    return {
-      id: pick.id as string, kind: 'random' as const, curve: pick.curve as string, quizIds: pick.quiz_ids as string[],
-      opponent: { id: pick.player_a as string, name: await userName(c, pick.player_a), rating: them.rating, solved: pick.a_solved as number },
-    };
-  });
-  if (claimed) return { status: 200, body: claimed };
-
-  const w = newWords(me.rating);
-  const id = newId();
   await db.query(
-    `INSERT INTO duel (id, kind, curve, seed, quiz_ids, player_a, a_rating, a_started_at)
-     VALUES ($1, 'random', $2, $3, $4, $5, $6, now())`, [id, w.curve, w.seed, w.quizIds, user.id, me.rating]);
-  return { status: 200, body: { id, kind: 'random', curve: w.curve, quizIds: w.quizIds, opponent: null } };
+    `INSERT INTO duel_seek (user_id, rating, range) VALUES ($1, $2, $3)
+     ON CONFLICT (user_id) DO UPDATE SET rating = EXCLUDED.rating, range = EXCLUDED.range`,
+    [user.id, me.rating, range ?? null]);
+  const paired = await pairSeek(db, user.id);
+  if (paired) {
+    onPaired?.(paired.other);
+    return { status: 200, body: { status: 'paired', id: paired.id } };
+  }
+  return { status: 200, body: { status: 'searching', seeking: await seekOf(db, user.id) } };
+}
+
+/** Leaves the queue ("Annulla"). */
+export async function cancelSeek(db: Pool, user: User): Promise<Res> {
+  await db.query('DELETE FROM duel_seek WHERE user_id = $1', [user.id]);
+  return { status: 200, body: { ok: true } };
+}
+
+/** Waiting in the queue: since when, at which level, with which range (null = automatic). */
+async function seekOf(db: Pool | PoolClient, userId: string): Promise<{ since: string; rating: number; range: number | null } | null> {
+  const { rows } = await db.query('SELECT created_at, rating, range FROM duel_seek WHERE user_id = $1', [userId]);
+  return rows[0] ? { since: (rows[0].created_at as Date).toISOString(), rating: rows[0].rating, range: rows[0].range } : null;
+}
+
+/**
+ * Pairs the waiting player `userId` with another one in the queue, if any is acceptable (asyncCompatible:
+ * each player's range, or the automatic window of whichever has waited longer); the closest level first. Creates the duel (nobody has played yet) and empties both
+ * seats. Pairings are serialized with an advisory lock so two players can't both end up waiting.
+ */
+async function pairSeek(db: Pool, userId: string): Promise<{ id: string; other: string } | null> {
+  return tx(db, async (c) => {
+    await c.query(`SELECT pg_advisory_xact_lock(hashtext('duel_seek'))`);
+    const mine = await c.query('SELECT rating, range, created_at FROM duel_seek WHERE user_id = $1', [userId]);
+    const me = mine.rows[0];
+    if (!me) return null;
+    const { rows } = await c.query(
+      `SELECT s.user_id, s.rating, s.range, s.created_at FROM duel_seek s
+       WHERE s.user_id <> $1
+         AND NOT EXISTS (SELECT 1 FROM block WHERE (blocker = $1 AND blocked = s.user_id) OR (blocker = s.user_id AND blocked = $1))
+       ORDER BY abs(s.rating - $2), s.created_at LIMIT 50`, [userId, me.rating]);
+    const now = Date.now();
+    const waited = (t: Date) => now - t.getTime();
+    const pick = rows.find((r) => asyncCompatible(
+      { rating: me.rating, range: me.range, waitMs: waited(me.created_at) },
+      { rating: r.rating, range: r.range, waitMs: waited(r.created_at) }));
+    if (!pick) return null;
+    await c.query('DELETE FROM duel_seek WHERE user_id = ANY($1)', [[userId, pick.user_id]]);
+    // The one who waited longer is player A; the words follow the level of both.
+    const [a, b] = pick.created_at <= me.created_at ? [pick, { user_id: userId, rating: me.rating }] : [{ user_id: userId, rating: me.rating }, pick];
+    const w = newWords(Math.round((a.rating + b.rating) / 2));
+    const id = newId();
+    await c.query(
+      `INSERT INTO duel (id, kind, curve, seed, quiz_ids, player_a, player_b, a_rating)
+       VALUES ($1, 'random', $2, $3, $4, $5, $6, $7)`, [id, w.curve, w.seed, w.quizIds, a.user_id, b.user_id, a.rating]);
+    return { id, other: pick.user_id as string };
+  });
+}
+
+/** Retries the pairing of a player who is still waiting (when they look at their duels). */
+export async function retrySeek(db: Pool, userId: string): Promise<string | null> {
+  if (!(await seekOf(db, userId))) return null;
+  return (await pairSeek(db, userId))?.other ?? null;
 }
 
 /** "Duello con amico, in differita": the creator plays now, the friend whenever they want. */
@@ -129,21 +173,30 @@ export async function startFriendDuel(db: Pool, user: User, friendId: unknown): 
   };
 }
 
-/** The invited friend starts their game: the words are sent once, and from now on the game counts. */
+/**
+ * Starts your game in a duel where it's your turn: the words are sent once, and from now on the game counts.
+ * Random duels can be played by both sides in any order; in a friend duel the invited friend plays after the creator.
+ */
 export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
   await settleStale(db, user.id);
   const { rows } = await db.query(
-    `UPDATE duel SET b_started_at = now()
-     WHERE id = $1 AND player_b = $2 AND status = 'open' AND b_started_at IS NULL AND a_finished_at IS NOT NULL
-     RETURNING id, kind, curve, quiz_ids, player_a, a_solved`, [id, user.id]);
+    `UPDATE duel SET
+       a_started_at = CASE WHEN player_a = $2 THEN now() ELSE a_started_at END,
+       b_started_at = CASE WHEN player_b = $2 THEN now() ELSE b_started_at END
+     WHERE id = $1 AND status = 'open' AND (
+       (player_a = $2 AND a_started_at IS NULL)
+       OR (player_b = $2 AND b_started_at IS NULL AND (kind = 'random' OR a_finished_at IS NOT NULL)))
+     RETURNING id, kind, curve, quiz_ids, player_a, player_b, a_solved, b_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
-  const them = await getRating(db, d.player_a);
+  const oppId: string = d.player_a === user.id ? d.player_b : d.player_a;
+  const solved = d.player_a === user.id ? d.b_solved : d.a_solved;
+  const them = await getRating(db, oppId);
   return {
     status: 200,
     body: {
       id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids,
-      opponent: { id: d.player_a, name: await userName(db, d.player_a), rating: them.rating, solved: d.a_solved },
+      opponent: { id: oppId, name: await userName(db, oppId), rating: them.rating, solved },
     },
   };
 }
@@ -230,17 +283,20 @@ async function settle(c: PoolClient, d: DuelRow) {
  * Applies the time rules to the duels of one player (lazily, when they look at them):
  * - a player received the words and never sent the game within ABANDON_MS: they abandoned it
  *   (the other wins; the duel is cancelled if they abandoned too or the other hadn't started);
- * - nobody played the open duel within DUEL_EXPIRY_MS: it expires without rating change.
+ * - DUEL_EXPIRY_MS passed: a friend duel nobody accepted expires; in a random duel whoever never played
+ *   loses if the other played, and it expires if neither did.
  */
 export async function settleStale(db: Pool, userId: string) {
   const abandon = `now() - make_interval(secs => ${ABANDON_MS / 1000})`;
   const expiry = `now() - make_interval(secs => ${DUEL_EXPIRY_MS / 1000})`;
   await db.query(
     `UPDATE duel SET status = 'expired', finished_at = now()
-     WHERE (player_a = $1 OR player_b = $1) AND status = 'open' AND a_finished_at < ${expiry} AND b_started_at IS NULL`, [userId]);
+     WHERE (player_a = $1 OR player_b = $1) AND status = 'open' AND b_started_at IS NULL AND (
+       (kind = 'friend' AND a_finished_at < ${expiry}) OR (kind = 'random' AND created_at < ${expiry} AND a_started_at IS NULL))`, [userId]);
   const { rows } = await db.query(
     `SELECT id FROM duel WHERE (player_a = $1 OR player_b = $1) AND status = 'open'
-       AND ((a_started_at < ${abandon} AND a_finished_at IS NULL) OR (b_started_at < ${abandon} AND b_finished_at IS NULL))
+       AND ((a_started_at < ${abandon} AND a_finished_at IS NULL) OR (b_started_at < ${abandon} AND b_finished_at IS NULL)
+         OR (kind = 'random' AND created_at < ${expiry} AND (a_started_at IS NULL OR b_started_at IS NULL)))
      LIMIT 20`, [userId]);
   for (const { id } of rows) {
     await tx(db, async (c) => {
@@ -248,7 +304,9 @@ export async function settleStale(db: Pool, userId: string) {
       const d = r.rows[0] as DuelRow | undefined;
       if (!d) return;
       const late = (t: Date | null) => !!t && Date.now() - t.getTime() > ABANDON_MS;
-      const side = !d.a_finished_at && late(d.a_started_at) ? 'a' : !d.b_finished_at && late(d.b_started_at) ? 'b' : null;
+      const expired = d.kind === 'random' && Date.now() - d.created_at.getTime() > DUEL_EXPIRY_MS;
+      const side = !d.a_finished_at && (late(d.a_started_at) || (expired && !d.a_started_at && d.b_finished_at)) ? 'a'
+        : !d.b_finished_at && (late(d.b_started_at) || (expired && !d.b_started_at && d.a_finished_at)) ? 'b' : null;
       if (side) await finishSide(c, d, side, { solved: 0, tiebreakMs: 0, words: [], abandoned: true });
     });
   }
@@ -271,6 +329,8 @@ export type DuelListItem = {
   them: { solved: number; tiebreakMs: number; abandoned: boolean } | null;
   outcome: 'win' | 'loss' | 'draw' | null;
   delta: number | null;
+  /** While the duel is open: your level change if you win, draw or lose against the opponent's current level. */
+  stakes: { win: number; draw: number; loss: number } | null;
   /** You received the words but the result hasn't arrived yet. */
   inProgress: boolean;
 };
@@ -299,27 +359,39 @@ function toItem(r: ListRow, me: string): DuelListItem {
   const oppLevel = mine === 'a' ? r.b_level : r.a_level;
   const finished = r.status === 'finished';
   const score = finished && myRes && theirRes ? duelOutcome(myRes, theirRes) : null;
-  const openSince = r.a_finished_at ?? r.created_at;
+  const openSince = r.kind === 'random' ? r.created_at : r.a_finished_at ?? r.created_at;
+  const myLevel = mine === 'a' ? r.a_level : r.b_level;
+  const stakes = r.status === 'open' && oppId
+    ? { win: ratingDeltas(myLevel, oppLevel, 1)[0], draw: ratingDeltas(myLevel, oppLevel, 0.5)[0], loss: ratingDeltas(myLevel, oppLevel, 0)[0] }
+    : null;
+  const expiresAt = r.status !== 'open' ? null
+    : r.kind === 'random' ? (myRes ? null : new Date(r.created_at.getTime() + DUEL_EXPIRY_MS))
+      : r.a_finished_at && !r.b_started_at ? new Date(r.a_finished_at.getTime() + DUEL_EXPIRY_MS) : null;
   return {
     id: r.id,
     kind: r.kind,
     status: r.status as DuelListItem['status'],
     opponent: oppId ? { id: oppId, name: oppName ?? '', rating: oppLevel } : null,
     createdAt: r.created_at.toISOString(),
-    since: (r.finished_at ?? (mine === 'a' ? r.a_finished_at ?? r.created_at : openSince)).toISOString(),
-    expiresAt: r.status === 'open' && r.a_finished_at && !r.b_started_at
-      ? new Date(r.a_finished_at.getTime() + DUEL_EXPIRY_MS).toISOString() : null,
+    since: (r.finished_at ?? (r.kind === 'friend' && mine === 'a' ? r.a_finished_at ?? r.created_at : r[`${mine}_finished_at`] ?? openSince)).toISOString(),
+    expiresAt: expiresAt?.toISOString() ?? null,
     me: myRes,
     them: theirRes,
     outcome: score === null ? null : score === 1 ? 'win' : score === 0 ? 'loss' : 'draw',
     delta: finished ? r[`${mine}_delta`] : null,
+    stakes,
     inProgress: !!r[`${mine}_started_at`] && !r[`${mine}_finished_at`],
   };
 }
 
-/** "Partite": duels to play, waiting for the opponent, and finished (last 60 days), plus your level. */
-export async function myDuels(db: Pool, user: User) {
+/**
+ * "Partite": duels to play, waiting for the opponent, and finished (last 60 days), your level, and whether
+ * you are in the queue for a random opponent (the pairing is retried here; `onPaired` as in startRandomDuel).
+ */
+export async function myDuels(db: Pool, user: User, onPaired?: (otherId: string) => void) {
   await settleStale(db, user.id);
+  const other = await retrySeek(db, user.id);
+  if (other) onPaired?.(other);
   const { rows } = await db.query(listSql(
     `(d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired', 'cancelled') AND d.finished_at > now() - interval '60 days'))`), [user.id]);
   const items = rows.map((r) => toItem(r, user.id));
@@ -329,7 +401,10 @@ export async function myDuels(db: Pool, user: User) {
   const week = await db.query(
     `SELECT coalesce(sum(CASE WHEN player_a = $1 THEN a_delta ELSE b_delta END), 0)::int AS d FROM duel
      WHERE (player_a = $1 OR player_b = $1) AND status = 'finished' AND finished_at > now() - interval '7 days'`, [user.id]);
-  return { rating: { ...(await getRating(db, user.id)), week: week.rows[0].d as number }, toPlay, waiting, finished };
+  return {
+    rating: { ...(await getRating(db, user.id)), week: week.rows[0].d as number },
+    seeking: await seekOf(db, user.id), toPlay, waiting, finished,
+  };
 }
 
 export interface DuelToPlay {
@@ -340,17 +415,25 @@ export interface DuelToPlay {
   expiresAt: string | null;
 }
 
-/** Duels where it's your turn (for notifications). */
+/**
+ * Duels where it's your turn (for notifications): a random duel you were paired into and haven't played,
+ * or a friend duel the creator has played.
+ */
 export async function duelsToPlay(db: Pool, userId: string): Promise<DuelToPlay[]> {
   const { rows } = await db.query(
-    `SELECT d.id, d.kind, d.player_a, ua.name AS a_name, d.a_finished_at FROM duel d JOIN "user" ua ON ua.id = d.player_a
-     WHERE d.player_b = $1 AND d.status = 'open' AND d.b_started_at IS NULL AND d.a_finished_at IS NOT NULL
-       AND d.a_finished_at > now() - make_interval(secs => ${DUEL_EXPIRY_MS / 1000})
-     ORDER BY d.a_finished_at DESC LIMIT 50`, [userId]);
-  return rows.map((r) => ({
-    id: r.id, kind: r.kind, opponent: { id: r.player_a, name: r.a_name },
-    since: r.a_finished_at.toISOString(), expiresAt: new Date(r.a_finished_at.getTime() + DUEL_EXPIRY_MS).toISOString(),
-  }));
+    `SELECT d.id, d.kind, o.id AS opp_id, o.name AS opp_name,
+       CASE WHEN d.kind = 'random' THEN d.created_at ELSE d.a_finished_at END AS since
+     FROM duel d JOIN "user" o ON o.id = CASE WHEN d.player_a = $1 THEN d.player_b ELSE d.player_a END
+     WHERE d.status = 'open' AND (
+       (d.kind = 'random' AND ((d.player_a = $1 AND d.a_started_at IS NULL) OR (d.player_b = $1 AND d.b_started_at IS NULL)))
+       OR (d.kind = 'friend' AND d.player_b = $1 AND d.b_started_at IS NULL AND d.a_finished_at IS NOT NULL))
+     ORDER BY since DESC LIMIT 50`, [userId]);
+  return rows
+    .map((r) => ({
+      id: r.id, kind: r.kind, opponent: { id: r.opp_id, name: r.opp_name },
+      since: r.since.toISOString(), expiresAt: new Date(r.since.getTime() + DUEL_EXPIRY_MS).toISOString(),
+    }))
+    .filter((d) => Date.parse(d.expiresAt) > Date.now());
 }
 
 /** One duel, with both games word by word once you have played (for the results screen). */

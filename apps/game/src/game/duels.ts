@@ -31,6 +31,8 @@ export interface DuelItem {
   them: DuelScore | null;
   outcome: 'win' | 'loss' | 'draw' | null;
   delta: number | null;
+  /** While open: your level change if you win, draw or lose. */
+  stakes: { win: number; draw: number; loss: number } | null;
   inProgress: boolean;
 }
 
@@ -41,11 +43,19 @@ export interface DuelDetail extends DuelItem {
   rating: Omit<Level, 'week'>;
 }
 
-export interface MyDuels { rating: Level; toPlay: DuelItem[]; waiting: DuelItem[]; finished: DuelItem[] }
+/** You are in the queue for a random opponent in differita, since this time. */
+export interface Seeking { since: string; rating: number; range: number | null }
+
+export interface MyDuels { rating: Level; seeking: Seeking | null; toPlay: DuelItem[]; waiting: DuelItem[]; finished: DuelItem[] }
+
+/** Joining the random queue: paired right away with someone waiting, or waiting for someone to come. */
+export type SeekResult = { status: 'paired'; id: string } | { status: 'searching'; seeking: Seeking };
 
 export const myDuels = () => call<MyDuels>('/api/me/duels');
 export const getDuel = (id: string) => call<DuelDetail>(`/api/duels/${id}`);
-export const startRandomDuel = () => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'random' } });
+/** Joins the random queue; `range` = level range required (± points), null = automatic. */
+export const seekRandomDuel = (range: number | null) => call<SeekResult>('/api/duels', { method: 'POST', body: { mode: 'random', range } });
+export const cancelSeek = () => call('/api/duels/seek/cancel', { method: 'POST', body: {} });
 export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels', { method: 'POST', body: { mode: 'friend', friendId } });
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
 export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });

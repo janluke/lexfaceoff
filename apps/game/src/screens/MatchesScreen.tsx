@@ -2,10 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { Link2 } from 'lucide-react-native';
+import { Link2, Search } from 'lucide-react-native';
 import { Button, Card, ListRow, Monogram, Muted, Notice, Screen, ScreenHeader, Segmented } from '../components/ui';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
-import { declineDuel, myDuels, type DuelItem, type MyDuels } from '../game/duels';
+import { cancelSeek, declineDuel, myDuels, type DuelItem, type MyDuels, type Seeking } from '../game/duels';
+import { useLiveEvents } from '../live/live';
 import { signed } from './RandomOpponentSection';
 
 type Tab = 'toPlay' | 'waiting' | 'finished';
@@ -32,6 +33,8 @@ export function MatchesScreen({ initialTab, onPlay, onOpen, onChallenges, onBack
     const id = setInterval(() => void load(), 20_000);
     return () => clearInterval(id);
   }, [load]);
+  // Paired with a random opponent while this screen is open.
+  useLiveEvents((e) => { if (e.t === 'duels') void load(); });
 
   // Open on the first tab that has something, unless asked otherwise.
   const current: Tab = tab ?? (data && !data.toPlay.length && data.waiting.length ? 'waiting' : 'toPlay');
@@ -42,10 +45,15 @@ export function MatchesScreen({ initialTab, onPlay, onOpen, onChallenges, onBack
     await declineDuel(d.id).catch(() => {});
     void load();
   };
+  const stopSeeking = async () => {
+    await cancelSeek().catch(() => {});
+    void load();
+  };
 
   return (
     <Screen>
       <ScreenHeader title={t('duels.matches')} onBack={onBack} />
+      {data?.seeking && <SeekingCard seeking={data.seeking} t={t} onCancel={() => void stopSeeking()} />}
       <Segmented<Tab> value={current} onChange={setTab} options={[
         { value: 'toPlay', label: t('duels.tab.toPlay') + count('toPlay') },
         { value: 'waiting', label: t('duels.tab.waiting') + count('waiting') },
@@ -75,13 +83,15 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
   const kind = t(d.kind === 'friend' ? 'duels.kindFriend' : 'duels.kindRandom');
   let detail = '';
   if (tab === 'toPlay') {
-    detail = [d.them && t('duels.theyScored', { count: d.them.solved }), d.expiresAt && t('duels.expires', { when: when(d.expiresAt, t) })]
-      .filter(Boolean).join(' · ');
+    detail = [
+      d.them && t('duels.theyScored', { count: d.them.solved }),
+      d.stakes && t('duels.stakes', { win: signed(d.stakes.win), loss: signed(d.stakes.loss) }),
+      d.expiresAt && t('duels.expires', { when: when(d.expiresAt, t) }),
+    ].filter(Boolean).join(' · ');
   } else if (tab === 'waiting') {
     detail = d.inProgress ? t('duels.inProgress')
       : d.me?.abandoned && d.opponent ? t('duels.youAbandonedWait', { name: d.opponent.name })
-        : d.opponent ? t('duels.youScoredWait', { count: d.me?.solved ?? 0, name: d.opponent.name })
-          : t('duels.youScoredSearch', { count: d.me?.solved ?? 0 });
+        : t('duels.youScoredWait', { count: d.me?.solved ?? 0, name: d.opponent?.name ?? '' });
   } else if (d.status === 'declined') detail = t('duels.declined');
   else if (d.status === 'expired') detail = t('duels.expired');
   else if (d.status === 'cancelled') {
@@ -116,6 +126,34 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
   );
 }
 
+/** You are in the random queue: how long, and a way out. */
+function SeekingCard({ seeking, t, onCancel }: { seeking: Seeking; t: TFunction; onCancel: () => void }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  const mins = Math.floor((now - Date.parse(seeking.since)) / 60_000);
+  const wait = mins < 1 ? t('duels.seekingWait.now')
+    : mins < 60 ? t('duels.seekingWait.minutes', { count: mins }) : t('duels.seekingWait.hours', { count: Math.floor(mins / 60) });
+  return (
+    <Card style={styles.seeking}>
+      <View style={styles.row}>
+        <View style={styles.seekIcon}><Search size={22} color={colors.accentText} strokeWidth={2.2} /></View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={styles.name} accessibilityLiveRegion="polite">{t('duels.seeking')}</Text>
+          <Muted style={styles.small}>{t('duels.seekingSub', { wait })}</Muted>
+          <Muted style={styles.small}>{seeking.range === null ? t('duels.seekingRangeAuto')
+            : t('duels.seekingRange', { min: Math.max(0, seeking.rating - seeking.range), max: seeking.rating + seeking.range })}</Muted>
+        </View>
+      </View>
+      <View style={styles.actions}>
+        <Button label={t('duels.cancelSeek')} variant="ghost" size="sm" onPress={onCancel} />
+      </View>
+    </Card>
+  );
+}
+
 const outcomeColor = (o: NonNullable<DuelItem['outcome']>) => (o === 'win' ? colors.good : o === 'loss' ? colors.bad : colors.soft);
 
 /** "oggi alle 18", "domani alle 9", "tra 3 giorni". */
@@ -137,4 +175,6 @@ const styles = StyleSheet.create({
   detail: { color: colors.soft, fontFamily: fonts.bodyMedium, fontSize: 14 },
   delta: { fontFamily: fonts.display, fontSize: 18, fontVariant: ['tabular-nums'] },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: space.sm, marginTop: space.md },
+  seeking: { borderWidth: 1, borderColor: colors.accentLine, marginBottom: space.md },
+  seekIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentTint },
 });

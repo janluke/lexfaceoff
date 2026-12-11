@@ -9,7 +9,7 @@ import { guardAuthRequest, onlineStats, profileHooks, requireAccount, usernameAv
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
-import { declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
+import { cancelSeek, declineDuel, getDuel, getRating, myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
 import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
 } from './friends';
@@ -219,10 +219,13 @@ export default {
 
       // ---- Asynchronous duels ("in differita") and level ----
       if (path === '/api/me/duels' || path.startsWith('/api/duels')) {
-        if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user), {}, h);
+        // A player waiting in the queue was just paired: their open app refreshes duels and notifications.
+        const paired = (other: string) => ctx.waitUntil(pushTo(env, other, { t: 'duels' }));
+        if (path === '/api/me/duels' && req.method === 'GET') return json(await myDuels(pool, user, paired), {}, h);
+        if (path === '/api/duels/seek/cancel' && req.method === 'POST') return send(await cancelSeek(pool, user));
         if (path === '/api/duels' && req.method === 'POST') {
           const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
-          if (body.mode === 'random') return send(await startRandomDuel(pool, user));
+          if (body.mode === 'random') return send(await startRandomDuel(pool, user, body.range, paired));
           if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
           return json({ error: 'bad-request' }, { status: 400 }, h);
         }

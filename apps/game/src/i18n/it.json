@@ -465,6 +465,29 @@
     "random": "Avversario casuale",
     "async": "In differita",
     "asyncSub": "Conta per il livello",
+    "asyncSeeking": "Ricerca in corso…",
+    "seeking": "Cerco un avversario in differita",
+    "seekingSub": "In coda da {{wait}}. Quando lo trovo, il duello compare qui sotto e nella campanella.",
+    "seekingWait": {
+      "now": "pochi istanti",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minuti",
+      "hours_one": "{{count}} ora",
+      "hours_other": "{{count}} ore"
+    },
+    "cancelSeek": "Annulla ricerca",
+    "searchTitle": "Casuale in differita",
+    "searchIntro": "Giochi contro il primo avversario compatibile che cerca anche lui: il duello compare in Partite con l'ELO in palio e conta per il livello.",
+    "search": "Cerca avversario",
+    "range": "Livello dell'avversario",
+    "rangeAuto": "Automatico",
+    "rangeAutoSub": "Prima i più vicini al tuo livello; se non c'è nessuno, la fascia si allarga col tempo",
+    "rangeFixed": "Entro ±{{range}} dal mio livello",
+    "rangeFixedSub": "Solo avversari da {{min}} a {{max}}",
+    "seekingRangeAuto": "Livello: automatico",
+    "seekingRange": "Livello: da {{min}} a {{max}}",
+    "stakes": "In palio {{win}} / {{loss}}",
+    "stakesA11y": "Se vinci {{win}}, se perdi {{loss}}",
     "live": "In diretta",
     "liveSub": "Adesso, senza video",
     "level": "Il tuo livello",
@@ -479,7 +502,7 @@
       "finished": "Concluse"
     },
     "empty": {
-      "toPlay": "Niente da giocare. Quando un amico ti sfida in differita, il duello compare qui.",
+      "toPlay": "Niente da giocare. Quando trovo un avversario casuale o un amico ti sfida in differita, il duello compare qui.",
       "waiting": "Nessun duello in attesa.",
       "finished": "Nessun duello concluso negli ultimi 60 giorni."
     },
@@ -500,8 +523,6 @@
     "inProgress": "Partita iniziata, risultato non ancora arrivato",
     "youScoredWait_one": "Hai fatto {{count}} parola · tocca a {{name}}",
     "youScoredWait_other": "Hai fatto {{count}} parole · tocca a {{name}}",
-    "youScoredSearch_one": "Hai fatto {{count}} parola · cerco un avversario del tuo livello",
-    "youScoredSearch_other": "Hai fatto {{count}} parole · cerco un avversario del tuo livello",
     "declined": "Ha rifiutato il duello",
     "expired": "Scaduto: nessuno l'ha giocato in tempo",
     "outcome": {

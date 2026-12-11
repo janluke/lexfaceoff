@@ -10,13 +10,15 @@ import type { Level } from '../game/duels';
  * Top of "Gioca online": your level and the two ways to play a random opponent.
  * "In differita" is the suggested one (it counts for the level), so it carries the accent.
  */
-export function RandomOpponentSection({ name, level, onAsync, onLive, busy }: {
+export function RandomOpponentSection({ name, level, onAsync, onLive, busy, seeking }: {
   name: string;
   /** null while loading or if the server can't be reached. */
   level: Level | null;
   onAsync: () => void;
   onLive: () => void;
   busy?: boolean;
+  /** Already in the queue for an opponent in differita: the card says so and leads to Partite. */
+  seeking?: boolean;
 }) {
   const { t } = useTranslation();
   return (
@@ -24,8 +26,8 @@ export function RandomOpponentSection({ name, level, onAsync, onLive, busy }: {
       <LevelCard name={name} level={level} />
       <Label>{t('duels.random')}</Label>
       <View style={styles.pair}>
-        <ModeCard primary icon={Clock3} title={t('duels.async')} subtitle={t('duels.asyncSub')} onPress={onAsync} disabled={busy}
-          accessibilityLabel={`${t('duels.random')}: ${t('duels.async')}. ${t('duels.asyncSub')}`} />
+        <ModeCard primary icon={Clock3} title={t('duels.async')} subtitle={t(seeking ? 'duels.asyncSeeking' : 'duels.asyncSub')} onPress={onAsync} disabled={busy}
+          accessibilityLabel={`${t('duels.random')}: ${t('duels.async')}. ${t(seeking ? 'duels.asyncSeeking' : 'duels.asyncSub')}`} />
         <ModeCard icon={Radio} title={t('duels.live')} subtitle={t('duels.liveSub')} onPress={onLive} disabled={busy}
           accessibilityLabel={`${t('duels.random')}: ${t('duels.live')}. ${t('duels.liveSub')}`} />
       </View>
