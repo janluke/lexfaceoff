@@ -24,10 +24,9 @@ import { NotificationCenter, useNotifications } from './notifications';
 import type { AppNotification } from '@lexfaceoff/game-core';
 import { serverUrl } from './game/online';
 import {
-  ApiError, closeInvite, createChallenge, getChallenge, isAccountError, sendInvites, submitEntry,
+  ApiError, closeInvite, createChallenge, createRoom, getChallenge, isAccountError, sendInvites, submitEntry,
   type ChallengeEntry, type Friend, type ServerChallenge,
 } from './game/api';
-import { createRoom } from './game/online';
 import { FriendsScreen } from './screens/FriendsScreen';
 import { OfflineScreen } from './screens/OfflineScreen';
 import { OnlineMenuScreen } from './screens/OnlineMenuScreen';

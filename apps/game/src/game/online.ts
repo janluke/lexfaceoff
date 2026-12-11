@@ -13,9 +13,6 @@ export function serverUrl(): string | null {
   return null;
 }
 
-/** Live rooms need an account: created through the authenticated API client. */
-export { createRoom } from './api';
-
 export interface Connection {
   send(msg: ClientMsg): void;
   close(): void;
