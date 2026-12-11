@@ -478,6 +478,9 @@
       "hours_other": "{{count}} ore"
     },
     "cancelSeek": "Annulla ricerca",
+    "cancel": "Annulla",
+    "cancelledByMe": "Annullato da te prima di giocare",
+    "cancelledByThem": "Annullato da {{name}} prima di giocare",
     "stakes": "In palio {{win}} / {{loss}}",
     "stakesA11y": "Se vinci {{win}}, se perdi {{loss}}",
     "live": "In diretta",
@@ -503,8 +506,6 @@
     "lookingFor": "Cerco un avversario",
     "kindFriend": "Duello con amico in differita · conta per il livello",
     "kindRandom": "Avversario casuale in differita · conta per il livello",
-    "theyScored_one": "Ha fatto {{count}} parola",
-    "theyScored_other": "Ha fatto {{count}} parole",
     "expires": "scade {{when}}",
     "when": {
       "today": "oggi alle {{hour}}",
@@ -548,7 +549,6 @@
     "again": "Gioca ancora",
     "vsRandom": "In differita · avversario casuale",
     "vsFriend": "In differita contro {{name}}",
-    "vsOpponent": "In differita contro {{name}} ({{count}} parole)",
     "startError": "Non sono riuscito ad avviare il duello. Riprova.",
     "linkChallenges": "Sfide con link",
     "linkChallengesSub": "Più giocatori, stesse parole, classifica",

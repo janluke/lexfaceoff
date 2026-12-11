@@ -64,7 +64,7 @@ export function MatchesScreen({ initialTab, onPlay, onOpen, onChallenges, onBack
       {data && !items.length && <Muted style={styles.empty}>{t(`duels.empty.${current}`)}</Muted>}
       {items.map((d) => (
         <DuelRow key={d.id} d={d} tab={current} t={t}
-          onPlay={() => onPlay(d)} onDecline={d.kind === 'friend' ? () => void decline(d) : undefined} onOpen={() => onOpen(d)} />
+          onPlay={() => onPlay(d)} onDecline={() => void decline(d)} onOpen={() => onOpen(d)} />
       ))}
       {onChallenges && (
         <View style={{ marginTop: space.lg }}>
@@ -84,7 +84,6 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
   let detail = '';
   if (tab === 'toPlay') {
     detail = [
-      d.them && t('duels.theyScored', { count: d.them.solved }),
       d.stakes && t('duels.stakes', { win: signed(d.stakes.win), loss: signed(d.stakes.loss) }),
       d.expiresAt && t('duels.expires', { when: when(d.expiresAt, t) }),
     ].filter(Boolean).join(' · ');
@@ -95,7 +94,9 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
   } else if (d.status === 'declined') detail = t('duels.declined');
   else if (d.status === 'expired') detail = t('duels.expired');
   else if (d.status === 'cancelled') {
-    detail = d.me?.abandoned && d.them?.abandoned ? t('duels.discarded')
+    detail = d.cancelledBy === 'me' ? t('duels.cancelledByMe')
+      : d.cancelledBy === 'them' ? t('duels.cancelledByThem', { name: d.opponent?.name ?? '' })
+      : d.me?.abandoned && d.them?.abandoned ? t('duels.discarded')
       : d.me?.abandoned ? t('duels.discardedYou') : t('duels.discardedThem', { name: d.opponent?.name ?? '' });
   }
   else if (d.them?.abandoned && d.outcome === 'win') detail = t('duels.outcome.abandonedWin');
@@ -118,7 +119,7 @@ function DuelRow({ d, tab, t, onPlay, onDecline, onOpen }: {
       </View>
       {tab === 'toPlay' && (
         <View style={styles.actions}>
-          {onDecline && <Button label={t('duels.decline')} variant="ghost" size="sm" onPress={onDecline} />}
+          {onDecline && <Button label={t(d.kind === 'friend' ? 'duels.decline' : 'duels.cancel')} variant="ghost" size="sm" onPress={onDecline} />}
           <Button label={t('duels.play')} variant="primary" size="sm" onPress={onPlay} style={{ minWidth: 110 }} />
         </View>
       )}
