@@ -1,5 +1,7 @@
 **/node_modules
 **/dist
+# The prebuilt vosk-browser bundle is committed and needed by the web build.
+!vendor/vosk-browser/dist
 **/.wrangler
 **/.expo
 **/.dev.vars

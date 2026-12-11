@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  check:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # pnpm version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run typecheck
+      - run: pnpm run test
+      - name: Build web game
+        run: pnpm run game:build
+      - name: Build voice lab
+        run: pnpm run lab:build
+      # Bundles the Worker exactly as a deploy would, without uploading anything.
+      - name: Bundle server (dry run)
+        working-directory: apps/server
+        run: pnpm exec wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+
+  migrations:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        # Same major version as docker-compose.yml and the dev container.
+        image: postgres:16
+        env:
+          POSTGRES_USER: lfo
+          POSTGRES_PASSWORD: lfo
+          POSTGRES_DB: lexfaceoff
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U lfo -d lexfaceoff"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://lfo:lfo@localhost:5432/lexfaceoff
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations on an empty database
+        run: pnpm --filter server run migrate
+      # Migrations also run on every server start, so they must be repeatable.
+      - name: Apply migrations again (idempotency)
+        run: pnpm --filter server run migrate
+
+  docker:
+    name: Docker image (docker compose)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build server image
+        run: docker build -f docker/server.Dockerfile .
