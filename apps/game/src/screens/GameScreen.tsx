@@ -30,8 +30,10 @@ export interface GameVideo {
   /** This player's camera is being sent. */
   camera: boolean;
   mic: boolean;
-  /** Video available for this pair (adult accounts, friends). */
+  /** Media controls shown (online duel). */
   supported: boolean;
+  /** The camera button is shown (video allowed for this pair and turned on before the match); defaults to true. */
+  cameraAvailable?: boolean;
   onCamera: () => void;
   onMic: () => void;
   onReport?: () => void;
@@ -301,7 +303,9 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   const mediaControls = video?.supported ? (
     <View style={{ flexDirection: 'row', gap: 8 }}>
       <IconButton icon={video.mic ? Mic : MicOff} active={video.mic} translucent label={t(video.mic ? 'video.micTurnOff' : 'video.micTurnOn')} onPress={video.onMic} />
-      <IconButton icon={video.camera ? Video : VideoOff} active={video.camera} translucent label={t(video.camera ? 'video.cameraTurnOff' : 'video.cameraTurnOn')} onPress={video.onCamera} />
+      {video.cameraAvailable !== false && (
+        <IconButton icon={video.camera ? Video : VideoOff} active={video.camera} translucent label={t(video.camera ? 'video.cameraTurnOff' : 'video.cameraTurnOn')} onPress={video.onCamera} />
+      )}
     </View>
   ) : null;
 
