@@ -8,3 +8,4 @@
 .git
 apps/voice-lab/public/models
 apps/game/public/models
+.env

@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 /**
  * Design tokens for the "Studio di notte" look: ink-violet background, ivory tiles,
  * a violet-fuchsia accent for everything you can press or select, and two player colours.
@@ -29,6 +31,20 @@ export const colors = {
   bad: '#FF4D6A',
   scrim: 'rgba(13,11,30,0.85)',
   white: '#FFFFFF',
+};
+
+/**
+ * Modal layers (dialogs, sheets): a dark veil that also blurs the page on the web, a brighter rim
+ * and a deep shadow, so the surface clearly sits above the screen it covers.
+ */
+export const overlay = {
+  scrim: 'rgba(4,3,12,0.72)',
+  rim: '#3D3770',
+  /** Web only (react-native-web passes it through to CSS); native ignores it. */
+  blur: (Platform.OS === 'web' ? { backdropFilter: 'blur(6px)' } : {}) as object,
+  shadow: {
+    shadowColor: '#000', shadowOpacity: 0.6, shadowRadius: 40, shadowOffset: { width: 0, height: 20 }, elevation: 24,
+  },
 };
 
 /** Violet → fuchsia gradient of primary buttons, badges and selected markers. */
