@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { fonts, radius } from '../theme';
+import { playSound } from '../sound';
 
 /** Google's "G" mark, in its official colours (the logo must not be recoloured). */
 function GoogleMark({ size = 20 }: { size?: number }) {
@@ -24,7 +25,7 @@ export function GoogleButton({ label, onPress, disabled, loading }: {
   const off = disabled || loading;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!off, busy: !!loading }}
-      disabled={off} onPress={onPress}
+      disabled={off} onPress={() => { playSound('click'); onPress(); }}
       style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [
         s.button, (hovered || pressed) && !off && s.active, disabled && s.disabled,
       ]}>

@@ -53,6 +53,7 @@ import { OrganizeTournamentScreen } from './tournaments/OrganizeTournamentScreen
 import { OnlineTournamentScreen } from './tournaments/OnlineTournamentScreen';
 import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
 import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
+import { setSoundEnabled } from './sound';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
 type Screen =
@@ -174,6 +175,9 @@ function Main() {
     else if (n.kind === 'match-turn' || n.kind === 'duel-challenge') goOnline({ kind: 'matches' });
     else if (n.kind === 'tournament-invite' || n.kind === 'tournament-turn') goOnline({ kind: 'onlineTournament', id: n.ref });
   }, [goOnline]);
+
+  // Sound effects follow the setting everywhere (buttons, match, notifications).
+  useEffect(() => { setSoundEnabled(settings?.sound ?? true); }, [settings?.sound]);
 
   const updateSettings = useCallback((s: Settings) => {
     setSettings(s);

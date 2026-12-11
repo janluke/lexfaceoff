@@ -12,6 +12,7 @@ import {
 } from '@lexfaceoff/game-core';
 import { Card, Label, Monogram, Muted, Segmented } from '../components/ui';
 import { colors, fonts, radius, space } from '../theme';
+import { playSound } from '../sound';
 
 /** Rough length of one same-device duel (two 60 s clocks, pauses, hand-over). */
 export const LOCAL_MATCH_MINUTES = 3;
@@ -191,7 +192,7 @@ export function Schedule({ tournament, meId, highlight, onPick }: {
             <Label style={{ marginTop: 0 }}>{roundLabel(t, tournament, r)}</Label>
             <Card style={{ paddingVertical: space.xs }}>
               {ms.map((m, i) => (
-                <Pressable key={m.id} disabled={!onPick || !!m.result || !!tournament.ended} onPress={() => onPick?.(m)}
+                <Pressable key={m.id} disabled={!onPick || !!m.result || !!tournament.ended} onPress={() => { playSound('click'); onPick?.(m); }}
                   accessibilityRole={onPick && !m.result ? 'button' : undefined}
                   accessibilityLabel={`${nameOf(tournament, m.a)} – ${nameOf(tournament, m.b)}`}
                   style={[s.fixture, i > 0 && s.fixtureLine, highlight?.has(m.id) && s.fixtureHi]}>

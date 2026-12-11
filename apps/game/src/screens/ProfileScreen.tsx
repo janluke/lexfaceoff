@@ -12,6 +12,7 @@ import { accountErrorText } from '../account/errors';
 import { formatBirth } from '../account/birthdate';
 import { UsernameField, type UsernameState } from '../account/UsernameField';
 import type { Bests } from '../storage';
+import { playSound } from '../sound';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
 
@@ -119,7 +120,7 @@ export function ProfileScreen({ bests, onBack }: { bests: Bests; onBack: () => v
           return (
             <Pressable key={key} accessibilityRole="radio" accessibilityState={{ checked: selected }}
               accessibilityLabel={t(`profile.colors.${key}`)} disabled={busy}
-              onPress={() => !selected && void save({ avatarColor: key })}
+              onPress={() => { if (selected) return; playSound('click'); void save({ avatarColor: key }); }}
               style={[s.swatch, { backgroundColor: `${avatarColors[key]}26`, borderColor: selected ? avatarColors[key] : colors.line }]}>
               {selected
                 ? <Check size={22} color={avatarColors[key]} strokeWidth={3} />

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Linking, Platform, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { colors, fonts, radius } from '../theme';
+import { playSound } from '../sound';
 
 /**
  * Inviti per chi non ha l'app: WhatsApp, Telegram, condivisione di sistema e copia del link,
@@ -43,7 +44,7 @@ export function ShareButtons({ url, message, title }: { url: string; message: st
 
 function Btn({ label, onPress, color }: { label: string; onPress: () => void; color?: string }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [styles.btn, color && { borderColor: color }, pressed && { opacity: 0.7 }]}>
+    <Pressable onPress={() => { playSound('click'); onPress(); }} accessibilityRole="button" style={({ pressed }) => [styles.btn, color && { borderColor: color }, pressed && { opacity: 0.7 }]}>
       <Text style={[styles.label, color && { color }]}>{label}</Text>
     </Pressable>
   );

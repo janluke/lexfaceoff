@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { countByArea, type AppNotification, type NotificationArea } from '@lexfaceoff/game-core';
+import { playSound } from '../sound';
 import { acceptFriend, closeInvite, dismissNotification, getNotifications, markNotificationsSeen, removeFriend } from '../game/api';
 
 /** How often the list is refreshed while the app is in the foreground. */
@@ -41,6 +42,8 @@ export function useNotifications(enabled: boolean, { paused = false }: { paused?
   const [error, setError] = useState<string | null>(null);
   // Ignore responses that arrive after a newer request (or after sign-out).
   const generation = useRef(0);
+  // Unread count of the last answer; null until the first one (after enabling).
+  const lastUnread = useRef<number | null>(null);
 
   const refresh = useCallback(async () => {
     if (!enabled) return;
@@ -50,6 +53,9 @@ export function useNotifications(enabled: boolean, { paused = false }: { paused?
       if (gen !== generation.current) return;
       setItems(r.items);
       setUnread(r.unread);
+      // A short chime when something new arrives (not for what was already there at start-up).
+      if (lastUnread.current !== null && r.unread > lastUnread.current) playSound('notify');
+      lastUnread.current = r.unread;
       setError(null);
     } catch (e) {
       if (gen === generation.current) setError((e as Error).message);
@@ -60,6 +66,7 @@ export function useNotifications(enabled: boolean, { paused = false }: { paused?
 
   useEffect(() => {
     generation.current++;
+    lastUnread.current = null;
     if (enabled) return;
     setItems([]);
     setUnread(0);
@@ -90,6 +97,7 @@ export function useNotifications(enabled: boolean, { paused = false }: { paused?
   const markSeen = useCallback(() => {
     if (!enabled) return;
     setUnread(0);
+    if (lastUnread.current !== null) lastUnread.current = 0;
     void markNotificationsSeen().catch(() => {});
   }, [enabled]);
 

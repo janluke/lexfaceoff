@@ -11,6 +11,7 @@ import { GoogleButton } from './GoogleButton';
 import { UsernameField, type UsernameState } from './UsernameField';
 import { birthIso, type BirthParts } from './birthdate';
 import { accountErrorText } from './errors';
+import { playSound } from '../sound';
 
 export type SheetMode = 'signup' | 'signin' | 'complete';
 
@@ -166,7 +167,7 @@ export function AccountSheet({ visible, initialMode, me, onDone, onCancel, befor
                 label={mode === 'signin' ? t('account.sheet.signInSubmit') : mode === 'complete' ? t('account.sheet.completeSubmit') : t('account.sheet.submit')} />
 
               {mode !== 'complete' && (
-                <Pressable accessibilityRole="button" onPress={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(''); setTried(false); }}
+                <Pressable accessibilityRole="button" onPress={() => { playSound('click'); setMode(mode === 'signin' ? 'signup' : 'signin'); setError(''); setTried(false); }}
                   style={s.switch}>
                   <Body style={{ textAlign: 'center', fontSize: 15 }}>
                     {mode === 'signin' ? t('account.sheet.noAccount') : t('account.sheet.haveAccount')}{' '}

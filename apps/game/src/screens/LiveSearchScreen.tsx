@@ -7,6 +7,7 @@ import { Button, Monogram, Muted, Notice, Screen, ScreenHeader } from '../compon
 import { nativeDriver, prefersReducedMotion } from '../components/motion';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
 import { searchOpponent, type Search } from '../game/duels';
+import { playSound } from '../sound';
 
 type Phase =
   | { kind: 'searching'; since: number; notice?: 'requeued' | 'busy' }
@@ -41,6 +42,7 @@ export function LiveSearchScreen({ name, rating, onRoom, onBack }: {
         offset.current = off;
         if (msg.t === 'searching') setPhase({ kind: 'searching', since: msg.since - off });
         else if (msg.t === 'found') {
+          playSound('found');
           setPhase({ kind: 'found', opponent: msg.opponent, deadline: msg.deadline - (msg.serverNow - Date.now()), accepted: false, theyAccepted: false });
         } else if (msg.t === 'opponent-accepted') setPhase((p) => (p.kind === 'found' ? { ...p, theyAccepted: true } : p));
         else if (msg.t === 'requeued') setPhase((p) => ({ kind: 'searching', since: p.kind === 'searching' ? p.since : Date.now(), notice: 'requeued' }));

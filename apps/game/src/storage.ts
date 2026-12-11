@@ -3,6 +3,8 @@ import type { Curve, Score } from '@lexfaceoff/game-core';
 
 export interface Settings {
   voice: boolean;
+  /** Sound effects (buttons, match, notifications). */
+  sound: boolean;
   curve: Curve;
   names: [string, string];
   /** Level range required for a random opponent in differita (± points); null = automatic. */
@@ -10,7 +12,7 @@ export interface Settings {
 }
 
 const KEYS = { settings: 'lfo.settings', best: 'lfo.best', seen: 'lfo.seen' };
-const DEFAULT_SETTINGS: Settings = { voice: false, curve: 'progressiva', names: ['', ''], asyncRange: null };
+const DEFAULT_SETTINGS: Settings = { voice: false, sound: true, curve: 'progressiva', names: ['', ''], asyncRange: null };
 /** Quante parole già viste ricordare, per non riproporle subito. */
 const SEEN_LIMIT = 600;
 

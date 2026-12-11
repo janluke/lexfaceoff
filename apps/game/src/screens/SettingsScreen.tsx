@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { BookOpen, Mic, UserRound } from 'lucide-react-native';
+import { BookOpen, Mic, UserRound, Volume2 } from 'lucide-react-native';
 import { DEFAULT_MATCH_RULES } from '@lexfaceoff/game-core';
 import { Card, IconTile, Label, ListRow, Muted, Screen, ScreenHeader, Toggle } from '../components/ui';
 import { colors, fonts } from '../theme';
 import type { Settings } from '../storage';
 import { voiceSupported } from '../voice';
 
-/** Settings: voice answers, account and how to play. `account` replaces the default account row. */
+/** Settings: voice answers, sounds, account and how to play. `account` replaces the default account row. */
 export function SettingsScreen({ settings, onSettings, onAccount, account, onBack }: {
   settings: Settings;
   onSettings: (s: Settings) => void;
@@ -29,6 +29,14 @@ export function SettingsScreen({ settings, onSettings, onAccount, account, onBac
         </View>
         <Toggle label={t('home.voice')} value={settings.voice && voiceSupported} disabled={!voiceSupported}
           onChange={(voice) => onSettings({ ...settings, voice })} />
+      </Card>
+      <Card style={styles.row}>
+        <IconTile icon={Volume2} size={42} />
+        <View style={{ flex: 1 }}>
+          <Text style={styles.title}>{t('settings.sound')}</Text>
+          <Text style={styles.sub}>{t('settings.soundHint')}</Text>
+        </View>
+        <Toggle label={t('settings.sound')} value={settings.sound} onChange={(sound) => onSettings({ ...settings, sound })} />
       </Card>
       <Label>{t('settings.account')}</Label>
       {account ?? (onAccount && <ListRow icon={UserRound} title={t('account.title')} subtitle={t('settings.accountSub')} onPress={onAccount} />)}
