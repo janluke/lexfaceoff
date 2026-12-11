@@ -8,7 +8,7 @@ import {
   currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
-import { Keyboard } from '../components/game/Keyboard';
+import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
 import { Tiles, type TileTone } from '../components/game/Tiles';
 import { TimerRing } from '../components/game/TimerRing';
 import { PlayerPill } from '../components/game/PlayerPill';
@@ -269,7 +269,7 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
   const [w, setW] = useState(360);
   const p = s.players[0]!;
   const color = PLAYER_COLORS[0];
-  const showKeyboard = Platform.OS !== 'web' || w < WIDE_BREAKPOINT;
+  const showKeyboard = needsOnScreenKeyboard();
   return (
     <View style={styles.solo} onLayout={(e: LayoutChangeEvent) => setW(Math.min(e.nativeEvent.layout.width, 560))}>
       <View style={styles.soloHeader}>
@@ -281,12 +281,12 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
         </View>
       </View>
       <View style={{ alignItems: 'center' }}>
-        <TimerRing ms={remainingMs(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
+        <TimerRing ms={remainingMs(s, 0, now)} running={s.phase === 'playing'} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
       </View>
       {s.phase === 'countdown' ? (
         <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
       ) : (
-        <WordBoard s={s} now={now} width={w - 24} glow={color} />
+        <View style={{ marginTop: 16 }}><WordBoard s={s} now={now} width={w - 24} glow={color} /></View>
       )}
       {input.pill && <VoicePill status={input.pill} color={color} />}
       {input.micDenied && <Text style={styles.note}>{t('game.micDenied')}</Text>}
@@ -316,7 +316,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
   const order = wide ? (online ? [me, 1 - me] : [0, 1]) : (online ? [1 - me, me] : [0, 1]);
   const gap = 3;
   const half = wide ? { w: (area.w - gap) / 2, h: area.h } : { w: area.w, h: (area.h - gap) / 2 };
-  const showKeyboard = Platform.OS !== 'web' || !wide;
+  const showKeyboard = needsOnScreenKeyboard();
   const cameraOn = !!video && video.camera && !!video.local;
   const turn = useTurnHandover(s);
   const localTurn = ctl.local.includes(s.active);
@@ -369,7 +369,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               muted={i === me} topLeft={topLeft} pillLeft={wide && p === 0}
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
-              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
+              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={s.phase === 'playing' && i === s.active} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
                 solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>

@@ -1,8 +1,19 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Delete, Keyboard as KeyboardIcon } from 'lucide-react-native';
 import { accentGradient, colors, fonts } from '../../theme';
+
+/**
+ * Whether the on-screen keyboard is needed: always on phones and tablets (native apps), and on
+ * the web only for touch-first devices. A desktop browser (fine pointer that can hover) already
+ * has a physical keyboard, whatever the window width.
+ */
+export function needsOnScreenKeyboard(): boolean {
+  if (Platform.OS !== 'web') return true;
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return window.matchMedia('(pointer: coarse), (hover: none)').matches;
+}
 
 const ROWS = ['qwertyuiop', 'asdfghjkl', '⌫zxcvbnm⏎'];
 
