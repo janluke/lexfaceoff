@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   findAnswerInTranscript, findCandidates, isCorrect, maskWord, nearWordsFor, normalizeWord,
-  planReveal, seededRandom, visiblePositions,
+  DEFAULT_RULES, planReveal, readingDelayMs, seededRandom, visiblePositions,
 } from '../src';
 
 describe('normalizeWord', () => {
@@ -21,6 +21,18 @@ describe('reveal', () => {
     expect(visiblePositions(plan, 0, 2000).size).toBe(1);
     expect(visiblePositions(plan, 4100, 2000).size).toBe(3);
     expect(visiblePositions(plan, 999_999, 2000).has(5)).toBe(false);
+  });
+  it('la seconda lettera aspetta il ritardo iniziale, poi una ogni intervallo', () => {
+    const plan = planReveal(8, seededRandom(1));
+    expect(visiblePositions(plan, 2900, 2000, 3000).size).toBe(1);
+    expect(visiblePositions(plan, 3000, 2000, 3000).size).toBe(2);
+    expect(visiblePositions(plan, 4900, 2000, 3000).size).toBe(2);
+    expect(visiblePositions(plan, 5000, 2000, 3000).size).toBe(3);
+  });
+  it('tempo di lettura proporzionale alla definizione, con minimo e massimo', () => {
+    expect(readingDelayMs('Bisestile', DEFAULT_RULES)).toBe(1500);
+    expect(readingDelayMs('Guida una comunità di monaci benedettini', DEFAULT_RULES)).toBe(40 * 50);
+    expect(readingDelayMs('x'.repeat(200), DEFAULT_RULES)).toBe(4000);
   });
   it('maschera la parola', () => {
     expect(maskWord('naso', new Set([0]))).toEqual(['n', null, null, null]);
