@@ -11,11 +11,11 @@ import type { MatchController } from '../game/controller';
 import { Clock } from '../components/Clock';
 import { Keyboard } from '../components/Keyboard';
 import { WordCells } from '../components/WordCells';
-import { colors } from '../theme';
+import { colors, PLAYER_COLORS } from '../theme';
 import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 
-export const PLAYER_COLORS = [colors.accent, colors.p2];
+export { PLAYER_COLORS };
 
 export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
   ctl: MatchController;

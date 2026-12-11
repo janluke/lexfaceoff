@@ -103,5 +103,5 @@ const styles = StyleSheet.create({
   scores: { flexDirection: 'row', gap: 12 },
   scoreBox: { flex: 1, backgroundColor: colors.panel, borderRadius: 12, padding: 14, alignItems: 'center', gap: 2 },
   big: { color: colors.text, fontSize: 48, fontWeight: '800' },
-  wordRow: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.border, paddingVertical: 6 },
+  wordRow: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingVertical: 6 },
 });

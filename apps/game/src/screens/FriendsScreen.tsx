@@ -126,7 +126,7 @@ export function FriendsScreen({ name, initialCode, onName, onChallenge, onDuel, 
         <View key={f.id} style={{ backgroundColor: colors.panel, borderRadius: 12, padding: 12, gap: 10 }}>
           <View style={ui.row}>
             <Text style={ui.text}>
-              <Text style={{ color: f.online ? colors.good : colors.border }}>● </Text>{f.name}
+              <Text style={{ color: f.online ? colors.good : colors.line }}>● </Text>{f.name}
             </Text>
             <Text style={ui.muted}>{f.online ? t('friends.online') : t('friends.offline')}</Text>
           </View>

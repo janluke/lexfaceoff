@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
   name: { fontSize: 14, fontWeight: '600', flexShrink: 1 },
   score: { color: colors.text, fontSize: 14, fontWeight: '700' },
   secs: { color: colors.text, fontSize: 32, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  track: { height: 6, borderRadius: 3, backgroundColor: colors.cell, overflow: 'hidden' },
+  track: { height: 6, borderRadius: 3, backgroundColor: colors.cellEmpty, overflow: 'hidden' },
   bar: { height: 6 },
 });

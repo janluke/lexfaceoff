@@ -53,6 +53,6 @@ const styles = StyleSheet.create({
   wrap: { gap: 8 },
   title: { color: colors.muted, fontSize: 14 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  btn: { flexGrow: 1, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: colors.panel, alignItems: 'center' },
+  btn: { flexGrow: 1, borderWidth: 1, borderColor: colors.line, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, backgroundColor: colors.panel, alignItems: 'center' },
   label: { color: colors.text, fontSize: 15, fontWeight: '600' },
 });

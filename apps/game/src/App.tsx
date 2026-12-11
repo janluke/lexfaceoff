@@ -3,6 +3,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold } from '@expo-google-fonts/lexend';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { useTranslation } from 'react-i18next';
 import { buildDeck, compareScores, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
 import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
@@ -57,6 +60,10 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [settings, setSettings] = useState<Settings | null>(null);
   const [bests, setBests] = useState<Bests>({});
+  // Fonts are bundled with the app; if loading fails we still render with system fonts.
+  const [fontsLoaded, fontError] = useFonts({
+    Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold,
+  });
 
   useEffect(() => {
     void (async () => {
@@ -172,7 +179,7 @@ export default function App() {
   }, []);
 
   let body: React.ReactNode = null;
-  if (screen.kind === 'loading' || !settings) body = null;
+  if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
   else if (screen.kind === 'home') {
     body = (
       <HomeScreen settings={settings} bests={bests} onSettings={updateSettings} onSolo={() => void startSolo()}

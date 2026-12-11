@@ -4,9 +4,9 @@ import { colors } from '../theme';
 type Tone = 'normal' | 'good' | 'muted' | 'typed' | 'bad';
 
 const toneStyle: Record<Tone, { bg: string; fg: string }> = {
-  normal: { bg: colors.cell, fg: colors.text },
+  normal: { bg: colors.cellEmpty, fg: colors.text },
   good: { bg: '#24402f', fg: colors.good },
-  muted: { bg: colors.cell, fg: colors.muted },
+  muted: { bg: colors.cellEmpty, fg: colors.muted },
   typed: { bg: 'transparent', fg: colors.accent },
   bad: { bg: '#40242a', fg: colors.bad },
 };
@@ -22,7 +22,7 @@ export function WordCells({ letters, tone = 'normal' }: { letters: (string | nul
     <View style={[styles.row, { gap }]}>
       {letters.map((c, i) => (
         <View key={i} style={[styles.cell, { width: size, height: size * 1.25, backgroundColor: t.bg },
-          tone === 'typed' && { borderBottomWidth: 2, borderColor: colors.border, borderRadius: 0 }]}>
+          tone === 'typed' && { borderBottomWidth: 2, borderColor: colors.line, borderRadius: 0 }]}>
           <Text style={[styles.text, { fontSize: size * 0.6, color: t.fg }]}>{(c ?? '').toUpperCase()}</Text>
         </View>
       ))}
