@@ -111,11 +111,13 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
   // Partita in corso
   if (ctl && match && match.phase !== 'over') {
     const opponentUid = room?.players[1 - you]?.uid;
+    // Random opponents are strangers: never any video.
+    const strangers = room?.random === true;
     return (
       <GameScreen ctl={ctl} voice={voice} onFinished={() => {}} video={{
         you, local: video.local, remote: video.remote,
         camera: video.wants && video.camera, mic: video.mic,
-        supported: video.supported && !video.denied,
+        supported: video.supported && !video.denied && !strangers,
         onCamera: () => (video.active ? video.setCamera(!video.camera) : video.toggle()),
         onMic: () => video.setMic(!video.mic),
         onReport: opponentUid ? () => { if (video.wants) video.toggle(); void reportUser(opponentUid, 'inappropriate').catch(() => {}); } : undefined,
@@ -156,7 +158,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, onExit }: {
           </Card>
         ))}
         {room.players.length < 2 && <Notice>{t('online.waiting', { code: joined })}</Notice>}
-        <VideoBar video={video} opponentUid={room.players[1 - you]?.uid} />
+        {room.random !== true && <VideoBar video={video} opponentUid={room.players[1 - you]?.uid} />}
         {video.active && (
           <View style={{ flexDirection: 'row', gap: 8, height: 160 }}>
             <VideoView stream={video.local} mirror muted style={{ flex: 1, borderRadius: 12 }} />

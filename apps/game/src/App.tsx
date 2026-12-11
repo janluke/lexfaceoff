@@ -17,7 +17,7 @@ import { ResultsScreen } from './screens/ResultsScreen';
 import { OnlineScreen } from './screens/OnlineScreen';
 import { serverUrl } from './game/online';
 import {
-  createChallenge, friendsOverview, getChallenge, markInviteSeen, sendInvites, submitEntry,
+  ApiError, createChallenge, friendsOverview, isAccountError, getChallenge, markInviteSeen, sendInvites, submitEntry,
   type ChallengeEntry, type Friend, type Invite, type ServerChallenge,
 } from './game/api';
 import { createRoom } from './game/online';
@@ -32,9 +32,14 @@ import { ProfileScreen } from './screens/ProfileScreen';
 import { AccountProvider, useAccount } from './account/AccountContext';
 import { AccountSettingsSection } from './account/AccountSettingsSection';
 import { shortId } from '@lexfaceoff/quiz-data';
-import { Body, Button, Screen, ScreenHeader } from './components/ui';
+import { Body, Button, Notice, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
 import { prepareMic } from './voice';
+import { MatchesScreen } from './screens/MatchesScreen';
+import { LiveSearchScreen } from './screens/LiveSearchScreen';
+import { DuelResultScreen } from './screens/DuelResultScreen';
+import { RandomOpponentSection } from './screens/RandomOpponentSection';
+import { myDuels, playDuel, startFriendDuel, startRandomDuel, submitDuel, type DuelStart, type Level } from './game/duels';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
 type Screen =
@@ -51,6 +56,9 @@ type Screen =
   | { kind: 'challengeDetail'; id: string }
   | { kind: 'profile' }
   | { kind: 'friends'; code?: string }
+  | { kind: 'matches' }
+  | { kind: 'liveSearch' }
+  | { kind: 'duelResult'; id: string; saving: boolean; saveError?: string | null }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string };
 
@@ -62,6 +70,8 @@ interface LocalGameSpec {
   challenge?: Challenge;
   /** Sfida salvata sul server. */
   server?: ServerChallenge;
+  /** Duel in differita: fixed words, the result goes to the server and counts for the level. */
+  duel?: DuelStart;
   seen?: ReadonlySet<string>;
 }
 
@@ -76,7 +86,7 @@ export default function App() {
 }
 
 /** Screens that talk to the server: entering one needs an account (no guests online). */
-type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' }>;
+type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'challenges' | 'challengeDetail' | 'friends' | 'matches' }>;
 
 function Main() {
   const { t } = useTranslation();
@@ -184,7 +194,51 @@ function Main() {
     });
   }, [settings, t, readyMic]);
 
+  // ---- Gioca online: level, random opponent, duels in differita ----
+  const [level, setLevel] = useState<Level | null>(null);
+  const [toPlay, setToPlay] = useState(0);
+  const [onlineError, setOnlineError] = useState<string | null>(null);
+  const [startingDuel, setStartingDuel] = useState(false);
+  useEffect(() => {
+    if (screen.kind !== 'onlineMenu' || !serverUrl()) return;
+    setOnlineError(null);
+    myDuels().then((d) => { setLevel(d.rating); setToPlay(d.toPlay.length); }, () => {});
+  }, [screen.kind]);
+
+  const playDuelGame = useCallback(async (start: DuelStart) => {
+    if (!settings) return;
+    await readyMic();
+    setScreen({
+      kind: 'local',
+      game: { key: Date.now(), players: [{ id: 'p0', name: account.me?.name || t('players.you') }], seed: newSeed(), curve: start.curve, duel: start },
+    });
+  }, [settings, t, readyMic, account.me?.name]);
+
+  /** Starts a duel in differita (random or with a friend) and goes straight to the game. */
+  const startDuel = useCallback(async (get: () => Promise<DuelStart>) => {
+    setStartingDuel(true);
+    setOnlineError(null);
+    try {
+      await playDuelGame(await get());
+    } catch (e) {
+      if (isAccountError(e)) return requireAccount(() => setScreen({ kind: 'onlineMenu' }), JSON.stringify({ kind: 'onlineMenu' }));
+      const code = e instanceof ApiError ? e.code : '';
+      setOnlineError(code === 'too-many-waiting' ? t('duels.tooMany') : t('duels.startError'));
+      setScreen((cur) => (cur.kind === 'local' ? cur : { kind: 'onlineMenu' }));
+    } finally {
+      setStartingDuel(false);
+    }
+  }, [playDuelGame, requireAccount, t]);
+
   const finished = useCallback(async (game: LocalGameSpec, state: MatchState) => {
+    if (game.duel) {
+      const id = game.duel.id;
+      const words = state.players[0]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: r.ms }));
+      setTimeout(() => setScreen({ kind: 'duelResult', id, saving: true }), 900);
+      const saveError = words.length ? await submitDuel(id, words).then(() => null, (e: Error) => e.message) : null;
+      setTimeout(() => setScreen((cur) => (cur.kind === 'duelResult' && cur.id === id ? { ...cur, saving: false, saveError } : cur)), 950);
+      return;
+    }
     let newBest = false;
     if (state.players.length === 1) {
       const score = playerScore(state.players[0]!);
@@ -233,8 +287,23 @@ function Main() {
     body = <HotseatSetupScreen settings={settings} onSettings={updateSettings} onPlay={() => void startHotseat()}
       onBack={() => setScreen({ kind: 'offline' })} />;
   } else if (screen.kind === 'onlineMenu') {
-    body = <OnlineMenuScreen toPlay={0} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'challenges' })}
-      onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome} />;
+    body = <OnlineMenuScreen toPlay={toPlay} onFriendDuel={() => setScreen({ kind: 'friends' })} onMatches={() => setScreen({ kind: 'matches' })}
+      onRoomCode={() => setScreen({ kind: 'online' })} onBack={goHome}
+      extra={<>
+        <RandomOpponentSection name={account.me?.name ?? ''} level={level} busy={startingDuel}
+          onAsync={() => void startDuel(startRandomDuel)} onLive={() => setScreen({ kind: 'liveSearch' })} />
+        {onlineError && <Notice tone="error">{onlineError}</Notice>}
+      </>} />;
+  } else if (screen.kind === 'matches') {
+    body = <MatchesScreen onPlay={(d) => void startDuel(() => playDuel(d.id))} onOpen={(d) => setScreen({ kind: 'duelResult', id: d.id, saving: false })}
+      onChallenges={() => setScreen({ kind: 'challenges' })} onBack={() => setScreen({ kind: 'onlineMenu' })} />;
+  } else if (screen.kind === 'liveSearch') {
+    body = <LiveSearchScreen name={account.me?.name ?? ''} rating={level?.rating ?? null} onRoom={(code) => setScreen({ kind: 'online', code })}
+      onBack={() => setScreen({ kind: 'onlineMenu' })} />;
+  } else if (screen.kind === 'duelResult') {
+    body = <DuelResultScreen id={screen.id} name={account.me?.name || t('players.you')} saving={screen.saving} saveError={screen.saveError}
+      onAgain={(d) => void startDuel(d.kind === 'friend' && d.opponent ? () => startFriendDuel(d.opponent!.id) : startRandomDuel)}
+      onMatches={() => setScreen({ kind: 'matches' })} onHome={goHome} />;
   } else if (screen.kind === 'settings') {
     body = <SettingsScreen settings={settings} onSettings={updateSettings} account={serverUrl() ? <AccountSettingsSection /> : undefined} onBack={goHome} />;
   } else if (screen.kind === 'challengeIntro') {
@@ -250,11 +319,8 @@ function Main() {
   } else if (screen.kind === 'challengeDetail') {
     body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); goOnline({ kind: 'challenges' }); }} />;
   } else if (screen.kind === 'friends') {
-    const challengeFriend = async (f: Friend) => {
-      const c = await createChallenge(settings.curve);
-      await sendInvites([f.id], 'challenge', c.id);
-      startServerChallenge(await getChallenge(c.id));
-    };
+    // Duel in differita with this friend: same words, each plays when they want, counts for the level.
+    const challengeFriend = (f: Friend) => startDuel(() => startFriendDuel(f.id));
     const duelFriend = async (f: Friend) => {
       const code = await createRoom(settings.curve);
       await sendInvites([f.id], 'duel', code);
@@ -309,11 +375,13 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
   const { t } = useTranslation();
   const deck = useMemo(() => {
     const rest = buildDeck(getQuizzes('it'), game.seed, game.curve, game.seen);
-    const fixed = game.server?.quizIds ?? game.challenge?.ids;
+    const fixed = game.duel?.quizIds ?? game.server?.quizIds ?? game.challenge?.ids;
     return fixed ? prefixDeck(quizzesByShortIds(fixed), rest) : rest;
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
-  const label = game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
+  const opp = game.duel?.opponent;
+  const label = game.duel ? (opp ? (typeof opp.solved === 'number' ? t('duels.vsOpponent', { name: opp.name, count: opp.solved }) : t('duels.vsFriend', { name: opp.name })) : t('duels.vsRandom'))
+    : game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
     : game.server ? t('challenge.title', { name: game.server.creator.name })
       : game.players.length === 1 ? t(`home.curve.${game.curve}`) : undefined;
   return (

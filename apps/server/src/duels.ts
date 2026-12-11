@@ -83,7 +83,7 @@ export async function startRandomDuel(db: Pool, user: User): Promise<Res> {
   const me = await getRating(db, user.id);
   const claimed = await tx(db, async (c) => {
     const { rows } = await c.query(
-      `SELECT d.id, d.player_a, d.a_rating, d.quiz_ids, d.curve, d.a_finished_at FROM duel d
+      `SELECT d.id, d.player_a, d.a_rating, d.quiz_ids, d.curve, d.a_finished_at, d.a_solved FROM duel d
        WHERE d.kind = 'random' AND d.status = 'open' AND d.player_b IS NULL AND d.a_finished_at IS NOT NULL
          AND d.player_a <> $1 AND NOT ${BLOCKED_SQL}
        ORDER BY abs(d.a_rating - $2), d.a_finished_at
@@ -95,7 +95,7 @@ export async function startRandomDuel(db: Pool, user: User): Promise<Res> {
     const them = await getRating(c, pick.player_a);
     return {
       id: pick.id as string, kind: 'random' as const, curve: pick.curve as string, quizIds: pick.quiz_ids as string[],
-      opponent: { id: pick.player_a as string, name: await userName(c, pick.player_a), rating: them.rating },
+      opponent: { id: pick.player_a as string, name: await userName(c, pick.player_a), rating: them.rating, solved: pick.a_solved as number },
     };
   });
   if (claimed) return { status: 200, body: claimed };
@@ -139,13 +139,16 @@ export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
   const { rows } = await db.query(
     `UPDATE duel SET b_started_at = now()
      WHERE id = $1 AND player_b = $2 AND status = 'open' AND b_started_at IS NULL AND a_finished_at IS NOT NULL
-     RETURNING id, kind, curve, quiz_ids, player_a`, [id, user.id]);
+     RETURNING id, kind, curve, quiz_ids, player_a, a_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
   const them = await getRating(db, d.player_a);
   return {
     status: 200,
-    body: { id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids, opponent: { id: d.player_a, name: await userName(db, d.player_a), rating: them.rating } },
+    body: {
+      id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids,
+      opponent: { id: d.player_a, name: await userName(db, d.player_a), rating: them.rating, solved: d.a_solved },
+    },
   };
 }
 
@@ -232,14 +235,15 @@ export type DuelListItem = {
   id: string;
   kind: Kind;
   status: 'open' | 'finished' | 'declined' | 'expired';
-  opponent: { id: string; name: string } | null;
+  /** The opponent with their current level; null while a random duel waits for one. */
+  opponent: { id: string; name: string; rating: number } | null;
   createdAt: string;
   /** When the current state began (e.g. when it became your turn). */
   since: string;
   /** When an open duel expires, if nobody plays it. */
   expiresAt: string | null;
   me: { solved: number; tiebreakMs: number } | null;
-  /** The opponent's result: only once you have played. */
+  /** The opponent's result (score only: their words are shown once you have played). */
   them: { solved: number; tiebreakMs: number } | null;
   outcome: 'win' | 'loss' | 'draw' | null;
   delta: number | null;
@@ -247,22 +251,28 @@ export type DuelListItem = {
   inProgress: boolean;
 };
 
-const LIST_SQL = `
-  SELECT d.*, ua.name AS a_name, ub.name AS b_name FROM duel d
+/** Duels of user $1 with names and current levels of both players, filtered by `where`. */
+const listSql = (where: string) => `
+  SELECT d.*, ua.name AS a_name, ub.name AS b_name,
+    coalesce(ra.rating, ${DEFAULT_RATING}) AS a_level, coalesce(rb.rating, ${DEFAULT_RATING}) AS b_level FROM duel d
   JOIN "user" ua ON ua.id = d.player_a
   LEFT JOIN "user" ub ON ub.id = d.player_b
-  WHERE (d.player_a = $1 OR d.player_b = $1)
-    AND (d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired') AND d.finished_at > now() - interval '60 days'))
+  LEFT JOIN player_rating ra ON ra.user_id = d.player_a
+  LEFT JOIN player_rating rb ON rb.user_id = d.player_b
+  WHERE (d.player_a = $1 OR d.player_b = $1) AND ${where}
   ORDER BY coalesce(d.finished_at, d.created_at) DESC LIMIT 100`;
 
-function toItem(r: DuelRow & { a_name: string; b_name: string | null }, me: string): DuelListItem {
+type ListRow = DuelRow & { a_name: string; b_name: string | null; a_level: number; b_level: number };
+
+function toItem(r: ListRow, me: string): DuelListItem {
   const mine = r.player_a === me ? 'a' : 'b';
   const theirs = mine === 'a' ? 'b' : 'a';
   const res = (s: 'a' | 'b') => (r[`${s}_finished_at`] ? { solved: r[`${s}_solved`]!, tiebreakMs: r[`${s}_tiebreak_ms`]! } : null);
   const myRes = res(mine);
-  const theirRes = myRes ? res(theirs) : null;
+  const theirRes = res(theirs);
   const oppId = mine === 'a' ? r.player_b : r.player_a;
   const oppName = mine === 'a' ? r.b_name : r.a_name;
+  const oppLevel = mine === 'a' ? r.b_level : r.a_level;
   const finished = r.status === 'finished';
   const score = finished && myRes && theirRes ? duelOutcome(myRes, theirRes) : null;
   const openSince = r.a_finished_at ?? r.created_at;
@@ -270,7 +280,7 @@ function toItem(r: DuelRow & { a_name: string; b_name: string | null }, me: stri
     id: r.id,
     kind: r.kind,
     status: r.status as DuelListItem['status'],
-    opponent: oppId ? { id: oppId, name: oppName ?? '' } : null,
+    opponent: oppId ? { id: oppId, name: oppName ?? '', rating: oppLevel } : null,
     createdAt: r.created_at.toISOString(),
     since: (r.finished_at ?? (mine === 'a' ? r.a_finished_at ?? r.created_at : openSince)).toISOString(),
     expiresAt: r.status === 'open' && r.a_finished_at && !r.b_started_at
@@ -286,12 +296,16 @@ function toItem(r: DuelRow & { a_name: string; b_name: string | null }, me: stri
 /** "Partite": duels to play, waiting for the opponent, and finished (last 60 days), plus your level. */
 export async function myDuels(db: Pool, user: User) {
   await settleStale(db, user.id);
-  const { rows } = await db.query(LIST_SQL, [user.id]);
+  const { rows } = await db.query(listSql(
+    `(d.status = 'open' OR (d.status IN ('finished', 'declined', 'expired') AND d.finished_at > now() - interval '60 days'))`), [user.id]);
   const items = rows.map((r) => toItem(r, user.id));
   const toPlay = items.filter((i) => i.status === 'open' && !i.me && !i.inProgress);
   const waiting = items.filter((i) => i.status === 'open' && (i.me || i.inProgress));
   const finished = items.filter((i) => i.status !== 'open');
-  return { rating: await getRating(db, user.id), toPlay, waiting, finished };
+  const week = await db.query(
+    `SELECT coalesce(sum(CASE WHEN player_a = $1 THEN a_delta ELSE b_delta END), 0)::int AS d FROM duel
+     WHERE (player_a = $1 OR player_b = $1) AND status = 'finished' AND finished_at > now() - interval '7 days'`, [user.id]);
+  return { rating: { ...(await getRating(db, user.id)), week: week.rows[0].d as number }, toPlay, waiting, finished };
 }
 
 export interface DuelToPlay {
@@ -317,10 +331,7 @@ export async function duelsToPlay(db: Pool, userId: string): Promise<DuelToPlay[
 
 /** One duel, with both games word by word once you have played (for the results screen). */
 export async function getDuel(db: Pool, user: User, id: string): Promise<Res> {
-  const { rows } = await db.query(
-    `SELECT d.*, ua.name AS a_name, ub.name AS b_name FROM duel d
-     JOIN "user" ua ON ua.id = d.player_a LEFT JOIN "user" ub ON ub.id = d.player_b
-     WHERE d.id = $1 AND (d.player_a = $2 OR d.player_b = $2)`, [id, user.id]);
+  const { rows } = await db.query(listSql('d.id = $2'), [user.id, id]);
   const r = rows[0];
   if (!r) return { status: 404, body: { error: 'not-found' } };
   const item = toItem(r, user.id);
