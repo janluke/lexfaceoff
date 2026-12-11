@@ -9589,5 +9589,21 @@
   "word": "voler",
   "reason": "scartata da Claude: forma tronca di volere",
   "candidates": []
+ },
+ {
+  "word": "moltitudine",
+  "reason": "tolta da Jan: definizione sbagliata (non è il Vangelo a sfamare la folla, e mancano i pesci)",
+  "candidates": [
+   {
+    "clue": "Il Vangelo la sfama con cinque pani",
+    "verification": {
+     "pattern": "m _ l t i _ _ _ _ _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ]
  }
 ]
