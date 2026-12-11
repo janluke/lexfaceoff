@@ -99,6 +99,8 @@ export interface RunnerOptions {
   concurrency: number;
   log: (msg: string) => void;
   label: string;
+  /** Riprende un batch già inviato (id msgbatch_...) invece di crearne uno nuovo: gli id delle richieste devono coincidere. */
+  resumeBatchId?: string;
 }
 
 /** Esegue più richieste JSON, in diretta o con l'API batch. Le richieste fallite mancano dal risultato. */
@@ -128,18 +130,20 @@ export async function runJsonRequests<T>(reqs: JsonRequest[], o: RunnerOptions):
 
   // Message Batches: metà prezzo. Il batch non accetta fallbacks né streaming.
   o.usage.batchDiscount = true;
-  const batch = await o.client.messages.batches.create({
-    requests: reqs.map((r) => ({
-      custom_id: r.id,
-      params: {
-        model: o.model,
-        max_tokens: 32000,
-        system: [{ type: 'text' as const, text: r.system, cache_control: { type: 'ephemeral' as const } }],
-        messages: [{ role: 'user' as const, content: r.user }],
-        output_config: { effort: o.effort, format: { type: 'json_schema' as const, schema: r.schema } },
-      },
-    })),
-  });
+  const batch = o.resumeBatchId
+    ? await o.client.messages.batches.retrieve(o.resumeBatchId)
+    : await o.client.messages.batches.create({
+        requests: reqs.map((r) => ({
+          custom_id: r.id,
+          params: {
+            model: o.model,
+            max_tokens: 32000,
+            system: [{ type: 'text' as const, text: r.system, cache_control: { type: 'ephemeral' as const } }],
+            messages: [{ role: 'user' as const, content: r.user }],
+            output_config: { effort: o.effort, format: { type: 'json_schema' as const, schema: r.schema } },
+          },
+        })),
+      });
   o.log(`  ${o.label}: batch ${batch.id} con ${reqs.length} richieste`);
   for (;;) {
     const b = await o.client.messages.batches.retrieve(batch.id);

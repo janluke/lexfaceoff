@@ -19,6 +19,7 @@ import { mulberry32, shuffle } from './random';
 import type { StyleExample } from './style';
 import type { LexiconEntry, Quiz, Verification } from './types';
 import { judgeSolver, passes, solverPattern } from './verify';
+import { runFactcheck, verifyFixes } from './factcheck';
 
 export function lexicalLevel(e: LexiconEntry): number {
   return levelFromScore(lexicalDifficulty(e.zipf, e.norm.length, e.deMauro));
@@ -91,6 +92,8 @@ export interface PipelineOptions {
   clues: number;
   /** Usa l'API Message Batches (metà prezzo). */
   batchApi: boolean;
+  /** Verifica dei fatti sui quiz accettati (default sì). */
+  factcheck?: boolean;
   log: (msg: string) => void;
 }
 
@@ -104,12 +107,13 @@ export interface Rejected {
 export interface PipelineResult {
   quizzes: Quiz[];
   rejected: Rejected[];
-  usage: { generation: Usage; solver: Usage };
+  usage: { generation: Usage; solver: Usage; factcheck: Usage };
 }
 
 export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promise<PipelineResult> {
   const genUsage = new Usage();
   const solverUsage = new Usage();
+  const factUsage = new Usage();
   const system = generationSystem(o.examples, o.clues);
   const runner = (model: string, effort: Effort, usage: Usage, label: string) => ({
     client: o.client,
@@ -217,5 +221,57 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
       createdAt: now,
     });
   });
-  return { quizzes, rejected, usage: { generation: genUsage, solver: solverUsage } };
+  if (o.factcheck !== false && quizzes.length > 0) {
+    await applyFactcheck(
+      quizzes,
+      rejected,
+      runner(o.model, o.effort, factUsage, 'fatti'),
+      runner(o.solverModel, o.solverEffort, solverUsage, 'verifica correzioni'),
+    );
+  }
+  return { quizzes, rejected, usage: { generation: genUsage, solver: solverUsage, factcheck: factUsage } };
+}
+
+/**
+ * 4. Verifica dei fatti sui quiz accettati. Un errore si corregge con la definizione proposta solo se questa
+ * supera regole e risolutore; altrimenti il quiz va tra gli scartati. I dubbi restano, annotati per la revisione.
+ */
+async function applyFactcheck(
+  quizzes: Quiz[],
+  rejected: Rejected[],
+  factRunner: Parameters<typeof runFactcheck>[1],
+  solverRunner: Parameters<typeof verifyFixes>[1],
+): Promise<void> {
+  const facts = await runFactcheck(
+    quizzes.map((q) => ({ id: q.id, word: q.word, sense: q.sense, clue: q.clue })),
+    factRunner,
+  );
+  const errors = quizzes.filter((q) => facts.get(q.id)?.verdict === 'errore');
+  const fixes = await verifyFixes(
+    errors.map((q) => ({ id: q.id, word: q.word, fix: facts.get(q.id)!.fix })),
+    solverRunner,
+  );
+  for (let i = quizzes.length - 1; i >= 0; i--) {
+    const q = quizzes[i]!;
+    const f = facts.get(q.id);
+    if (!f || f.verdict === 'ok') continue;
+    if (f.verdict === 'dubbio') {
+      q.factcheck = { verdict: 'dubbio', category: f.category, reason: f.reason, proposedFix: f.fix };
+      continue;
+    }
+    const v = fixes.get(q.id);
+    if (v && passes(v)) {
+      q.factcheck = { verdict: 'errore', category: f.category, reason: f.reason, previousClue: q.clue };
+      q.clue = f.fix;
+      q.id = `it-${q.norm}-${createHash('sha1').update(f.fix).digest('hex').slice(0, 6)}`;
+      q.verification = v;
+    } else {
+      quizzes.splice(i, 1);
+      rejected.push({
+        word: q.word,
+        reason: `fatto sbagliato: ${f.reason}`,
+        candidates: [{ clue: q.clue, verification: q.verification }, ...(f.fix ? [{ clue: f.fix, verification: v }] : [])],
+      });
+    }
+  }
 }

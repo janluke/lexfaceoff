@@ -1,18 +1,21 @@
-// Riconoscimento vocale nel browser: Vosk (WASM), offline, con vocabolario ristretto ai candidati.
-// I file del modello e del worker stanno in public/ (vedi scripts/prepare-web.mjs).
-// Vosk è la nostra build in vendor/vosk-browser: aggiunge le ipotesi alternative (setMaxAlternatives).
+// Speech recognition in the browser: Vosk (WASM), offline, with a large vocabulary of common words.
+// Model and worker files live in public/ (see scripts/prepare-web.mjs).
+// Vosk is our build in vendor/vosk-browser: it adds alternative hypotheses (setMaxAlternatives).
 import { createModel, type KaldiRecognizer, type Model } from '@lexfaceoff/vosk-browser';
 import type { GameQuiz, LexiconEntry, NearWords } from '@lexfaceoff/game-core';
-import { hintsFor, toLexicon } from './hints';
+import { openVocabularyFor, toLexicon } from './hints';
 import { MIC_DENIED, type MicPermission, type VoiceCallbacks, type VoiceSession } from './types';
 
-const MAX_HINTS = 800;
 /**
- * Ipotesi alternative per ogni risultato finale. La risposta è giusta se la soluzione è tra queste:
- * le varianti vicine nella grammatica fanno rifiutare "carrozziere" per "carrozzeria", le alternative
- * evitano di rifiutare la parola giusta quando Vosk esita tra lei e una variante (compressore/compressori).
+ * Words in the recognizer's vocabulary. Measured on synthetic speech: with 800 candidates ~20% of
+ * similar-sounding words were taken for the answer; with 20,000 common words ~3%.
  */
-const MAX_ALTERNATIVES = 10;
+const VOCABULARY_SIZE = 20000;
+/**
+ * Alternative hypotheses per final result: the answer counts if it is among them, so a correctly
+ * spoken word isn't lost when Vosk hesitates between it and a close variant (compressore/compressori).
+ */
+const MAX_ALTERNATIVES = 3;
 /**
  * Modello Vosk italiano (48 MB): mirror su Hugging Face, che permette il download da altri siti.
  * Non sta tra i file dell'app perché supera il limite di 25 MB per file di Cloudflare Workers.
@@ -26,7 +29,7 @@ let client: Model | null = null;
 
 export const voiceSupported =
   typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
-export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, near, q, MAX_HINTS);
+export const hintsForQuiz = (q: GameQuiz) => openVocabularyFor(lexicon, near, q, VOCABULARY_SIZE);
 
 const MIC_CONSTRAINTS: MediaStreamConstraints = {
   audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },

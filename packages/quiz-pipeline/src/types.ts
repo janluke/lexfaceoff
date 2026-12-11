@@ -58,6 +58,18 @@ export interface Quiz {
   model: string;
   batch: string;
   createdAt: string;
+  /** Esito della verifica dei fatti, se è stata fatta e ha trovato qualcosa (errore corretto o dubbio). */
+  factcheck?: FactcheckNote;
+}
+
+export interface FactcheckNote {
+  verdict: 'errore' | 'dubbio';
+  category: string;
+  reason: string;
+  /** Per un errore corretto: la definizione sostituita. */
+  previousClue?: string;
+  /** Per un dubbio: la correzione proposta, da valutare a mano. */
+  proposedFix?: string;
 }
 
 export interface Verification {

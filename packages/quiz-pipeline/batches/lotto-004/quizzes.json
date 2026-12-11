@@ -1182,7 +1182,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Lo è l'Homo sapiens rispetto alla scimmia, secondo Darwin",
+  "clue": "Lo è un paese dalla tecnologia molto avanzata",
   "targetLevel": 3,
   "sense": "sviluppato, progredito",
   "difficulty": {
@@ -1194,7 +1194,7 @@
   "zipf": 3.18,
   "deMauro": false,
   "verification": {
-   "pattern": "e _ o _ _ t _",
+   "pattern": "e _ o _ u _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -1205,7 +1205,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Darwin non ha sostenuto che l'uomo sia più evoluto della scimmia: entrambi discendono da antenati comuni, ed è un luogo comune errato.",
+   "previousClue": "Lo è l'Homo sapiens rispetto alla scimmia, secondo Darwin"
+  }
  },
  {
   "id": "it-zuccherino-016766",
@@ -2215,7 +2221,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nella tragedia di Shakespeare Otello soffoca Desdemona (nella tradizione con un cuscino), non la strangola esplicitamente.",
+   "proposedFix": "Lo fa l'assassino stringendo una corda al collo"
+  }
  },
  {
   "id": "it-nobilta-690150",
@@ -2295,7 +2307,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "L'accusa che accese i roghi di Salem",
+  "clue": "L'accusa che portò al patibolo i condannati di Salem",
   "targetLevel": 4,
   "sense": "pratica di magia nera",
   "difficulty": {
@@ -2307,7 +2319,7 @@
   "zipf": 3.58,
   "deMauro": false,
   "verification": {
-   "pattern": "s t _ _ _ o _ _ r _ _",
+   "pattern": "s t _ _ _ o _ e _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -2319,7 +2331,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A Salem nel 1692 i condannati furono impiccati, non bruciati sul rogo.",
+   "previousClue": "L'accusa che accese i roghi di Salem"
+  }
  },
  {
   "id": "it-memorabile-4bc55b",
@@ -4850,7 +4868,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Lo zoccolo gettato negli ingranaggi è un'etimologia popolare non documentata, presentata come fatto storico.",
+   "proposedFix": "Si dice venga dallo zoccolo, il sabot francese"
+  }
  },
  {
   "id": "it-apnea-bf234a",
@@ -5783,7 +5807,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Nel romanzo di Collodi non risulta che la Fata Turchina definisca Lucignolo con questo termine; il giudizio le viene attribuito senza fondamento testuale.",
+   "proposedFix": "Lucignolo, il cattivo compagno di Pinocchio"
+  }
  },
  {
   "id": "it-gonorrea-d61d71",
@@ -6268,7 +6298,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Nelle cabriolet si abbassa la capote; il tettuccio apribile è quello delle berline, quindi la definizione descrive meglio un'altra cosa.",
+   "proposedFix": "Apribile sull'auto, lascia entrare il sole dall'alto"
+  }
  },
  {
   "id": "it-ulivo-85fd95",
@@ -6303,7 +6339,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "La definizione indica il ramoscello e non l'albero; inoltre la Genesi parla di una foglia, non di un ramoscello.",
+   "proposedFix": "Da esso la colomba colse la foglia portata a Noè"
+  }
  },
  {
   "id": "it-carotide-d574a8",
@@ -6832,7 +6874,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "A Catania la si inzuppa con la brioche",
+  "clue": "A Catania ci si inzuppa la brioche",
   "targetLevel": 4,
   "sense": "dolce freddo siciliano",
   "difficulty": {
@@ -7994,7 +8036,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Il titolo del balletto di Čajkovskij è «La bella addormentata», non «dormiente»: la definizione porta alla parola sbagliata.",
+   "proposedFix": "Lo erano i sette giovani di Efeso nella grotta"
+  }
  },
  {
   "id": "it-bisbigliare-677efd",
@@ -8695,7 +8743,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Negli anni Settanta bruciava i reggiseni in piazza",
+  "clue": "Gridava «Tremate, le streghe son tornate» nei cortei",
   "targetLevel": 3,
   "sense": "sostenitrice del femminismo",
   "difficulty": {
@@ -8707,7 +8755,7 @@
   "zipf": 3.32,
   "deMauro": false,
   "verification": {
-   "pattern": "f e _ m _ _ _ _ _ _",
+   "pattern": "f _ _ m _ _ i _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -8719,7 +8767,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Il rogo dei reggiseni è una leggenda: alla protesta di Miss America del 1968 i reggiseni furono gettati in un bidone, non bruciati, e non negli anni Settanta.",
+   "previousClue": "Negli anni Settanta bruciava i reggiseni in piazza"
+  }
  },
  {
   "id": "it-nudita-db3fde",
@@ -9970,7 +10024,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nella favola di La Fontaine è una sola scimmia, Bertrand, a usare la zampa del gatto Raton, non più scimmie.",
+   "proposedFix": "La scimmia della favola la toglie dal fuoco con la zampa del gatto"
+  }
  },
  {
   "id": "it-latente-bf689d",
@@ -10361,7 +10421,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Freud lo esplorava sognando insieme ai pazienti",
+  "clue": "Freud lo esplorava interpretando i sogni dei pazienti",
   "targetLevel": 3,
   "sense": "parte della psiche fuori dalla coscienza",
   "difficulty": {
@@ -10373,7 +10433,7 @@
   "zipf": 3.17,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ _ _ n s _ _ _",
+   "pattern": "i n _ _ _ s _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -10385,7 +10445,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Freud non sognava con i pazienti: interpretava i loro sogni.",
+   "previousClue": "Freud lo esplorava sognando insieme ai pazienti"
+  }
  },
  {
   "id": "it-bemolle-45bb67",
@@ -10592,7 +10658,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "L'opera di Brillat-Savarin è la 'Fisiologia del gusto', non della gastronomia, che compare solo nel sottotitolo.",
+   "proposedFix": "Brillat-Savarin la meditò come trascendente"
+  }
  },
  {
   "id": "it-tutsi-e9bc47",
@@ -10763,7 +10835,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "'Le porte della percezione' è il libro di Huxley, che però descrive la mescalina sintetica; attribuire l'espressione a Castaneda mescola due autori.",
+   "proposedFix": "Castaneda lo masticava con don Juan"
+  }
  },
  {
   "id": "it-forato-6feea6",
@@ -11902,7 +11980,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Il battesimo dannunziano è una tradizione non documentata con certezza, e 'per il pancarré' fa pensare che abbia dato il nome al pane anziché al panino.",
+   "proposedFix": "Il suo nome si attribuisce a D'Annunzio"
+  }
  },
  {
   "id": "it-assenzio-69f381",
@@ -12316,7 +12400,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "grammatica",
+   "reason": "La definizione descrive il sostantivo 'metro', mentre la risposta è un aggettivo.",
+   "proposedFix": "Com'è il metro latino, che conta lunghe e brevi"
+  }
  },
  {
   "id": "it-germe-167612",
@@ -12977,7 +13067,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La Sacra Rota non annulla il matrimonio: dichiara che non è mai stato valido (dichiarazione di nullità).",
+   "proposedFix": "Lo dispone il giudice per un atto viziato"
+  }
  },
  {
   "id": "it-imbottito-8be087",
@@ -14520,7 +14616,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La fibrosi cistica colpisce tutte le ghiandole esocrine, come pancreas e intestino, non solo i polmoni.",
+   "proposedFix": "Cistica, è una malattia genetica ereditaria"
+  }
  },
  {
   "id": "it-portante-38f281",
@@ -14809,7 +14911,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il marsala lo rende spumoso a bagnomaria",
+  "clue": "Crema spumosa di tuorli montati, aromatizzata al marsala",
   "targetLevel": 4,
   "sense": "crema di tuorli e marsala",
   "difficulty": {
@@ -14833,7 +14935,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A rendere spumosa la crema è la montatura dei tuorli con lo zucchero a bagnomaria, mentre il marsala dà soltanto aroma.",
+   "previousClue": "Il marsala lo rende spumoso a bagnomaria"
+  }
  },
  {
   "id": "it-lubrificante-1010e5",
@@ -16218,7 +16326,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "L'animale del dipinto di Leonardo è tradizionalmente un ermellino, cioè un'altra specie; l'identificazione come donnola è marginale.",
+   "proposedFix": "Piccolo mustelide predatore di topi e arvicole"
+  }
  },
  {
   "id": "it-inosservato-0343fa",
@@ -16470,7 +16584,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Tra le sue ere c'è il Giurassico",
+  "clue": "Tra i periodi che studia c'è il Giurassico",
   "targetLevel": 3,
   "sense": "scienza della Terra",
   "difficulty": {
@@ -16482,7 +16596,7 @@
   "zipf": 2.93,
   "deMauro": false,
   "verification": {
-   "pattern": "g e o _ _ _ _ _",
+   "pattern": "g _ o _ o _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -16494,7 +16608,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il Giurassico è un periodo dell'era mesozoica, non un'era.",
+   "previousClue": "Tra le sue ere c'è il Giurassico"
+  }
  },
  {
   "id": "it-monolocale-3e5e30",
@@ -17055,7 +17175,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Spazzino della savana, scritto all'antica col lungo",
+  "clue": "Spazzino della savana, scritto all'antica con la i lunga",
   "targetLevel": 3,
   "sense": "iena, grafia antica",
   "difficulty": {
@@ -17078,7 +17198,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "Manca la lettera: 'col lungo' è incompleto, dovrebbe essere 'con la i lunga'.",
+   "previousClue": "Spazzino della savana, scritto all'antica col lungo"
+  }
  },
  {
   "id": "it-fucsia-57a604",
@@ -18119,7 +18245,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Guevara scrisse \"La guerra de guerrillas\" nel 1960, dopo la vittoria, traendolo dall'intera esperienza cubana: non fu scritto sulla Sierra Maestra né riguarda solo quella.",
+   "proposedFix": "Che Guevara ne scrisse un celebre manuale nel 1960"
+  }
  },
  {
   "id": "it-talamo-001baf",
@@ -18823,7 +18955,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ci si impantana anche in politica, e uscirne è dura",
+  "clue": "Terreno fangoso, ma anche situazione politica senza via d'uscita",
   "targetLevel": 4,
   "sense": "terreno fangoso; situazione intricata",
   "difficulty": {
@@ -18835,7 +18967,7 @@
   "zipf": 2.77,
   "deMauro": false,
   "verification": {
-   "pattern": "p a n _ _ _ _",
+   "pattern": "p a _ t _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -18847,7 +18979,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "altro",
+   "reason": "«Impantanarsi» appartiene alla stessa famiglia della parola da indovinare e la rivela.",
+   "previousClue": "Ci si impantana anche in politica, e uscirne è dura"
+  }
  },
  {
   "id": "it-lugubre-e44408",
@@ -19753,7 +19891,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo corre Varenne, sempre con uno zoccolo a terra",
+  "clue": "Lo corre Varenne, a zampe diagonali appaiate",
   "targetLevel": 3,
   "sense": "andatura del cavallo",
   "difficulty": {
@@ -19765,7 +19903,7 @@
   "zipf": 2.64,
   "deMauro": false,
   "verification": {
-   "pattern": "t _ _ _ t _",
+   "pattern": "t _ _ t _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -19777,7 +19915,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il trotto è un'andatura a due tempi con una fase di sospensione: non c'è sempre uno zoccolo a terra (questo vale per il passo).",
+   "previousClue": "Lo corre Varenne, sempre con uno zoccolo a terra"
+  }
  },
  {
   "id": "it-libra-47edd8",
@@ -20155,7 +20299,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nei terrori notturni il bambino urla ma di solito non si sveglia davvero ed è difficile svegliarlo.",
+   "proposedFix": "Quelli notturni fanno urlare i bambini nel sonno"
+  }
  },
  {
   "id": "it-automa-13c627",
@@ -20888,7 +21038,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "La guidava Ben-Hur nel circo, con due cavalli",
+  "clue": "Carro da corsa romano trainato da due cavalli",
   "targetLevel": 3,
   "sense": "carro a due cavalli",
   "difficulty": {
@@ -20900,7 +21050,7 @@
   "zipf": 2.39,
   "deMauro": false,
   "verification": {
-   "pattern": "b i _ _",
+   "pattern": "b _ g _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -20912,7 +21062,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nella celebre corsa Ben-Hur guida una quadriga con quattro cavalli, non una biga.",
+   "previousClue": "La guidava Ben-Hur nel circo, con due cavalli"
+  }
  },
  {
   "id": "it-bilanciare-c6f2a6",
@@ -22266,7 +22422,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa la tintura grigia ai capelli dei vanitosi",
+  "clue": "Lo fa la tintura ai capelli grigi dei vanitosi",
   "targetLevel": 3,
   "sense": "rendere o diventare scuro",
   "difficulty": {
@@ -22278,7 +22434,7 @@
   "zipf": 1.69,
   "deMauro": true,
   "verification": {
-   "pattern": "s c _ _ i _ _",
+   "pattern": "s _ u _ _ r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -22289,7 +22445,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Una tintura grigia non scurisce: semmai è la tintura scura a coprire i capelli grigi dei vanitosi.",
+   "previousClue": "Lo fa la tintura grigia ai capelli dei vanitosi"
+  }
  },
  {
   "id": "it-proiettato-32ae2d",
@@ -22768,7 +22930,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Hitchcock compare in gran parte dei suoi film, non in tutti.",
+   "proposedFix": "Hitchcock se ne concedeva uno in quasi tutti i suoi film"
+  }
  },
  {
   "id": "it-dinamo-d4b23c",
@@ -24422,7 +24590,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Amba Alagi è celebre per le battaglie del 1895 (guerra d'Abissinia) e del 1941 (seconda guerra mondiale), non specificamente per la guerra d'Etiopia del 1935-36.",
+   "proposedFix": "Quella Alagi vide l'ultima resistenza del Duca d'Aosta"
+  }
  },
  {
   "id": "it-saccente-c6881c",
@@ -25052,7 +25226,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il cavallo su cui nessun allibratore punta",
+  "clue": "Il cavallo dato a quota alta dagli allibratori",
   "targetLevel": 3,
   "sense": "concorrente non favorito",
   "difficulty": {
@@ -25064,7 +25238,7 @@
   "zipf": 2.74,
   "deMauro": false,
   "verification": {
-   "pattern": "o _ _ _ i _ e _",
+   "pattern": "o _ _ s _ d _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -25075,7 +25249,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Gli allibratori non puntano: accettano le scommesse e fissano le quote; a puntare sono gli scommettitori.",
+   "previousClue": "Il cavallo su cui nessun allibratore punta"
+  }
  },
  {
   "id": "it-patriottico-7feaae",
@@ -25770,7 +25950,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Michele Strogoff lo porta allo zar attraverso la Siberia",
+  "clue": "Michele Strogoff lo porta dallo zar fino a Irkutsk",
   "targetLevel": 3,
   "sense": "comunicazione ufficiale urgente",
   "difficulty": {
@@ -25782,7 +25962,7 @@
   "zipf": 2.82,
   "deMauro": false,
   "verification": {
-   "pattern": "d i _ _ _ _ _ i _",
+   "pattern": "d i _ p _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -25793,7 +25973,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Strogoff porta il messaggio da parte dello zar al granduca a Irkutsk, non allo zar.",
+   "previousClue": "Michele Strogoff lo porta allo zar attraverso la Siberia"
+  }
  },
  {
   "id": "it-dafne-6f7972",
@@ -26669,7 +26855,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il suo risultato non cambia invertendo l'ordine dei fattori",
+  "clue": "Il risultato non cambia invertendo l'ordine degli addendi",
   "targetLevel": 3,
   "sense": "operazione aritmetica della somma",
   "difficulty": {
@@ -26681,7 +26867,7 @@
   "zipf": 2.13,
   "deMauro": true,
   "verification": {
-   "pattern": "a _ _ i z _ _ _ _",
+   "pattern": "a _ _ _ _ _ o n _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -26693,7 +26879,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nell'addizione si parla di addendi; i fattori sono i termini della moltiplicazione.",
+   "previousClue": "Il suo risultato non cambia invertendo l'ordine dei fattori"
+  }
  },
  {
   "id": "it-dilatazione-86ed2a",
@@ -28294,7 +28486,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Crudelia ne voleva centouno per una pelliccia",
+  "clue": "Crudelia ne rapì novantanove per farsi una pelliccia",
   "targetLevel": 4,
   "sense": "cane a macchie",
   "difficulty": {
@@ -28306,7 +28498,7 @@
   "zipf": 2.55,
   "deMauro": false,
   "verification": {
-   "pattern": "d a l _ _ _ _",
+   "pattern": "d _ l _ a _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -28317,7 +28509,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Crudelia rapisce novantanove cuccioli per la pelliccia; i 101 del titolo comprendono anche i due genitori.",
+   "previousClue": "Crudelia ne voleva centouno per una pelliccia"
+  }
  },
  {
   "id": "it-spread-71b9ac",
@@ -28352,7 +28550,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Lo spread non sale sopra il Bund: è il divario tra i rendimenti BTP e Bund, e a salire sopra il Bund è il rendimento del BTP.",
+   "proposedFix": "Fa tremare i governi quando il divario col Bund cresce"
+  }
  },
  {
   "id": "it-riabilitare-6a8c07",
@@ -28524,7 +28728,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Solo poche specie (armadillo a tre fasce) si chiudono a palla, e l'animale vive anche in Nord e Centro America.",
+   "proposedFix": "Mammifero americano protetto da una corazza a fasce"
+  }
  },
  {
   "id": "it-validita-7cedcf",
@@ -28663,7 +28873,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Ninetto Davoli interpreta nei film di Pasolini ragazzi ingenui e popolani, non tipicamente uno straccione vestito di toppe.",
+   "proposedFix": "Chi va in giro vestito di cenci e toppe"
+  }
  },
  {
   "id": "it-sorpassato-2b5164",
@@ -30219,7 +30435,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Gettare schiavi alle murene è un aneddoto legato al solo Vedio Pollione, tramandato da Seneca e Plinio. Non era una pratica romana generale e la sua storicità è incerta.",
+   "proposedFix": "Allevata in vasca dai romani, Vedio Pollione vi minacciava schiavi"
+  }
  },
  {
   "id": "it-sodico-bebca9",
@@ -31680,7 +31902,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa il brodo schiumato col mestolo dal cuoco",
+  "clue": "Lo fa il cuoco schiumando il brodo col mestolo",
   "targetLevel": 3,
   "sense": "togliere il grasso",
   "difficulty": {
@@ -31692,7 +31914,7 @@
   "zipf": 1.69,
   "deMauro": true,
   "verification": {
-   "pattern": "s _ _ _ s _ a _ _",
+   "pattern": "s g _ _ _ s _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -31703,7 +31925,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Non è il brodo a togliere il grasso, è il cuoco che lo toglie al brodo.",
+   "previousClue": "Lo fa il brodo schiumato col mestolo dal cuoco"
+  }
  },
  {
   "id": "it-educatore-03f8b2",
@@ -32647,7 +32875,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa WhatsApp quando compaiono le spunte blu",
+  "clue": "Far comparire un'immagine sullo schermo del computer",
   "targetLevel": 3,
   "sense": "mostrare a schermo",
   "difficulty": {
@@ -32659,7 +32887,7 @@
   "zipf": 3.02,
   "deMauro": false,
   "verification": {
-   "pattern": "v i _ _ _ l _ _ _ a _ _",
+   "pattern": "v _ _ u _ _ i z _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -32670,7 +32898,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Le spunte blu segnalano che il destinatario ha letto il messaggio, non che WhatsApp mostra qualcosa a schermo. La definizione non corrisponde al senso inteso e il soggetto è sbagliato.",
+   "previousClue": "Lo fa WhatsApp quando compaiono le spunte blu"
+  }
  },
  {
   "id": "it-artigianato-718777",
@@ -33467,7 +33701,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Planck introdusse i quanti, ma il salto quantico degli elettroni appartiene al modello atomico di Bohr.",
+   "proposedFix": "Il salto di Bohr, il computer di Google"
+  }
  },
  {
   "id": "it-titubante-a3abf7",
@@ -34914,7 +35154,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Che il pellicano si squarci il petto per nutrire i piccoli è una leggenda medievale, non un fatto, e la definizione la presenta come reale.",
+   "proposedFix": "Simbolo di Cristo, per leggenda nutre i piccoli col sangue"
+  }
  },
  {
   "id": "it-arzillo-2248af",
@@ -35016,7 +35262,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il nuoto sincronizzato (oggi nuoto artistico) non è chiamato ritmico; l'aggettivo si associa per antonomasia alla ginnastica ritmica.",
+   "proposedFix": "Lo è il battito regolare di un tamburo"
+  }
  },
  {
   "id": "it-volgo-6b006c",
@@ -35464,7 +35716,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Che Lucy (Australopithecus afarensis) sia un'antenata diretta di tutta l'umanità è un'ipotesi dibattuta, non un fatto certo.",
+   "proposedFix": "Lucy è spesso considerata la nostra più celebre"
+  }
  },
  {
   "id": "it-rigidita-6ecdf7",
@@ -36297,7 +36555,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "All'equatore il sole passa allo zenit a mezzogiorno solo negli equinozi, non tutti i giorni.",
+   "proposedFix": "Il sole lo tocca all'equatore a mezzogiorno degli equinozi"
+  }
  },
  {
   "id": "it-annacquare-2c2420",
@@ -37263,7 +37527,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La saggina non si ricava dal sorgo: è il nome di una varietà dello stesso sorgo.",
+   "proposedFix": "Cereale africano, detto anche saggina, usato per le scope"
+  }
  },
  {
   "id": "it-stregua-25d96e",
@@ -37297,7 +37567,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "grammatica",
+   "reason": "Con il si passivante e l'oggetto plurale l'italiano standard richiede il verbo al plurale: «si giudicano tutti».",
+   "proposedFix": "Si giudicano tutti alla stessa"
+  }
  },
  {
   "id": "it-conato-17a804",
@@ -38378,7 +38654,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Impossibile farlo con capra e cavoli, si dice spesso",
+  "clue": "Rendere soddisfatto qualcuno, come chi accoglie ogni desiderio",
   "targetLevel": 3,
   "sense": "soddisfare qualcuno",
   "difficulty": {
@@ -38390,7 +38666,7 @@
   "zipf": 1.45,
   "deMauro": true,
   "verification": {
-   "pattern": "c o _ _ _ n _ _ _ _",
+   "pattern": "c o _ t _ _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -38401,7 +38677,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il proverbio dice che non si possono salvare capra e cavoli, ma il verbo è 'salvare'; 'accontentare tutti' è un altro detto, la definizione distorce la locuzione.",
+   "previousClue": "Impossibile farlo con capra e cavoli, si dice spesso"
+  }
  },
  {
   "id": "it-linguetta-f434de",
@@ -39065,7 +39347,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Fantozzi la urlò davanti alla Corazzata",
+  "clue": "Sciocchezza colossale, roba da non credere",
   "targetLevel": 4,
   "sense": "sciocchezza enorme",
   "difficulty": {
@@ -39077,7 +39359,7 @@
   "zipf": 2.26,
   "deMauro": false,
   "verification": {
-   "pattern": "b _ _ a _ _",
+   "pattern": "b _ _ _ t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -39089,7 +39371,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Fantozzi definì la Corazzata Kotiomkin \"una cagata pazzesca\", non una boiata.",
+   "previousClue": "Fantozzi la urlò davanti alla Corazzata"
+  }
  },
  {
   "id": "it-bavaglino-d5a7d3",
@@ -39205,7 +39493,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Si pavoneggia, come la farfalla da cui prende nome",
+  "clue": "Si pavoneggia, fatuo e pieno di sé",
   "targetLevel": 3,
   "sense": "vanitoso, fatuo",
   "difficulty": {
@@ -39217,7 +39505,7 @@
   "zipf": 2.34,
   "deMauro": false,
   "verification": {
-   "pattern": "v _ _ e s _ _",
+   "pattern": "v _ n _ _ i _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -39228,7 +39516,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il termine non deriva dalla farfalla vanessa ma dal nome di un personaggio di commedia, legato a 'vano'.",
+   "previousClue": "Si pavoneggia, come la farfalla da cui prende nome"
+  }
  },
  {
   "id": "it-sguattero-bfcce2",
@@ -41963,7 +42257,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Si sposta nei traslochi pur essendo d'arredo fisso",
+  "clue": "Si sposta nei traslochi: tavoli, armadi e sedie",
   "targetLevel": 4,
   "sense": "insieme dei mobili",
   "difficulty": {
@@ -41975,7 +42269,7 @@
   "zipf": 2.62,
   "deMauro": true,
   "verification": {
-   "pattern": "m _ _ i l _ _",
+   "pattern": "m _ b _ l _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -41986,7 +42280,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Il mobilio è per definizione mobile, non arredo fisso: la definizione si contraddice.",
+   "previousClue": "Si sposta nei traslochi pur essendo d'arredo fisso"
+  }
  },
  {
   "id": "it-resina-9909f2",
@@ -42090,7 +42390,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nella scherma non c'è l'uso di gridare 'stoccata'; la stoccata è un colpo di punta, non un grido.",
+   "proposedFix": "Si tocca senza ferire, a colpi di stoccate"
+  }
  },
  {
   "id": "it-anarchia-4fe892",
@@ -43071,7 +43377,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa la nebbia con la valle, e il gomitolo col filo",
+  "clue": "Lo fa la nebbia con la valle, e chi fa un gomitolo",
   "targetLevel": 5,
   "sense": "girare attorno, coprire",
   "difficulty": {
@@ -43083,7 +43389,7 @@
   "zipf": 2.89,
   "deMauro": true,
   "verification": {
-   "pattern": "a v _ o _ _ _ _ _",
+   "pattern": "a _ v o _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -43094,7 +43400,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Non è il gomitolo ad avvolgere il filo: è il filo che viene avvolto per formare il gomitolo.",
+   "previousClue": "Lo fa la nebbia con la valle, e il gomitolo col filo"
+  }
  },
  {
   "id": "it-indumento-e18b16",
@@ -43759,7 +44071,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Chi spunta in ogni occasione ne è paragonato",
+  "clue": "Chi spunta in ogni occasione gli viene paragonato",
   "targetLevel": 4,
   "sense": "erba aromatica",
   "difficulty": {
@@ -43771,7 +44083,7 @@
   "zipf": 3,
   "deMauro": true,
   "verification": {
-   "pattern": "p _ _ _ z _ _ _ l _",
+   "pattern": "p _ e _ _ _ m _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -43783,7 +44095,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Ne è paragonato\" non è italiano corretto: si è paragonati a qualcosa, quindi serve \"gli è paragonato\".",
+   "previousClue": "Chi spunta in ogni occasione ne è paragonato"
+  }
  },
  {
   "id": "it-emanare-5d2cf6",
@@ -43794,7 +44112,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fanno sia un profumo sia un decreto ministeriale",
+  "clue": "Lo fa un fiore col profumo e un ministro col decreto",
   "targetLevel": 4,
   "sense": "diffondere, emettere; promulgare",
   "difficulty": {
@@ -43806,7 +44124,7 @@
   "zipf": 2.6,
   "deMauro": true,
   "verification": {
-   "pattern": "e m _ _ a _ _",
+   "pattern": "e m a _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -43818,7 +44136,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Il decreto non emana nulla: è il ministero che emana il decreto, quindi il parallelo con il profumo rovescia i ruoli.",
+   "previousClue": "Lo fanno sia un profumo sia un decreto ministeriale"
+  }
  },
  {
   "id": "it-realista-d0851b",
@@ -44729,7 +45053,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Nel calendario rivoluzionario, il mese di Napoleone ombroso",
+  "clue": "Nel calendario rivoluzionario francese, il mese tra nevoso e ventoso",
   "targetLevel": 4,
   "sense": "che porta pioggia",
   "difficulty": {
@@ -44741,7 +45065,7 @@
   "zipf": 2.57,
   "deMauro": true,
   "verification": {
-   "pattern": "p _ o _ _ s _",
+   "pattern": "p _ _ v o _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -44752,7 +45076,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il calendario rivoluzionario francese fu istituito nel 1793 dalla Convenzione, non da Napoleone, e la frase è confusa.",
+   "previousClue": "Nel calendario rivoluzionario, il mese di Napoleone ombroso"
+  }
  },
  {
   "id": "it-spinello-04eb59",
@@ -45686,7 +46016,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Gli archi lunghi erano di tasso spesso importato dal continente; 'gallese' semmai si riferisce all'arco o agli arcieri, non al legno.",
+   "proposedFix": "Ad Agincourt decisero la battaglia con archi di tasso"
+  }
  },
  {
   "id": "it-lattice-49ff0a",
@@ -46458,7 +46794,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Così è il biondo che tradisce la ricrescita",
+  "clue": "Così è il biondo tradito dalla ricrescita",
   "targetLevel": 4,
   "sense": "colorato artificialmente",
   "difficulty": {
@@ -46470,7 +46806,7 @@
   "zipf": 2.93,
   "deMauro": false,
   "verification": {
-   "pattern": "t _ n _ _",
+   "pattern": "t i _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -46481,7 +46817,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "È la ricrescita a tradire il biondo artificiale, non il biondo a tradire la ricrescita.",
+   "previousClue": "Così è il biondo che tradisce la ricrescita"
+  }
  },
  {
   "id": "it-riposto-6cf705",
@@ -46769,7 +47111,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "A Gubbio lo portano di corsa in tre",
+  "clue": "Candela votiva; a Gubbio se ne corrono tre",
   "targetLevel": 4,
   "sense": "grande candela votiva",
   "difficulty": {
@@ -46793,7 +47135,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A Gubbio i ceri sono tre, ma ognuno è portato da squadre di ceraioli e non da tre persone; inoltre sono strutture di legno, non candele.",
+   "previousClue": "A Gubbio lo portano di corsa in tre"
+  }
  },
  {
   "id": "it-cattedra-5c460b",
@@ -47429,7 +47777,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Filippo lo fu per oltre settant'anni, senza mai regnare",
+  "clue": "Filippo lo fu per quasi settant'anni, senza mai regnare",
   "targetLevel": 4,
   "sense": "coniuge, specie del sovrano",
   "difficulty": {
@@ -47441,7 +47789,7 @@
   "zipf": 3.24,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ s _ r _ _",
+   "pattern": "c o _ _ _ _ t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -47453,7 +47801,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Filippo fu consorte della regina dal 1952 al 2021, cioè circa 69 anni; i 73 anni sono quelli di matrimonio.",
+   "previousClue": "Filippo lo fu per oltre settant'anni, senza mai regnare"
+  }
  },
  {
   "id": "it-placenta-cb7f51",
@@ -48329,7 +48683,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa l'uranio prima di finire in un reattore",
+  "clue": "Lo si fa all'uranio prima del reattore",
   "targetLevel": 4,
   "sense": "rendere ricco o più completo",
   "difficulty": {
@@ -48341,7 +48695,7 @@
   "zipf": 2.91,
   "deMauro": true,
   "verification": {
-   "pattern": "a _ _ _ _ c _ i _ _",
+   "pattern": "a r r _ _ _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -48352,7 +48706,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "L'uranio non arricchisce: è l'uranio a essere arricchito prima dell'uso nel reattore.",
+   "previousClue": "Lo fa l'uranio prima di finire in un reattore"
+  }
  },
  {
   "id": "it-sconvolgere-0edab5",
@@ -48557,7 +48917,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il tè freddo in lattina è soltanto molto freddo: non è ridotto a ghiaccio come richiede il significato inteso.",
+   "proposedFix": "Com'è il lago che l'inverno trasforma in pista"
+  }
  },
  {
   "id": "it-innato-60e6b2",
@@ -49320,7 +49686,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "Le orecchie non drizzano: si drizzano, oppure è la persona che drizza le orecchie.",
+   "proposedFix": "Si fa con le orecchie quando la notizia interessa"
+  }
  },
  {
   "id": "it-referendum-b979e8",
@@ -49355,7 +49727,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il referendum del 1946 scelse la repubblica; l'esilio dei Savoia fu stabilito dalla XIII disposizione transitoria della Costituzione del 1948.",
+   "proposedFix": "Nel 1946 fece dell'Italia una repubblica"
+  }
  },
  {
   "id": "it-prudere-726a5f",
@@ -49493,7 +49871,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "La fornitura di gas non arriva insieme alla bolletta: è la bolletta che la fa pagare.",
+   "proposedFix": "Quella del gas si paga con la bolletta"
+  }
  },
  {
   "id": "it-donnaiolo-56140e",
@@ -52167,7 +52551,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "La cucina che fa sferificazioni con l'azoto liquido",
+  "clue": "La cucina delle sferificazioni e dell'azoto liquido",
   "targetLevel": 4,
   "sense": "relativo alle molecole",
   "difficulty": {
@@ -52179,7 +52563,7 @@
   "zipf": 3.39,
   "deMauro": false,
   "verification": {
-   "pattern": "m o _ _ _ _ l _ _ _",
+   "pattern": "m _ _ _ _ o _ a _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -52190,7 +52574,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "La sferificazione si fa con alginato di sodio e sali di calcio, non con l'azoto liquido, che è un'altra tecnica della stessa cucina.",
+   "previousClue": "La cucina che fa sferificazioni con l'azoto liquido"
+  }
  },
  {
   "id": "it-nurse-0d85fd",
@@ -52639,7 +53029,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "La falsità della Donazione fu dimostrata da Lorenzo Valla nel 1440 con l'analisi filologica; la diplomatica come scienza nasce solo con Mabillon nel 1681.",
+   "proposedFix": "Verifica l'autenticità delle antiche carte, ma non è ambasciatrice"
+  }
  },
  {
   "id": "it-silicone-5fc0f2",
@@ -54448,7 +54844,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il medio sta all'estremo come l'estremo sta al medio",
+  "clue": "Il primo sta al secondo come il terzo al quarto",
   "targetLevel": 4,
   "sense": "uguaglianza di rapporti",
   "difficulty": {
@@ -54460,7 +54856,7 @@
   "zipf": 2.94,
   "deMauro": true,
   "verification": {
-   "pattern": "p _ _ _ _ r _ _ o n _",
+   "pattern": "p _ o _ _ _ _ _ o n _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -54472,7 +54868,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "La frase non descrive una proporzione: medi ed estremi non si scambiano così, e l'enunciato equivale a un'uguaglianza priva di senso.",
+   "previousClue": "Il medio sta all'estremo come l'estremo sta al medio"
+  }
  },
  {
   "id": "it-usciere-1ebc30",
@@ -54507,7 +54909,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "'Fare anticamera' significa aspettare di essere ricevuti, cosa che fa il visitatore, non l'usciere che lo accoglie e lo annuncia.",
+   "proposedFix": "Annuncia chi fa anticamera"
+  }
  },
  {
   "id": "it-mammella-803a7f",
@@ -54625,7 +55033,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Duilio lo usò a Milazzo contro i Cartaginesi",
+  "clue": "Sperone di prua delle triremi, trofeo del Foro",
   "targetLevel": 4,
   "sense": "sperone delle navi antiche",
   "difficulty": {
@@ -54637,7 +55045,7 @@
   "zipf": 2.89,
   "deMauro": false,
   "verification": {
-   "pattern": "r _ s _ _ _",
+   "pattern": "r o _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -54649,7 +55057,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A Milazzo Duilio vinse grazie al corvo, il ponte d'abbordaggio, non al rostro.",
+   "previousClue": "Duilio lo usò a Milazzo contro i Cartaginesi"
+  }
  },
  {
   "id": "it-plagio-6e5e72",
@@ -54822,7 +55236,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "La cintura di castità medievale è in gran parte una leggenda e non un uso documentato, ma qui è presentata come fatto certo.",
+   "proposedFix": "Virtù che la leggendaria cintura con chiave avrebbe protetto"
+  }
  },
  {
   "id": "it-libbra-f2e3a3",
@@ -56626,7 +57046,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il Led lo fece volare in copertina, l'Hindenburg lo fece bruciare",
+  "clue": "L'Hindenburg ne era uno, in fiamme sulla copertina dei Led",
   "targetLevel": 4,
   "sense": "dirigibile rigido tedesco",
   "difficulty": {
@@ -56638,7 +57058,7 @@
   "zipf": 3.09,
   "deMauro": false,
   "verification": {
-   "pattern": "z _ _ p e _ _ _",
+   "pattern": "z e _ _ e _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -56650,7 +57070,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "La copertina del primo album dei Led Zeppelin mostra proprio l'Hindenburg in fiamme, e l'Hindenburg era esso stesso uno zeppelin, non ciò che lo fece bruciare",
+   "previousClue": "Il Led lo fece volare in copertina, l'Hindenburg lo fece bruciare"
+  }
  },
  {
   "id": "it-tabaccaio-0ea6b4",
@@ -59491,7 +59917,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il Tigre non è legato a Rommel: in Africa il suo Afrika Korps usava soprattutto Panzer III e IV, e i pochi Tigre in Tunisia operavano in altre unità.",
+   "proposedFix": "Il Tigre della Wehrmacht ne era uno"
+  }
  },
  {
   "id": "it-compressa-1cba6a",
@@ -61025,7 +61457,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Albero dei ricci che non pungono mai nessuno",
+  "clue": "Albero i cui frutti stanno chiusi in ricci spinosi",
   "targetLevel": 4,
   "sense": "albero delle castagne",
   "difficulty": {
@@ -61037,7 +61469,7 @@
   "zipf": 2.41,
   "deMauro": true,
   "verification": {
-   "pattern": "c _ s _ a _ _ _",
+   "pattern": "c a _ _ a _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -61049,7 +61481,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "I ricci delle castagne sono spinosi e pungono eccome.",
+   "previousClue": "Albero dei ricci che non pungono mai nessuno"
+  }
  },
  {
   "id": "it-passeggino-8c31b1",
@@ -61992,7 +62430,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Nell'opera di Mozart va in angustie a teatro",
+  "clue": "Nell'opera di Cimarosa va in angustie a teatro",
   "targetLevel": 4,
   "sense": "organizzatore di spettacoli",
   "difficulty": {
@@ -62004,7 +62442,7 @@
   "zipf": 3.24,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ p r _ _ _ _ _ _",
+   "pattern": "i _ _ r _ _ _ _ i _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -62016,7 +62454,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "\"L'impresario in angustie\" è un'opera di Cimarosa, non di Mozart (che scrisse \"L'impresario teatrale\").",
+   "previousClue": "Nell'opera di Mozart va in angustie a teatro"
+  }
  },
  {
   "id": "it-torcicollo-fe8a28",
@@ -62190,7 +62634,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Gli Atti degli Apostoli non citano alcun cavallo: la caduta da cavallo di Saulo è una tradizione iconografica, non un dato del testo.",
+   "proposedFix": "Saulo lo divenne sulla via di Damasco"
+  }
  },
  {
   "id": "it-monossido-728af5",
@@ -62513,7 +62963,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Il rosso che dà il nome a un celebre re dei King Crimson",
+  "clue": "Il rosso che compare nel nome dei King Crimson",
   "targetLevel": 4,
   "sense": "rosso intenso",
   "difficulty": {
@@ -62525,7 +62975,7 @@
   "zipf": 2.89,
   "deMauro": false,
   "verification": {
-   "pattern": "c r _ _ _ s _",
+   "pattern": "c _ _ m _ s _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -62537,7 +62987,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "King Crimson è il nome della band, non di un re al suo interno; la formula 're dei King Crimson' non ha senso.",
+   "previousClue": "Il rosso che dà il nome a un celebre re dei King Crimson"
+  }
  },
  {
   "id": "it-pentimento-ad2824",
@@ -63174,7 +63630,7 @@
    "noun",
    "verb"
   ],
-  "clue": "Nemico della lavatrice e delle scene teatrali",
+  "clue": "Nemico della lavatrice, o le scene per l'attore",
   "targetLevel": 3,
   "sense": "incrostazione minerale / roccia",
   "difficulty": {
@@ -63186,7 +63642,7 @@
   "zipf": 2.9,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ c _ r _",
+   "pattern": "c a _ c _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -63198,7 +63654,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Calcare le scene significa recitare: il verbo non è nemico delle scene, che invece l'attore calca.",
+   "previousClue": "Nemico della lavatrice e delle scene teatrali"
+  }
  },
  {
   "id": "it-attualita-e1a907",
@@ -63888,7 +64350,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "L'anice stellato (Illicium verum) è una pianta diversa dall'anice verde, e la stella è il frutto, non il seme.",
+   "proposedFix": "Pianta dai semi aromatici che profuma la sambuca"
+  }
  },
  {
   "id": "it-khmer-15ee97",
@@ -65383,7 +65851,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "La paga è il trenta d'argento",
+  "clue": "Fu pagata a Giuda con trenta denari d'argento",
   "targetLevel": 4,
   "sense": "delazione",
   "difficulty": {
@@ -65395,7 +65863,7 @@
   "zipf": 2.75,
   "deMauro": false,
   "verification": {
-   "pattern": "s _ _ _ t _",
+   "pattern": "s _ _ a _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -65406,7 +65874,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Il trenta d'argento\" non è italiano corretto: Giuda ricevette trenta denari d'argento.",
+   "previousClue": "La paga è il trenta d'argento"
+  }
  },
  {
   "id": "it-replay-303ade",
@@ -65545,7 +66019,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Solo alcune Chiese ortodosse, come quella russa, celebrano il Natale a gennaio; la greca e la romena lo festeggiano il 25 dicembre.",
+   "proposedFix": "Se è russo, festeggia il Natale a gennaio"
+  }
  },
  {
   "id": "it-rinculo-c58c6b",
@@ -66551,7 +67031,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Ario non negava del tutto la divinità del Figlio, ma la sua piena divinità e la consustanzialità con il Padre.",
+   "proposedFix": "Negava che il Figlio fosse consustanziale al Padre"
+  }
  },
  {
   "id": "it-perone-735c3c",
@@ -68495,7 +68981,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il Perù ci fece fortuna grazie ai gabbiani",
+  "clue": "Il Perù ci fece fortuna grazie a cormorani e pellicani",
   "targetLevel": 4,
   "sense": "escrementi di uccelli usati come concime",
   "difficulty": {
@@ -68507,7 +68993,7 @@
   "zipf": 2.61,
   "deMauro": false,
   "verification": {
-   "pattern": "g _ _ n _",
+   "pattern": "g _ a _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -68519,7 +69005,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il guano peruviano proveniva soprattutto da cormorani, sule e pellicani, non dai gabbiani.",
+   "previousClue": "Il Perù ci fece fortuna grazie ai gabbiani"
+  }
  },
  {
   "id": "it-pennuto-257e0b",
@@ -70425,7 +70917,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Sta tra sotto e il cerotto in un'iniezione",
+  "clue": "Lo è un'eruzione che arrossa la pelle",
   "targetLevel": 4,
   "sense": "relativo alla pelle",
   "difficulty": {
@@ -70437,7 +70929,7 @@
   "zipf": 2.8,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ a n _ _",
+   "pattern": "c _ t _ _ e _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -70448,7 +70940,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "La frase è sgrammaticata e incomprensibile; allude confusamente a 'sottocutaneo'.",
+   "previousClue": "Sta tra sotto e il cerotto in un'iniezione"
+  }
  },
  {
   "id": "it-feltro-5515b4",
@@ -71910,7 +72408,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Quella d'innocenza vale fino a sentenza",
+  "clue": "Peccato di chi si crede più bravo di tutti",
   "targetLevel": 4,
   "sense": "eccessiva stima di sé",
   "difficulty": {
@@ -71934,7 +72432,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "La presunzione d'innocenza è un concetto giuridico, non il significato inteso di eccessiva stima di sé.",
+   "previousClue": "Quella d'innocenza vale fino a sentenza"
+  }
  },
  {
   "id": "it-solvente-de42a7",
@@ -72247,7 +72751,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "altro",
+   "reason": "Via Caracciolo è il lungomare stesso, intitolato all'ammiraglio: Caracciolo non 'ne ha' uno.",
+   "proposedFix": "A Napoli quello intitolato a Caracciolo è celebre"
+  }
  },
  {
   "id": "it-graduale-d1b670",
@@ -72327,7 +72837,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Come il pesce che lascia righe scure nel piatto",
+  "clue": "Come il pesce segnato da righe scure",
   "targetLevel": 4,
   "sense": "cotto alla griglia",
   "difficulty": {
@@ -72339,7 +72849,7 @@
   "zipf": 3,
   "deMauro": false,
   "verification": {
-   "pattern": "g _ i _ l _ _ _ _",
+   "pattern": "g _ _ _ _ i _ t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -72350,7 +72860,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "È la griglia a lasciare righe scure sul pesce, non il pesce nel piatto.",
+   "previousClue": "Come il pesce che lascia righe scure nel piatto"
+  }
  },
  {
   "id": "it-allevatore-a95820",
@@ -72361,7 +72877,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lavoro di chi fa crescere i figli degli altri, a quattro zampe",
+  "clue": "Fa crescere i figli degli altri, a quattro zampe",
   "targetLevel": 4,
   "sense": "chi alleva animali",
   "difficulty": {
@@ -72373,7 +72889,7 @@
   "zipf": 3.1,
   "deMauro": false,
   "verification": {
-   "pattern": "a _ _ e _ _ _ _ r _",
+   "pattern": "a _ _ _ _ _ t o _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -72385,7 +72901,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "La definizione descrive un lavoro (l'allevamento), mentre la risposta è la persona che lo svolge.",
+   "previousClue": "Lavoro di chi fa crescere i figli degli altri, a quattro zampe"
+  }
  },
  {
   "id": "it-insonne-9cf148",
@@ -74154,7 +74676,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Adulto che resta nel nido, per un ministro famoso",
+  "clue": "Bimbo paffutello, o adulto ingenuo e un po' sciocco",
   "targetLevel": 4,
   "sense": "bambino paffuto o uomo ingenuo",
   "difficulty": {
@@ -74166,7 +74688,7 @@
   "zipf": 2.98,
   "deMauro": false,
   "verification": {
-   "pattern": "b a m _ _ _ _ _ _",
+   "pattern": "b _ m _ _ _ _ i _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -74177,7 +74699,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Il ministro Padoa-Schioppa usò il termine «bamboccioni», non «bamboccio», e il senso inteso è bambino paffuto o uomo ingenuo.",
+   "previousClue": "Adulto che resta nel nido, per un ministro famoso"
+  }
  },
  {
   "id": "it-odierno-faa5ba",
@@ -74363,7 +74891,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il tabellone glielo parla in inglese",
+  "clue": "Il punteggio sul tabellone, detto in inglese",
   "targetLevel": 4,
   "sense": "punteggio sportivo",
   "difficulty": {
@@ -74375,7 +74903,7 @@
   "zipf": 2.52,
   "deMauro": false,
   "verification": {
-   "pattern": "s _ o _ _",
+   "pattern": "s _ _ r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -74386,7 +74914,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Glielo parla\" non è italiano corretto: parlare non regge un complemento oggetto in questo modo.",
+   "previousClue": "Il tabellone glielo parla in inglese"
+  }
  },
  {
   "id": "it-quarantina-5d872d",
@@ -74639,7 +75173,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Quella del Manzoni fece strage di untori immaginari",
+  "clue": "Quella manzoniana scatenò la caccia agli untori",
   "targetLevel": 4,
   "sense": "epidemia di peste",
   "difficulty": {
@@ -74651,7 +75185,7 @@
   "zipf": 3.07,
   "deMauro": false,
   "verification": {
-   "pattern": "p e _ _ _ l _ _ _ _",
+   "pattern": "p e _ _ i _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -74663,7 +75197,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "La peste non uccise gli untori immaginari: furono le persone, per paura, a dare la caccia ai presunti untori.",
+   "previousClue": "Quella del Manzoni fece strage di untori immaginari"
+  }
  },
  {
   "id": "it-meritevole-c4df3f",
@@ -75521,7 +76061,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il vetro smerigliato è traslucido: lascia passare la luce, ma non le immagini, quindi non corrisponde al significato inteso.",
+   "proposedFix": "Lo è un muro, non la finestra"
+  }
  },
  {
   "id": "it-memorizzare-817955",
@@ -76016,7 +76562,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa il pizzo con il negoziante, o il poliziotto con una confessione",
+  "clue": "Lo fa il mafioso col pizzo, o il poliziotto con una confessione",
   "targetLevel": 4,
   "sense": "ottenere con minacce",
   "difficulty": {
@@ -76028,7 +76574,7 @@
   "zipf": 2.94,
   "deMauro": false,
   "verification": {
-   "pattern": "e _ t _ _ c _ _ _",
+   "pattern": "e _ _ o r _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -76039,7 +76585,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Il pizzo è il denaro estorto, non chi estorce: è il mafioso che estorce il pizzo al negoziante.",
+   "previousClue": "Lo fa il pizzo con il negoziante, o il poliziotto con una confessione"
+  }
  },
  {
   "id": "it-meringa-a50461",
@@ -76279,7 +76831,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Chi non voleva incontrare i bravi è il personaggio Don Abbondio, non l'autore Manzoni.",
+   "proposedFix": "Malvagio, come i bravi che Don Abbondio non voleva incontrare"
+  }
  },
  {
   "id": "it-plug-c526ee",
@@ -77588,7 +78146,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "La Cappella Sistina ha un solo soffitto affrescato da Michelangelo, e 'a Sistina' non è italiano corretto.",
+   "proposedFix": "Michelangelo ne affrescò uno, nella Sistina, in piedi sui ponteggi"
+  }
  },
  {
   "id": "it-forgiare-e80741",
@@ -78206,7 +78770,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il giaccone di solito arriva ai fianchi o a metà coscia; quello che si ferma alla vita è piuttosto il giubbotto.",
+   "proposedFix": "Fa da cappotto ma è più corto e sportivo"
+  }
  },
  {
   "id": "it-monovolume-dc0d4c",
@@ -80825,7 +81395,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "L'immagine è confusa: a frantumarsi per la caduta è il vaso, non il cuore, e il collegamento tra i due resta poco chiaro.",
+   "proposedFix": "Come un vaso caduto o un cuore spezzato"
+  }
  },
  {
   "id": "it-anfibio-3ce535",
@@ -80930,7 +81506,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Cidade de Deus sorge in pianura, nella zona ovest di Rio, non su un morro.",
+   "proposedFix": "A Rio, quella del film Città di Dio"
+  }
  },
  {
   "id": "it-ombretto-5a2eaa",
@@ -81242,7 +81824,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Le Frecce Tricolori sono ufficialmente la Pattuglia Acrobatica Nazionale (313° Gruppo), non una squadriglia.",
+   "proposedFix": "Piccola unità di aerei militari, parte di un gruppo"
+  }
  },
  {
   "id": "it-rotore-c8eb44",
@@ -82895,7 +83483,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "Bond chiede che sia il Martini a essere agitato e non mescolato; inoltre la costruzione «lo si agiti, non mescoli» è sgrammaticata.",
+   "proposedFix": "Lì dentro James Bond vuole il Martini agitato, non mescolato"
+  }
  },
  {
   "id": "it-impasse-6d1cc9",
@@ -83340,7 +83934,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il vecchio simbolo europeo era un quadrato arancione e quello attuale GHS è un rombo bianco bordato di rosso: il rombo arancione mescola i due.",
+   "proposedFix": "Lo segnala una fiammella nera nel rombo bordato di rosso"
+  }
  },
  {
   "id": "it-abbonato-7249bd",
@@ -84927,7 +85527,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "I film di Bruce Lee prodotti a Hong Kong uscirono in origine doppiati in mandarino, non in cantonese.",
+   "proposedFix": "La lingua più parlata per le strade di Hong Kong"
+  }
  },
  {
   "id": "it-marzio-f08a5a",
@@ -85757,7 +86363,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Non esiste un 'Vangelo della Legge': il passo è in Matteo 5,18 e dice che neppure uno iota passerà dalla Legge.",
+   "proposedFix": "Neppure uno passerà dalla Legge, dice Gesù in Matteo"
+  }
  },
  {
   "id": "it-tomahawk-814fe0",
@@ -86048,7 +86660,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Nella fiaba risparmia Biancaneve con un cuore di cerva",
+  "clue": "Abbatte alberi nel bosco a colpi d'accetta",
   "targetLevel": 5,
   "sense": "taglialegna",
   "difficulty": {
@@ -86060,7 +86672,7 @@
   "zipf": 2.81,
   "deMauro": false,
   "verification": {
-   "pattern": "b o _ _ a _ _ _ _",
+   "pattern": "b o _ _ _ i _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -86072,7 +86684,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nella fiaba è un cacciatore a risparmiare Biancaneve, e il cuore portato alla regina è di cinghiale o di altro animale, non di cerva.",
+   "previousClue": "Nella fiaba risparmia Biancaneve con un cuore di cerva"
+  }
  },
  {
   "id": "it-cappelliera-b157ef",
@@ -86345,7 +86963,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La punizione di Tantalo era fame e sete eterne, non solo la sete.",
+   "proposedFix": "Quello di Tantalo era fame e sete eterne"
+  }
  },
  {
   "id": "it-trolley-7a87ee",
@@ -88317,7 +88941,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "La guarigione dal morso della tarantola con la danza è una credenza popolare, presentata qui come fatto certo.",
+   "proposedFix": "Secondo la tradizione, scacciava il veleno della tarantola"
+  }
  },
  {
   "id": "it-nevicata-a5d9d6",
@@ -89091,7 +89721,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo fa il padrino con la nave, rompendo una bottiglia",
+  "clue": "Lo fa la madrina con la nave, rompendo una bottiglia",
   "targetLevel": 4,
   "sense": "dare il battesimo; dare un nome",
   "difficulty": {
@@ -89103,7 +89733,7 @@
   "zipf": 2.9,
   "deMauro": false,
   "verification": {
-   "pattern": "b a _ t _ _ _ _ _ _",
+   "pattern": "b _ t _ _ z _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -89114,7 +89744,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Per tradizione la bottiglia sulla nave la rompe la madrina, non il padrino.",
+   "previousClue": "Lo fa il padrino con la nave, rompendo una bottiglia"
+  }
  },
  {
   "id": "it-incarnazione-feb53e",
@@ -89389,7 +90025,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "Gli spiccioli sono ciò che riempie il portamonete, non ciò che lo svuota: i ruoli risultano confusi.",
+   "proposedFix": "Lo svuotano le spese, lo riempie il resto"
+  }
  },
  {
   "id": "it-hardcore-b5b668",
@@ -90334,7 +90976,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fecero i vandali con la Venere di Milo",
+  "clue": "Lo fa la guerra con braccia e gambe dei soldati",
   "targetLevel": 4,
   "sense": "privare di una parte del corpo",
   "difficulty": {
@@ -90346,7 +90988,7 @@
   "zipf": 2.65,
   "deMauro": false,
   "verification": {
-   "pattern": "m _ t i _ _ _ _",
+   "pattern": "m _ _ i l _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -90357,7 +90999,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Non è documentato che le braccia della Venere di Milo siano state tolte da vandali: la statua fu ritrovata già senza braccia e la causa è ignota.",
+   "previousClue": "Lo fecero i vandali con la Venere di Milo"
+  }
  },
  {
   "id": "it-monsone-ca9173",
@@ -90564,7 +91212,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "I burattini si manovrano a guanto, senza fili: muovere i fili è proprio del marionettista, anche se l'uso figurato in politica è corretto.",
+   "proposedFix": "Anima pupazzi a guanto, e in politica manovra nell'ombra"
+  }
  },
  {
   "id": "it-simbiosi-2e0e79",
@@ -91255,7 +91909,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "grammatica",
+   "reason": "La definizione descrive il sostantivo «ciclo», mentre la risposta è un aggettivo che lo qualifica.",
+   "proposedFix": "Lo è il ciclo femminile, che lunare non è"
+  }
  },
  {
   "id": "it-folgore-a25b42",
@@ -92583,7 +93243,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Lo è il messaggio di Leila a Obi-Wan",
+  "clue": "Lo è il messaggio della principessa Leia a Obi-Wan",
   "targetLevel": 4,
   "sense": "relativo all'olografia",
   "difficulty": {
@@ -92595,7 +93255,7 @@
   "zipf": 2.86,
   "deMauro": false,
   "verification": {
-   "pattern": "o _ o _ r _ _ _ _ _",
+   "pattern": "o l _ _ _ _ f _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -92606,7 +93266,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "In Star Wars la principessa si chiama Leia, non Leila.",
+   "previousClue": "Lo è il messaggio di Leila a Obi-Wan"
+  }
  },
  {
   "id": "it-tipografo-a5cd0c",
@@ -92951,7 +93617,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Franco Califano era soprannominato «il Califfo» come nomignolo legato al cognome e al personaggio, non per una canzone.",
+   "proposedFix": "Soprannome del cantautore romano Franco Califano"
+  }
  },
  {
   "id": "it-welter-5a2798",
@@ -93618,7 +94290,7 @@
   "pos": [
    "adv"
   ],
-  "clue": "Manca nella condizione, abbonda nel die",
+  "clue": "Senza, in latino: precede die e qua non",
   "targetLevel": 4,
   "sense": "senza, in latino",
   "difficulty": {
@@ -93641,7 +94313,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "altro",
+   "reason": "Il gioco di parole è incoerente: «sine» è presente sia in «condicio sine qua non» sia in «sine die», quindi non «manca» nella prima né «abbonda» nella seconda.",
+   "previousClue": "Manca nella condizione, abbonda nel die"
+  }
  },
  {
   "id": "it-nardo-4687a1",
@@ -93722,7 +94400,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Sotto canestro, è il regista che chiama gli schemi",
+  "clue": "Nel basket, è il regista che chiama gli schemi",
   "targetLevel": 4,
   "sense": "regista nel basket",
   "difficulty": {
@@ -93734,7 +94412,7 @@
   "zipf": 2.73,
   "deMauro": false,
   "verification": {
-   "pattern": "p l _ _ _ _ k _ _",
+   "pattern": "p l _ _ _ a _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -93746,7 +94424,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il playmaker gioca sul perimetro, non sotto canestro, dove operano i lunghi.",
+   "previousClue": "Sotto canestro, è il regista che chiama gli schemi"
+  }
  },
  {
   "id": "it-rivoltella-2229ff",
@@ -94434,7 +95118,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il bacino del Sulcis si chiama ancora 'bacino minerario' e la miniera di Nuraxi Figari non è mai stata chiusa del tutto: 'prima che chiudesse' è impreciso.",
+   "proposedFix": "Come il bacino del Sulcis, con i suoi pozzi di carbone"
+  }
  },
  {
   "id": "it-esclamativo-fcf44d",
@@ -95542,7 +96232,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Mimì vi muore di freddo nella soffitta parigina",
+  "clue": "Mimì e Rodolfo la vivono in una soffitta parigina",
   "targetLevel": 4,
   "sense": "vita libera e povera degli artisti",
   "difficulty": {
@@ -95554,7 +96244,7 @@
   "zipf": 2.39,
   "deMauro": false,
   "verification": {
-   "pattern": "b _ _ e _ _",
+   "pattern": "b o _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -95566,7 +96256,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nell'opera di Puccini Mimì muore di tisi, non di freddo.",
+   "previousClue": "Mimì vi muore di freddo nella soffitta parigina"
+  }
  },
  {
   "id": "it-abbuffata-0c97fa",
@@ -95957,7 +96653,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Ha l'età in cui, secondo Dante, si è a metà strada",
+  "clue": "Ha l'età degli 'anta' appena cominciati",
   "targetLevel": 4,
   "sense": "chi ha quarant'anni",
   "difficulty": {
@@ -95969,7 +96665,7 @@
   "zipf": 2.91,
   "deMauro": false,
   "verification": {
-   "pattern": "q _ a _ _ _ t _ n _ _",
+   "pattern": "q u _ r _ _ _ _ n _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -95980,7 +96676,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il «mezzo del cammin» di Dante corrisponde a 35 anni, non a 40.",
+   "previousClue": "Ha l'età in cui, secondo Dante, si è a metà strada"
+  }
  },
  {
   "id": "it-correlato-bcebbf",
@@ -96060,7 +96762,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo provano due poli uguali di una calamita",
+  "clue": "La provano due poli uguali di una calamita",
   "targetLevel": 4,
   "sense": "forza che allontana; avversione",
   "difficulty": {
@@ -96072,7 +96774,7 @@
   "zipf": 2.8,
   "deMauro": false,
   "verification": {
-   "pattern": "r _ _ u l _ _ _ _ _",
+   "pattern": "r _ p _ _ _ _ o _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -96083,7 +96785,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "La risposta è femminile, ma la definizione usa il pronome maschile «Lo».",
+   "previousClue": "Lo provano due poli uguali di una calamita"
+  }
  },
  {
   "id": "it-istigare-11bfd7",
@@ -97283,7 +97991,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La stipula dell'atto notarile coincide con la firma, non la precede.",
+   "proposedFix": "Lo si fa dal notaio firmando il rogito"
+  }
  },
  {
   "id": "it-ragazzetto-410627",
@@ -98146,7 +98860,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il lettino riguarda la psicoanalisi classica: la maggior parte delle psicoterapie si fa seduti.",
+   "proposedFix": "Cura che si fa parlando, una seduta alla volta"
+  }
  },
  {
   "id": "it-newsletter-bd8d6c",
@@ -98192,7 +98912,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il carbonio ne fa uno con lo zucchero, per il chimico",
+  "clue": "Composto cristallino che ingloba molecole d'acqua",
   "targetLevel": 4,
   "sense": "composto contenente acqua",
   "difficulty": {
@@ -98204,7 +98924,7 @@
   "zipf": 2.35,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ _ a _ _",
+   "pattern": "i d _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -98216,7 +98936,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il carbonio non forma un idrato con lo zucchero: lo zucchero è esso stesso un 'idrato di carbonio'.",
+   "previousClue": "Il carbonio ne fa uno con lo zucchero, per il chimico"
+  }
  },
  {
   "id": "it-mandriano-b223c9",
@@ -98262,7 +98988,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Secondo il proverbio, ha l'oro in bocca",
+  "clue": "Chi crede che il mattino abbia l'oro in bocca",
   "targetLevel": 4,
   "sense": "che si alza presto",
   "difficulty": {
@@ -98274,7 +99000,7 @@
   "zipf": 2.78,
   "deMauro": false,
   "verification": {
-   "pattern": "m _ _ _ _ n _ e _ _",
+   "pattern": "m _ _ _ i _ _ _ r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -98285,7 +99011,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "attribuzione",
+   "reason": "Nel proverbio è il mattino ad avere l'oro in bocca, non chi si alza presto.",
+   "previousClue": "Secondo il proverbio, ha l'oro in bocca"
+  }
  },
  {
   "id": "it-provvigione-53c3bd",
@@ -99124,7 +99856,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ercole lo era solo per metà",
+  "clue": "Ercole lo era, figlio di Zeus e Alcmena",
   "targetLevel": 4,
   "sense": "figlio di un dio e di una mortale",
   "difficulty": {
@@ -99136,7 +99868,7 @@
   "zipf": 2.46,
   "deMauro": false,
   "verification": {
-   "pattern": "s _ _ i d _ _",
+   "pattern": "s _ _ _ d i _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -99148,7 +99880,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Ercole era un semidio a tutti gli effetti; era divino per metà, non semidio per metà.",
+   "previousClue": "Ercole lo era solo per metà"
+  }
  },
  {
   "id": "it-telecinesi-b138f0",
@@ -100399,7 +101137,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Sta così in basso che non merita nemmeno disprezzo",
+  "clue": "Così vile e meschino da meritare solo disprezzo",
   "targetLevel": 4,
   "sense": "spregevole",
   "difficulty": {
@@ -100422,7 +101160,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Abietto significa proprio 'degno di disprezzo': la definizione afferma il contrario.",
+   "previousClue": "Sta così in basso che non merita nemmeno disprezzo"
+  }
  },
  {
   "id": "it-arrotondare-9cb4a3",
@@ -101250,7 +101994,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "altro",
+   "reason": "Il dado fu gettato mentre Cesare attraversava il Rubicone, non insieme al fiume: la frase suggerisce che anche il Rubicone sia stato gettato.",
+   "proposedFix": "Fu gettata da Cesare passando il Rubicone"
+  }
  },
  {
   "id": "it-ematico-579c2b",
@@ -102386,7 +103136,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Le collane hawaiane (lei) sono fatte soprattutto di plumeria e orchidee; l'ibisco, che appassisce presto, si porta piuttosto dietro l'orecchio.",
+   "proposedFix": "Fiore simbolo delle Hawaii che in tisana diventa karkadè"
+  }
  },
  {
   "id": "it-calura-9512dc",
@@ -102985,7 +103741,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "A Burano lo intrecciano coi fuselli",
+  "clue": "A Burano lo ricamano con l'ago, punto dopo punto",
   "targetLevel": 4,
   "sense": "pizzo",
   "difficulty": {
@@ -102997,7 +103753,7 @@
   "zipf": 2.52,
   "deMauro": false,
   "verification": {
-   "pattern": "m _ r _ _ _ t _",
+   "pattern": "m _ _ _ _ t t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -103009,7 +103765,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il merletto di Burano è tradizionalmente lavorato ad ago, non a fuselli (tipici di Pellestrina o Cantù).",
+   "previousClue": "A Burano lo intrecciano coi fuselli"
+  }
  },
  {
   "id": "it-sontuoso-e977fc",
@@ -105150,7 +105912,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Pareti che il vicino sente tutto, montate in un giorno",
+  "clue": "Lastre per pareti leggere che lasciano sentire il vicino",
   "targetLevel": 4,
   "sense": "materiale per pareti leggere",
   "difficulty": {
@@ -105162,7 +105924,7 @@
   "zipf": 2.83,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ t _ _ _ e s _ _",
+   "pattern": "c _ _ t o _ _ e _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -105174,7 +105936,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Pareti che il vicino sente tutto\" è sintatticamente scorretto e il cartongesso è il materiale, non le pareti.",
+   "previousClue": "Pareti che il vicino sente tutto, montate in un giorno"
+  }
  },
  {
   "id": "it-pandemonio-bfe026",
@@ -106001,7 +106769,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "L'idea che l'acido lattico causi il bruciore muscolare è una credenza superata, e nella maratona prevale il lavoro aerobico più che l'accumulo di lattato.",
+   "proposedFix": "Aggettivo dell'acido associato agli sforzi muscolari intensi"
+  }
  },
  {
   "id": "it-gastrite-8e3ddd",
@@ -106036,7 +106810,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Lo stomaco non sta più in alto del fegato, che arriva fino al diaframma; la differenza vera è che lo stomaco sta più a sinistra.",
+   "proposedFix": "Il bruciore di chi si mangia il fegato, ma più a sinistra"
+  }
  },
  {
   "id": "it-metrico-4b3726",
@@ -106977,7 +107757,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il fonema lo diventa solo se distingue",
+  "clue": "Suono concreto della voce, prima di distinguere significati",
   "targetLevel": 4,
   "sense": "suono linguistico",
   "difficulty": {
@@ -107001,7 +107781,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "È il fono che diventa fonema quando distingue significati, non il contrario.",
+   "previousClue": "Il fonema lo diventa solo se distingue"
+  }
  },
  {
   "id": "it-cucciolata-1da7c4",
@@ -107252,7 +108038,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Bach lo fu a Lipsia, tra canne e pedaliere",
+  "clue": "Bach lo fu a Weimar, tra canne e pedaliere",
   "targetLevel": 5,
   "sense": "chi suona l'organo",
   "difficulty": {
@@ -107264,7 +108050,7 @@
   "zipf": 2.58,
   "deMauro": false,
   "verification": {
-   "pattern": "o _ _ a _ _ s _ _",
+   "pattern": "o _ _ _ n i _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -107276,7 +108062,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A Lipsia Bach fu Kantor di San Tommaso, non organista; lo fu ad Arnstadt, Mühlhausen e Weimar.",
+   "previousClue": "Bach lo fu a Lipsia, tra canne e pedaliere"
+  }
  },
  {
   "id": "it-lupino-1d9782",
@@ -107379,7 +108171,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "La triade tesi-antitesi-sintesi è di Fichte e di chi divulgò Hegel; Hegel stesso non usò quella formula.",
+   "proposedFix": "Per Hegel è il motore del pensiero e della storia"
+  }
  },
  {
   "id": "it-agevole-21a897",
@@ -108243,7 +109041,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il cremino a strati più celebre, il Cremino Fiat, è della bolognese Majani; il vanto cioccolatiero di Torino è il gianduiotto.",
+   "proposedFix": "Cubetto di cioccolato a strati, celebre quello bolognese"
+  }
  },
  {
   "id": "it-bantu-d8c819",
@@ -108692,7 +109496,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "Il moccolo non lo regge la coppia: è il terzo incomodo a reggerlo agli innamorati.",
+   "proposedFix": "Si tira imprecando, o lo regge il terzo incomodo"
+  }
  },
  {
   "id": "it-ingombrante-e24686",
@@ -110661,7 +111471,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Suddito del regno degli Angkor, oggi sotto il riel",
+  "clue": "Erede dei Khmer di Angkor, oggi paga in riel",
   "targetLevel": 5,
   "sense": "abitante della Cambogia",
   "difficulty": {
@@ -110673,7 +111483,7 @@
   "zipf": 2.61,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ _ _ _ _ a n _",
+   "pattern": "c _ _ _ _ g _ a _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -110684,7 +111494,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Angkor era la capitale dell'impero khmer, non un popolo o una dinastia: \"regno degli Angkor\" è scorretto.",
+   "previousClue": "Suddito del regno degli Angkor, oggi sotto il riel"
+  }
  },
  {
   "id": "it-novemila-7ed729",
@@ -113956,7 +114772,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "L'episodio della lampada nel duomo di Pisa viene da un racconto di Viviani ed è considerato aneddotico, quindi non è un fatto certo; inoltre la lampada attuale fu installata dopo il 1583.",
+   "proposedFix": "Secondo la tradizione, Galileo la contò osservando una lampada pisana"
+  }
  },
  {
   "id": "it-splatter-2972a8",
@@ -115344,7 +116166,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo stringe in vita il monaco albino del Codice da Vinci",
+  "clue": "Lo stringe alla coscia il monaco albino del Codice da Vinci",
   "targetLevel": 4,
   "sense": "strumento di penitenza",
   "difficulty": {
@@ -115356,7 +116178,7 @@
   "zipf": 2.15,
   "deMauro": false,
   "verification": {
-   "pattern": "c i _ _ c _ _",
+   "pattern": "c _ l _ c _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -115368,7 +116190,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nel Codice da Vinci Silas porta il cilicio stretto attorno alla coscia, non in vita.",
+   "previousClue": "Lo stringe in vita il monaco albino del Codice da Vinci"
+  }
  },
  {
   "id": "it-volant-d1c307",
@@ -118086,7 +118914,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Ibernare i corpi per risvegliarli in futuro è l'obiettivo della crionica; la criogenia è la scienza delle bassissime temperature in generale.",
+   "proposedFix": "Scienza che scende vicino allo zero assoluto"
+  }
  },
  {
   "id": "it-mandragola-a81551",
@@ -120806,7 +121640,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "La definizione indica la persona (il funzionario), mentre la parola indica il reato che commette.",
+   "proposedFix": "Reato del funzionario che confonde la cassa pubblica con la propria"
+  }
  },
  {
   "id": "it-deduttivo-143b7c",
@@ -121956,7 +122796,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Nel Settecento avrebbe preso a martellate un telaio",
+  "clue": "Nell'Ottocento avrebbe preso a martellate un telaio",
   "targetLevel": 5,
   "sense": "chi distrugge le macchine per difendere il lavoro",
   "difficulty": {
@@ -121968,7 +122808,7 @@
   "zipf": 2.02,
   "deMauro": false,
   "verification": {
-   "pattern": "l _ d _ _ s _ _",
+   "pattern": "l _ _ _ _ s t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -121979,7 +122819,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il luddismo nacque nel 1811-1812, quindi nell'Ottocento, non nel Settecento.",
+   "previousClue": "Nel Settecento avrebbe preso a martellate un telaio"
+  }
  },
  {
   "id": "it-intangibile-631264",
@@ -123021,7 +123867,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ci lavorava Penelope, ma senza fabbrica",
+  "clue": "Con fuso e conocchia la facevano le donne d'un tempo",
   "targetLevel": 5,
   "sense": "lavorazione delle fibre tessili",
   "difficulty": {
@@ -123033,7 +123879,7 @@
   "zipf": 1.75,
   "deMauro": false,
   "verification": {
-   "pattern": "f _ _ _ t _ r _",
+   "pattern": "f _ l a _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -123044,7 +123890,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Penelope tesseva al telaio il sudario di Laerte, cioè tessitura, non filatura.",
+   "previousClue": "Ci lavorava Penelope, ma senza fabbrica"
+  }
  },
  {
   "id": "it-grinzosa-0dd035",
@@ -123742,7 +124594,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Quella di pi greco lo rende irriducibile all'algebra",
+  "clue": "Ciò che oltrepassa i limiti dell'esperienza sensibile",
   "targetLevel": 4,
   "sense": "ciò che va oltre l'esperienza",
   "difficulty": {
@@ -123754,7 +124606,7 @@
   "zipf": 2.43,
   "deMauro": false,
   "verification": {
-   "pattern": "t _ a s _ _ _ _ _ n _ _",
+   "pattern": "t _ a _ _ e _ _ _ n _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -123766,7 +124618,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Il senso inteso è filosofico (ciò che va oltre l'esperienza), ma la definizione usa il senso matematico dei numeri trascendenti.",
+   "previousClue": "Quella di pi greco lo rende irriducibile all'algebra"
+  }
  },
  {
   "id": "it-cigolare-38f109",
@@ -124016,7 +124874,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "L'Area segreta degli ufori nel deserto del Nevada",
+  "clue": "L'Area segreta cara agli ufologi nel deserto del Nevada",
   "targetLevel": 5,
   "sense": "numero 51",
   "difficulty": {
@@ -124028,7 +124886,7 @@
   "zipf": 2.32,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ _ _ u a n _ _ _ _",
+   "pattern": "c i _ _ u a _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -124039,7 +124897,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Ufori\" non è una parola italiana; si dice ufologi o ufofili.",
+   "previousClue": "L'Area segreta degli ufori nel deserto del Nevada"
+  }
  },
  {
   "id": "it-tiroideo-e5dbff",
@@ -124153,7 +125017,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Così è il ministro che riceve la campanella a Palazzo Chigi",
+  "clue": "Così è il premier che riceve la campanella a Palazzo Chigi",
   "targetLevel": 5,
   "sense": "che subentra in un incarico",
   "difficulty": {
@@ -124165,7 +125029,7 @@
   "zipf": 1.93,
   "deMauro": false,
   "verification": {
-   "pattern": "e _ t r _ _ _ _",
+   "pattern": "e n _ _ a _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -124176,7 +125040,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "A Palazzo Chigi la campanella la riceve il Presidente del Consiglio, non un ministro.",
+   "previousClue": "Così è il ministro che riceve la campanella a Palazzo Chigi"
+  }
  },
  {
   "id": "it-sdegnoso-f1299e",
@@ -124313,7 +125183,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il libeccio soffia da sud-ovest, cioè dall'Africa verso l'Italia; 'di traverso all'Africa' non ne indica correttamente la direzione.",
+   "proposedFix": "Vento di sud-ovest che deve il nome alla Libia"
+  }
  },
  {
   "id": "it-barberia-01c33a",
@@ -125961,7 +126837,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "L'attuale linea di demarcazione militare tra le Coree non coincide con il 38° parallelo: lo attraversa obliquamente.",
+   "proposedFix": "La linea armistiziale che divide le due Coree"
+  }
  },
  {
   "id": "it-tossicologia-cc40cc",
@@ -126065,7 +126947,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "In un sistema di controllo il sensore misura e basta: i comandi all'attuatore arrivano dal controllore, non dal sensore.",
+   "proposedFix": "Il braccio che esegue gli ordini del controllore"
+  }
  },
  {
   "id": "it-amatriciana-91ef1d",
@@ -127142,7 +128030,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Un'ambasciata di rango minore, come quella pontificia in Romagna",
+  "clue": "Un'ambasciata di rango minore, guidata da un ministro plenipotenziario",
   "targetLevel": 5,
   "sense": "rappresentanza diplomatica",
   "difficulty": {
@@ -127154,7 +128042,7 @@
   "zipf": 1.84,
   "deMauro": false,
   "verification": {
-   "pattern": "l _ _ _ _ _ o n _",
+   "pattern": "l _ _ _ z i _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -127165,7 +128053,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "Le legazioni pontificie di Romagna erano province amministrative dello Stato della Chiesa, non rappresentanze diplomatiche.",
+   "previousClue": "Un'ambasciata di rango minore, come quella pontificia in Romagna"
+  }
  },
  {
   "id": "it-reiterato-66eeb7",
@@ -129861,7 +130755,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ci soffia il clarinettista, ci entra il tunnel",
+  "clue": "Ci soffia il clarinettista, ci entra il treno in galleria",
   "targetLevel": 5,
   "sense": "apertura d'accesso o di uno strumento",
   "difficulty": {
@@ -129873,7 +130767,7 @@
   "zipf": 2.15,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ _ o c _ _ t _ _ _",
+   "pattern": "i _ b o _ _ _ t _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -129885,7 +130779,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Il tunnel non entra nell'imboccatura: è il treno che entra nell'imboccatura del tunnel.",
+   "previousClue": "Ci soffia il clarinettista, ci entra il tunnel"
+  }
  },
  {
   "id": "it-radiosveglia-b8a57c",
@@ -131603,7 +132503,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "L'aula consiliare è quella del consiglio comunale, i cui membri sono i consiglieri; gli assessori fanno parte della giunta.",
+   "proposedFix": "Lo è l'aula dove si riuniscono gli eletti del Comune"
+  }
  },
  {
   "id": "it-epicamente-45e248",
@@ -131648,7 +132554,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il colpo della strega le dà il nome popolare",
+  "clue": "Il colpo della strega, per il medico",
   "targetLevel": 5,
   "sense": "dolore lombare",
   "difficulty": {
@@ -131660,7 +132566,7 @@
   "zipf": 1.81,
   "deMauro": false,
   "verification": {
-   "pattern": "l o _ _ _ _ g _ _ _",
+   "pattern": "l _ _ _ a _ g _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -131671,7 +132577,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "È la lombaggine a essere chiamata popolarmente colpo della strega, non il contrario.",
+   "previousClue": "Il colpo della strega le dà il nome popolare"
+  }
  },
  {
   "id": "it-occhialuto-0d5bd8",
@@ -131958,7 +132870,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Amleto ne fa uno col teschio, ma non dialoga",
+  "clue": "Amleto ne recita uno chiedendosi se essere o non essere",
   "targetLevel": 5,
   "sense": "discorso rivolto a sé stessi",
   "difficulty": {
@@ -131970,7 +132882,7 @@
   "zipf": 1.97,
   "deMauro": false,
   "verification": {
-   "pattern": "s _ l _ l _ _ _ _ _",
+   "pattern": "s _ l _ _ _ q _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -131982,7 +132894,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Nella scena del teschio di Yorick Amleto parla con Orazio e il becchino; il celebre soliloquio è «Essere o non essere», senza teschio.",
+   "previousClue": "Amleto ne fa uno col teschio, ma non dialoga"
+  }
  },
  {
   "id": "it-quiescente-5b5c03",
@@ -132838,7 +133756,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Medea uccide i figli già fanciulli, non dei neonati: il suo crimine è piuttosto un filicidio, mentre il senso inteso è l'uccisione di un neonato.",
+   "proposedFix": "Uccisione di un bimbo appena venuto al mondo"
+  }
  },
  {
   "id": "it-installatore-17ccfa",
@@ -133089,7 +134013,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Così fu battezzato l'albero di Natale romano del 2017",
+  "clue": "Così appare il gatto randagio dal pelo rado",
   "targetLevel": 5,
   "sense": "con il pelo rado",
   "difficulty": {
@@ -133101,7 +134025,7 @@
   "zipf": 2.19,
   "deMauro": false,
   "verification": {
-   "pattern": "s p _ _ _ _ c _ _ _ t _",
+   "pattern": "s _ _ _ a _ c h _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -133112,7 +134036,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "L'albero di Natale romano del 2017 fu soprannominato \"Spelacchio\", non \"spelacchiato\".",
+   "previousClue": "Così fu battezzato l'albero di Natale romano del 2017"
+  }
  },
  {
   "id": "it-psicodramma-f09a53",
@@ -133398,7 +134328,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "La tran tran che ci fa sognare le ferie",
+  "clue": "Il tran tran che ci fa sognare le ferie",
   "targetLevel": 5,
   "sense": "la vita di ogni giorno",
   "difficulty": {
@@ -133410,7 +134340,7 @@
   "zipf": 2.15,
   "deMauro": false,
   "verification": {
-   "pattern": "q _ _ t _ _ i _ _ i _ _",
+   "pattern": "q _ _ _ _ d _ _ n _ t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -133422,7 +134352,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Tran tran\" è maschile: si dice \"il tran tran\".",
+   "previousClue": "La tran tran che ci fa sognare le ferie"
+  }
  },
  {
   "id": "it-indemoniati-14b082",
@@ -133433,7 +134369,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Gesù ne mandò la legione nei porci",
+  "clue": "Gesù li liberò mandando la Legione nei porci",
   "targetLevel": 5,
   "sense": "posseduti dal demonio",
   "difficulty": {
@@ -133445,7 +134381,7 @@
   "zipf": 2.04,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ _ e m _ _ i _ _ _",
+   "pattern": "i _ _ e m _ _ _ _ t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -133456,7 +134392,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Gesù mandò nei porci i demòni (la Legione), non gli indemoniati, che furono invece liberati.",
+   "previousClue": "Gesù ne mandò la legione nei porci"
+  }
  },
  {
   "id": "it-espropriare-0741af",
@@ -134153,7 +135095,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo fa sentire il bip della censura televisiva",
+  "clue": "Lo copre il bip della censura televisiva",
   "targetLevel": 5,
   "sense": "linguaggio osceno e scurrile",
   "difficulty": {
@@ -134165,7 +135107,7 @@
   "zipf": 2.01,
   "deMauro": false,
   "verification": {
-   "pattern": "t _ r _ i _ _ _ _ i _",
+   "pattern": "t u _ _ _ _ _ q _ i _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -134177,7 +135119,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Il bip della censura copre il turpiloquio, non lo fa sentire.",
+   "previousClue": "Lo fa sentire il bip della censura televisiva"
+  }
  },
  {
   "id": "it-toracentesi-d3cc11",
@@ -134351,7 +135299,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La barba nelle donne è di solito un caso di irsutismo, non di ipertricosi; solo alcune donne barbute da circo ne erano affette.",
+   "proposedFix": "Affliggeva Julia Pastrana, la «donna scimmia» del circo"
+  }
  },
  {
   "id": "it-competitore-1577e3",
@@ -134970,7 +135924,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La finocchiona è aromatizzata con semi di finocchio selvatico, non di anice: l'aroma è simile, ma la pianta è diversa.",
+   "proposedFix": "Si affetta in Toscana profumando di finocchio selvatico"
+  }
  },
  {
   "id": "it-smottamento-28ed45",
@@ -135072,7 +136032,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "L'intercooler raffredda l'aria già compressa dal turbo prima che entri nei cilindri; la definizione suggerisce che la raffreddi prima del turbo e accenna in modo fuorviante al pieno di carburante.",
+   "proposedFix": "Rinfresca l'aria compressa dal turbo prima dei cilindri"
+  }
  },
  {
   "id": "it-concordanza-f9f171",
@@ -136896,7 +137862,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Il celebre Adagio detto di Albinoni fu in realtà composto da Remo Giazotto, quindi l'attribuzione è contestabile.",
+   "proposedFix": "Lo dice il popolo, lo segna lo spartito lento"
+  }
  },
  {
   "id": "it-elettricista-af4e6b",
@@ -137034,7 +138006,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Senza fili era il telegrafo di Marconi, non Marconi stesso, quindi il soggetto è improprio.",
+   "proposedFix": "Il telegrafo di Marconi lo era prima delle cuffie"
+  }
  },
  {
   "id": "it-fervore-32e6af",
@@ -137254,7 +138232,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo fa il sogno nella rete dei nativi americani",
+  "clue": "Lo fa con i sogni la rete dei nativi americani",
   "targetLevel": 5,
   "sense": "afferrare al volo",
   "difficulty": {
@@ -137266,7 +138244,7 @@
   "zipf": 3.05,
   "deMauro": true,
   "verification": {
-   "pattern": "a c _ _ _ a p _ _ _ _",
+   "pattern": "a _ c _ _ _ _ _ a r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -137277,7 +138255,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Nell'acchiappasogni è la rete che acchiappa i sogni, non il sogno che acchiappa.",
+   "previousClue": "Lo fa il sogno nella rete dei nativi americani"
+  }
  },
  {
   "id": "it-trifoglio-873cec",
@@ -137382,7 +138366,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "San Lorenzo, martirizzato sulla graticola, si festeggia il 10 agosto e non a Ferragosto, che cade il 15.",
+   "proposedFix": "Il supplizio di San Lorenzo diventato pranzo estivo all'aperto"
+  }
  },
  {
   "id": "it-metallica-01ef26",
@@ -137486,7 +138476,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Il «Vicisti, Galilaee» di Giuliano morente è una tradizione leggendaria riferita da Teodoreto, non un fatto accertato.",
+   "proposedFix": "Secondo la leggenda, Giuliano l'Apostata morente chiamò così Cristo"
+  }
  },
  {
   "id": "it-esponente-08d54c",
@@ -140431,7 +141427,7 @@
    "adj",
    "noun"
   ],
-  "clue": "Compra il Colosseo da Totò",
+  "clue": "Compra la Fontana di Trevi da Totò",
   "targetLevel": 5,
   "sense": "chi crede a tutto",
   "difficulty": {
@@ -140454,7 +141450,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "In Totòtruffa '62 Totò vende la Fontana di Trevi, non il Colosseo.",
+   "previousClue": "Compra il Colosseo da Totò"
+  }
  },
  {
   "id": "it-galeone-fd6f74",
@@ -140640,7 +141642,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Giuda era l'ultimo arrivato all'Ultima Cena",
+  "clue": "Il commensale di troppo che la superstizione associa a Giuda",
   "targetLevel": 4,
   "sense": "ordinale di 13",
   "difficulty": {
@@ -140652,7 +141654,7 @@
   "zipf": 3.01,
   "deMauro": false,
   "verification": {
-   "pattern": "t _ _ _ i _ _ s i _ _",
+   "pattern": "t r _ _ i c _ _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -140663,7 +141665,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "I Vangeli non dicono che Giuda arrivò per ultimo all'Ultima Cena; la sfortuna del tredici a tavola è solo una tradizione superstiziosa.",
+   "previousClue": "Giuda era l'ultimo arrivato all'Ultima Cena"
+  }
  },
  {
   "id": "it-omaccione-194aaf",
@@ -140845,7 +141853,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo era il Potëmkin di Ėjzenštejn, ammutinato",
+  "clue": "Lo era l'Aurora, che sparò il colpo del 1917",
   "targetLevel": 5,
   "sense": "nave da guerra",
   "difficulty": {
@@ -140857,7 +141865,7 @@
   "zipf": 3.1,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ c _ _ c _ _ _ _ r _",
+   "pattern": "i _ _ _ o _ _ a _ _ r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -140869,7 +141877,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "La Potëmkin era una corazzata, non un incrociatore.",
+   "previousClue": "Lo era il Potëmkin di Ėjzenštejn, ammutinato"
+  }
  },
  {
   "id": "it-guercio-386804",
@@ -142246,7 +143260,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "relazione_invertita",
+   "reason": "«Nebbia da curare» fa pensare che sia la nebbia la cosa da curare, mentre è la nebbia a servire per curarsi.",
+   "proposedFix": "Nebbia che cura, da respirare nella mascherina"
+  }
  },
  {
   "id": "it-pareo-b1cfc8",
@@ -142664,7 +143684,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Freud non usò mai il termine Thanatos, che fu introdotto dai suoi allievi (Federn) per la pulsione di morte.",
+   "proposedFix": "Per Freud, quella di vita si contrappone a quella di morte"
+  }
  },
  {
   "id": "it-fiorentina-f191da",
@@ -143921,7 +144947,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il suo olio, raffinato, diventa canola",
+  "clue": "Da sue varietà selezionate in Canada nasce l'olio canola",
   "targetLevel": 5,
   "sense": "pianta da olio",
   "difficulty": {
@@ -143945,7 +144971,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il canola non nasce dalla raffinazione dell'olio, ma da varietà selezionate a basso acido erucico.",
+   "previousClue": "Il suo olio, raffinato, diventa canola"
+  }
  },
  {
   "id": "it-decisionale-f1f979",
@@ -144184,7 +145216,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il nome non viene dal sasso ma dal soprannome del ragazzo che lo lanciò nel 1746, la cui identità è peraltro in parte leggendaria.",
+   "proposedFix": "Soprannome del ragazzo genovese che lanciò un sasso agli austriaci"
+  }
  },
  {
   "id": "it-dilagante-ee964d",
@@ -145146,7 +146184,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Gli Agapornis vivono in stormi con legami di coppia molto stretti; dire che vivono solo in coppia è un luogo comune impreciso.",
+   "proposedFix": "Pappagallino famoso per il legame strettissimo con il partner"
+  }
  },
  {
   "id": "it-chimicamente-f5a3cc",
@@ -146222,7 +147266,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il disco che premia chi supera il platino",
+  "clue": "Metallo prezioso dato in disco a McCartney nel 1979",
   "targetLevel": 4,
   "sense": "elemento chimico Rh",
   "difficulty": {
@@ -146234,7 +147278,7 @@
   "zipf": 1.84,
   "deMauro": false,
   "verification": {
-   "pattern": "r o _ _ _",
+   "pattern": "r _ d _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -146246,7 +147290,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Non esiste una certificazione discografica di rodio oltre il platino (dopo vengono multiplatino e diamante); il disco di rodio fu un riconoscimento unico dato a Paul McCartney nel 1979.",
+   "previousClue": "Il disco che premia chi supera il platino"
+  }
  },
  {
   "id": "it-salamandra-1051cd",
@@ -146281,7 +147331,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Che la salamandra viva tra le fiamme è una leggenda antica, non un fatto: la definizione la presenta come vera.",
+   "proposedFix": "Francesco I la scelse: si credeva vivesse tra le fiamme"
+  }
  },
  {
   "id": "it-package-9f2bea",
@@ -146557,7 +147613,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Nel senso matematico non si strappa una curva ai dati: la si prolunga oltre l'intervallo dei dati.",
+   "proposedFix": "Isolare una frase dal contesto, o prolungare una curva oltre i dati"
+  }
  },
  {
   "id": "it-variegato-c7570b",
@@ -147602,7 +148664,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ci vola sopra il Concorde, ci sta l'ozono",
+  "clue": "Ci volava il Concorde, ci sta lo strato d'ozono",
   "targetLevel": 5,
   "sense": "strato dell'atmosfera",
   "difficulty": {
@@ -147614,7 +148676,7 @@
   "zipf": 2.59,
   "deMauro": false,
   "verification": {
-   "pattern": "s _ _ a t _ s _ _ _ _",
+   "pattern": "s t _ _ _ _ s _ e _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -147626,7 +148688,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il Concorde volava dentro la stratosfera, a circa 18 km di quota, non sopra di essa.",
+   "previousClue": "Ci vola sopra il Concorde, ci sta l'ozono"
+  }
  },
  {
   "id": "it-opprimere-a64198",
@@ -147911,7 +148979,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Il barocco quando si mette il cipria e i nastrini",
+  "clue": "Il barocco quando si mette la cipria e i nastrini",
   "targetLevel": 5,
   "sense": "stile settecentesco",
   "difficulty": {
@@ -147935,7 +149003,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "\"Il cipria\" è sbagliato: cipria è femminile, quindi serve \"la cipria\".",
+   "previousClue": "Il barocco quando si mette il cipria e i nastrini"
+  }
  },
  {
   "id": "it-dispnea-59c540",
@@ -148050,7 +149124,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Ultima lingua del vertice del discorso Urbi et Orbi",
+  "clue": "L'insieme dei popoli che seguono il Vangelo",
   "targetLevel": 5,
   "sense": "insieme dei popoli cristiani",
   "difficulty": {
@@ -148062,7 +149136,7 @@
   "zipf": 2.57,
   "deMauro": false,
   "verification": {
-   "pattern": "c _ i _ t _ _ _ _ t _",
+   "pattern": "c r _ _ _ _ a n _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -148073,7 +149147,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "La frase è incomprensibile e non descrive l'insieme dei popoli cristiani.",
+   "previousClue": "Ultima lingua del vertice del discorso Urbi et Orbi"
+  }
  },
  {
   "id": "it-tilapia-46f498",
@@ -148657,7 +149737,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "attribuzione",
+   "reason": "Lavoisier propose il nome 'azote', cioè senza vita; il nome 'nitrogène' si deve a Chaptal, quindi la definizione indica più l'azoto che il nitrogeno.",
+   "proposedFix": "Nome coniato da Chaptal per l'azoto, generatore di nitro"
+  }
  },
  {
   "id": "it-canuto-c3aeeb",
@@ -149314,7 +150400,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nel judo basta toccare il tatami di schiena solo se la proiezione è controllata, con forza e velocità; altrimenti si ottiene solo un waza-ari.",
+   "proposedFix": "Vince per ippon proiettando il rivale di schiena sul tatami"
+  }
  },
  {
   "id": "it-lesina-ba9383",
@@ -150480,7 +151572,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il gas esilarante si chiama «protossido di azoto» oppure «ossido nitroso», non «protossido nitroso»; inoltre in N2O l'azoto non è trivalente, quindi non rientra nel significato inteso.",
+   "proposedFix": "Così è l'acido meno ossigenato del nitrico"
+  }
  },
  {
   "id": "it-fortificare-a098c6",
@@ -151768,7 +152866,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lagna sommessa che viene dalla chioccia",
+  "clue": "Lagna sommessa dei pulcini attorno alla chioccia",
   "targetLevel": 5,
   "sense": "verso dei pulcini",
   "difficulty": {
@@ -151780,7 +152878,7 @@
   "zipf": 1.84,
   "deMauro": false,
   "verification": {
-   "pattern": "p _ g _ l _ _",
+   "pattern": "p i g _ _ _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -151791,7 +152889,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il pigolio è il verso dei pulcini, non della chioccia, che chioccia.",
+   "previousClue": "Lagna sommessa che viene dalla chioccia"
+  }
  },
  {
   "id": "it-cordura-ee765f",
@@ -151859,7 +152963,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Nel volo degli uccelli si leggevano gli auspici, non qualcosa di «auspicabile»: la definizione gioca sull'etimologia ma non rende il significato di «desiderabile».",
+   "proposedFix": "Così è un esito che tutti si augurano"
+  }
  },
  {
   "id": "it-fenicio-dcf8e1",
@@ -153408,7 +154518,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "La definizione usa l'accezione enologica (sentore vegetale nel vino), non il significato inteso di pianta a fusto tenero.",
+   "proposedFix": "Di pianta dal fusto tenero, non legnoso"
+  }
  },
  {
   "id": "it-lampuga-7e7bd1",
@@ -155058,7 +156174,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Nel giuramento la mano si porta sul cuore, a sinistra del petto, non propriamente sullo sterno.",
+   "proposedFix": "Relativo all'osso piatto al centro del torace"
+  }
  },
  {
   "id": "it-adornare-2de810",
@@ -156067,7 +157189,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Lo svedese che misurò gli atomi lasciandoci il nome",
+  "clue": "Unità di misura atomica che porta il nome di uno svedese",
   "targetLevel": 5,
   "sense": "unità di lunghezza pari a 10^-10 metri",
   "difficulty": {
@@ -156079,7 +157201,7 @@
   "zipf": 1.56,
   "deMauro": false,
   "verification": {
-   "pattern": "a _ g s _ _ _ _",
+   "pattern": "a _ _ s _ _ o _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -156090,7 +157212,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Ångström fu un pioniere della spettroscopia e non misurò gli atomi; inoltre la parola indica l'unità, non la persona.",
+   "previousClue": "Lo svedese che misurò gli atomi lasciandoci il nome"
+  }
  },
  {
   "id": "it-soffioni-38f57b",
@@ -156585,7 +157713,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Il leone araldico che non distoglie lo sguardo",
+  "clue": "Si spruzza sul carboncino perché il disegno non sbavi",
   "targetLevel": 5,
   "sense": "sostanza che stabilizza",
   "difficulty": {
@@ -156597,7 +157725,7 @@
   "zipf": 1.78,
   "deMauro": false,
   "verification": {
-   "pattern": "f _ _ s _ n _ _",
+   "pattern": "f _ s _ _ n _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -156608,7 +157736,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "non_descrive",
+   "reason": "La definizione non riguarda il senso di sostanza stabilizzante e il riferimento araldico è dubbio.",
+   "previousClue": "Il leone araldico che non distoglie lo sguardo"
+  }
  },
  {
   "id": "it-germanio-3ce3e9",
@@ -156747,7 +157881,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La nazionalità di Tenzing Norgay è controversa: forse nato in Tibet, visse in India e ne prese la cittadinanza.",
+   "proposedFix": "Lo è chi nasce a Kathmandu"
+  }
  },
  {
   "id": "it-biancore-8551d7",
@@ -158136,7 +159276,7 @@
   "pos": [
    "verb"
   ],
-  "clue": "Lo faceva spesso la lira per aiutare l'export",
+  "clue": "Lo si faceva spesso con la lira per aiutare l'export",
   "targetLevel": 5,
   "sense": "ridurre il valore di monete o merci",
   "difficulty": {
@@ -158148,7 +159288,7 @@
   "zipf": 2.07,
   "deMauro": false,
   "verification": {
-   "pattern": "s v a _ _ _ _ _ _",
+   "pattern": "s _ _ _ _ _ a r _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -158159,7 +159299,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "relazione_invertita",
+   "reason": "Non era la lira a svalutare qualcosa: era la lira a essere svalutata dal governo.",
+   "previousClue": "Lo faceva spesso la lira per aiutare l'export"
+  }
  },
  {
   "id": "it-perfusione-dee20f",
@@ -158980,7 +160126,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Ostia è tecnicamente una sede 'suburbicaria' ed è affidata ai cardinali vescovi, non ai papi.",
+   "proposedFix": "Tale è la periferia rispetto al centro cittadino"
+  }
  },
  {
   "id": "it-ditirambo-7eaea7",
@@ -160051,7 +161203,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il nome 'vettonica' (betonica) designa di solito la Stachys officinalis; per l'agrimonia l'attribuzione è incerta.",
+   "proposedFix": "Rosacea dai fiori gialli a spiga, cara agli erboristi"
+  }
  },
  {
   "id": "it-binomiale-73beb0",
@@ -160085,7 +161243,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "La distribuzione di Bernoulli riguarda un solo lancio; la binomiale conta i successi su più prove.",
+   "proposedFix": "Distribuzione che conta le teste in più lanci"
+  }
  },
  {
   "id": "it-fraseggio-d058db",
@@ -160703,7 +161867,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Brown osservò il moto di minuscole particelle rilasciate dai granuli di polline, non dei granuli stessi.",
+   "proposedFix": "Il moto caotico di particelle che Einstein spiegò nel 1905"
+  }
  },
  {
   "id": "it-gengivale-269a22",
@@ -160841,7 +162011,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Armodio e Aristogitone uccisero Ipparco nel 514 a.C., ma la tirannide dei Pisistratidi continuò con Ippia fino al 510 a.C.",
+   "proposedFix": "Armodio e Aristogitone la colpirono uccidendo Ipparco"
+  }
  },
  {
   "id": "it-cambriano-02df2f",
@@ -161256,7 +162432,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "non_descrive",
+   "reason": "Il detto «scarpe grosse e cervello fino» si riferisce al contadino e lo dice scaltro, in contrasto con il senso di «rozzo campagnolo».",
+   "proposedFix": "Campagnolo rozzo e tarchiato, dai modi spicci"
+  }
  },
  {
   "id": "it-cloridrato-cbc13b",
@@ -162090,7 +163272,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Lo è febbraio nell'ultimo giorno degli anni comuni",
+  "clue": "Tale è l'ultimo giorno di febbraio negli anni comuni",
   "targetLevel": 5,
   "sense": "ordinale di 28",
   "difficulty": {
@@ -162102,7 +163284,7 @@
   "zipf": 2.22,
   "deMauro": false,
   "verification": {
-   "pattern": "v _ n _ o _ _ _ _ _ m _",
+   "pattern": "v e n _ _ _ _ _ _ i _ _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -162113,7 +163295,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "altro",
+   "reason": "Non è febbraio a essere ventottesimo: lo è il suo ultimo giorno negli anni comuni.",
+   "previousClue": "Lo è febbraio nell'ultimo giorno degli anni comuni"
+  }
  },
  {
   "id": "it-spremiagrumi-297e1c",
@@ -163049,7 +164237,7 @@
   "pos": [
    "adj"
   ],
-  "clue": "Il vizio che gli anni hanno messo radici",
+  "clue": "Detto del vizio in cui gli anni hanno messo radici",
   "targetLevel": 5,
   "sense": "radicato da lungo tempo",
   "difficulty": {
@@ -163061,7 +164249,7 @@
   "zipf": 1.61,
   "deMauro": false,
   "verification": {
-   "pattern": "i _ _ e _ _ _ a _ _",
+   "pattern": "i _ _ _ _ _ _ a t _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -163072,7 +164260,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "grammatica",
+   "reason": "La frase è sgrammaticata e non concorda con un aggettivo.",
+   "previousClue": "Il vizio che gli anni hanno messo radici"
+  }
  },
  {
   "id": "it-vitiligine-984aba",
@@ -164548,7 +165742,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Dopo Caporetto il disfattismo era punito soprattutto con il carcere (decreto Sacchi); le fucilazioni riguardavano diserzione e sbandamento.",
+   "proposedFix": "Dopo Caporetto il decreto Sacchi lo puniva col carcere"
+  }
  },
  {
   "id": "it-seminatrice-2a344c",
@@ -164559,7 +165759,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "Fa a macchina ciò che fece Cincinnato a mano",
+  "clue": "Sparge a macchina ciò che il contadino gettava a mano",
   "targetLevel": 5,
   "sense": "macchina agricola per seminare",
   "difficulty": {
@@ -164571,7 +165771,7 @@
   "zipf": 1.51,
   "deMauro": false,
   "verification": {
-   "pattern": "s e m _ _ _ _ r _ _ _",
+   "pattern": "s _ _ i _ _ _ _ i c _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -164582,7 +165782,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Secondo la tradizione Cincinnato fu trovato ad arare il campo, non a seminare.",
+   "previousClue": "Fa a macchina ciò che fece Cincinnato a mano"
+  }
  },
  {
   "id": "it-anacronismo-68dcf7",
@@ -166028,7 +167234,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "dubbio",
+   "category": "fatto_sbagliato",
+   "reason": "Il Vangelo non dice che Tommaso toccò davvero la piaga, e la sua era incredulità sulla risurrezione, non mancanza di fede religiosa in generale.",
+   "proposedFix": "Mancanza di fede, peccato dell'ateo agli occhi del credente"
+  }
  },
  {
   "id": "it-preclusione-f4dd17",
@@ -166693,7 +167905,7 @@
   "pos": [
    "noun"
   ],
-  "clue": "L'aloperidolo ne è il capostipite",
+  "clue": "La clorpromazina ne è il capostipite",
   "targetLevel": 5,
   "sense": "farmaco antipsicotico",
   "difficulty": {
@@ -166705,7 +167917,7 @@
   "zipf": 1.51,
   "deMauro": false,
   "verification": {
-   "pattern": "n e _ _ _ _ e _ _ _ c _",
+   "pattern": "n _ _ _ _ _ e _ _ i c _",
    "solved": true,
    "solvedFirst": true,
    "otherFullAnswers": [],
@@ -166717,7 +167929,13 @@
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-004",
-  "createdAt": "2026-12-10T06:10:02.953Z"
+  "createdAt": "2026-12-10T06:10:02.953Z",
+  "factcheck": {
+   "verdict": "errore",
+   "category": "fatto_sbagliato",
+   "reason": "Il capostipite dei neurolettici è la clorpromazina, non l'aloperidolo.",
+   "previousClue": "L'aloperidolo ne è il capostipite"
+  }
  },
  {
   "id": "it-bassorilievo-47fb71",

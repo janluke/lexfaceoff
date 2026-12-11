@@ -19,6 +19,20 @@ export function hintsFor(lexicon: readonly LexiconEntry[], near: NearWords, quiz
   return words;
 }
 
+/**
+ * Open vocabulary for Vosk in the browser: the `size` most common words of the lexicon, plus the
+ * answer, its accepted variants and its close variants (near words).
+ * Vosk only outputs words from its grammar, so a small candidate list made any similar-sounding word
+ * come out as the answer. With a large, answer-independent vocabulary, what the player says is
+ * recognized as itself, as with an open-vocabulary recognizer; the answer is always present, even if rare.
+ */
+export function openVocabularyFor(lexicon: readonly LexiconEntry[], near: NearWords, quiz: GameQuiz, size: number): string[] {
+  const words = new Set<string>();
+  for (const w of [quiz.word, ...(quiz.accepted ?? []), ...nearWordsFor(near, quiz.word)]) words.add(w.toLowerCase());
+  for (let i = 0; i < lexicon.length && words.size < size; i++) words.add(lexicon[i]!.word);
+  return [...words];
+}
+
 export function toLexicon(raw: [string, number][]): LexiconEntry[] {
   return raw.map(([word, freq]) => ({ word, freq }));
 }
