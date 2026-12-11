@@ -30,6 +30,12 @@ export async function prepareMic(): Promise<MicPermission> {
 /** Sul telefono non resta niente di aperto prima della partita. */
 export function releaseMic() {}
 
+/** The on-device choice is a browser setting: on the phone the system recognizer is used. */
+export type OfflineVoiceState = 'unsupported' | 'unavailable' | 'downloadable' | 'downloading' | 'available';
+export const offlineVoiceState = async (): Promise<OfflineVoiceState> => 'unsupported';
+export const installOfflineVoice = async () => false;
+export function setOfflineVoice(_enabled: boolean) {}
+
 export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   // Il permesso si chiede prima della partita (prepareMic): qui non si mostra mai la richiesta.
   const perm = micDenied ? null : await ExpoSpeechRecognitionModule.getPermissionsAsync();

@@ -3,6 +3,8 @@ import type { Curve, Score } from '@lexfaceoff/game-core';
 
 export interface Settings {
   voice: boolean;
+  /** Browser only: on-device speech recognizer (downloaded in the settings) instead of the cloud one. */
+  offlineVoice: boolean;
   /** Sound effects (buttons, match, notifications). */
   sound: boolean;
   curve: Curve;
@@ -12,7 +14,7 @@ export interface Settings {
 }
 
 const KEYS = { settings: 'lfo.settings', best: 'lfo.best', seen: 'lfo.seen' };
-const DEFAULT_SETTINGS: Settings = { voice: false, sound: true, curve: 'progressiva', names: ['', ''], asyncRange: null };
+const DEFAULT_SETTINGS: Settings = { voice: false, offlineVoice: false, sound: true, curve: 'progressiva', names: ['', ''], asyncRange: null };
 /** Quante parole già viste ricordare, per non riproporle subito. */
 const SEEN_LIMIT = 600;
 

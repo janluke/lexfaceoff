@@ -40,7 +40,7 @@ import { AccountSettingsSection } from './account/AccountSettingsSection';
 import { shortId } from '@lexfaceoff/quiz-data';
 import { Body, Button, Notice, Screen, ScreenHeader } from './components/ui';
 import { colors } from './theme';
-import { prepareMic } from './voice';
+import { prepareMic, setOfflineVoice } from './voice';
 import { MatchesScreen } from './screens/MatchesScreen';
 import { LiveSearchScreen } from './screens/LiveSearchScreen';
 import { DuelResultScreen } from './screens/DuelResultScreen';
@@ -178,6 +178,7 @@ function Main() {
 
   // Sound effects follow the setting everywhere (buttons, match, notifications).
   useEffect(() => { setSoundEnabled(settings?.sound ?? true); }, [settings?.sound]);
+  useEffect(() => { setOfflineVoice(settings?.offlineVoice ?? false); }, [settings?.offlineVoice]);
 
   const updateSettings = useCallback((s: Settings) => {
     setSettings(s);
