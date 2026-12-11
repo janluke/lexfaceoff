@@ -1,56 +1,90 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { VideoView } from '../video/VideoView';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Animated, Platform, StyleSheet, Text, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
   currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
-import { Clock } from '../components/Clock';
-import { Keyboard } from '../components/Keyboard';
-import { WordCells } from '../components/WordCells';
-import { colors, PLAYER_COLORS } from '../theme';
+import { Keyboard } from '../components/game/Keyboard';
+import { Tiles, type TileTone } from '../components/game/Tiles';
+import { TimerRing } from '../components/game/TimerRing';
+import { PlayerPill } from '../components/game/PlayerPill';
+import { HeardWord, TypedText, VoicePill } from '../components/game/AnswerTexts';
+import { IconButton, Monogram } from '../components/ui';
+import { nativeDriver, prefersReducedMotion } from '../components/motion';
+import { colors, fonts, PLAYER_COLORS, radius, WIDE_BREAKPOINT } from '../theme';
+import { VideoView } from '../video/VideoView';
 import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 
 export { PLAYER_COLORS };
 
-export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
+/** Live video of an online duel and its controls (each player decides for themselves). */
+export interface GameVideo {
+  you: number;
+  local: unknown;
+  remote: unknown;
+  /** This player's camera is being sent. */
+  camera: boolean;
+  mic: boolean;
+  /** Video available for this pair (adult accounts, friends). */
+  supported: boolean;
+  onCamera: () => void;
+  onMic: () => void;
+  onReport?: () => void;
+}
+
+/**
+ * The match screen. One player: timer ring, clue card, voice line and keyboard.
+ * Two players: split screen, one half per player (video or monogram), both timers always
+ * visible, clue and tiles only in the half of whoever's turn it is. Halves are stacked on
+ * phones (keyboard at the bottom, foldable) and side by side on wide screens.
+ */
+export function GameScreen({ ctl, voice, onFinished, label, video }: {
   ctl: MatchController;
-  /** Video del duello: stream locale e dell'avversario, indice di questo giocatore. */
-  video?: { local: unknown; remote: unknown; you: number } | null;
-  /** Comandi aggiuntivi sotto gli orologi (es. video). */
-  extra?: React.ReactNode;
   voice: boolean;
   onFinished: (s: MatchState) => void;
-  header?: React.ReactNode;
+  /** Small caption in the solo header (difficulty, "Sfida di …"). */
+  label?: string;
+  video?: GameVideo | null;
 }) {
-  // Schermo sempre acceso durante la partita (sul web può non essere supportato: si ignora).
+  // Keep the screen on during the match (may be unsupported on web: ignored).
   useEffect(() => {
     activateKeepAwakeAsync('game').catch(() => {});
     return () => { void Promise.resolve(deactivateKeepAwake('game')).catch(() => {}); };
   }, []);
-  const { t } = useTranslation();
+  const input = useAnswerInput(ctl, voice, onFinished);
+  const solo = ctl.state.players.length === 1;
+  return solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Input: keyboard, physical keys, voice
+// ---------------------------------------------------------------------------------------------
+
+type AnswerInput = ReturnType<typeof useAnswerInput>;
+
+function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: MatchState) => void) {
   const s = ctl.state;
   const [, setFrame] = useState(0);
   const [typed, setTyped] = useState('');
-  const [wrongFlash, setWrongFlash] = useState(false);
-  const [heard, setHeard] = useState('');
+  const [typedWrong, setTypedWrong] = useState(0);
+  const [heard, setHeard] = useState({ text: '', nonce: 0 });
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>('off');
   const [voiceError, setVoiceError] = useState('');
-  const shake = useRef(new Animated.Value(0)).current;
   const voiceRef = useRef<VoiceSession | null>(null);
   const ctlRef = useRef(ctl);
   ctlRef.current = ctl;
+  const blocked = useRef(false);
 
   const myTurn = ctl.local.includes(s.active);
   const playing = s.phase === 'playing' && !!s.word;
-  const word = s.word?.quiz.word ?? '';
-  const len = normalizeWord(word).length;
+  const len = normalizeWord(s.word?.quiz.word ?? '').length;
 
-  // Ridisegno continuo per orologi e lettere.
+  // Continuous redraw for clocks and letters.
   useEffect(() => {
     const id = setInterval(() => setFrame((f) => f + 1), 100);
     return () => clearInterval(id);
@@ -60,42 +94,44 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
     if (s.phase === 'over') onFinished(s);
   }, [s.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Nuova parola: svuota l'input.
+  // A new word clears typed letters and the heard word.
   useEffect(() => {
     setTyped('');
-    setHeard('');
+    setHeard({ text: '', nonce: 0 });
   }, [s.word?.deckIndex]);
 
-  const flashWrong = useCallback(() => {
-    setWrongFlash(true);
-    Animated.sequence([10, -10, 6, -6, 0].map((v) => Animated.timing(shake, { toValue: v, duration: 45, useNativeDriver: true }))).start();
-    if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-    setTimeout(() => {
-      setWrongFlash(false);
-      setTyped('');
-    }, 350);
-  }, [shake]);
-
-  const trySubmit = useCallback((text: string) => {
+  const trySubmit = useCallback((text: string, fromVoice: boolean) => {
     const r = ctlRef.current.submit(text);
-    if (r === 'wrong') flashWrong();
-    else if (r === 'correct' && Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-  }, [flashWrong]);
+    if (r === 'correct') {
+      if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      return true;
+    }
+    if (r === 'wrong') {
+      if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      if (!fromVoice) {
+        // The typed word shakes in red, then clears.
+        setTypedWrong((n) => n + 1);
+        blocked.current = true;
+        setTimeout(() => { blocked.current = false; setTyped(''); setTypedWrong(0); }, 420);
+      }
+    }
+    return false;
+  }, []);
 
   const onKey = useCallback((key: string) => {
-    if (!playing || !myTurn || wrongFlash) return;
+    if (!playing || !myTurn || blocked.current) return;
     if (key === 'Backspace') setTyped((x) => x.slice(0, -1));
-    else if (key === 'Enter') { if (typed) trySubmit(typed); }
+    else if (key === 'Enter') { if (typed) trySubmit(typed, false); }
     else {
       const ch = normalizeWord(key);
       if (ch.length !== 1) return;
       const next = (typed + ch).slice(0, len);
       setTyped(next);
-      if (next.length === len) trySubmit(next);
+      if (next.length === len) trySubmit(next, false);
     }
-  }, [playing, myTurn, wrongFlash, typed, len, trySubmit]);
+  }, [playing, myTurn, typed, len, trySubmit]);
 
-  // Tastiera fisica sul web (PC).
+  // Physical keyboard on web (PC).
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     const h = (e: KeyboardEvent) => {
@@ -106,7 +142,7 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
     return () => window.removeEventListener('keydown', h);
   }, [onKey]);
 
-  // ---- Voce ----
+  // ---- Voice ----
   useEffect(() => {
     if (!voice || !voiceSupported) return;
     let cancelled = false;
@@ -115,20 +151,21 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
         setVoiceStatus(st);
         if (st === 'error') setVoiceError(detail ?? '');
       },
-      onText: (texts) => {
+      onText: (texts, final) => {
         const c = ctlRef.current;
         const w = c.state.word?.quiz;
         if (!w || c.state.phase !== 'playing' || !c.local.includes(c.state.active)) return;
-        setHeard(texts[0] ?? '');
         for (const text of texts) {
           const hit = findAnswerInTranscript(text, w.word, { accepted: w.accepted });
-          if (hit) { trySubmit(hit); return; }
+          if (hit && trySubmit(hit, true)) return;
         }
+        // Only a finished utterance that was not the answer is shown, in red.
+        if (final && texts[0]?.trim()) setHeard((h) => ({ text: texts[0]!.trim(), nonce: h.nonce + 1 }));
       },
     }).then((v) => {
       if (cancelled) v.close();
       else voiceRef.current = v;
-    }).catch((e) => setVoiceError(String(e?.message ?? e)));
+    }).catch((e) => { setVoiceStatus('error'); setVoiceError(String(e?.message ?? e)); });
     return () => {
       cancelled = true;
       voiceRef.current?.close();
@@ -144,123 +181,220 @@ export function GameScreen({ ctl, voice, onFinished, header, video, extra }: {
     else v.pause();
   }, [listenKey, voiceStatus === 'ready' || voiceStatus === 'listening']); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // ---- Disegno ----
-  const now = ctl.now();
-  const mask = currentMask(s, now);
-  const last = s.last;
-  const feedbackTone = last?.result.outcome === 'solved' ? 'good' : 'muted';
-  const total = s.rules.playerTimeMs;
-  const countdown = s.phase === 'countdown' && s.phaseUntil ? Math.ceil((s.phaseUntil - now) / 1000) : null;
-  const activeName = s.players[s.active]?.name ?? '';
-
-  let voiceLine = '';
+  let pill: 'listening' | 'paused' | 'loading' | 'error' | null = null;
   if (voice) {
-    if (!voiceSupported) voiceLine = t('game.voiceError', { error: 'browser' });
-    else if (voiceStatus === 'loading') voiceLine = t('game.voiceLoading');
-    else if (voiceError === MIC_DENIED) voiceLine = t('game.micDenied');
-    else if (voiceStatus === 'error' || voiceError) voiceLine = t('game.voiceError', { error: voiceError });
-    else if (heard) voiceLine = t('game.heard', { text: heard });
-    else if (voiceStatus === 'listening') voiceLine = t('game.listening');
+    if (!voiceSupported || voiceStatus === 'error' || voiceError) pill = 'error';
+    else if (voiceStatus === 'loading' || voiceStatus === 'off') pill = 'loading';
+    else pill = listenKey ? 'listening' : 'paused';
   }
+  return { typed, typedWrong, heard, onKey, myTurn, playing, pill, micDenied: voiceError === MIC_DENIED };
+}
 
-  const { width } = useWindowDimensions();
-  const wide = width >= 900;
-  const [pipHidden, setPipHidden] = useState(false);
-  const streamOf = (i: number) => (video ? (i === video.you ? video.local : video.remote) : null);
-  const hasVideo = !!video && (!!video.local || !!video.remote);
-  const other = video ? 1 - video.you : 0;
+// ---------------------------------------------------------------------------------------------
+// Shared pieces
+// ---------------------------------------------------------------------------------------------
 
-  const content = (
-    <View style={[styles.screen, hasVideo && wide && { maxWidth: 900 }]}>
-      <View style={styles.topRow}>
-        {header ?? <View />}
-        <Pressable onPress={ctl.quit} hitSlop={10}><Text style={styles.muted}>{t('game.quit')}</Text></Pressable>
-      </View>
-      <View style={styles.clocks}>
-        {s.players.map((p, i) => (
-          <Clock key={p.id} name={p.name} ms={remainingMs(s, i, now)} total={total} active={i === s.active && s.phase !== 'countdown'}
-            color={PLAYER_COLORS[i]!} score={playerScore(p).solved} />
-        ))}
-      </View>
-      {s.players.length > 1 && s.phase !== 'over' && (
-        <Text style={[styles.turn, { color: PLAYER_COLORS[s.active] }]}>{t('game.turnOf', { name: activeName })}</Text>
-      )}
+/** Tiles for the current word, or the full word during the pause after it. */
+function wordView(s: MatchState, now: number): { letters: (string | null)[]; tone: TileTone } | null {
+  if (s.phase === 'feedback' && s.last) {
+    return { letters: [...s.last.result.word], tone: s.last.result.outcome === 'solved' ? 'good' : 'timeout' };
+  }
+  const mask = currentMask(s, now);
+  return s.word && mask ? { letters: mask, tone: 'normal' } : null;
+}
 
-      {extra}
-      <View style={[styles.center, hasVideo && styles.centerVideo]}>
-        {countdown !== null ? (
-          <Text style={styles.countdown}>{countdown > 0 ? countdown : t('game.ready')}</Text>
-        ) : s.phase === 'feedback' && last ? (
-          <View style={styles.block}>
-            <Text style={[styles.outcome, { color: last.result.outcome === 'solved' ? colors.good : colors.muted }]}>
-              {t(`game.${last.result.outcome}`)}
-            </Text>
-            <WordCells letters={[...last.result.word]} tone={feedbackTone} />
-          </View>
-        ) : s.word && mask ? (
-          <View style={styles.block}>
-            <Text style={styles.clue}>{s.word.quiz.clue}</Text>
-            <Animated.View style={{ transform: [{ translateX: shake }], gap: 10 }}>
-              <WordCells letters={mask} />
-              <WordCells letters={Array.from({ length: len }, (_, i) => typed[i] ?? null)} tone={wrongFlash ? 'bad' : 'typed'} />
-            </Animated.View>
-          </View>
-        ) : null}
-        <Text style={styles.heard} numberOfLines={1}>{voiceLine}</Text>
-      </View>
+function Countdown({ s, now, color }: { s: MatchState; now: number; color: string }) {
+  const { t } = useTranslation();
+  const n = s.phaseUntil ? Math.ceil((s.phaseUntil - now) / 1000) : 0;
+  const scale = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    scale.setValue(1.5);
+    Animated.spring(scale, { toValue: 1, useNativeDriver: nativeDriver, speed: 12, bounciness: 10 }).start();
+  }, [n, scale]);
+  return (
+    <Animated.Text accessibilityLiveRegion="assertive" style={[styles.countdown, { color, transform: [{ scale }] }]}>
+      {n > 0 ? n : t('game.ready')}
+    </Animated.Text>
+  );
+}
 
-      <View style={styles.bottom}>
-        <Keyboard onKey={onKey} disabled={!playing || !myTurn} />
-      </View>
+/** Definition plus tiles on a card. `width` is the space available for the tiles. */
+function ClueCard({ s, now, width, compact, split, glow }: { s: MatchState; now: number; width: number; compact?: boolean; split?: boolean; glow: string }) {
+  const view = wordView(s, now);
+  const { t } = useTranslation();
+  if (!view) return null;
+  const clue = s.phase === 'feedback' && s.last
+    ? t(s.last.result.outcome === 'solved' ? 'game.solved' : 'game.timeoutWas')
+    : s.word?.quiz.clue ?? '';
+  const solved = s.phase === 'feedback' && s.last?.result.outcome === 'solved';
+  return (
+    <View style={[styles.card, split && styles.cardSplit, compact && styles.cardCompact]}>
+      <Text style={[styles.clue, compact && { fontSize: 18 }, s.phase === 'feedback' && { color: solved ? colors.good : colors.soft, fontFamily: fonts.bodySemi }]}
+        accessibilityLiveRegion="polite">{clue}</Text>
+      <Tiles letters={view.letters} tone={view.tone} width={width - (compact ? 24 : 32)} maxSize={compact ? 44 : 56} glow={glow} />
     </View>
   );
+}
 
-  if (!hasVideo || !video) return content;
-  // Con il video: su schermi larghi i due giocatori affiancati (come in TV), su quelli stretti
-  // chi sta giocando a tutto schermo e l'altro in un riquadro piccolo che si può nascondere.
+// ---------------------------------------------------------------------------------------------
+// Solo
+// ---------------------------------------------------------------------------------------------
+
+function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input: AnswerInput; label?: string; voice: boolean }) {
+  const { t } = useTranslation();
+  const s = ctl.state;
+  const now = ctl.now();
+  const [w, setW] = useState(360);
+  const p = s.players[0]!;
+  const color = PLAYER_COLORS[0];
+  const showKeyboard = Platform.OS !== 'web' || w < WIDE_BREAKPOINT;
   return (
-    <View style={{ flex: 1 }}>
-      {wide ? (
-        <View style={[StyleSheet.absoluteFill, { flexDirection: 'row' }]}>
-          {[0, 1].map((i) => (
-            <VideoView key={i} stream={streamOf(i)} mirror={i === video.you} muted={i === video.you}
-              style={{ flex: 1, borderWidth: 3, borderColor: i === s.active && s.phase !== 'over' ? PLAYER_COLORS[i] : 'transparent' }} />
-          ))}
+    <View style={styles.solo} onLayout={(e: LayoutChangeEvent) => setW(Math.min(e.nativeEvent.layout.width, 560))}>
+      <View style={styles.soloHeader}>
+        <IconButton icon={X} label={t('game.quit')} onPress={ctl.quit} />
+        {!!label && <Text style={styles.headerLabel} numberOfLines={1}>{label}</Text>}
+        <View style={styles.scorePill} accessible accessibilityLabel={t('game.score', { count: playerScore(p).solved })}>
+          <Check size={16} color={colors.good} strokeWidth={3} />
+          <Text style={styles.scoreNum}>{playerScore(p).solved}</Text>
         </View>
+      </View>
+      <View style={{ alignItems: 'center' }}>
+        <TimerRing ms={remainingMs(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
+      </View>
+      {s.phase === 'countdown' ? (
+        <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
       ) : (
-        <>
-          <VideoView stream={streamOf(s.active)} mirror={s.active === video.you} muted={s.active === video.you} style={StyleSheet.absoluteFill} />
-          {!pipHidden && (
-            <Pressable onPress={() => setPipHidden(true)} style={styles.pip}>
-              <VideoView stream={streamOf(s.active === video.you ? other : video.you)} mirror={s.active !== video.you}
-                muted={s.active !== video.you} style={{ flex: 1 }} />
-            </Pressable>
-          )}
-          {pipHidden && (
-            <Pressable onPress={() => setPipHidden(false)} style={styles.pipShow}><Text style={styles.muted}>▣</Text></Pressable>
-          )}
-        </>
+        <ClueCard s={s} now={now} width={w - 24} glow={color} />
       )}
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,12,16,0.25)' }]} pointerEvents="none" />
-      {content}
+      {input.pill && <VoicePill status={input.pill} color={color} />}
+      {input.micDenied && <Text style={styles.note}>{t('game.micDenied')}</Text>}
+      {voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} />}
+      <View style={{ flex: 1 }} />
+      <TypedText text={input.typed} color={color} wrong={input.typedWrong > 0} nonce={input.typedWrong} />
+      {showKeyboard && <Keyboard onKey={input.onKey} disabled={!input.playing} />}
+    </View>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Split screen (two players: same device or online)
+// ---------------------------------------------------------------------------------------------
+
+function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input: AnswerInput; voice: boolean; video?: GameVideo | null }) {
+  const { t } = useTranslation();
+  const s = ctl.state;
+  const now = ctl.now();
+  const { width } = useWindowDimensions();
+  const wide = width >= WIDE_BREAKPOINT;
+  const [kbCollapsed, setKbCollapsed] = useState(false);
+  const online = !!video;
+  // Online: you are always the first half (left / bottom near the keyboard is the second half on phones).
+  const me = video?.you ?? 0;
+  const order = wide ? (online ? [me, 1 - me] : [0, 1]) : (online ? [1 - me, me] : [0, 1]);
+  const halfWidth = wide ? width / 2 : width;
+  const localTurn = ctl.local.includes(s.active);
+  const showKeyboard = Platform.OS !== 'web' || !wide;
+  const cameraOn = !!video && video.camera && !!video.local;
+
+  const exit = <IconButton icon={X} label={t('game.quit')} onPress={ctl.quit} translucent />;
+  const mediaControls = video?.supported ? (
+    <View style={{ flexDirection: 'row', gap: 8 }}>
+      <IconButton icon={video.mic ? Mic : MicOff} active={video.mic} translucent label={t(video.mic ? 'video.micTurnOff' : 'video.micTurnOn')} onPress={video.onMic} />
+      <IconButton icon={video.camera ? Video : VideoOff} active={video.camera} translucent label={t(video.camera ? 'video.cameraTurnOff' : 'video.cameraTurnOn')} onPress={video.onCamera} />
+    </View>
+  ) : null;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column', gap: 3 }}>
+        {order.map((i, pos) => {
+          const stream = video ? (i === me ? (video.camera ? video.local : null) : video.remote) : null;
+          const isActive = i === s.active && s.phase !== 'over';
+          const topLeft: ReactNode = wide ? null : pos === 0 ? exit : online ? mediaControls : null;
+          const defaultName = t(i ? 'players.p2' : 'players.p1');
+          const answerHere = isActive && s.phase !== 'countdown';
+          const localHalf = ctl.local.includes(i);
+          const noCamera = !cameraOn;
+          return (
+            <Half key={i} name={s.players[i]!.name} color={PLAYER_COLORS[i]!} active={isActive} stream={stream} mirror={i === me}
+              muted={i === me} topLeft={topLeft} pillLeft={wide && pos === 0}
+              letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
+              onReport={!localHalf && video?.remote ? video.onReport : undefined}
+              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
+                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
+              {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
+              {answerHere && (
+                <View style={{ gap: 4 }}>
+                  {localHalf && voice && noCamera && input.pill && <VoicePill status={input.pill} color={PLAYER_COLORS[i]!} />}
+                  {localHalf && voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} size={wide ? 34 : 26} />}
+                  {localHalf && <TypedText text={input.typed} color={PLAYER_COLORS[i]!} size={wide ? 30 : 24} wrong={input.typedWrong > 0} nonce={input.typedWrong} />}
+                  <ClueCard s={s} now={now} width={halfWidth - 20} compact={!wide} split glow={PLAYER_COLORS[i]!} />
+                </View>
+              )}
+            </Half>
+          );
+        })}
+      </View>
+      {wide && (
+        <View style={styles.wideControls} pointerEvents="box-none">{online && mediaControls}{exit}</View>
+      )}
+      {showKeyboard && (
+        <View style={{ paddingTop: kbCollapsed ? 0 : 14, paddingBottom: 8 }}>
+          <Keyboard onKey={input.onKey} disabled={!input.playing || !localTurn} collapsed={kbCollapsed}
+            onCollapse={wide ? undefined : () => setKbCollapsed(true)} onExpand={() => setKbCollapsed(false)} />
+        </View>
+      )}
+    </View>
+  );
+}
+
+function Half({ name, letter, color, active, stream, mirror, muted, topLeft, pill, pillLeft, onReport, children }: {
+  name: string; letter?: string; color: string; active: boolean; stream: unknown; mirror: boolean; muted: boolean;
+  topLeft: ReactNode; pill: ReactNode; pillLeft?: boolean; onReport?: () => void; children: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const glow = useRef(new Animated.Value(active ? 1 : 0)).current;
+  useEffect(() => {
+    Animated.timing(glow, { toValue: active ? 1 : 0, duration: 250, useNativeDriver: false }).start();
+  }, [active, glow]);
+  return (
+    <View style={[styles.half, { backgroundColor: color === PLAYER_COLORS[0] ? '#1C1730' : '#141B2C' }]}>
+      {stream ? <VideoView stream={stream} mirror={mirror} muted={muted} style={StyleSheet.absoluteFill} /> : (
+        <View style={[StyleSheet.absoluteFill, styles.center]}>
+          <View style={{ opacity: 0.8 }}><Monogram name={letter ?? name} color={color} size={120} /></View>
+        </View>
+      )}
+      {!active && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(13,11,30,0.35)' }]} pointerEvents="none" />}
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 3, borderColor: color, opacity: glow }]} />
+      <View style={styles.halfTop}>
+        {pillLeft ? pill : <View style={{ flexDirection: 'row', gap: 8 }}>{topLeft}</View>}
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexShrink: 1 }}>
+          {onReport && <IconButton icon={Flag} translucent label={t('video.report')} onPress={onReport} />}
+          {!pillLeft && pill}
+        </View>
+      </View>
+      <View style={styles.halfBottom}>{children}</View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center', padding: 16, gap: 12 },
-  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  clocks: { flexDirection: 'row', gap: 10 },
-  turn: { textAlign: 'center', fontSize: 16, fontWeight: '600' },
-  center: { flex: 1, justifyContent: 'center', gap: 16 },
-  centerVideo: { justifyContent: 'flex-end', backgroundColor: 'transparent' },
-  pip: { position: 'absolute', top: 230, right: 12, width: 96, height: 128, borderRadius: 10, overflow: 'hidden', borderWidth: 2, borderColor: '#fff', zIndex: 5 },
-  pipShow: { position: 'absolute', top: 230, right: 12, padding: 8, borderRadius: 8, backgroundColor: 'rgba(20,22,28,0.8)', zIndex: 5 },
-  block: { gap: 20, alignItems: 'center', backgroundColor: 'rgba(14,16,22,0.78)', borderRadius: 16, padding: 14 },
-  clue: { color: colors.text, fontSize: 24, textAlign: 'center', lineHeight: 32 },
-  countdown: { color: colors.accent, fontSize: 64, fontWeight: '700', textAlign: 'center' },
-  outcome: { fontSize: 22, fontWeight: '700' },
-  heard: { color: colors.muted, textAlign: 'center', minHeight: 20 },
-  bottom: { gap: 10 },
-  muted: { color: colors.muted, fontSize: 15 },
+  solo: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 12, paddingTop: 12, paddingBottom: 10, gap: 12 },
+  soloHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  headerLabel: { flex: 1, textAlign: 'center', color: colors.muted, fontFamily: fonts.bodySemi, fontSize: 13, letterSpacing: 1.2, textTransform: 'uppercase' },
+  scorePill: { height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: colors.panel, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  scoreNum: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 18 },
+  countdownBox: { minHeight: 170, alignItems: 'center', justifyContent: 'center' },
+  countdown: { fontFamily: fonts.displayHeavy, fontSize: 72, textAlign: 'center' },
+  card: { backgroundColor: colors.panel, borderRadius: radius.xl, paddingVertical: 18, paddingHorizontal: 16, alignItems: 'center', gap: 18 },
+  cardSplit: { backgroundColor: 'rgba(13,11,30,0.92)' },
+  cardCompact: { paddingVertical: 12, paddingHorizontal: 12, gap: 12 },
+  clue: { color: colors.text, fontFamily: fonts.bodyMedium, fontSize: 21, lineHeight: 28, textAlign: 'center' },
+  note: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },
+  half: { flex: 1, overflow: 'hidden' },
+  center: { alignItems: 'center', justifyContent: 'center' },
+  halfTop: { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
+  wideControls: { position: 'absolute', top: 16, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8 },
+  halfBottom: { position: 'absolute', left: 10, right: 10, bottom: 10, alignItems: 'stretch' },
 });

@@ -293,15 +293,12 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
     return fixed ? prefixDeck(quizzesByShortIds(fixed), rest) : rest;
   }, [game]);
   const ctl = useLocalMatch({ players: game.players, seed: game.seed, deck });
-  const header = (
-    <Text style={ui.muted}>
-      {game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
-        : game.server ? t('challenge.title', { name: game.server.creator.name }) : t(`home.curve.${game.curve}`)}
-    </Text>
-  );
+  const label = game.challenge ? t('results.vs', { a: game.players[0]!.name, b: game.challenge.name })
+    : game.server ? t('challenge.title', { name: game.server.creator.name })
+      : game.players.length === 1 ? t(`home.curve.${game.curve}`) : undefined;
   return (
     <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' ? onQuit() : ctl.quit()) }} voice={voice}
-      onFinished={(s) => onFinished(game, s)} header={header} />
+      onFinished={(s) => onFinished(game, s)} label={label} />
   );
 }
 

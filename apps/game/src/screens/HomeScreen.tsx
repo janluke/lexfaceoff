@@ -65,7 +65,7 @@ function MenuCard({ icon, title, subtitle, onPress, disabled, index }: {
 }) {
   const anim = useEntrance(index * 70);
   return (
-    <Animated.View style={[{ flex: 1, minHeight: 120 }, anim]}>
+    <Animated.View style={[{ flex: 1, minHeight: 120, maxHeight: 230 }, anim]}>
       <Card onPress={disabled ? undefined : onPress} accessibilityLabel={`${title}. ${subtitle}`} style={[styles.card, disabled && { opacity: 0.5 }]}>
         <IconTile icon={icon} size={48} />
         <View style={{ gap: 4 }}>
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
   logo: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 24, letterSpacing: 0.5 },
   bellBadge: { position: 'absolute', top: -6, right: -6 },
   avatarBtn: { padding: 0, borderRadius: 22, backgroundColor: 'transparent' },
-  cards: { flex: 1, gap: space.md, ...(Platform.OS === 'web' ? { minHeight: 400 } : null) },
+  cards: { flex: 1, gap: space.md, justifyContent: 'center', ...(Platform.OS === 'web' ? { minHeight: 400 } : null) },
   card: { flex: 1, justifyContent: 'space-between', gap: space.md, padding: 18 },
   cardTitle: { color: colors.text, fontFamily: fonts.display, fontSize: 24 },
   cardSub: { color: colors.muted, fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },

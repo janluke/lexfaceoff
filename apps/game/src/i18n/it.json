@@ -49,7 +49,18 @@
     "score": "{{count}} parole",
     "score_one": "{{count}} parola",
     "score_other": "{{count}} parole",
-    "handOver": "Passa il dispositivo a {{name}}"
+    "handOver": "Passa il dispositivo a {{name}}",
+    "words_one": "parola",
+    "words_other": "parole",
+    "seconds": "secondi",
+    "timeoutWas": "Tempo scaduto, era:",
+    "voiceUnavailable": "Voce non disponibile: rispondi con la tastiera",
+    "listeningPaused": "Microfono in pausa",
+    "keyboard": "Tastiera",
+    "showKeyboard": "Mostra la tastiera",
+    "hideKeyboard": "Riduci la tastiera",
+    "delete": "Cancella",
+    "confirm": "Conferma"
   },
   "results": {
     "title": "Partita finita",
@@ -181,7 +192,11 @@
       "not-friends": "Il video è solo tra amici: aggiungetevi prima.",
       "blocked": "Video non disponibile con questo giocatore.",
       "other": "Video non disponibile."
-    }
+    },
+    "micTurnOff": "Spegni il microfono",
+    "micTurnOn": "Accendi il microfono",
+    "cameraTurnOff": "Spegni la videocamera",
+    "cameraTurnOn": "Accendi la videocamera"
   },
   "share": {
     "other": "Altre app",
