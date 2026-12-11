@@ -282,7 +282,7 @@
   },
   "menu": {
     "offline": "Gioca offline",
-    "offlineSub": "Da solo o in due su questo dispositivo",
+    "offlineSub": "Da solo, in due o in torneo",
     "online": "Gioca online",
     "onlineSub": "Sfida un amico in diretta o in differita",
     "tournaments": "Tornei online tra amici",
