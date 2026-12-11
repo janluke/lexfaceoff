@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Room, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
+import { Room, callActive, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
 import { getQuizzes } from '@lexfaceoff/quiz-data';
 import { Pool } from 'pg';
 import type { Env } from './env';
@@ -66,7 +66,7 @@ export class DuelRoom extends DurableObject<Env> {
     if (msg.t === 'hello') {
       const pid = String(msg.pid).slice(0, 64);
       const prevAtt = ws.deserializeAttachment() as Attachment | null;
-      if (room.join(pid, prevAtt?.name ?? String(msg.name ?? ''), prevAtt?.userId) === null) {
+      if (room.join(pid, prevAtt?.name ?? String(msg.name ?? ''), prevAtt?.userId, msg.mic === true) === null) {
         this.send(ws, { t: 'error', code: 'full' });
         ws.close(4009, 'full');
         return;
@@ -77,24 +77,22 @@ export class DuelRoom extends DurableObject<Env> {
       }
       const prev = ws.deserializeAttachment() as Attachment | null;
       ws.serializeAttachment({ pid, userId: prev?.userId, name: prev?.name } satisfies Attachment);
+      if (room.needsAvCheck()) await this.checkAv(room);
     } else if (msg.t === 'rtc') {
-      // WebRTC signaling: forwarded to the other player only if video was allowed.
+      // WebRTC signalling: relayed to the other player only while the call is up.
       const me = ws.deserializeAttachment() as Attachment | null;
-      if (!me?.pid || !room.snap.videoActive) return;
+      if (!me?.pid || !callActive(room.snap)) return;
       for (const other of this.ctx.getWebSockets()) {
         const a = other.deserializeAttachment() as Attachment | null;
         if (other !== ws && a?.pid && a.pid !== me.pid) this.send(other, { t: 'rtc', data: msg.data });
       }
       return;
-    } else if (msg.t === 'video') {
+    } else if (msg.t === 'media') {
       const me = ws.deserializeAttachment() as Attachment | null;
       if (!me?.pid) return;
-      if (room.setVideo(me.pid, !!msg.on)) {
-        const ids = room.snap.players.map((p) => this.userIdOf(p.pid));
-        const verdict = ids.every(Boolean) ? await this.checkVideo(ids[0]!, ids[1]!) : { ok: false as const, reason: 'error' };
-        room.snap.videoActive = verdict.ok;
-        room.snap.videoDenied = verdict.ok ? null : verdict.reason;
-      }
+      // Turning a camera on re-checks the verdict, so a block made meanwhile takes effect.
+      if (msg.camera === true && room.snap.players.length === 2) await this.checkAv(room);
+      if (!room.setMedia(me.pid, { camera: msg.camera, mic: msg.mic })) return;
     } else {
       const pid = (ws.deserializeAttachment() as Attachment | null)?.pid;
       if (!pid) return this.send(ws, { t: 'error', code: 'bad-request' });
@@ -140,20 +138,18 @@ export class DuelRoom extends DurableObject<Env> {
     await this.save(false);
   }
 
-  private userIdOf(pid: string): string | undefined {
-    for (const ws of this.ctx.getWebSockets()) {
-      const a = ws.deserializeAttachment() as Attachment | null;
-      if (a?.pid === pid && a.userId) return a.userId;
-    }
-    return undefined;
-  }
-
-  private async checkVideo(a: string, b: string) {
+  /** Asks the database whether the two players may see and hear each other (adult friends, no block). */
+  private async checkAv(room: Room) {
+    const [a, b] = room.snap.players.map((p) => p.uid);
+    if (!a || !b) return room.setAvVerdict(false, 'guest');
     const pool = new Pool({ connectionString: this.env.HYPERDRIVE.connectionString, max: 1 });
     try {
-      return await videoAllowed(pool, a, b);
+      const verdict = await videoAllowed(pool, a, b);
+      room.setAvVerdict(verdict.ok, verdict.ok ? null : verdict.reason);
     } catch {
-      return { ok: false as const, reason: 'error' };
+      // Database unreachable: no audio/video, but leave the verdict open so a later attempt can retry.
+      room.setAvVerdict(false, 'error');
+      room.snap.avAllowed = undefined;
     } finally {
       this.ctx.waitUntil(pool.end());
     }

@@ -13,8 +13,12 @@ export interface RoomPlayer {
   name: string;
   connected: boolean;
   ready: boolean;
-  /** Il giocatore vuole il video (spento di default). */
-  wantsVideo?: boolean;
+  /** Camera on (off by default). Each player decides for themselves. */
+  camera?: boolean;
+  /** Microphone on: voice answers and, when a call is up, audio to the other player. */
+  mic?: boolean;
+  /** Camera was on when the current match started: only then it can be toggled during the match. */
+  cameraInMatch?: boolean;
   /** Id dell'account, se il giocatore è entrato con l'account (verificato dal server). Serve per segnalare o bloccare. */
   uid?: string;
 }
@@ -27,20 +31,30 @@ export interface RoomSnapshot {
   /** Parametri del mazzo della partita in corso. */
   deckSeed: number;
   games: number;
-  /** Video attivo: entrambi lo vogliono e il server l'ha permesso (amici, maggiorenni, nessun blocco). */
-  videoActive?: boolean;
-  /** Perché il server non permette il video, se l'ha negato. */
-  videoDenied?: string | null;
+  /**
+   * Whether audio/video between the two players is allowed (adult friends, no block), as checked by the server.
+   * Undefined until both players are in the room.
+   */
+  avAllowed?: boolean;
+  /** Why the server does not allow audio/video, if it denied it. */
+  avDenied?: string | null;
+}
+
+/** Who can see and hear whom: the call is up when it is allowed, both are connected and at least one camera is on. */
+export function callActive(snap: RoomSnapshot): boolean {
+  return !!snap.avAllowed && snap.players.length === 2
+    && snap.players.every((p) => p.connected) && snap.players.some((p) => p.camera);
 }
 
 /** Messaggi dal client al server. */
 export type ClientMsg =
-  | { t: 'hello'; pid: string; name: string }
+  | { t: 'hello'; pid: string; name: string; mic?: boolean }
   | { t: 'ready' }
   | { t: 'submit'; text: string }
   | { t: 'quit' }
   | { t: 'ping'; c: number }
-  | { t: 'video'; on: boolean }
+  /** Turns the own camera and/or microphone on or off. */
+  | { t: 'media'; camera?: boolean; mic?: boolean }
   /** Messaggi WebRTC (offerta, risposta, candidati) da girare all'altro giocatore. */
   | { t: 'rtc'; data: unknown };
 
@@ -74,34 +88,59 @@ export class Room {
   }
 
   /** Entra (o rientra) nella stanza. Restituisce l'indice del giocatore o null se piena. */
-  join(pid: string, name: string, uid?: string): number | null {
+  join(pid: string, name: string, uid?: string, mic?: boolean): number | null {
     const clean = name.trim().slice(0, MAX_NAME) || 'Giocatore';
     const i = this.indexOf(pid);
     if (i >= 0) {
-      this.snap.players[i] = { ...this.snap.players[i]!, name: this.snap.match ? this.snap.players[i]!.name : clean, connected: true, uid };
+      const p = this.snap.players[i]!;
+      // A different account on the same device id: forget the audio/video verdict.
+      if (p.uid !== uid) this.snap.avAllowed = undefined;
+      this.snap.players[i] = { ...p, name: this.snap.match ? p.name : clean, connected: true, uid };
       return i;
     }
     if (this.snap.players.length >= 2) return null;
-    this.snap.players.push({ pid, name: clean, connected: true, ready: false, ...(uid ? { uid } : {}) });
+    this.snap.players.push({ pid, name: clean, connected: true, ready: false, camera: false, mic: !!mic, ...(uid ? { uid } : {}) });
     return this.snap.players.length - 1;
   }
 
   disconnect(pid: string) {
     const i = this.indexOf(pid);
-    if (i >= 0) {
-      this.snap.players[i]!.connected = false;
-      this.snap.videoActive = false;
-    }
+    if (i >= 0) this.snap.players[i]!.connected = false;
   }
 
-  /** Accende o spegne il video per un giocatore; true se entrambi ora lo vogliono (serve il controllo del server). */
-  setVideo(pid: string, on: boolean): boolean {
-    const i = this.indexOf(pid);
-    if (i < 0) return false;
-    this.snap.players[i]!.wantsVideo = on;
-    if (!on) this.snap.videoActive = false;
-    this.snap.videoDenied = null;
-    return this.snap.players.length === 2 && this.snap.players.every((p) => p.wantsVideo && p.connected);
+  /**
+   * Changes the own camera/microphone. The camera is decided in the waiting room: during a match it can only be
+   * paused and resumed by who started the match with it on. Returns true if something changed.
+   */
+  setMedia(pid: string, media: { camera?: boolean; mic?: boolean }): boolean {
+    const p = this.snap.players[this.indexOf(pid)];
+    if (!p) return false;
+    let changed = false;
+    if (typeof media.mic === 'boolean' && media.mic !== !!p.mic) {
+      p.mic = media.mic;
+      changed = true;
+    }
+    if (typeof media.camera === 'boolean' && media.camera !== !!p.camera) {
+      const playing = !!this.snap.match && this.snap.match.phase !== 'over';
+      const canTurnOn = this.snap.avAllowed !== false && (!playing || !!p.cameraInMatch);
+      if (!media.camera || canTurnOn) {
+        p.camera = media.camera;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  /** Records the server's verdict on audio/video; when it is denied every camera goes off. */
+  setAvVerdict(allowed: boolean, reason: string | null = null) {
+    this.snap.avAllowed = allowed;
+    this.snap.avDenied = allowed ? null : reason;
+    if (!allowed) this.snap.players.forEach((p) => (p.camera = false));
+  }
+
+  /** True when the server should (re)check audio/video: both players are in and the verdict is unknown. */
+  needsAvCheck(): boolean {
+    return this.snap.avAllowed === undefined && this.snap.players.length === 2 && this.snap.players.every((p) => p.uid);
   }
 
   /** Il giocatore è pronto: quando lo sono entrambi parte la partita (o la rivincita). */
@@ -121,7 +160,10 @@ export class Room {
     const match = createMatch({ players: this.snap.players.map((p) => ({ id: p.pid, name: p.name })), seed, first });
     this.snap.match = startMatch(match, now);
     this.snap.games++;
-    this.snap.players.forEach((p) => (p.ready = false));
+    this.snap.players.forEach((p) => {
+      p.ready = false;
+      p.cameraInMatch = !!p.camera;
+    });
   }
 
   submit(pid: string, text: string, now: number): SubmitResult {
