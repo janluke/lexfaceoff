@@ -27,6 +27,9 @@ services:
     environment:
       DATABASE_URL: postgres://lfo:lfo@db:5432/lexfaceoff
       WRANGLER_SEND_METRICS: "false"
+      # Optional: Google sign-in (see apps/server/README.md), e.g. from a .env file next to this one.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgres://lfo:lfo@db:5432/lexfaceoff
     ports:
       - "8787:8787"

@@ -1,14 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { AVATAR_COLORS, defaultAvatarColor, initialOf, isAvatarColor, normalizeName } from '../src';
+import { AVATAR_COLORS, defaultAvatarColor, initialOf, isAvatarColor, normalizeUsername } from '../src';
 
 describe('profile', () => {
   it('normalizes names', () => {
-    expect(normalizeName('  Anna   Maria ')).toBe('Anna Maria');
-    expect(normalizeName('A')).toBeNull();
-    expect(normalizeName('x'.repeat(21))).toBeNull();
-    expect(normalizeName('Zoë')).toBe('Zoë');
-    expect(normalizeName('Ann\u0007a')).toBeNull();
-    expect(normalizeName(42)).toBeNull();
+    expect(normalizeUsername('  anna_92 ')).toBe('anna_92');
+    expect(normalizeUsername('Anna.Rossi')).toBe('Anna.Rossi');
+    expect(normalizeUsername('an')).toBeNull();
+    expect(normalizeUsername('x'.repeat(21))).toBeNull();
+    expect(normalizeUsername('Anna Maria')).toBeNull();
+    expect(normalizeUsername('Zoë')).toBeNull();
+    expect(normalizeUsername('.anna')).toBeNull();
+    expect(normalizeUsername('anna.')).toBeNull();
+    expect(normalizeUsername('an..na')).toBeNull();
+    expect(normalizeUsername('_anna')).toBeNull();
+    expect(normalizeUsername(42)).toBeNull();
   });
   it('validates avatar colors', () => {
     expect(isAvatarColor('violet')).toBe(true);

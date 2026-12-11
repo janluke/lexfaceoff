@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
-import { ageOn } from '@lexfaceoff/game-core';
+import { ageOn, normalizeUsername } from '@lexfaceoff/game-core';
 import { getMe, signOut as apiSignOut, type Me } from '../game/api';
 import { serverUrl } from '../game/online';
 import { AccountSheet, type SheetMode } from './AccountSheet';
@@ -29,7 +29,8 @@ interface AccountApi {
 
 const Ctx = createContext<AccountApi | null>(null);
 
-export const isComplete = (me: Me | null | undefined): me is Me => !!me && ageOn(me.birthDate) !== null;
+/** Mirrors the server's profileComplete: a chosen username and a birth date. */
+export const isComplete = (me: Me | null | undefined): me is Me => !!me && ageOn(me.birthDate) !== null && normalizeUsername(me.name) !== null;
 
 export function AccountProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null | undefined>(undefined);

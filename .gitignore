@@ -15,3 +15,6 @@ apps/game/dist/
 .wrangler/
 .pnpm-store
 !vendor/vosk-browser/dist/
+
+# Local secrets for docker compose (e.g. Google sign-in)
+.env

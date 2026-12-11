@@ -2,14 +2,15 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Check, Pencil, Video, VideoOff } from 'lucide-react-native';
-import { AVATAR_COLORS, isAdult, NAME_MAX_LENGTH, normalizeName, type AvatarColor, type Curve } from '@lexfaceoff/game-core';
-import { Body, Button, Card, IconButton, Label, Monogram, Muted, Notice, Screen, ScreenHeader, TextField, Title } from '../components/ui';
+import { AVATAR_COLORS, isAdult, normalizeUsername, type AvatarColor, type Curve } from '@lexfaceoff/game-core';
+import { Body, Button, Card, IconButton, Label, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
 import { avatarColors, colors, fonts, radius, space } from '../theme';
 import { onlineStats, updateProfile, type OnlineStats } from '../game/api';
 import { useAccount } from '../account/AccountContext';
 import { Avatar, avatarHex } from '../account/Avatar';
 import { accountErrorText } from '../account/errors';
 import { formatBirth } from '../account/birthdate';
+import { UsernameField, type UsernameState } from '../account/UsernameField';
 import type { Bests } from '../storage';
 
 const CURVES: Curve[] = ['facile', 'progressiva', 'difficile'];
@@ -24,6 +25,8 @@ export function ProfileScreen({ bests, onBack }: { bests: Bests; onBack: () => v
   const [stats, setStats] = useState<(OnlineStats & { rating?: number }) | null>(null);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState('');
+  const [nameState, setNameState] = useState<UsernameState>('empty');
+  const canSave = !!normalizeUsername(name) && nameState !== 'taken' && nameState !== 'checking';
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -87,12 +90,12 @@ export function ProfileScreen({ bests, onBack }: { bests: Bests; onBack: () => v
         <Avatar me={me} size={96} />
         {editing ? (
           <View style={{ alignSelf: 'stretch', gap: space.sm }}>
-            <TextField label={t('account.fields.name')} value={name} onChangeText={setName} maxLength={NAME_MAX_LENGTH} autoFocus
-              onSubmitEditing={() => normalizeName(name) && void save({ name: normalizeName(name)! })} />
+            <UsernameField value={name} onChange={setName} onState={setNameState} current={me.name} autoFocus
+              onSubmitEditing={() => canSave && void save({ name: normalizeUsername(name)! })} />
             <View style={{ flexDirection: 'row', gap: space.sm }}>
               <Button label={t('common.cancel')} variant="ghost" style={{ flex: 1 }} onPress={() => { setEditing(false); setError(''); }} />
-              <Button label={t('common.save')} variant="primary" style={{ flex: 1 }} loading={busy} disabled={!normalizeName(name)}
-                onPress={() => void save({ name: normalizeName(name)! })} />
+              <Button label={t('common.save')} variant="primary" style={{ flex: 1 }} loading={busy} disabled={!canSave}
+                onPress={() => void save({ name: normalizeUsername(name)! })} />
             </View>
           </View>
         ) : (

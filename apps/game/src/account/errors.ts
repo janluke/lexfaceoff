@@ -14,6 +14,7 @@ export function accountErrorText(e: unknown, t: TFunction): string {
     PASSWORD_TOO_LONG: 'passwordLong',
     SESSION_EXPIRED: 'sessionOld',
     'name-invalid': 'nameInvalid',
+    'name-taken': 'nameTaken',
     'birthdate-invalid': 'birthInvalid',
     'birthdate-locked': 'birthLocked',
     'no-server': 'noServer',

@@ -138,10 +138,16 @@
     "title": "Account",
     "signOut": "Esci dall'account",
     "fields": {
-      "name": "Nome in gioco",
+      "name": "Nome utente",
       "email": "Email",
       "password": "Password",
       "newPassword": "Password (almeno 8 caratteri)"
+    },
+    "username": {
+      "rules": "Da 3 a 20 caratteri: lettere, numeri, punto e trattino basso. Lo vedranno gli altri giocatori.",
+      "checking": "Controllo se è libero…",
+      "available": "Disponibile",
+      "taken": "Già in uso: scegline un altro"
     },
     "birth": {
       "label": "Data di nascita",
@@ -158,17 +164,20 @@
       "intro": "Per giocare online, sfidare gli amici e partecipare ai tornei ti serve un profilo. Ci vuole un minuto.",
       "submit": "Crea il profilo e continua",
       "google": "Continua con Google",
-      "or": "oppure",
+      "googleUnavailable": "L'accesso con Google non è ancora attivo: per ora usa l'email.",
+      "orEmail": "oppure con l'email",
       "haveAccount": "Hai già un profilo?",
       "toSignIn": "Accedi",
       "noAccount": "Non hai ancora un profilo?",
       "toSignUp": "Creane uno",
       "signInTitle": "Accedi",
-      "signInIntro": "Bentornato! Entra con l'email e la password del tuo profilo.",
+      "signInIntro": "Bentornato! Entra nel tuo profilo per continuare.",
       "signInSubmit": "Accedi e continua",
       "completeTitle": "Completa il tuo profilo",
       "completeIntro": "Manca solo la data di nascita: poi puoi giocare online.",
-      "completeSubmit": "Salva e continua"
+      "completeSubmit": "Salva e continua",
+      "completeIntroBoth": "Scegli il tuo nome utente e indica la data di nascita: poi puoi giocare online.",
+      "completeIntroName": "Scegli il tuo nome utente: è quello che vedranno gli altri giocatori."
     },
     "errors": {
       "checkFields": "Controlla i campi evidenziati in rosso.",
@@ -179,12 +188,13 @@
       "passwordShort": "La password deve avere almeno 8 caratteri.",
       "passwordLong": "La password è troppo lunga.",
       "sessionOld": "Per sicurezza esci, rientra e poi riprova.",
-      "nameInvalid": "Il nome deve avere da 2 a 20 caratteri.",
+      "nameInvalid": "Il nome utente non rispetta le regole: da 3 a 20 caratteri tra lettere, numeri, punto e trattino basso.",
       "birthInvalid": "La data di nascita non è valida.",
       "birthLocked": "La data di nascita è già stata impostata e non si può cambiare.",
       "noServer": "Il gioco online non è disponibile su questa versione.",
       "network": "Il server non risponde. Controlla la connessione e riprova.",
-      "generic": "Qualcosa non ha funzionato. Riprova tra poco."
+      "generic": "Qualcosa non ha funzionato. Riprova tra poco.",
+      "nameTaken": "Questo nome utente è già in uso: scegline un altro."
     },
     "why": "Stai giocando come ospite. Con un account le tue sfide restano e le ritrovi su altri dispositivi.",
     "password": "Password (almeno 8 caratteri)",

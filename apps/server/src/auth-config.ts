@@ -34,7 +34,15 @@ export function authOptions(pool: Pool, env: AuthEnv): BetterAuthOptions {
       // Email accounts confirm with the password, Google accounts need a recent sign-in.
       deleteUser: { enabled: true },
     },
-    socialProviders: env.google ? { google: env.google } : {},
+    socialProviders: env.google ? {
+      google: {
+        ...env.google,
+        // Only the email: no real name or photo. Players pick a unique username right after (account.ts).
+        disableDefaultScope: true,
+        scope: ['openid', 'email'],
+        mapProfileToUser: () => ({ name: '', image: undefined }),
+      },
+    } : {},
     plugins: [
       // Native and web apps send a token (Authorization header) rather than cross-domain cookies.
       bearer(),
