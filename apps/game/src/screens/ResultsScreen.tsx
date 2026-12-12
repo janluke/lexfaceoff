@@ -32,13 +32,13 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
   const rest = useEntrance(150);
 
   let headline = t('results.title');
-  // Duel decided on equal words (the extra word was not solved): say why, and show the times.
-  const level = duel && playerScore(state.players[0]!).solved === playerScore(state.players[1]!).solved;
+  // Duel decided on equal words by the time left at the last solved word: say why, and show the times.
+  const byTime = duel && state.end === 'tiebreak';
   let why: string | null = null;
   if (duel && state.winner !== null) {
     headline = t('results.winner', { name: state.players[state.winner]!.name });
-    if (level && state.overtime) why = t('results.tiebreakWhy');
-  } else if (duel && state.overtime) {
+    if (byTime) why = t('results.tiebreakWhy');
+  } else if (duel && state.end === 'draw') {
     headline = t('results.draw');
     why = t('results.drawWhy');
   }
@@ -73,7 +73,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
                   <Text style={[styles.sideName, { color: x.color }]} numberOfLines={1}>{x.name}</Text>
                   <Text style={styles.sideScore}>{x.score.solved}</Text>
                   <Text style={styles.small}>{t('results.solved')}</Text>
-                  {duel && level && state.overtime && x.score.solved > 0 && (
+                  {byTime && x.score.solved > 0 && (
                     <Text style={styles.small} accessibilityLabel={`${t('results.tiebreak')}: ${secs(x.score.tiebreakMs)} s`}>{secs(x.score.tiebreakMs)} s</Text>
                   )}
                 </View>

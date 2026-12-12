@@ -103,6 +103,7 @@ export class DuelRoom extends DurableObject<Env> {
       room.tick(now);
       if (msg.t === 'ready') room.ready(pid, now);
       else if (msg.t === 'quit') room.quit(pid);
+      else if (msg.t === 'resume') room.resume(pid, now);
       else if (msg.t === 'submit') {
         const result = room.submit(pid, msg.text, now);
         this.send(ws, { t: 'answer', result, serverNow: now });

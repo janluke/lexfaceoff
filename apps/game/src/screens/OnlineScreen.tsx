@@ -100,6 +100,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
         return isCorrect(text, w.word, { accepted: w.accepted }) ? 'correct' : 'wrong';
       },
       quit: () => c.send({ t: 'quit' }),
+      resume: () => c.send({ t: 'resume' }),
     };
   }, [match, you]);
 

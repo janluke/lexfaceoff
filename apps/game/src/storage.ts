@@ -45,6 +45,16 @@ export async function addSeen(ids: string[]) {
   await AsyncStorage.setItem(KEYS.seen, JSON.stringify(next));
 }
 
+/** "Non mostrare di nuovo" on the explanation of the duel's extra word. */
+export async function loadHideExtraWordRule(): Promise<boolean> {
+  try {
+    return (await AsyncStorage.getItem('lfo.hideExtraWordRule')) === '1';
+  } catch {
+    return false;
+  }
+}
+export const saveHideExtraWordRule = (hide: boolean) => AsyncStorage.setItem('lfo.hideExtraWordRule', hide ? '1' : '0');
+
 /** Id anonimo e stabile di questo dispositivo, per rientrare nelle stanze online. */
 export async function devicePlayerId(): Promise<string> {
   let id = await AsyncStorage.getItem('lfo.pid');
