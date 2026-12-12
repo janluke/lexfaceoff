@@ -1922,7 +1922,6 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 2,frana,5,Lo è chi in campo combina solo disastri,smottamento o persona maldestra,2,2,3.31,true,it-frana-32a9f9
 2,preziosi,8,Li custodisce la cassaforte e li sogna il ladro,gioielli,2,2,3.63,true,it-preziosi-109ca8
 2,schifezza,9,Così il bambino chiama gli spinaci nel piatto,cosa disgustosa,2,2,3.73,true,it-schifezza-eaacfe
-2,femminuccia,11,Si dà a un maschietto che piange per un graffio,bambina; maschio pauroso (scherzoso),2,2,3.95,true,it-femminuccia-c32fc3
 2,intensità,9,Quella sismica si misura sulla scala Mercalli,"forza, vigore",2,2,3.29,true,it-intensita-b5e033
 2,imbrogliare,11,Lo fa il gatto con la volpe a Pinocchio,ingannare,2,2,3.56,true,it-imbrogliare-b0cab1
 2,cannella,8,Profuma lo strudel arrotolata in stecche,spezia in stecche,2,2,3.62,true,it-cannella-11ea22
@@ -4037,7 +4036,6 @@ livello,parola,lettere,definizione,significato,livello_richiesto,livello_definiz
 4,avverso,7,"Può esserlo la sorte, ma anche il parere","contrario, ostile",4,4,2.54,true,it-avverso-e8870e
 4,freestyle,9,"Rime a braccio sul beat, senza foglio",improvvisazione rap o stile libero,5,4,2.76,true,it-freestyle-0c0264
 4,backgammon,10,"Pedine, dadi e un raddoppio: è il tavola reale",gioco da tavolo,4,4,2.87,true,it-backgammon-da5e7f
-4,moltitudine,11,Il Vangelo la sfama con cinque pani,grande quantità di persone o cose,4,4,2.99,true,it-moltitudine-b8a1e9
 4,coordinatore,12,Fa da regista senza macchina da presa né attori,chi organizza un gruppo,5,4,3.1,true,it-coordinatore-3e8488
 4,smagliante,10,"Così è il sorriso da copertina, senza calze rotte","brillante, splendente (sorriso)",4,4,2.86,true,it-smagliante-bdea27
 4,suggestione,11,Fa vedere fantasmi a chi ci crede,influenza psichica,4,4,2.96,true,it-suggestione-8da0ad

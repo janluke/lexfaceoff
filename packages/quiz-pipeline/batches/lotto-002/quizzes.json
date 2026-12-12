@@ -67394,40 +67394,6 @@
   "createdAt": "2026-12-10T05:51:16.906Z"
  },
  {
-  "id": "it-femminuccia-c32fc3",
-  "lang": "it",
-  "word": "femminuccia",
-  "norm": "femminuccia",
-  "length": 11,
-  "pos": [
-   "noun"
-  ],
-  "clue": "Si dà a un maschietto che piange per un graffio",
-  "targetLevel": 2,
-  "sense": "bambina; maschio pauroso (scherzoso)",
-  "difficulty": {
-   "level": 2,
-   "score": 0.32,
-   "lexical": 0.529,
-   "clueRating": 2
-  },
-  "zipf": 3.95,
-  "deMauro": false,
-  "verification": {
-   "pattern": "f _ _ m _ _ _ c _ i _",
-   "solved": true,
-   "solvedFirst": true,
-   "otherFullAnswers": [],
-   "ruleIssues": []
-  },
-  "sources": [
-   "wiktionary"
-  ],
-  "model": "claude-opus-5-5",
-  "batch": "lotto-002",
-  "createdAt": "2026-12-10T05:51:16.906Z"
- },
- {
   "id": "it-intensita-b5e033",
   "lang": "it",
   "word": "intensità",
@@ -141359,40 +141325,6 @@
   },
   "sources": [
    "wikidata"
-  ],
-  "model": "claude-opus-5-5",
-  "batch": "lotto-002",
-  "createdAt": "2026-12-10T05:51:16.906Z"
- },
- {
-  "id": "it-moltitudine-b8a1e9",
-  "lang": "it",
-  "word": "moltitudine",
-  "norm": "moltitudine",
-  "length": 11,
-  "pos": [
-   "noun"
-  ],
-  "clue": "Il Vangelo la sfama con cinque pani",
-  "targetLevel": 4,
-  "sense": "grande quantità di persone o cose",
-  "difficulty": {
-   "level": 4,
-   "score": 0.75,
-   "lexical": 0.749,
-   "clueRating": 4
-  },
-  "zipf": 2.99,
-  "deMauro": false,
-  "verification": {
-   "pattern": "m _ l t i _ _ _ _ _ _",
-   "solved": true,
-   "solvedFirst": true,
-   "otherFullAnswers": [],
-   "ruleIssues": []
-  },
-  "sources": [
-   "wiktionary"
   ],
   "model": "claude-opus-5-5",
   "batch": "lotto-002",

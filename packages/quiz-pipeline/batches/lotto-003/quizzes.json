@@ -4840,41 +4840,6 @@
   "createdAt": "2026-12-10T05:57:48.006Z"
  },
  {
-  "id": "it-lumaca-5aad67",
-  "lang": "it",
-  "word": "lumaca",
-  "norm": "lumaca",
-  "length": 6,
-  "pos": [
-   "noun"
-  ],
-  "clue": "La si dà a chi arriva sempre ultimo",
-  "targetLevel": 2,
-  "sense": "mollusco lento; persona lenta",
-  "difficulty": {
-   "level": 2,
-   "score": 0.296,
-   "lexical": 0.432,
-   "clueRating": 2
-  },
-  "zipf": 3.41,
-  "deMauro": true,
-  "verification": {
-   "pattern": "l _ _ a _ _",
-   "solved": true,
-   "solvedFirst": true,
-   "otherFullAnswers": [],
-   "ruleIssues": []
-  },
-  "sources": [
-   "wikidata",
-   "wiktionary"
-  ],
-  "model": "claude-opus-5-5",
-  "batch": "lotto-003",
-  "createdAt": "2026-12-10T05:57:48.006Z"
- },
- {
   "id": "it-pannello-aa7dfc",
   "lang": "it",
   "word": "pannello",
