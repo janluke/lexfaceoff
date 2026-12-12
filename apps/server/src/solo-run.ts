@@ -76,6 +76,7 @@ export class SoloRun extends DurableObject<Env> {
     } catch {
       return this.send(ws, { t: 'error', code: 'bad-request' });
     }
+    if (!msg || typeof msg !== 'object') return this.send(ws, { t: 'error', code: 'bad-request' });
     const now = Date.now();
     if (msg.t === 'ping') return this.send(ws, { t: 'pong', c: msg.c, s: now });
     run.tick(now);

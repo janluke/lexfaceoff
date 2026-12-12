@@ -4,7 +4,7 @@
  */
 import { buildDeck, type Curve } from './deck';
 import {
-  createMatch, forfeit, nextDeadline, nextRevealDeadline, redactMatch, resume, startMatch, submit, tick,
+  cleanCandidates, createMatch, forfeit, nextDeadline, nextRevealDeadline, redactMatch, resume, startMatch, submit, tick,
   type Deck, type GameQuiz, type MatchState, type RedactedMatch, type SubmitResult,
 } from './match-state';
 
@@ -51,7 +51,7 @@ export interface RoomSnapshot {
  * Istantanea mandata ai client online: come RoomSnapshot ma con la partita oscurata (vedi redactMatch).
  * Il server tiene RoomSnapshot con lo stato completo; i client non ricevono mai parola e ordine.
  */
-export type RedactedSnapshot = Omit<RoomSnapshot, 'match'> & { match: RedactedMatch | null };
+export type RedactedSnapshot = Omit<RoomSnapshot, 'match' | 'deckSeed'> & { match: RedactedMatch | null };
 
 /** Who can see and hear whom: the call is up when it is allowed, both are connected and at least one camera is on. */
 export function callActive(snap: RoomSnapshot | RedactedSnapshot): boolean {
@@ -111,12 +111,16 @@ export class Room {
     const i = this.indexOf(pid);
     if (i >= 0) {
       const p = this.snap.players[i]!;
-      // A different account on the same device id: forget the audio/video verdict.
+      // The seat belongs to the account that took it: the device id is sent by the client and the
+      // opponent sees it, so alone it must not be enough to take over a seat (and quit for its player).
+      if (p.uid && p.uid !== uid) return null;
       if (p.uid !== uid) this.snap.avAllowed = undefined;
       this.snap.players[i] = { ...p, name: this.snap.match ? p.name : clean, connected: true, uid };
       return i;
     }
     if (this.snap.players.length >= 2) return null;
+    // A tournament match is between two accounts: one of them can't take both seats and play itself.
+    if (this.snap.tournament && this.snap.players.some((p) => p.uid === uid)) return null;
     this.snap.players.push({ pid, name: clean, connected: true, ready: false, camera: false, mic: !!mic, ...(uid ? { uid } : {}) });
     return this.snap.players.length - 1;
   }
@@ -186,12 +190,12 @@ export class Room {
     });
   }
 
-  submit(pid: string, text: string | readonly string[], now: number, voice = false): SubmitResult {
+  submit(pid: string, text: unknown, now: number, voice: unknown = false): SubmitResult {
     const m = this.snap.match;
     if (!m) return 'ignored';
     // Il riconoscitore vocale può dare più candidati: li verifichiamo tutti in un solo giro.
-    const candidates = (typeof text === 'string' ? [text] : text).slice(0, 5).map((c) => String(c).slice(0, 60));
-    const r = submit(m, this.deck, candidates, now, this.indexOf(pid), voice);
+    const candidates = cleanCandidates(text);
+    const r = submit(m, this.deck, candidates, now, this.indexOf(pid), voice === true);
     this.snap.match = r.state;
     return r.result;
   }
@@ -229,7 +233,9 @@ export class Room {
 
   /** Vista oscurata della stanza da mandare ai client (parola e ordine esclusi). */
   view(now: number): RedactedSnapshot {
-    return { ...this.snap, match: this.snap.match ? redactMatch(this.snap.match, now) : null };
+    // The deck seed stays on the server: with the quiz archive it gives every word of the match.
+    const { deckSeed: _deckSeed, match, ...pub } = this.snap;
+    return { ...pub, match: match ? redactMatch(match, now) : null };
   }
 }
 

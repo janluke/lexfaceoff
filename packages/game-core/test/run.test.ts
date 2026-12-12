@@ -116,3 +116,17 @@ describe('uscire durante il conto alla rovescia', () => {
     expect(run.state.match.phase).toBe('playing');
   });
 });
+
+describe('run view', () => {
+  it('never carries the seed: with the archive it would give every word of the game', () => {
+    const quiz = (i: number) => ({ id: `it-parola${i}-abc`, word: `parola${i}`, clue: `clue ${i}`, level: 1 });
+    const run = Run.create(quiz, { id: 'u', name: 'U' }, 12345);
+    run.start(0);
+    run.tick(3000);
+    const sent = JSON.stringify(run.view(3000));
+    expect(sent).not.toContain('seed');
+    expect(sent).not.toContain('12345');
+    expect(sent).not.toContain('parola');
+    expect(run.submit({ not: 'text' }, 3100)).toBe('wrong');
+  });
+});

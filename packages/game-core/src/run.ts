@@ -5,7 +5,7 @@
  * server, and its attempts are checked here. Pure logic: the SoloRun Durable Object drives it.
  */
 import {
-  createMatch, forfeit, nextDeadline, nextRevealDeadline, playerScore, redactMatch, startMatch, submit, tick,
+  cleanCandidates, createMatch, forfeit, nextDeadline, nextRevealDeadline, playerScore, redactMatch, startMatch, submit, tick,
   type Deck, type MatchState, type RedactedMatch, type Score, type SubmitResult, type WordOutcome,
 } from './match-state';
 import { judgeGame, type TimedWord } from './suspicion';
@@ -72,10 +72,10 @@ export class Run {
     if (m.phase === 'countdown' && !m.word) this.state = { ...this.state, match: { ...m, phaseUntil: null } };
   }
 
-  submit(text: string | readonly string[], now: number, voice = false): SubmitResult {
+  submit(text: unknown, now: number, voice = false): SubmitResult {
     const prev = this.state.match;
     if (prev.phase === 'over') return 'ignored';
-    const candidates = (typeof text === 'string' ? [text] : text).slice(0, 5).map((c) => String(c).slice(0, 60));
+    const candidates = cleanCandidates(text);
     const ticked = tick(prev, this.deck, now);
     this.apply(ticked, now);
     const r = submit(ticked, this.deck, candidates, now, 0, voice);

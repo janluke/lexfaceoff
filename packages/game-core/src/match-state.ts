@@ -222,8 +222,12 @@ export interface RedactedWord {
   wrong: number;
 }
 
-/** Partita vista dal client online: come MatchState ma con la parola corrente oscurata. */
-export type RedactedMatch = Omit<MatchState, 'word'> & { word: RedactedWord | null };
+/**
+ * Partita vista dal client online: come MatchState ma con la parola corrente oscurata e senza il seme.
+ * The seed never leaves the server: with the quiz archive it gives the whole deck (every word still
+ * to come) and the order the letters are revealed in.
+ */
+export type RedactedMatch = Omit<MatchState, 'word' | 'seed'> & { word: RedactedWord | null };
 
 /**
  * Vista della parola corrente che va bene sia per il client (stato locale completo) sia per
@@ -244,11 +248,11 @@ export function wordView(s: MatchState | RedactedMatch, now: number): RedactedWo
  * `results` e in `last`) restano per intero: lì non c'è più niente da nascondere.
  */
 export function redactMatch(s: MatchState, now: number): RedactedMatch {
-  const w = s.word;
-  if (!w) return { ...s, word: null };
+  const { seed: _seed, word: w, ...pub } = s;
+  if (!w) return { ...pub, word: null };
   const { order: _order, quiz, ...rest } = w;
   return {
-    ...s,
+    ...pub,
     word: {
       ...rest,
       clue: quiz.clue,
@@ -339,6 +343,15 @@ export function resume(s: MatchState, deck: Deck, now: number, player = s.active
 }
 
 export type SubmitResult = 'correct' | 'wrong' | 'ignored';
+
+/**
+ * Attempt text as it arrives from an online client (untrusted, any JSON value): at most 5 candidates
+ * of 60 characters each; anything that is not a string or a list of strings gives no candidate.
+ */
+export function cleanCandidates(text: unknown): string[] {
+  const list = typeof text === 'string' ? [text] : Array.isArray(text) ? text : [];
+  return list.filter((c): c is string => typeof c === 'string').slice(0, 5).map((c) => c.slice(0, 60));
+}
 
 /**
  * Il giocatore di turno propone una risposta: una parola scritta, oppure il testo riconosciuto dalla
