@@ -2,12 +2,18 @@
 // otherwise Vosk in WASM (Firefox). See webspeech.ts and vosk.ts.
 import type { GameQuiz } from '@lexfaceoff/game-core';
 import { MIC_DENIED, type MicPermission, type VoiceCallbacks, type VoiceSession } from './types';
-import { openVosk, voskHintsForQuiz, voskSupported } from './vosk';
+import { openVosk, voskHintsForQuiz, voskHintsOpen, voskSupported } from './vosk';
 import { openWebSpeech, webSpeechSupported } from './webspeech';
 
 export const voiceSupported = webSpeechSupported || voskSupported;
 /** Words to pass to listen(): only Vosk needs them (its vocabulary); the Web Speech API is open. */
 export const hintsForQuiz = (q: GameQuiz) => (webSpeechSupported ? [] : voskHintsForQuiz(q));
+/**
+ * Candidates for online, where the client does not have the answer: a general vocabulary without it.
+ * Web Speech is open and ignores them; Vosk gets common words only, so a rare online answer may slip,
+ * which is acceptable (online defaults to Web Speech, and the server checks every attempt anyway).
+ */
+export const hintsOpen = () => (webSpeechSupported ? [] : voskHintsOpen());
 
 const MIC_CONSTRAINTS: MediaStreamConstraints = {
   audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },

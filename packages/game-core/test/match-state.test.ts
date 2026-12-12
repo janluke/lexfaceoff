@@ -275,3 +275,27 @@ describe('vista oscurata (online)', () => {
     expect(nextRevealDeadline(s, end)).toBeNull();
   });
 });
+
+describe('invio: testo scritto e voce', () => {
+  it('trova la risposta dentro un trascritto con più parole', () => {
+    const s = started();
+    const word = s.word!.quiz.word;
+    const r = submit(s, deck, `ehm ${word} credo`, s.word!.startedAt + 100);
+    expect(r.result).toBe('correct');
+  });
+
+  it('una voce che non contiene la risposta è ignorata, non conta come errore', () => {
+    const s = started();
+    const before = s.word!.wrong;
+    const r = submit(s, deck, 'tutt altra cosa', s.word!.startedAt + 100, s.active, true);
+    expect(r.result).toBe('ignored');
+    expect(r.state.word!.wrong).toBe(before);
+  });
+
+  it('un testo scritto sbagliato conta come errore', () => {
+    const s = started();
+    const r = submit(s, deck, 'xyz', s.word!.startedAt + 100, s.active, false);
+    expect(r.result).toBe('wrong');
+    expect(r.state.word!.wrong).toBe(s.word!.wrong + 1);
+  });
+});

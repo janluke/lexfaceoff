@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { callActive, type RoomSnapshot } from '@lexfaceoff/game-core';
+import { callActive, type RedactedSnapshot, type RoomSnapshot } from '@lexfaceoff/game-core';
 import type { Connection } from '../game/online';
 import { turnServers } from '../game/api';
 import { prepareMic } from '../voice';
@@ -16,7 +16,7 @@ export type MediaError = 'camera-denied' | 'mic-denied' | null;
  * The call starts as soon as it is allowed (adult friends, no block) and at least one camera is on:
  * who turns nothing on still sees and hears the other.
  */
-export function useDuelMedia(conn: React.RefObject<Connection | null>, room: RoomSnapshot | null, you: number) {
+export function useDuelMedia(conn: React.RefObject<Connection | null>, room: RoomSnapshot | RedactedSnapshot | null, you: number) {
   const media = useRef<LocalMedia | null>(null);
   media.current ??= new LocalMedia();
   const local = media.current;

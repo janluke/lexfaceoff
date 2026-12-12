@@ -5,9 +5,9 @@ import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
-  clockRunning, compareScores, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState, type Score,
+  clockRunning, compareScores, normalizeWord, playerScore, remainingMs, wordView as viewWord, type Score,
 } from '@lexfaceoff/game-core';
-import type { MatchController } from '../game/controller';
+import type { MatchController, ViewMatch } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
 import { Tiles, type TileTone } from '../components/game/Tiles';
 import { TimerRing } from '../components/game/TimerRing';
@@ -17,7 +17,7 @@ import { IconButton, Monogram } from '../components/ui';
 import { nativeDriver, prefersReducedMotion } from '../components/motion';
 import { colors, fonts, PLAYER_COLORS, radius, WIDE_BREAKPOINT } from '../theme';
 import { VideoView } from '../video/VideoView';
-import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
+import { hintsForQuiz, hintsOpen, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 import { playSound } from '../sound';
 import { useMatchSounds } from '../sound/matchSounds';
@@ -53,7 +53,7 @@ export interface GameVideo {
 export function GameScreen({ ctl, voice, onFinished, label, video }: {
   ctl: MatchController;
   voice: boolean;
-  onFinished: (s: MatchState) => void;
+  onFinished: (s: ViewMatch) => void;
   /** Small caption in the solo header (difficulty, "Sfida di …"). */
   label?: string;
   video?: GameVideo | null;
@@ -86,7 +86,7 @@ export function GameScreen({ ctl, voice, onFinished, label, video }: {
 
 type AnswerInput = ReturnType<typeof useAnswerInput>;
 
-function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: MatchState) => void) {
+function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: ViewMatch) => void) {
   const s = ctl.state;
   const [, setFrame] = useState(0);
   const [typed, setTyped] = useState('');
@@ -101,7 +101,7 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
 
   const myTurn = ctl.local.includes(s.active);
   const playing = s.phase === 'playing' && !!s.word;
-  const len = normalizeWord(s.word?.quiz.word ?? '').length;
+  const len = viewWord(s, ctl.now())?.length ?? 0;
 
   // Continuous redraw for clocks and letters.
   useEffect(() => {
@@ -119,24 +119,36 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
     setHeard({ text: '', nonce: 0 });
   }, [s.word?.deckIndex]);
 
+  // Feedback for a wrong answer: sound, haptic and, for a typed word, the red shake that then clears.
+  const showWrong = useCallback((shake: boolean) => {
+    playSound('wrong');
+    if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+    if (shake) {
+      setTypedWrong((n) => n + 1);
+      blocked.current = true;
+      setTimeout(() => { blocked.current = false; setTyped(''); setTypedWrong(0); }, 420);
+    }
+  }, []);
+
   const trySubmit = useCallback((text: string, fromVoice: boolean) => {
-    const r = ctlRef.current.submit(text);
+    const r = ctlRef.current.submit(text, fromVoice);
     if (r === 'correct') {
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       return true;
     }
-    if (r === 'wrong') {
-      playSound('wrong');
-      if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
-      if (!fromVoice) {
-        // The typed word shakes in red, then clears.
-        setTypedWrong((n) => n + 1);
-        blocked.current = true;
-        setTimeout(() => { blocked.current = false; setTyped(''); setTypedWrong(0); }, 420);
-      }
-    }
+    // Offline: the local engine answers at once. Online: 'pending', and the verdict arrives with the
+    // updated state (a solved word, or `wrong` that grows), handled by the effect below.
+    if (r === 'wrong') showWrong(!fromVoice);
     return false;
-  }, []);
+  }, [showWrong]);
+
+  // Online the wrong answer is told by the server: watch the shared wrong count grow on our turn.
+  const wrong = s.word?.wrong ?? 0;
+  const prevWrong = useRef(wrong);
+  useEffect(() => {
+    if (ctl.online && myTurn && wrong > prevWrong.current) showWrong(typed.length > 0);
+    prevWrong.current = wrong;
+  }, [wrong, ctl.online, myTurn, typed.length, showWrong]);
 
   const onKey = useCallback((key: string) => {
     if (!playing || !myTurn || blocked.current) return;
@@ -173,11 +185,11 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
       },
       onText: (texts, final) => {
         const c = ctlRef.current;
-        const w = c.state.word?.quiz;
-        if (!w || c.state.phase !== 'playing' || !c.local.includes(c.state.active)) return;
+        if (!c.state.word || c.state.phase !== 'playing' || !c.local.includes(c.state.active)) return;
+        // The answer is checked where the word is: locally offline, on the server online. We send the
+        // raw transcript; a voice attempt that is not the answer is ignored, not counted as an error.
         for (const text of texts) {
-          const hit = findAnswerInTranscript(text, w.word, { accepted: w.accepted });
-          if (hit && trySubmit(hit, true)) return;
+          if (trySubmit(text, true)) return;
         }
         // Only a finished utterance that was not the answer is shown, in red.
         if (final && texts[0]?.trim()) setHeard((h) => ({ text: texts[0]!.trim(), nonce: h.nonce + 1 }));
@@ -197,7 +209,8 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
   useEffect(() => {
     const v = voiceRef.current;
     if (!v) return;
-    if (listenKey && s.word) v.listen(hintsForQuiz(s.word.quiz));
+    // Offline we have the word, so the Vosk grammar can include it; online we don't, so a general one.
+    if (listenKey && s.word) v.listen('quiz' in s.word ? hintsForQuiz(s.word.quiz) : hintsOpen());
     else v.pause();
   }, [listenKey, voiceStatus === 'ready' || voiceStatus === 'listening']); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -214,17 +227,17 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
 // Shared pieces
 // ---------------------------------------------------------------------------------------------
 
-/** Tiles for the current word, or the full word during the pause after it. */
-function wordView(s: MatchState, now: number): { letters: (string | null)[]; tone: TileTone } | null {
+/** Tiles for the current word, or the full word during the pause after it. Works on the online view too. */
+function tileView(s: ViewMatch, now: number): { letters: (string | null)[]; tone: TileTone } | null {
   // The duel can also end on a solved word (the extra word after a time-out on equal words).
   if (s.last && (s.phase === 'feedback' || s.phase === 'hold' || (s.phase === 'over' && s.last.result.outcome === 'solved'))) {
     return { letters: [...s.last.result.word], tone: s.last.result.outcome === 'solved' ? 'good' : 'timeout' };
   }
-  const mask = currentMask(s, now);
-  return s.word && mask ? { letters: mask, tone: 'normal' } : null;
+  const w = viewWord(s, now);
+  return w ? { letters: w.mask, tone: 'normal' } : null;
 }
 
-function Countdown({ s, now, color }: { s: MatchState; now: number; color: string }) {
+function Countdown({ s, now, color }: { s: ViewMatch; now: number; color: string }) {
   const { t } = useTranslation();
   const n = s.phaseUntil ? Math.ceil((s.phaseUntil - now) / 1000) : 0;
   const scale = useRef(new Animated.Value(1)).current;
@@ -246,13 +259,13 @@ function Countdown({ s, now, color }: { s: MatchState; now: number; color: strin
  * The definition stays visible after the word is solved. `width` is the space for the tiles.
  */
 function WordBoard({ s, now, width, compact, split, glow, fade }: {
-  s: MatchState; now: number; width: number; compact?: boolean; split?: boolean; glow: string;
+  s: ViewMatch; now: number; width: number; compact?: boolean; split?: boolean; glow: string;
   /** Opacity of the content (not of the box): the duel fades it while the box changes half. */
   fade?: Animated.Value;
 }) {
-  const view = wordView(s, now);
+  const view = tileView(s, now);
   if (!view) return null;
-  const clue = s.word?.quiz.clue ?? '';
+  const clue = viewWord(s, now)?.clue ?? '';
   const long = clue.length > 60;
   const size = compact ? (long ? 15 : 17) : (long ? 18 : 20);
   return (
@@ -273,7 +286,7 @@ function WordBoard({ s, now, width, compact, split, glow, fade }: {
  * Reading time of a new word (clock stopped, as when the TV host reads the definition):
  * a thin bar along the bottom of the definition box fills up, then fades out as the clock starts.
  */
-function ReadingBar({ s, now, color }: { s: MatchState; now: number; color: string }) {
+function ReadingBar({ s, now, color }: { s: ViewMatch; now: number; color: string }) {
   const w = s.word!;
   const reading = s.phase === 'playing' && now < w.startedAt;
   const fill = useRef(new Animated.Value(0)).current;
@@ -465,7 +478,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
  * Whose half shows the word. After a solved word the state already names the next player, but
  * the solved word first stays with who found it for SOLVED_HOLD_MS; then the box moves on.
  */
-function useTurnHandover(s: MatchState): { owner: number; moving: boolean } {
+function useTurnHandover(s: ViewMatch): { owner: number; moving: boolean } {
   // Also after a time-out that gives the other player an extra word (phase hold).
   const solver = (s.phase === 'feedback' || s.phase === 'hold') && s.last ? s.last.player : null;
   const handover = solver !== null && solver !== s.active;

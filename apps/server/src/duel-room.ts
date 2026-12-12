@@ -107,7 +107,7 @@ export class DuelRoom extends DurableObject<Env> {
       else if (msg.t === 'quit') room.quit(pid);
       else if (msg.t === 'resume') room.resume(pid, now);
       else if (msg.t === 'submit') {
-        const result = room.submit(pid, msg.text, now);
+        const result = room.submit(pid, msg.text, now, msg.voice);
         this.send(ws, { t: 'answer', result, serverNow: now });
         if (result === 'wrong' || result === 'ignored') return void (await this.save()); // nothing visible to the others changed
       }

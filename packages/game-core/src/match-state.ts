@@ -20,7 +20,7 @@
  * Chi esaurisce il tempo avendo una parola in meno dell'avversario perde.
  */
 import { DEFAULT_RULES, readingDelayMs, type GameRules } from './rules';
-import { isCorrect } from './match';
+import { findAnswerInTranscript } from './match';
 import { maskWord, planReveal, seededRandom, visiblePositions } from './reveal';
 
 export interface GameQuiz {
@@ -149,15 +149,15 @@ export function startMatch(s: MatchState, now: number): MatchState {
   return { ...s, phaseUntil: now + s.rules.countdownMs };
 }
 
-/** Tempo residuo del giocatore `i` all'istante `now`. */
-export function remainingMs(s: MatchState, i: number, now: number): number {
+/** Tempo residuo del giocatore `i` all'istante `now`. Va bene anche sulla vista oscurata (online). */
+export function remainingMs(s: MatchState | RedactedMatch, i: number, now: number): number {
   const p = s.players[i]!;
   if (s.phase !== 'playing' || i !== s.active || !s.word) return p.remainingMs;
   return Math.max(0, p.remainingMs - Math.max(0, now - s.word.startedAt));
 }
 
 /** Whether the clock of player `i` is counting down at `now` (not during the reading time). */
-export function clockRunning(s: MatchState, i: number, now: number): boolean {
+export function clockRunning(s: MatchState | RedactedMatch, i: number, now: number): boolean {
   return s.phase === 'playing' && i === s.active && !!s.word && now >= s.word.startedAt;
 }
 
@@ -238,16 +238,6 @@ export function wordView(s: MatchState | RedactedMatch, now: number): RedactedWo
   return { ...rest, clue: quiz.clue, level: quiz.level, length: quiz.word.length, mask: currentMask(s as MatchState, now) ?? [] };
 }
 
-/**
- * Candidati per il riconoscitore vocale a grammatica fissa (Vosk): parola e varianti accettate.
- * Disponibili solo quando il client ha la parola (offline, stesso dispositivo). Online la parola
- * non c'è, quindi è null: la grammatica va presa altrove (vocabolario aperto o candidati dal server).
- */
-export function answerCandidates(s: MatchState | RedactedMatch): { word: string; accepted?: string[] } | null {
-  const w = s.word;
-  if (!w || 'mask' in w) return null;
-  return { word: w.quiz.word, accepted: w.quiz.accepted };
-}
 
 /**
  * Proietta lo stato nella vista oscurata da mandare ai client online. Le parole già chiuse (nei
@@ -350,11 +340,18 @@ export function resume(s: MatchState, deck: Deck, now: number, player = s.active
 
 export type SubmitResult = 'correct' | 'wrong' | 'ignored';
 
-/** Il giocatore di turno propone una risposta (scritta o riconosciuta dalla voce). */
-export function submit(s: MatchState, deck: Deck, text: string, now: number, player = s.active): { state: MatchState; result: SubmitResult } {
+/**
+ * Il giocatore di turno propone una risposta: una parola scritta, oppure il testo riconosciuto dalla
+ * voce (anche con più parole, es. "ehm pasticcino"). Il confronto cerca la risposta dentro il testo,
+ * così online il client può mandare il trascritto grezzo e il controllo resta sul server.
+ * `voice`: un testo dalla voce che non contiene la risposta viene ignorato, non conta come errore
+ * (la voce ascolta di continuo); un testo scritto sbagliato invece conta.
+ */
+export function submit(s: MatchState, deck: Deck, text: string, now: number, player = s.active, voice = false): { state: MatchState; result: SubmitResult } {
   const cur = tick(s, deck, now);
   if (cur.phase !== 'playing' || !cur.word || player !== cur.active) return { state: cur, result: 'ignored' };
-  if (!isCorrect(text, cur.word.quiz.word, { accepted: cur.word.quiz.accepted })) {
+  if (!findAnswerInTranscript(text, cur.word.quiz.word, { accepted: cur.word.quiz.accepted })) {
+    if (voice) return { state: cur, result: 'ignored' };
     return { state: { ...cur, word: { ...cur.word, wrong: cur.word.wrong + 1 } }, result: 'wrong' };
   }
   const { s: closed, result } = closeWord(cur, 'solved', now);

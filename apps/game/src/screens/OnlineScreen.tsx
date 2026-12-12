@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Hash, Plus } from 'lucide-react-native';
-import { isCorrect, type Curve, type RoomSnapshot, type SubmitResult } from '@lexfaceoff/game-core';
+import { type Curve, type RedactedSnapshot } from '@lexfaceoff/game-core';
 import { Button, Label, Notice, Screen, ScreenHeader, TextField } from '../components/ui';
-import type { MatchController } from '../game/controller';
+import type { MatchController, SubmitFeedback } from '../game/controller';
 import { connectRoom, type Connection } from '../game/online';
 import { devicePlayerId } from '../storage';
 import { GameScreen } from './GameScreen';
@@ -32,7 +32,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
   const { t } = useTranslation();
   const [code, setCode] = useState(initialCode ?? '');
   const [joined, setJoined] = useState<string | null>(null);
-  const [room, setRoom] = useState<RoomSnapshot | null>(null);
+  const [room, setRoom] = useState<RedactedSnapshot | null>(null);
   const [you, setYou] = useState(-1);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
@@ -92,12 +92,13 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
       state: match,
       now: () => Date.now() + c.offset(),
       local: [you],
-      submit(text): SubmitResult {
-        // Immediate local check; the server decides anyway with its own clock.
-        const w = match.word?.quiz;
-        if (!w || match.phase !== 'playing' || match.active !== you) return 'ignored';
-        c.send({ t: 'submit', text });
-        return isCorrect(text, w.word, { accepted: w.accepted }) ? 'correct' : 'wrong';
+      online: true,
+      submit(text, voice = false): SubmitFeedback {
+        // Online il client non ha la parola: manda e basta, decide il server (lo stato aggiornato
+        // dice l'esito: parola risolta, oppure `wrong` che cresce su un tentativo scritto sbagliato).
+        if (!match.word || match.phase !== 'playing' || match.active !== you) return 'ignored';
+        c.send({ t: 'submit', text, voice });
+        return 'pending';
       },
       quit: () => c.send({ t: 'quit' }),
       resume: () => c.send({ t: 'resume' }),

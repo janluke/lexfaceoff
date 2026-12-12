@@ -31,6 +31,8 @@ let client: Model | null = null;
 export const voskSupported =
   typeof window !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof AudioWorkletNode !== 'undefined';
 export const voskHintsForQuiz = (q: GameQuiz) => openVocabularyFor(lexicon, near, q, VOCABULARY_SIZE);
+/** Vocabolario generico senza la risposta (online, quando il client non ha la parola). */
+export const voskHintsOpen = () => lexicon.slice(0, VOCABULARY_SIZE).map((e) => e.word);
 
 const base = () => (typeof location !== 'undefined' ? location.pathname.replace(/[^/]*$/, '') : '/');
 

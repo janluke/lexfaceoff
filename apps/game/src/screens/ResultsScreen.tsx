@@ -1,7 +1,7 @@
 import { Animated, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
-import { compareScores, playerScore, type MatchState, type Score } from '@lexfaceoff/game-core';
+import { compareScores, playerScore, type MatchState, type RedactedMatch, type Score } from '@lexfaceoff/game-core';
 import { Button, Card, Label, Monogram, Notice, Screen } from '../components/ui';
 import { useEntrance } from '../components/motion';
 import { accentGradient, colors, fonts, PLAYER_COLORS, space } from '../theme';
@@ -13,7 +13,7 @@ const secs = (ms: number) => (ms / 1000).toFixed(1);
 
 /** End of a match: score (or winner), record, ranking of a challenge, actions, words played. */
 export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel, footer, leaderboard }: {
-  state: MatchState;
+  state: MatchState | RedactedMatch;
   newBest?: boolean;
   /** Asynchronous challenge: score of whoever sent it. */
   opponent?: { name: string; score: Score };
