@@ -133,6 +133,8 @@ export interface PipelineOptions {
   batchApi: boolean;
   /** Verifica dei fatti sui quiz accettati (default sì). */
   factcheck?: boolean;
+  /** Reasoning effort of the fact check (default: same as generation). */
+  factcheckEffort?: Effort;
   log: (msg: string) => void;
 }
 
@@ -267,7 +269,7 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
     await applyFactcheck(
       quizzes,
       rejected,
-      runner(o.model, o.effort, factUsage, 'fatti'),
+      runner(o.model, o.factcheckEffort ?? o.effort, factUsage, 'fatti'),
       runner(o.solverModel, o.solverEffort, solverUsage, 'verifica correzioni'),
     );
   }
@@ -287,6 +289,8 @@ async function applyFactcheck(
   const facts = await runFactcheck(
     quizzes.map((q) => ({ id: q.id, word: q.word, sense: q.sense, clue: q.clue })),
     factRunner,
+    // With more reasoning, fewer quizzes per request (as in the medium recheck of 2026-12-11).
+    factRunner.effort === 'low' ? 25 : 5,
   );
   const errors = quizzes.filter((q) => facts.get(q.id)?.verdict === 'errore');
   const fixes = await verifyFixes(

@@ -1,6 +1,6 @@
 // Genera un lotto di quiz con Claude e li verifica.
 // Uso: pnpm generate --batch lotto-003 --count 400 [--seed 1] [--model claude-opus-5-5]
-//        [--solver-model <come --model>] [--effort low] [--solver-effort low] [--levels 1,2,3,4,5]
+//        [--solver-model <come --model>] [--effort low] [--solver-effort low] [--factcheck-effort medium] [--levels 1,2,3,4,5]
 //        [--clues 1] [--lexicon <file.jsonl>] [--spread] [--second-clue] [--vosk-vocab <file>] [--no-batch-api] [--no-factcheck] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -71,6 +71,8 @@ const res = await runPipeline(words, {
   clues,
   batchApi,
   factcheck: args['no-factcheck'] !== true,
+  // Jan 2026-12-12: the fact check runs with medium reasoning (low lets too many errors through).
+  factcheckEffort: str('factcheck-effort', 'medium') as Effort,
   log: (m) => console.log(m),
 });
 
@@ -82,7 +84,7 @@ const report = writeBatch({
   startedAt: t0,
   details: [
     `Origine: ${secondClue ? 'seconde definizioni per parole già nel gioco, ' : ''}definizioni scritte da Claude, livelli richiesti ${levels.join(', ')} (seme ${seed})`,
-    `Modelli: ${model} effort ${effort}; verifica ${solverModel} effort ${solverEffort}; ${clues} definizioni per parola${batchApi ? '; API batch (metà prezzo)' : ''}`,
+    `Modelli: ${model} effort ${effort}; verifica ${solverModel} effort ${solverEffort}; fatti effort ${str('factcheck-effort', 'medium')}; ${clues} definizioni per parola${batchApi ? '; API batch (metà prezzo)' : ''}`,
     `Esempi di stile: ${HOUSE_EXAMPLES.length} della casa + ${examples.length - HOUSE_EXAMPLES.length} interni (non salvati)`,
   ],
 });
