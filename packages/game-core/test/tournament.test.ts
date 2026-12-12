@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  bracketOrder, createTournament, currentRound, decideMatch, drawSeeds, endEarly, matchesPerPlayer, nextMatch,
-  playableMatches, recordResult, roundRobinRounds, seededRandom, standings, totalMatches, tournamentWinner,
+  bracketOrder, canChangeFormat, changeFormat, createTournament, currentRound, decideMatch, drawSeeds, endEarly, matchesPerPlayer, nextMatch,
+  playableMatches, playedMatches, recordResult, renameEntrants, roundRobinRounds, seededRandom, standings, totalMatches, tournamentWinner,
   type SideScore, type Tournament,
 } from '../src';
 
@@ -139,5 +139,51 @@ describe('early end and validation', () => {
   it('draws seeds as a permutation', () => {
     const drawn = drawSeeds(players(10), seededRandom(7));
     expect(drawn.map((p) => p.id).sort()).toEqual(players(10).map((p) => p.id).sort());
+  });
+});
+
+describe('editing', () => {
+  it('renames players keeping ids, seeds and results', () => {
+    let t = createTournament('round-robin', players(4));
+    const m = nextMatch(t)!;
+    t = recordResult(t, m.id, decideMatch(t, m, s(3), s(1)));
+    const r = renameEntrants(t, { p2: '  Anna ', p3: 'Bruno' });
+    expect(r.entrants.map((e) => e.name)).toEqual(['P1', 'Anna', 'Bruno', 'P4']);
+    expect(r.matches).toEqual(t.matches);
+    expect(standings(r).find((x) => x.id === 'p2')!.name).toBe('Anna');
+  });
+
+  it('renames also after the end', () => {
+    const t = playAll(createTournament('knockout', players(3)));
+    expect(t.ended).toBe('complete');
+    expect(renameEntrants(t, { p1: 'Zoe' }).entrants[0]!.name).toBe('Zoe');
+  });
+
+  it('rejects empty or duplicate names', () => {
+    const t = createTournament('round-robin', players(3));
+    expect(() => renameEntrants(t, { p1: ' ' })).toThrow();
+    expect(() => renameEntrants(t, { p1: 'p2' })).toThrow();
+  });
+
+  it('changes format while no match has been played, byes aside', () => {
+    const t = createTournament('round-robin', players(9));
+    expect(canChangeFormat(t)).toBe(true);
+    const k = changeFormat(t, 'knockout');
+    expect(k.format).toBe('knockout');
+    expect(k.entrants).toEqual(t.entrants);
+    expect(playedMatches(k)).toBe(0);
+    expect(k.matches.filter((m) => m.bye)).toHaveLength(7);
+    // Byes don't count as played: a knockout with byes can go back to round robin.
+    expect(canChangeFormat(k)).toBe(true);
+    expect(changeFormat(k, 'round-robin')).toEqual(t);
+  });
+
+  it('locks the format after the first match', () => {
+    let t = createTournament('knockout', players(5));
+    const m = nextMatch(t)!;
+    t = recordResult(t, m.id, decideMatch(t, m, s(3), s(1)));
+    expect(canChangeFormat(t)).toBe(false);
+    expect(() => changeFormat(t, 'round-robin')).toThrow();
+    expect(changeFormat(t, 'knockout')).toBe(t);
   });
 });
