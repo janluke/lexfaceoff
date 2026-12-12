@@ -30,6 +30,8 @@ export const colors = {
   good: '#3EE08F',
   bad: '#FF4D6A',
   scrim: 'rgba(13,11,30,0.85)',
+  /** Face of the timer ring and its hundredths tab. */
+  clockFace: '#0F0C22',
   white: '#FFFFFF',
 };
 

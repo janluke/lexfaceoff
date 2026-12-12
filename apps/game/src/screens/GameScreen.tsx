@@ -10,8 +10,8 @@ import {
 import type { MatchController } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
 import { Tiles, type TileTone } from '../components/game/Tiles';
-import { TimerRing } from '../components/game/TimerRing';
-import { PlayerPill } from '../components/game/PlayerPill';
+import { TimerRing, timerWidth } from '../components/game/TimerRing';
+import { PlayerCard } from '../components/game/PlayerCard';
 import { HeardWord, TypedText, VoicePill } from '../components/game/AnswerTexts';
 import { IconButton, Monogram } from '../components/ui';
 import { nativeDriver, prefersReducedMotion } from '../components/motion';
@@ -322,6 +322,7 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
   const p = s.players[0]!;
   const color = PLAYER_COLORS[0];
   const showKeyboard = needsOnScreenKeyboard();
+  const soloRing = w < 380 ? 124 : w < 500 ? 140 : 170;
   return (
     <View style={styles.solo} onLayout={(e: LayoutChangeEvent) => setW(Math.min(e.nativeEvent.layout.width, 560))}>
       <View style={styles.soloHeader}>
@@ -332,8 +333,9 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
           <Text style={styles.scoreNum}>{playerScore(p).solved}</Text>
         </View>
       </View>
-      <View style={{ alignItems: 'center' }}>
-        <TimerRing ms={remainingMs(s, 0, now)} running={clockRunning(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
+      {/* The ring sits on the centre line; the hundredths tab sticks out to its right. */}
+      <View style={{ alignItems: 'center', paddingLeft: timerWidth(soloRing) - soloRing }}>
+        <TimerRing ms={remainingMs(s, 0, now)} running={clockRunning(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={soloRing} />
       </View>
       {s.phase === 'countdown' ? (
         <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
@@ -421,23 +423,25 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
         {order.map((i, p) => {
           const stream = video ? (i === me ? (video.camera ? video.local : null) : video.remote) : null;
           const isActive = i === turn.owner && s.phase !== 'over';
-          const topLeft: ReactNode = wide ? null : p === 0 ? exit : online ? mediaControls : null;
+          // Phones: mic and camera go under your own card (the exit sits between the halves).
+          const extras: ReactNode = !wide && online && i === me ? mediaControls : null;
           const defaultName = t(i ? 'players.p2' : 'players.p1');
           const localHalf = ctl.local.includes(i);
           return (
             <Half key={i} name={s.players[i]!.name} color={PLAYER_COLORS[i]!} active={isActive} hideMark={!wide && isActive && showBoard} stream={stream} mirror={i === me}
-              muted={i === me} topLeft={topLeft} pillLeft={wide && p === 0}
+              muted={i === me} extras={extras} inset={topInset(wide, p, online && !!video?.supported)}
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
-              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
-                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide}
-                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} chipAlign={p === 0 ? 'left' : 'right'} />}>
+              clock={<TimerRing ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
+                size={wide ? 96 : 72} stroke={wide ? 7 : 6} active={isActive} markMs={s.players[i]!.lastSolveRemainingMs} />}
+              card={<PlayerCard name={s.players[i]!.name} color={PLAYER_COLORS[i]!} solved={playerScore(s.players[i]!).solved}
+                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} big={wide} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
           );
         })}
         {showBoard && (
-          <Animated.View pointerEvents="box-none" style={[styles.boardLayer, { width: half.w, height: half.h,
+          <Animated.View pointerEvents="box-none" style={[styles.boardLayer, { width: half.w, height: half.h, paddingBottom: wide ? 10 : PHONE_EXIT_CLEARANCE,
             transform: [wide ? { translateX: translate } : { translateY: translate }] }]}>
             <View style={{ gap: 4 }}>
               {playing && localOwner && voice && !cameraOn && input.pill && <VoicePill status={input.pill} color={ownerColor} />}
@@ -450,6 +454,12 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
       </View>
       {wide && (
         <View style={styles.wideControls} pointerEvents="box-none">{online && mediaControls}{exit}</View>
+      )}
+      {!wide && (
+        // Phones: the exit sits on the line between the two halves.
+        <View pointerEvents="box-none" style={[styles.phoneExit, { top: half.h + gap / 2 - 22 }]}>
+          <IconButton icon={X} label={t('game.quit')} onPress={ctl.quit} style={{ backgroundColor: colors.bg }} />
+        </View>
       )}
       {showKeyboard && (
         <View style={{ paddingTop: kbCollapsed ? 0 : 14, paddingBottom: 8 }}>
@@ -480,11 +490,26 @@ function useTurnHandover(s: MatchState): { owner: number; moving: boolean } {
   return { owner: holding ? solver! : s.active, moving: handover && !holding };
 }
 
-function Half({ name, letter, color, active, hideMark, stream, mirror, muted, topLeft, pill, pillLeft, onReport, children }: {
+/** Phones: room kept free around the exit button that sits on the line between the halves. */
+const PHONE_EXIT_CLEARANCE = 26;
+
+/**
+ * Padding of a half's top row: the timer hugs the outer-left edge and the card the right edge,
+ * clear of the controls in the middle of the screen (PC) or of the exit on the dividing line (phones).
+ */
+function topInset(wide: boolean, slot: number, media: boolean): { top: number; left: number; right: number } {
+  if (!wide) return { top: slot === 0 ? 12 : PHONE_EXIT_CLEARANCE, left: 12, right: 12 };
+  // PC: the exit (and, online, mic and camera) are centred at the top between the halves.
+  const middle = media ? 90 : 36;
+  return slot === 0 ? { top: 16, left: 16, right: middle } : { top: 16, left: middle, right: 16 };
+}
+
+function Half({ name, letter, color, active, hideMark, stream, mirror, muted, clock, card, extras, inset, onReport, children }: {
   name: string; letter?: string; color: string; active: boolean; stream: unknown; mirror: boolean; muted: boolean;
   /** Phones: the word box covers the half, so the monogram placeholder steps aside. */
   hideMark?: boolean;
-  topLeft: ReactNode; pill: ReactNode; pillLeft?: boolean; onReport?: () => void; children: ReactNode;
+  clock: ReactNode; card: ReactNode; extras?: ReactNode; inset: { top: number; left: number; right: number };
+  onReport?: () => void; children: ReactNode;
 }) {
   const { t } = useTranslation();
   const glow = useRef(new Animated.Value(active ? 1 : 0)).current;
@@ -504,11 +529,16 @@ function Half({ name, letter, color, active, hideMark, stream, mirror, muted, to
       )}
       {!active && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(13,11,30,0.35)' }]} pointerEvents="none" />}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { borderWidth: 3, borderColor: color, opacity: glow }]} />
-      <View style={styles.halfTop}>
-        {pillLeft ? pill : <View style={{ flexDirection: 'row', gap: 8 }}>{topLeft}</View>}
-        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', flexShrink: 1 }}>
-          {onReport && <IconButton icon={Flag} translucent label={t('video.report')} onPress={onReport} />}
-          {!pillLeft && pill}
+      <View style={[styles.halfTop, inset]}>
+        {clock}
+        <View style={styles.halfSide}>
+          {card}
+          {(extras || onReport) && (
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {extras}
+              {onReport && <IconButton icon={Flag} translucent label={t('video.report')} onPress={onReport} />}
+            </View>
+          )}
         </View>
       </View>
       <View style={styles.halfBottom}>{children}</View>
@@ -534,7 +564,9 @@ const styles = StyleSheet.create({
   note: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },
   half: { flex: 1, overflow: 'hidden' },
   center: { alignItems: 'center', justifyContent: 'center' },
-  halfTop: { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
+  halfTop: { position: 'absolute', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
+  halfSide: { alignItems: 'flex-end', gap: 8, flexShrink: 1, minWidth: 0 },
+  phoneExit: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   wideControls: { position: 'absolute', top: 16, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8 },
   halfBottom: { position: 'absolute', left: 10, right: 10, bottom: 10, alignItems: 'stretch' },
   boardLayer: { position: 'absolute', left: 0, top: 0, justifyContent: 'flex-end', padding: 10 },
