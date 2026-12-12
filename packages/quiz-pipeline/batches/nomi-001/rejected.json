@@ -1,0 +1,6966 @@
+[
+ {
+  "word": "Preto",
+  "reason": "scartata da Claude: Personaggio mitologico minore, poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rosetti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Arbitrò la finale dell'Europeo 2008 tra Spagna e Germania",
+    "verification": {
+     "pattern": "r _ _ e _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Strozzi",
+  "reason": "scartata da Claude: Barbara Strozzi è nota solo a specialisti; il cognome evoca più il palazzo fiorentino",
+  "candidates": []
+ },
+ {
+  "word": "Franchetti",
+  "reason": "scartata da Claude: Compositore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Badano",
+  "reason": "scartata da Claude: Beata poco nota al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Brosio",
+  "reason": "scartata da Claude: Il cognome evoca soprattutto Paolo Brosio; Manlio poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Borgomanero",
+  "reason": "scartata da Claude: Comune poco noto a livello nazionale",
+  "candidates": []
+ },
+ {
+  "word": "Telesforo",
+  "reason": "scartata da Claude: Nome raro senza referente noto",
+  "candidates": []
+ },
+ {
+  "word": "Lechner",
+  "reason": "scartata da Claude: Atleta nota solo agli appassionati",
+  "candidates": []
+ },
+ {
+  "word": "Neil",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sam, il paleontologo di Jurassic Park",
+    "verification": {
+     "pattern": "n e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Cesari",
+  "reason": "scartata da Claude: Schermitrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Blasi",
+  "reason": "scartata da Claude: Calciatore poco noto; il cognome è più legato ad altri (Ilary Blasi)",
+  "candidates": []
+ },
+ {
+  "word": "Depaoli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Irigaray",
+  "reason": "scartata da Claude: Filosofa nota solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Giunti",
+  "reason": "scartata da Claude: Pilota poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cordaz",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Zanini",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Galetti",
+  "reason": "scartata da Claude: Ciclista d'inizio Novecento poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Paloschi",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Meri",
+  "reason": "scartata da Claude: Politico estone poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Saaremaa",
+  "reason": "scartata da Claude: Isola poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Giacomazzi",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Siddi",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Fenati",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pilota squalificato per aver tirato il freno a un rivale",
+    "verification": {
+     "pattern": "f _ n _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Liber",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Bacco dei Romani più antichi, festeggiato nei Liberalia",
+    "verification": {
+     "pattern": "l _ b _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "bacco"
+  ]
+ },
+ {
+  "word": "Miskolc",
+  "reason": "scartata da Claude: Città ungherese poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Papadopoulos",
+  "reason": "scartata da Claude: Calciatore greco poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Bonorva",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Gius",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nicole, slalomista azzurra bronzo ai Mondiali di Bormio",
+    "verification": {
+     "pattern": "g _ u _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Aleotti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Leonzio",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Benelli",
+  "reason": "scartata da Claude: Il cardinale è poco noto; il nome evoca soprattutto armi e moto",
+  "candidates": []
+ },
+ {
+  "word": "Cicognani",
+  "reason": "scartata da Claude: Referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Greci",
+  "reason": "scartata da Claude: Attrice poco nota; il nome evoca il popolo",
+  "candidates": []
+ },
+ {
+  "word": "Lucio",
+  "reason": "scartata da Claude: Storico dalmata poco noto; il nome evoca altri referenti (Dalla, Battisti)",
+  "candidates": []
+ },
+ {
+  "word": "Gainsbourg",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sospirava Je t'aime... moi non plus con Jane Birkin",
+    "verification": {
+     "pattern": "g _ _ _ s _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bonucci",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Difensore azzurro che segnò nella finale di Euro 2020",
+    "verification": {
+     "pattern": "b _ _ _ c c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "Chiellini"
+  ]
+ },
+ {
+  "word": "Mattiello",
+  "reason": "scartata da Claude: calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bailly",
+  "reason": "scartata da Claude: referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Balbi",
+  "reason": "scartata da Claude: referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Romani",
+  "reason": "scartata da Claude: il nome evoca soprattutto gli antichi Romani; librettista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Genta",
+  "reason": "scartata da Claude: calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Walton",
+  "reason": "scartata da Claude: fisico poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pittoni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pittore rococò veneziano, rivale settecentesco del Tiepolo",
+    "verification": {
+     "pattern": "p _ _ t o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Aion",
+  "reason": "scartata da Claude: Referente mitologico troppo oscuro per il pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cannata",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Attrice siciliana di \"Il ritmo della vita\", animalista convinta",
+    "verification": {
+     "pattern": "c _ n _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Sharma",
+  "reason": "scartata da Claude: Attrice poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Beni",
+  "reason": "scartata da Claude: Fiume boliviano poco noto; il nome evoca soprattutto il plurale di bene",
+  "candidates": []
+ },
+ {
+  "word": "Roshan",
+  "reason": "scartata da Claude: Attore di Bollywood poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Ceretti",
+  "reason": "scartata da Claude: Modella poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Calleri",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Santelli",
+  "reason": "scartata da Claude: Schermidore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Baran",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Brazos",
+  "reason": "scartata da Claude: Fiume texano sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Laghi",
+  "reason": "scartata da Claude: Cardinale poco noto; il nome evoca soprattutto il plurale comune",
+  "candidates": []
+ },
+ {
+  "word": "Muir",
+  "reason": "scartata da Claude: Naturalista poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Satriano",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Leoni",
+  "reason": "scartata da Claude: Portiere svizzero poco noto; il nome evoca altri referenti",
+  "candidates": []
+ },
+ {
+  "word": "Annoni",
+  "reason": "scartata da Claude: Canottiere poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Ceccarini",
+  "reason": "scartata da Claude: referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Tierney",
+  "reason": "scartata da Claude: Calciatore scozzese poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bonaiuto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fu la moglie di Andreotti nel film Il divo",
+    "verification": {
+     "pattern": "b _ _ a _ u _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "bonaiuti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Marone",
+  "reason": "scartata da Claude: Personaggio mitologico minore, poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Manza",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Rega",
+  "reason": "scartata da Claude: Fiume polacco sconosciuto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Serena",
+  "reason": "scartata da Claude: Personaggio Pokémon poco noto; il nome evoca troppi referenti",
+  "candidates": []
+ },
+ {
+  "word": "Mandas",
+  "reason": "scartata da Claude: Comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Giglioli",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Orune",
+  "reason": "scartata da Claude: Comune poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bardot",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Le sue iniziali erano BB, come un vezzo",
+    "verification": {
+     "pattern": "b a _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Houghton",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Ostrom",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Malacarne",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Materazzi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ricevette la testata di Zidane nella finale di Berlino",
+    "verification": {
+     "pattern": "m _ _ _ r a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Autieri",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Napoletana, dà la voce cantata a Elsa in Frozen",
+    "verification": {
+     "pattern": "a _ t _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Selen",
+  "reason": "scartata da Claude: riferimento a contenuti per adulti",
+  "candidates": []
+ },
+ {
+  "word": "Mini",
+  "reason": "scartata da Claude: Il pilota è poco noto e il nome evoca soprattutto l'auto o la minigonna",
+  "candidates": []
+ },
+ {
+  "word": "Eusebi",
+  "reason": "scartata da Claude: Pittore troppo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Milani",
+  "reason": "scartata da Claude: Il calciatore Aurelio Milani è poco noto; il referente più famoso (don Milani) è diverso e ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Attili",
+  "reason": "scartata da Claude: Attrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Galtung",
+  "reason": "scartata da Claude: Sociologo poco noto al giocatore medio italiano",
+  "candidates": []
+ },
+ {
+  "word": "Vives",
+  "reason": "scartata da Claude: Umanista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Wulff",
+  "reason": "scartata da Claude: Politico tedesco poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Cavanna",
+  "reason": "scartata da Claude: Calciatore degli anni Trenta poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vergerio",
+  "reason": "scartata da Claude: Figura storica troppo specialistica",
+  "candidates": []
+ },
+ {
+  "word": "Pallante",
+  "reason": "scartata da Claude: Liberto romano poco noto, impossibile a livello facile",
+  "candidates": []
+ },
+ {
+  "word": "Maur",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Machiavelli",
+  "reason": "scartata da Claude: Il referente famoso è Niccolò Machiavelli; l'attrice Nicoletta è poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Losi",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rezzonico",
+  "reason": "scartata da Claude: Cardinale poco noto; il nome evoca piuttosto Clemente XIII o Ca' Rezzonico, rischio di ambiguità",
+  "candidates": []
+ },
+ {
+  "word": "Favre",
+  "reason": "scartata da Claude: Teologo poco noto al pubblico generico",
+  "candidates": []
+ },
+ {
+  "word": "Musei",
+  "reason": "scartata da Claude: Comune sardo troppo piccolo e poco noto, confuso col nome comune",
+  "candidates": []
+ },
+ {
+  "word": "Bolognesi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pugile d'oro per l'Italia a Helsinki 1952",
+    "verification": {
+     "pattern": "b _ _ _ g n _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Mansueti",
+  "reason": "scartata da Claude: Pittore poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Neto",
+  "reason": "scartata da Claude: Cestista poco noto; nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Mogoro",
+  "reason": "scartata da Claude: Comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Rosas",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Barucci",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Masetti",
+  "reason": "scartata da Claude: Portiere degli anni Trenta poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bolotana",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Chiavacci",
+  "reason": "scartata da Claude: Schermidore storico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Galantino",
+  "reason": "scartata da Claude: Vescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tolisso",
+  "reason": "scartata da Claude: Calciatore poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Borini",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Cristiani",
+  "reason": "scartata da Claude: Disegnatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Nalli",
+  "reason": "scartata da Claude: Matematica poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Acquarone",
+  "reason": "scartata da Claude: Giurista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cantele",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Salvati",
+  "reason": "scartata da Claude: Pittore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Reda",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bonghi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Silvestrini",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Procaccini",
+  "reason": "scartata da Claude: Pittore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bonetti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sissoko",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale italiano",
+  "candidates": []
+ },
+ {
+  "word": "Zucchetti",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Corsetti",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Aritzo",
+  "reason": "scartata da Claude: comune poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Zanchi",
+  "reason": "scartata da Claude: referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Perrelli",
+  "reason": "scartata da Claude: referente poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Mironov",
+  "reason": "scartata da Claude: Attore sovietico poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Kawashima",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Pulici",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Puliciclone, bomber granata dello scudetto '76",
+    "verification": {
+     "pattern": "p _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ploaghe",
+  "reason": "scartata da Claude: Comune troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Carli",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Anafi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Apollo la fece emergere per accogliere gli Argonauti",
+    "verification": {
+     "pattern": "a _ _ f _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "anafe"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bonfante",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Sapir",
+  "reason": "scartata da Claude: Linguista poco noto al grande pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Watkins",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Suo il gol che portò l'Inghilterra in finale a Euro 2024",
+    "verification": {
+     "pattern": "w a _ k _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Salvai",
+  "reason": "scartata da Claude: Calciatrice poco nota al grande pubblico; il nome si confonde con una forma verbale",
+  "candidates": []
+ },
+ {
+  "word": "Piscinas",
+  "reason": "scartata da Claude: Comune sardo molto piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Prasad",
+  "reason": "scartata da Claude: Politico indiano poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Odell",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Un altro amore lo rese celebre, al piano",
+    "verification": {
+     "pattern": "o _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Aller",
+  "reason": "scartata da Claude: fiume poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Solta",
+  "reason": "scartata da Claude: isola poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bazzi",
+  "reason": "scartata da Claude: pittore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bernat",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bechi",
+  "reason": "scartata da Claude: Baritono poco noto al pubblico odierno",
+  "candidates": []
+ },
+ {
+  "word": "Berni",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Lorefice",
+  "reason": "scartata da Claude: Arcivescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Morone",
+  "reason": "scartata da Claude: Pittore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Dale",
+  "reason": "scartata da Claude: Scienziato poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rangone",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gove",
+  "reason": "scartata da Claude: Politico poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Alver",
+  "reason": "scartata da Claude: Poetessa estone poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Faustina",
+  "reason": "scartata da Claude: Referente poco noto, ambiguo con altre Faustine",
+  "candidates": []
+ },
+ {
+  "word": "Carissimi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Affettuoso nell'attacco di una lettera, scrisse l'oratorio Jephte",
+    "verification": {
+     "pattern": "c a _ _ s _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Magli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Formenti",
+  "reason": "scartata da Claude: Pugile poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Rigon",
+  "reason": "scartata da Claude: Pilota poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sumner",
+  "reason": "scartata da Claude: Chimico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Bertazzo",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bafile",
+  "reason": "scartata da Claude: Cardinale poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Canal",
+  "reason": "scartata da Claude: Scacchista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Mariani",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fischietto di Aprilia della Serie A",
+    "verification": {
+     "pattern": "m a _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Liberi",
+  "reason": "scartata da Claude: pittore poco noto, ambiguo con l'aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "Cozzi",
+  "reason": "scartata da Claude: regista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Barreca",
+  "reason": "scartata da Claude: calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Guaita",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Oberhausen",
+  "reason": "scartata da Claude: Città tedesca poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Isili",
+  "reason": "scartata da Claude: Comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Laporte",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Cossu",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fantasista cagliaritano, bandiera rossoblù nei primi anni Duemila",
+    "verification": {
+     "pattern": "c o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "conti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Frick",
+  "reason": "scartata da Claude: referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Angelini",
+  "reason": "scartata da Claude: referente poco noto e target 1 irraggiungibile",
+  "candidates": []
+ },
+ {
+  "word": "Gabetti",
+  "reason": "scartata da Claude: Sollevatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Poletto",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mikal",
+  "reason": "scartata da Claude: Figura biblica poco nota, grafia incerta",
+  "candidates": []
+ },
+ {
+  "word": "Boccardi",
+  "reason": "scartata da Claude: Arcivescovo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Lavaggi",
+  "reason": "scartata da Claude: Pilota poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bontempi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Velocista bresciano, vinse tappe al Giro e al Tour",
+    "verification": {
+     "pattern": "b _ _ t _ _ p _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gutenberg",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Con la sua Bibbia mise in moto la Galassia",
+    "verification": {
+     "pattern": "g u _ e _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Vincenzoni",
+  "reason": "scartata da Claude: Sceneggiatore poco noto al grande pubblico, impossibile a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Perniola",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cantò per San Marino all'Eurovision Junior e poi da grande",
+    "verification": {
+     "pattern": "p _ r _ _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Catanoso",
+  "reason": "scartata da Claude: Santo poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Derwent",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Haas",
+  "reason": "scartata da Claude: Calciatore austriaco poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Barcola",
+  "reason": "scartata da Claude: Calciatore giovane poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Gabrieli",
+  "reason": "scartata da Claude: Compositore rinascimentale troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Brenner",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tabanelli",
+  "reason": "scartata da Claude: Atleta giovanissima poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Pagliarani",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Barrali",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pergamo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vi nacque la pergamena, rivale del papiro egizio",
+    "verification": {
+     "pattern": "p e _ g _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bianchini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale, difficile a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Valledoria",
+  "reason": "scartata da Claude: Comune troppo poco noto per un quiz generalista",
+  "candidates": []
+ },
+ {
+  "word": "Zabarella",
+  "reason": "scartata da Claude: Filosofo noto solo agli specialisti, incompatibile con livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Marilungo",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Saar",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fiume che dà il nome a una regione tedesca con capitale Saarbrücken",
+    "verification": {
+     "pattern": "s a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Tamagnini",
+  "reason": "scartata da Claude: referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cuando",
+  "reason": "scartata da Claude: fiume africano poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Plano",
+  "reason": "scartata da Claude: Città texana poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Legrottaglie",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Difensore juventino noto per la sua fede evangelica",
+    "verification": {
+     "pattern": "l e _ _ _ t t _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Cerulli",
+  "reason": "scartata da Claude: Astronomo poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Radovan",
+  "reason": "scartata da Claude: Scultore medievale poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Baldi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Petrocelli",
+  "reason": "scartata da Claude: Pittore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Simonetti",
+  "reason": "scartata da Claude: ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mindoro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Grande isola delle Filippine, a sud di Luzon",
+    "verification": {
+     "pattern": "m _ n d _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Perl",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nobel per la scoperta del leptone tau",
+    "verification": {
+     "pattern": "p e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Celli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Gorini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Goldbach",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ogni pari è somma di due primi: la sua congettura",
+    "verification": {
+     "pattern": "g _ l _ _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Webb",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Howard, fischietto della finale mondiale 2010",
+    "verification": {
+     "pattern": "w _ b _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Zannoni",
+  "reason": "scartata da Claude: Cartografo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Manni",
+  "reason": "scartata da Claude: Attore poco noto oggi",
+  "candidates": []
+ },
+ {
+  "word": "Garofalo",
+  "reason": "scartata da Claude: Giurista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vittadini",
+  "reason": "scartata da Claude: Micologo noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Leonte",
+  "reason": "scartata da Claude: Fiume libanese poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bonazzoli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Musso",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Egidio",
+  "reason": "scartata da Claude: Referente oscuro; il nome è generico",
+  "candidates": []
+ },
+ {
+  "word": "Mazzoleni",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Armano",
+  "reason": "scartata da Claude: Bobbista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Narcao",
+  "reason": "scartata da Claude: Comune troppo piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bolzoni",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Venta",
+  "reason": "scartata da Claude: referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Salvatori",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Simone, il fratello violento in Rocco e i suoi fratelli",
+    "verification": {
+     "pattern": "s _ _ _ a _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Sennori",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Curtoni",
+  "reason": "scartata da Claude: Sciatrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bogliasco",
+  "reason": "scartata da Claude: Comune ligure poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Riel",
+  "reason": "scartata da Claude: Politico canadese poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Redonda",
+  "reason": "scartata da Claude: Isolotto caraibico sconosciuto ai più",
+  "candidates": []
+ },
+ {
+  "word": "Vettori",
+  "reason": "scartata da Claude: Pallavolista poco noto; omografo di un nome comune",
+  "candidates": []
+ },
+ {
+  "word": "Pirola",
+  "reason": "scartata da Claude: Calciatore giovane poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Capuano",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cirillo",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Roxas",
+  "reason": "scartata da Claude: Politico filippino sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Petrocchi",
+  "reason": "scartata da Claude: Cardinale poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sardara",
+  "reason": "scartata da Claude: comune poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Reutlingen",
+  "reason": "scartata da Claude: città tedesca poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Sabia",
+  "reason": "scartata da Claude: Atleta poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Amstel",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Diede il nome a una capitale con una diga",
+    "verification": {
+     "pattern": "a m _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Verre",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Mannelli",
+  "reason": "scartata da Claude: Pallanuotista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Roberti",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ahmed",
+  "reason": "scartata da Claude: Riz Ahmed poco noto al pubblico italiano medio",
+  "candidates": []
+ },
+ {
+  "word": "Poggi",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Fornara",
+  "reason": "scartata da Claude: Ciclista d'epoca poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Solinas",
+  "reason": "scartata da Claude: Attrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bedini",
+  "reason": "scartata da Claude: Cardinale ottocentesco poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Gotland",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Isola baltica dove Bergman... no, dove sorge Visby",
+    "verification": {
+     "pattern": "g o t _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "Oland"
+  ]
+ },
+ {
+  "word": "Cassano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il talento di Bari Vecchia delle cassanate",
+    "verification": {
+     "pattern": "c _ _ _ a n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Salus",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per i Romani era divina la buona salute",
+    "verification": {
+     "pattern": "s a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Tirana",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La capitale che si affaccia sull'Adriatico... no: la capitale dell'Albania",
+    "verification": {
+     "pattern": "t _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Alfaro",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Balestrero",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dornan",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha prestato le sfumature a Christian Grey",
+    "verification": {
+     "pattern": "d _ r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Felline",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Oradea",
+  "reason": "scartata da Claude: Città poco nota al giocatore italiano medio",
+  "candidates": []
+ },
+ {
+  "word": "Caniglia",
+  "reason": "scartata da Claude: Soprano troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Downs",
+  "reason": "scartata da Claude: Cantante poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Calaiò",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Nesbit",
+  "reason": "scartata da Claude: Scrittrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Donadel",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Venturini",
+  "reason": "scartata da Claude: Calciatore poco noto, nessun referente famoso",
+  "candidates": []
+ },
+ {
+  "word": "Orsato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fischietto di Schio, ex elettricista, in una finale di Champions",
+    "verification": {
+     "pattern": "o _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bugiardini",
+  "reason": "scartata da Claude: Pittore poco noto al grande pubblico, impossibile a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Tonucci",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Milis",
+  "reason": "scartata da Claude: Comune poco noto, impossibile definirlo a livello facile",
+  "candidates": []
+ },
+ {
+  "word": "Arienti",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sichem",
+  "reason": "scartata da Claude: Sito archeologico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Goni",
+  "reason": "scartata da Claude: Comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Sospiri",
+  "reason": "scartata da Claude: Pilota poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Baccini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Scrisse le Memorie di un pulcino",
+    "verification": {
+     "pattern": "b _ c _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Terlizzi",
+  "reason": "scartata da Claude: Schermidore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Satolli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mohammed",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano e nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Teti",
+  "reason": "scartata da Claude: Comune poco noto; il nome evoca più la ninfa mitologica, ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Bertolone",
+  "reason": "scartata da Claude: Referente non noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Arzana",
+  "reason": "scartata da Claude: Comune troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Toller",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Pazzagli",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vegliò",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Igino",
+  "reason": "scartata da Claude: Autore latino poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Chubut",
+  "reason": "scartata da Claude: Fiume argentino poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Morando",
+  "reason": "scartata da Claude: Pittore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Scapin",
+  "reason": "scartata da Claude: Atleta poco nota; il nome evoca piuttosto Scapino di Molière",
+  "candidates": []
+ },
+ {
+  "word": "Perù",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vale un tesoro, almeno a parole",
+    "verification": {
+     "pattern": "p e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Pallas",
+  "reason": "scartata da Claude: Naturalista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Cardedu",
+  "reason": "scartata da Claude: Comune sardo troppo piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Tura",
+  "reason": "scartata da Claude: Fiume russo poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Aire",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Raimondi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vinse Sanremo 1956 con Aprite le finestre",
+    "verification": {
+     "pattern": "r _ i _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Brass",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il suo nome di battesimo richiama la tavolozza",
+    "verification": {
+     "pattern": "b r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Erlangen",
+  "reason": "scartata da Claude: Città tedesca poco nota per un livello facile",
+  "candidates": []
+ },
+ {
+  "word": "Spinella",
+  "reason": "scartata da Claude: Attore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Beschi",
+  "reason": "scartata da Claude: Vescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mondonico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Alzò la sedia al cielo nella finale di Amsterdam",
+    "verification": {
+     "pattern": "m _ n d _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bonci",
+  "reason": "nessuna definizione verificata",
+  "candidates": [],
+  "alternatives": []
+ },
+ {
+  "word": "Scelsi",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Frignani",
+  "reason": "scartata da Claude: referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Costagliola",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Leonardo, portiere della Fiorentina e poi allenatore",
+    "verification": {
+     "pattern": "c _ s _ a g _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Rigoni",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Boccardo",
+  "reason": "scartata da Claude: Attrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cabianca",
+  "reason": "scartata da Claude: Pilota poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Nunnari",
+  "reason": "scartata da Claude: Arcivescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Divora",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Citterio",
+  "reason": "scartata da Claude: Pistard poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tittoni",
+  "reason": "scartata da Claude: Politico poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Aman",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Petito",
+  "reason": "scartata da Claude: ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pinamonti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Centravanti trentino cresciuto nelle giovanili dell'Inter",
+    "verification": {
+     "pattern": "p _ _ a m _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Celano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Attore italiano, dava voce in italiano a John Wayne",
+    "verification": {
+     "pattern": "c _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gerhardt",
+  "reason": "scartata da Claude: Poeta tedesco poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Zennaro",
+  "reason": "scartata da Claude: Schermidore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tiralongo",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dunn",
+  "reason": "scartata da Claude: Attore sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Guardini",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rivière",
+  "reason": "scartata da Claude: Gioielliere poco noto; il nome evoca altro",
+  "candidates": []
+ },
+ {
+  "word": "Caprio",
+  "reason": "scartata da Claude: Referente poco noto; il nome evoca piuttosto DiCaprio, ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Nesti",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Shizuoka",
+  "reason": "scartata da Claude: Città giapponese poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Hauser",
+  "reason": "scartata da Claude: Referente poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Denisov",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Robba",
+  "reason": "scartata da Claude: scultore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Massari",
+  "reason": "scartata da Claude: architetto poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Schönberg",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il compositore viennese padre della dodecafonia",
+    "verification": {
+     "pattern": "s c _ _ _ b _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Guarnieri",
+  "reason": "scartata da Claude: ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Olmedo",
+  "reason": "scartata da Claude: piccolo comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Abbott",
+  "reason": "scartata da Claude: politico poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Mattarelli",
+  "reason": "scartata da Claude: sportivo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Testoni",
+  "reason": "scartata da Claude: atleta poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cogliati",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gasbarroni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fantasista torinese cresciuto nella Juventus, poi a Parma e Genoa",
+    "verification": {
+     "pattern": "g _ s _ a _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Mena",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano adulto",
+  "candidates": []
+ },
+ {
+  "word": "Villari",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pasquale, storico che pose la questione meridionale nelle Lettere",
+    "verification": {
+     "pattern": "v _ _ _ a r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Amerio",
+  "reason": "scartata da Claude: Referente sconosciuto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sorano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Borgo del tufo maremmano, vicino a Pitigliano",
+    "verification": {
+     "pattern": "s _ _ _ n _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sovana"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Narni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Città umbra che ispirò a Lewis il regno di Narnia",
+    "verification": {
+     "pattern": "n _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Carboncini",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bistolfi",
+  "reason": "scartata da Claude: Scultore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Kern",
+  "reason": "scartata da Claude: Politico austriaco poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Righetti",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Melia",
+  "reason": "scartata da Claude: Politico georgiano sconosciuto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Carcano",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Lopes",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bini",
+  "reason": "scartata da Claude: Ciclista degli anni Trenta poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Birkin",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sussurrava Je t'aime... moi non plus con Gainsbourg",
+    "verification": {
+     "pattern": "b i _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Chillemi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Miss Italia 2003, poi azzurra in Che Dio ci aiuti",
+    "verification": {
+     "pattern": "c _ i _ l _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Contini",
+  "reason": "scartata da Claude: Calciatore poco noto; il cognome evoca più Gianfranco Contini",
+  "candidates": []
+ },
+ {
+  "word": "Piatti",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Emba",
+  "reason": "scartata da Claude: Fiume sconosciuto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Prandelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Portò l'Italia alla finale europea del 2012",
+    "verification": {
+     "pattern": "p r _ n _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Tavano",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Barton",
+  "reason": "scartata da Claude: Chimico poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Accornero",
+  "reason": "scartata da Claude: Attore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Willamette",
+  "reason": "scartata da Claude: Fiume poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Goffi",
+  "reason": "scartata da Claude: Poeta poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rodrik",
+  "reason": "scartata da Claude: Economista poco noto al giocatore medio italiano",
+  "candidates": []
+ },
+ {
+  "word": "Melchisedec",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Re di Salem, offrì pane e vino ad Abramo",
+    "verification": {
+     "pattern": "m _ _ c _ i _ e _ _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "melchisedek"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Amadio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Silvio, regista di Il mio corpo con rabbia",
+    "verification": {
+     "pattern": "a _ a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Cheli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Lanzafame",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Attaccante catanese cresciuto nella Juventus, cognome da affamato di fuoco",
+    "verification": {
+     "pattern": "l a _ _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Liberia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci tornarono gli schiavi liberati, con Monrovia capitale",
+    "verification": {
+     "pattern": "l _ b _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Crescenzi",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rodrigues",
+  "reason": "scartata da Claude: Isola poco nota, impossibile a livello 1 senza dettagli da specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Bich",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Tolse una lettera al suo nome per vendere penne",
+    "verification": {
+     "pattern": "b _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Modolo",
+  "reason": "scartata da Claude: Comune sardo minuscolo, sconosciuto ai più",
+  "candidates": []
+ },
+ {
+  "word": "Ghilardi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Libera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Dea romana in coppia con Liber e Cerere",
+    "verification": {
+     "pattern": "l _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Iori",
+  "reason": "scartata da Claude: Fiume poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Furlanetto",
+  "reason": "scartata da Claude: Compositore settecentesco poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Samugheo",
+  "reason": "scartata da Claude: Piccolo comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Janssen",
+  "reason": "scartata da Claude: Astronomo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Amga",
+  "reason": "scartata da Claude: Referente non chiaro",
+  "candidates": []
+ },
+ {
+  "word": "Castellazzi",
+  "reason": "scartata da Claude: Portiere di riserva poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Marcellino",
+  "reason": "scartata da Claude: Referente poco noto; il nome evoca piuttosto 'Marcellino pane e vino'",
+  "candidates": []
+ },
+ {
+  "word": "Herriot",
+  "reason": "scartata da Claude: Politico francese poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Rudd",
+  "reason": "scartata da Claude: Politico australiano poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Almunia",
+  "reason": "scartata da Claude: Portiere poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bent",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Zamparini",
+  "reason": "scartata da Claude: Pugile poco noto; il cognome evoca piuttosto il presidente del Palermo",
+  "candidates": []
+ },
+ {
+  "word": "Raineri",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "List",
+  "reason": "scartata da Claude: Chimico poco noto al grande pubblico, nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Tasselli",
+  "reason": "scartata da Claude: Ciclista poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Marchini",
+  "reason": "scartata da Claude: Calciatore storico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Marchi",
+  "reason": "scartata da Claude: Referente poco noto (Luiz Felipe); il nome è ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Novo",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico per un livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Dalmasso",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Peace",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Comba",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pezzana",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Arri",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Altieri",
+  "reason": "scartata da Claude: Cardinale ottocentesco poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Giovanelli",
+  "reason": "scartata da Claude: Attrice poco nota a un giocatore adulto italiano",
+  "candidates": []
+ },
+ {
+  "word": "Serdiana",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Felugo",
+  "reason": "scartata da Claude: Pallanuotista noto solo agli appassionati",
+  "candidates": []
+ },
+ {
+  "word": "Bertolini",
+  "reason": "scartata da Claude: Calciatore degli anni Trenta poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Domusnovas",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Terrazzino",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Grossi",
+  "reason": "scartata da Claude: Canottiere poco noto; il cognome evoca altri referenti",
+  "candidates": []
+ },
+ {
+  "word": "Fornaroli",
+  "reason": "scartata da Claude: Pilota giovane poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bedin",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gioli",
+  "reason": "scartata da Claude: Pallavolista poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Canning",
+  "reason": "scartata da Claude: Politico poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Amarante",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Civello",
+  "reason": "scartata da Claude: Cantautrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cavallari",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ottoboni",
+  "reason": "scartata da Claude: Cardinale poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Samassi",
+  "reason": "scartata da Claude: Comune sardo poco noto, non definibile in modo leale",
+  "candidates": []
+ },
+ {
+  "word": "Zenoni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gemello di Damiano, cresciuto nell'Atalanta",
+    "verification": {
+     "pattern": "z _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Antonetti",
+  "reason": "scartata da Claude: Cardinale poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Regini",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Borelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Diva del muto italiano, ispirò il verbo borelleggiare",
+    "verification": {
+     "pattern": "b o _ _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "Bertini"
+  ]
+ },
+ {
+  "word": "Godoy",
+  "reason": "scartata da Claude: Personaggio storico poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Rozzi",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bila",
+  "reason": "scartata da Claude: Personaggio biblico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Proto",
+  "reason": "scartata da Claude: Calciatore poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Pescetti",
+  "reason": "scartata da Claude: Compositore da specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Schelotto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Detto il Galgo, segnò un gol nel derby con l'Inter",
+    "verification": {
+     "pattern": "s _ _ e _ _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Lanteri",
+  "reason": "scartata da Claude: Personaggio poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Heaton",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Kohn",
+  "reason": "scartata da Claude: Fisico poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Aloisi",
+  "reason": "scartata da Claude: Calciatore australiano poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Birmingham",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Da lì scrisse Martin Luther King la sua lettera dal carcere",
+    "verification": {
+     "pattern": "b _ r _ _ _ _ h _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Canini",
+  "reason": "scartata da Claude: Calciatore poco noto; omonimo dei denti",
+  "candidates": []
+ },
+ {
+  "word": "Malus",
+  "reason": "scartata da Claude: Fisico poco noto al grande pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Rovati",
+  "reason": "scartata da Claude: Pugile poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bordone",
+  "reason": "scartata da Claude: Miniaturista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Saronni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Beppe, la sua fucilata di Goodwood valse un mondiale",
+    "verification": {
+     "pattern": "s _ r _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Nowak",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Riccardo, sciabolatore azzurro d'oro ad Anversa 1920",
+    "verification": {
+     "pattern": "n o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Shijiazhuang",
+  "reason": "scartata da Claude: Città cinese poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Puccio",
+  "reason": "scartata da Claude: Ciclista gregario poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rivi",
+  "reason": "scartata da Claude: Attrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Fuzhou",
+  "reason": "scartata da Claude: Città cinese poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Namibia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si arriva dal deserto del Namib e da Windhoek",
+    "verification": {
+     "pattern": "n _ m i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Natal",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Città brasiliana che porta il Natale nel nome",
+    "verification": {
+     "pattern": "n _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Nappi",
+  "reason": "scartata da Claude: Attrice pornografica, non adatta a un quiz per tutti",
+  "candidates": []
+ },
+ {
+  "word": "Khalifa",
+  "reason": "scartata da Claude: Attrice pornografica, non adatta a un quiz per tutti",
+  "candidates": []
+ },
+ {
+  "word": "Orotelli",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dalian",
+  "reason": "scartata da Claude: Città cinese poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Gori",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Fenn",
+  "reason": "scartata da Claude: Chimico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Menachem",
+  "reason": "scartata da Claude: Re biblico poco noto; il nome evoca Begin, ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Moschetti",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Valier",
+  "reason": "scartata da Claude: Doge poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Brunero",
+  "reason": "scartata da Claude: Ciclista d'epoca poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Biagianti",
+  "reason": "scartata da Claude: Sportivo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Giustinian",
+  "reason": "scartata da Claude: Doge poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Zakaria",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Zanin",
+  "reason": "scartata da Claude: Ciclista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Curci",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Frei",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Oddi",
+  "reason": "scartata da Claude: Cardinale poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Sagna",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Santacroce",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Fabris",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pattinatore d'oro olimpico ai Giochi di Torino 2006",
+    "verification": {
+     "pattern": "f _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ferrini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Storico capitano granata a cui è intitolato il Filadelfia... no",
+    "verification": {
+     "pattern": "f e _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Malaysia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vi si corse a Sepang finché la Formula 1 non la lasciò",
+    "verification": {
+     "pattern": "m _ l _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Nervi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Progettò la Sala Nervi in Vaticano e il Palazzetto dello Sport di Roma",
+    "verification": {
+     "pattern": "n _ _ v _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Iuliano",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico; difficile a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Diller",
+  "reason": "scartata da Claude: Referente poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Guerreiro",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Losurdo",
+  "reason": "scartata da Claude: filosofo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Alberghetti",
+  "reason": "scartata da Claude: soprano poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Antonini",
+  "reason": "scartata da Claude: calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Braglia",
+  "reason": "scartata da Claude: ginnasta d'inizio Novecento noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Dubois",
+  "reason": "scartata da Claude: Scacchista ottocentesco poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Petrova",
+  "reason": "scartata da Claude: Tennista poco nota al grande pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Sanluri",
+  "reason": "scartata da Claude: Comune troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Ferreira",
+  "reason": "scartata da Claude: Cognome comune, referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Cannobio",
+  "reason": "scartata da Claude: Comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Stefanoni",
+  "reason": "scartata da Claude: Atleta poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Baldisseri",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Traoré",
+  "reason": "scartata da Claude: Cognome diffuso, referente ambiguo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Oliverio",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pezzi",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cataldi",
+  "reason": "scartata da Claude: Matematico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Bani",
+  "reason": "scartata da Claude: Fiume del Mali poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Comastri",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Cardinale che guidava la Via Crucis televisiva di Wojtyla",
+    "verification": {
+     "pattern": "c _ _ _ s t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Caca",
+  "reason": "scartata da Claude: Personaggio mitologico poco noto e nome dal suono volgare",
+  "candidates": []
+ },
+ {
+  "word": "Holt",
+  "reason": "scartata da Claude: Attrice poco nota al pubblico italiano adulto",
+  "candidates": []
+ },
+ {
+  "word": "Vannini",
+  "reason": "scartata da Claude: Religiosa poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Wahl",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Pedretti",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Alder",
+  "reason": "scartata da Claude: Chimico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Tinti",
+  "reason": "scartata da Claude: Poeta poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mangani",
+  "reason": "nessuna definizione verificata",
+  "candidates": [],
+  "alternatives": []
+ },
+ {
+  "word": "Lajolo",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Clements",
+  "reason": "scartata da Claude: Attrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Corinto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "San Paolo vi scrisse due lettere famose",
+    "verification": {
+     "pattern": "c o _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Laurenti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Migliore",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tello",
+  "reason": "scartata da Claude: Calciatore poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Facchin",
+  "reason": "scartata da Claude: Atleta poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bequia",
+  "reason": "scartata da Claude: Isola caraibica poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Barilla",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vinse a Le Mans prima di guidare l'azienda di pasta",
+    "verification": {
+     "pattern": "b a _ _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Fatua",
+  "reason": "scartata da Claude: Divinità minore troppo specialistica",
+  "candidates": []
+ },
+ {
+  "word": "Neuss",
+  "reason": "scartata da Claude: Città tedesca poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Giaccherini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Segnò al Belgio a Euro 2016, detto Giaccherinho",
+    "verification": {
+     "pattern": "g _ a _ _ _ e _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Kenan",
+  "reason": "scartata da Claude: Patriarca biblico troppo oscuro",
+  "candidates": []
+ },
+ {
+  "word": "Aaron",
+  "reason": "scartata da Claude: Teorico musicale del Cinquecento troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bertolacci",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Belloni",
+  "reason": "scartata da Claude: Ciclista degli anni Venti poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bonazzi",
+  "reason": "scartata da Claude: Diplomatico ecclesiastico sconosciuto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Erizzo",
+  "reason": "scartata da Claude: Doge poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Germain",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sophie, matematica che firmava le lettere a Gauss con nome maschile",
+    "verification": {
+     "pattern": "g _ _ m a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Buonanotte",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano; il nome rimanda all'augurio",
+  "candidates": []
+ },
+ {
+  "word": "Song",
+  "reason": "scartata da Claude: Calciatore poco noto; il nome è anche parola inglese comune",
+  "candidates": []
+ },
+ {
+  "word": "Kagan",
+  "reason": "scartata da Claude: Chimico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Renault",
+  "reason": "scartata da Claude: Giurista poco noto, il nome rimanda alla casa automobilistica",
+  "candidates": []
+ },
+ {
+  "word": "Rami",
+  "reason": "scartata da Claude: Calciatore poco noto; coincide con il plurale di ramo",
+  "candidates": []
+ },
+ {
+  "word": "Quini",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bugnini",
+  "reason": "scartata da Claude: referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Serri",
+  "reason": "scartata da Claude: piccolo comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Rothbard",
+  "reason": "scartata da Claude: economista poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Padovese",
+  "reason": "scartata da Claude: referente poco noto; ambiguo con l'aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "Zolli",
+  "reason": "scartata da Claude: referente poco noto per il livello richiesto",
+  "candidates": []
+ },
+ {
+  "word": "Langella",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Moroni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Capitale affacciata sul canale del Mozambico",
+    "verification": {
+     "pattern": "m _ _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Lavoratori",
+  "reason": "scartata da Claude: Pallanuotista poco noto; il nome evoca il nome comune",
+  "candidates": []
+ },
+ {
+  "word": "Larkin",
+  "reason": "scartata da Claude: Poeta poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Gaspari",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Copenaghen",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Sirenetta la guarda da uno scoglio",
+    "verification": {
+     "pattern": "c _ _ _ _ _ _ h e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Mussi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Terzino del Milan sacchiano, si infortunò nella finale di Pasadena",
+    "verification": {
+     "pattern": "m _ _ s _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bayer",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Battezzò le stelle con lettere greche nella sua Uranometria",
+    "verification": {
+     "pattern": "b _ _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Valentini",
+  "reason": "scartata da Claude: Calciatore cileno sconosciuto al pubblico italiano; nessun Valentini abbastanza famoso e univoco",
+  "candidates": []
+ },
+ {
+  "word": "Michiel",
+  "reason": "scartata da Claude: Doge noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Soranzo",
+  "reason": "scartata da Claude: Doge medievale poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bramieri",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il comico di peso che fece ridere con le barzellette",
+    "verification": {
+     "pattern": "b r a _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Iorio",
+  "reason": "scartata da Claude: Ginnasta poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Borboni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Franceschiello fu l'ultimo re della casata",
+    "verification": {
+     "pattern": "b _ r _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "borbone"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Volk",
+  "reason": "scartata da Claude: Calciatore degli anni Trenta noto solo agli appassionati",
+  "candidates": []
+ },
+ {
+  "word": "Fiori",
+  "reason": "scartata da Claude: Calciatore poco noto; il nome comune creerebbe ambiguità",
+  "candidates": []
+ },
+ {
+  "word": "Arezzo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si sfida per la Giostra del Saracino e Benigni ci girò La vita è bella",
+    "verification": {
+     "pattern": "a _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "troppe parole"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ferrando",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Gollini",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Spinola",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Giovanni, remò per l'Italia al bronzo olimpico romano",
+    "verification": {
+     "pattern": "s _ i _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Southgate",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ct inglese battuto dall'Italia nella finale di Wembley",
+    "verification": {
+     "pattern": "s _ _ _ _ g a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ceccarelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sorprese tutti con l'oro nel superG di Salt Lake City",
+    "verification": {
+     "pattern": "c _ _ _ a _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ballista",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Prefetto di Valeriano che si fece imperatore con Quieto",
+    "verification": {
+     "pattern": "b a l _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Biagini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Soubrette romana dalle imitazioni televisive, nei film con Franchi e Ingrassia",
+    "verification": {
+     "pattern": "b _ a _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gutiérrez",
+  "reason": "scartata da Claude: Jonás Gutiérrez poco noto al pubblico italiano; cognome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Scarpellini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Malone",
+  "reason": "scartata da Claude: Referente legato alla pornografia, non adatto",
+  "candidates": []
+ },
+ {
+  "word": "Pire",
+  "reason": "scartata da Claude: Dominique Pire, Nobel per la pace 1958, è poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Cantoni",
+  "reason": "scartata da Claude: Cardinale Oscar Cantoni poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Petrella",
+  "reason": "scartata da Claude: Compositore Errico Petrella troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Zorn",
+  "reason": "scartata da Claude: Pittore svedese poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Gomis",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Ravelli",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Zani",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Baden",
+  "reason": "scartata da Claude: Referente poco noto, il nome evoca soprattutto la regione",
+  "candidates": []
+ },
+ {
+  "word": "Scanderbeg",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Eroe nazionale albanese che sfidò gli Ottomani",
+    "verification": {
+     "pattern": "s _ _ _ _ e _ _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "skanderbeg"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Savi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico e nome confondibile con l'aggettivo plurale",
+  "candidates": []
+ },
+ {
+  "word": "Dones",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Remò fino all'argento olimpico di Anversa 1920",
+    "verification": {
+     "pattern": "d o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Borore",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Piacenza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Primogenita, ma solo per aver votato prima",
+    "verification": {
+     "pattern": "p _ _ c _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Sinagra",
+  "reason": "scartata da Claude: Referente poco noto; il cognome è più legato a Diego Maradona jr. ma comunque non definibile in modo noto",
+  "candidates": []
+ },
+ {
+  "word": "Bobbi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Jana",
+  "reason": "scartata da Claude: Fiume siberiano troppo poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Capecelatro",
+  "reason": "scartata da Claude: Cardinale poco noto a un giocatore adulto medio",
+  "candidates": []
+ },
+ {
+  "word": "Agazzi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Bergamini",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Sturridge",
+  "reason": "scartata da Claude: Calciatore poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Antea",
+  "reason": "scartata da Claude: Referente non identificabile in modo univoco",
+  "candidates": []
+ },
+ {
+  "word": "Ferrario",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Held",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Fusi",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bertin",
+  "reason": "scartata da Claude: Vescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Paolucci",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Danti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Jori",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Pran",
+  "reason": "scartata da Claude: Referente sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Ebner",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Schwartz",
+  "reason": "scartata da Claude: Fisico poco noto al pubblico italiano; altri Schwartz non univoci",
+  "candidates": []
+ },
+ {
+  "word": "Brandeis",
+  "reason": "scartata da Claude: Pittrice poco nota al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sini",
+  "reason": "scartata da Claude: Comune sardo minuscolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Aiuti",
+  "reason": "scartata da Claude: Cardinale sconosciuto al pubblico; parola ambigua con il nome comune",
+  "candidates": []
+ },
+ {
+  "word": "Ossi",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto; il nome evoca piuttosto il plurale di osso",
+  "candidates": []
+ },
+ {
+  "word": "Kamprad",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Le sue iniziali aprono il nome del colosso dei mobili svedesi",
+    "verification": {
+     "pattern": "k a _ _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Salzano",
+  "reason": "scartata da Claude: Santa poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mukherjee",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Moriero",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lustrava gli scarpini a Ronaldo dopo i gol",
+    "verification": {
+     "pattern": "m _ r _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Socorro",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Faustini",
+  "reason": "scartata da Claude: Librettista seicentesco poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rabino",
+  "reason": "scartata da Claude: Politico poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Lundy",
+  "reason": "scartata da Claude: Isola poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Cettina",
+  "reason": "scartata da Claude: Fiume croato poco noto in italiano",
+  "candidates": []
+ },
+ {
+  "word": "Chiacchio",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bertello",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Sorgono",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Ruinas",
+  "reason": "scartata da Claude: comune sardo troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Freschi",
+  "reason": "scartata da Claude: canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cortesi",
+  "reason": "scartata da Claude: modella poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Biava",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Tremolada",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Adriani",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Patara",
+  "reason": "scartata da Claude: Referente non indicato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Molinaro",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vida",
+  "reason": "scartata da Claude: Umanista troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Vieques",
+  "reason": "scartata da Claude: Isola poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Ferroni",
+  "reason": "scartata da Claude: Regista troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Talbot",
+  "reason": "scartata da Claude: Referente poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Tonani",
+  "reason": "scartata da Claude: Referente troppo poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bertoni",
+  "reason": "scartata da Claude: Referente troppo poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Annona",
+  "reason": "scartata da Claude: Divinità italica minore, poco nota; il nome evoca piuttosto l'annona come istituzione annonaria",
+  "candidates": []
+ },
+ {
+  "word": "Trotta",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Niccolini",
+  "reason": "scartata da Claude: Drammaturgo poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Legnani",
+  "reason": "scartata da Claude: Ballerina ottocentesca poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Renner",
+  "reason": "scartata da Claude: Politico austriaco poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Sanguinetti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Davide, tennista che a Milano sconfisse Federer in finale",
+    "verification": {
+     "pattern": "s _ n _ u i _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Dusmet",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Wear",
+  "reason": "scartata da Claude: Referente ambiguo e poco noto (fiume inglese)",
+  "candidates": []
+ },
+ {
+  "word": "Conforti",
+  "reason": "scartata da Claude: Santo poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Fabiani",
+  "reason": "scartata da Claude: Architetto poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Phillips",
+  "reason": "scartata da Claude: Fisico poco noto; cognome comune e ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Chewbecca",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Copilota peloso che ruggisce invece di parlare",
+    "verification": {
+     "pattern": "c _ e _ _ _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "chewbacca"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Haworth",
+  "reason": "scartata da Claude: Chimico poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Petit",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Segnò il terzo gol francese nella finale del 1998",
+    "verification": {
+     "pattern": "p e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Finocchiaro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Anna, catanese, ministra delle Pari opportunità con Prodi",
+    "verification": {
+     "pattern": "f _ n o _ _ _ i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Mastrocinque",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Diresse Totò, Peppino e la... malafemmina",
+    "verification": {
+     "pattern": "m a _ _ _ _ _ i _ q _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Morava",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fiume che dà il nome alla Moravia ceca",
+    "verification": {
+     "pattern": "m o _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gennari",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Zorzi",
+  "reason": "scartata da Claude: pilota poco noto al pubblico italiano generico",
+  "candidates": []
+ },
+ {
+  "word": "Badesi",
+  "reason": "scartata da Claude: comune troppo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Duhamel",
+  "reason": "scartata da Claude: attore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Zannier",
+  "reason": "scartata da Claude: diplomatico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Furlan",
+  "reason": "scartata da Claude: Angelo Furlan poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Zucchi",
+  "reason": "scartata da Claude: Gaia Zucchi poco nota a un giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Kallio",
+  "reason": "scartata da Claude: Politico finlandese sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Carrillo",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Strambi",
+  "reason": "scartata da Claude: Santo poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Zanella",
+  "reason": "scartata da Claude: Poeta ottocentesco poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Snow",
+  "reason": "scartata da Claude: Referente poco noto; il nome è più famoso per altri",
+  "candidates": []
+ },
+ {
+  "word": "Mantovani",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pilota Maserati in Formula 1 negli anni Cinquanta",
+    "verification": {
+     "pattern": "m _ _ _ _ _ a n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Pedrotti",
+  "reason": "scartata da Claude: Referente troppo poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Sgreccia",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico per una definizione di livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Marrakech",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha una piazza dove i serpenti ballano al flauto",
+    "verification": {
+     "pattern": "m a _ r _ _ _ _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [
+      "marrakesh"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Girardi",
+  "reason": "scartata da Claude: Bobbista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Alda",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fu Occhio di Falco tra i chirurghi di M*A*S*H",
+    "verification": {
+     "pattern": "a l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "caratteri non ammessi"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Cuesta",
+  "reason": "scartata da Claude: Attrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Semioli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Browne",
+  "reason": "scartata da Claude: Autore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Diouf",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Giudici",
+  "reason": "scartata da Claude: Vescovo poco noto; il nome evoca altri referenti",
+  "candidates": []
+ },
+ {
+  "word": "Biondini",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Quieto",
+  "reason": "scartata da Claude: Usurpatore romano troppo oscuro",
+  "candidates": []
+ },
+ {
+  "word": "Ayrault",
+  "reason": "scartata da Claude: Politico poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Mainetti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Diede superpoteri a Santamaria nel Tevere romano",
+    "verification": {
+     "pattern": "m a _ _ _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ricca",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Loculi",
+  "reason": "scartata da Claude: Comune sardo poco noto, omonimo del plurale comune",
+  "candidates": []
+ },
+ {
+  "word": "Baena",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Mazzanti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Elisabetta Fiorini, botanica romana studiosa di muschi e alghe",
+    "verification": {
+     "pattern": "m _ _ z _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "mazzetti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Kuma",
+  "reason": "scartata da Claude: fiume russo sconosciuto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Croazia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Le sue maglie a scacchi biancorossi arrivarono in finale mondiale",
+    "verification": {
+     "pattern": "c _ o _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Sabatino",
+  "reason": "scartata da Claude: Calciatrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ingegneri",
+  "reason": "scartata da Claude: Compositore rinascimentale noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Andreolli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Martis",
+  "reason": "scartata da Claude: Comune sardo troppo piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Occhiuzzi",
+  "reason": "scartata da Claude: Schermidore noto solo agli appassionati",
+  "candidates": []
+ },
+ {
+  "word": "Turrini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Fassina",
+  "reason": "scartata da Claude: Pilota poco noto; il nome evoca più il politico Stefano Fassina",
+  "candidates": []
+ },
+ {
+  "word": "Gradi",
+  "reason": "scartata da Claude: Referente poco noto e parola ambigua con il nome comune",
+  "candidates": []
+ },
+ {
+  "word": "Todaro",
+  "reason": "scartata da Claude: Referente sconosciuto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Facco",
+  "reason": "scartata da Claude: Compositore noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Correr",
+  "reason": "scartata da Claude: Cardinale poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Kumar",
+  "reason": "scartata da Claude: Attore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Mercati",
+  "reason": "scartata da Claude: Cardinale poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Calhoun",
+  "reason": "scartata da Claude: Politico poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Zagarolo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Gobbo di Tognazzi ne fu il Gatto",
+    "verification": {
+     "pattern": "z _ _ a _ o _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Marrubiu",
+  "reason": "scartata da Claude: comune poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vincenzi",
+  "reason": "scartata da Claude: referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Monterisi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rizzoli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Arbitrò la finale dei Mondiali 2014",
+    "verification": {
+     "pattern": "r _ _ _ o l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Mirante",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gionatan",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il figlio di Saul che amava Davide come se stesso",
+    "verification": {
+     "pattern": "g _ o _ _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Ravanelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Penna Bianca che segnò nella finale di Champions juventina del 1996",
+    "verification": {
+     "pattern": "r _ _ _ _ e l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gandalf",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Grigio prima di cadere, bianco dopo la risalita",
+    "verification": {
+     "pattern": "g _ n _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Keita",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico italiano, nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Tanaka",
+  "reason": "scartata da Claude: referente poco noto; il cognome è generico",
+  "candidates": []
+ },
+ {
+  "word": "Venturi",
+  "reason": "scartata da Claude: calciatore degli anni '50 poco noto oggi",
+  "candidates": []
+ },
+ {
+  "word": "Ting",
+  "reason": "scartata da Claude: fisico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Michelini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Rosy Abate in Squadra antimafia",
+    "verification": {
+     "pattern": "m i c _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Coppo",
+  "reason": "scartata da Claude: geografo noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Pampanini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Miss Italia mancata che divenne la Ninì nazionale",
+    "verification": {
+     "pattern": "p a m _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Brighenti",
+  "reason": "scartata da Claude: Calciatore degli anni Sessanta poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Luzzi",
+  "reason": "scartata da Claude: Tennista poco noto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Campagnola",
+  "reason": "scartata da Claude: Pittore noto solo a specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Johns",
+  "reason": "scartata da Claude: Attrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Cassani",
+  "reason": "scartata da Claude: Calciatore poco noto; più famoso il ciclista Davide Cassani, ma comunque ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Mauri",
+  "reason": "scartata da Claude: Calciatore poco noto e cognome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Africa",
+  "reason": "scartata da Claude: Referente come divinità troppo oscuro e ambiguo con il continente",
+  "candidates": []
+ },
+ {
+  "word": "Marangoni",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Heck",
+  "reason": "scartata da Claude: Chimico poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Conterno",
+  "reason": "scartata da Claude: Ciclista d'epoca poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Krka",
+  "reason": "scartata da Claude: fiume poco noto, confondibile con quello croato",
+  "candidates": []
+ },
+ {
+  "word": "Ollolai",
+  "reason": "scartata da Claude: comune poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Slate",
+  "reason": "scartata da Claude: Jenny Slate poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Viani",
+  "reason": "scartata da Claude: Allenatore poco noto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Formichetti",
+  "reason": "scartata da Claude: Stilista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Hector",
+  "reason": "scartata da Claude: Calciatore poco noto; il nome evoca piuttosto l'Ettore omerico",
+  "candidates": []
+ },
+ {
+  "word": "Vernetti",
+  "reason": "scartata da Claude: Politico poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Molteni",
+  "reason": "scartata da Claude: Pittore e restauratore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Perec",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Scrisse un romanzo intero rinunciando a una vocale",
+    "verification": {
+     "pattern": "p _ _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Landini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Organista cieco, gloria dell'Ars nova fiorentina",
+    "verification": {
+     "pattern": "l _ n _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "landino"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Santoni",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Farfalla azzurra d'argento con la squadra ad Atene 2004",
+    "verification": {
+     "pattern": "s _ _ _ o n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Alia",
+  "reason": "scartata da Claude: referente mitologico troppo oscuro",
+  "candidates": []
+ },
+ {
+  "word": "Pressburger",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fuggito da Budapest nel '56, raccontò l'ottavo distretto in italiano",
+    "verification": {
+     "pattern": "p _ _ _ _ b _ r _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Baldelli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Neumann",
+  "reason": "scartata da Claude: Alfred Neumann poco noto; omonimi più famosi creano ambiguità",
+  "candidates": []
+ },
+ {
+  "word": "Roncaglia",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Traetta",
+  "reason": "scartata da Claude: Compositore noto solo a specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Zwolle",
+  "reason": "scartata da Claude: Città poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Manas",
+  "reason": "scartata da Claude: Referente non specificato e poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Pasqual",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Valerii",
+  "reason": "scartata da Claude: Regista poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Aronica",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Barozzi",
+  "reason": "scartata da Claude: referente poco noto; il Barozzi più famoso (Vignola) è noto col soprannome",
+  "candidates": []
+ },
+ {
+  "word": "Callegari",
+  "reason": "scartata da Claude: referente sconosciuto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ottaviani",
+  "reason": "scartata da Claude: Referente poco noto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Scruton",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bonifacio",
+  "reason": "scartata da Claude: Referente specialistico; il nome evoca soprattutto papi",
+  "candidates": []
+ },
+ {
+  "word": "Albani",
+  "reason": "scartata da Claude: Pittore poco noto; il nome evoca altro",
+  "candidates": []
+ },
+ {
+  "word": "Soldati",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Scrisse \"Le lettere da Capri\" e girò \"Piccolo mondo antico\"",
+    "verification": {
+     "pattern": "s o _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Casotti",
+  "reason": "scartata da Claude: Referente sconosciuto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Schiavoni",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Baines",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Pavesi",
+  "reason": "scartata da Claude: Ciclista poco noto; il nome evoca soprattutto il marchio dolciario",
+  "candidates": []
+ },
+ {
+  "word": "Diogo",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Boschini",
+  "reason": "scartata da Claude: Referente specialistico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Girasoli",
+  "reason": "scartata da Claude: Referente poco noto; il nome evoca soprattutto i fiori",
+  "candidates": []
+ },
+ {
+  "word": "Galasso",
+  "reason": "scartata da Claude: Canottiere poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Negroni",
+  "reason": "scartata da Claude: Il regista Baldassarre Negroni è poco noto; il nome evoca soprattutto il cocktail",
+  "candidates": []
+ },
+ {
+  "word": "Parler",
+  "reason": "scartata da Claude: Architetto noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Galbiati",
+  "reason": "scartata da Claude: Allenatore in seconda poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Piccini",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "India",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Mahatma la guidò verso l'indipendenza senza violenza",
+    "verification": {
+     "pattern": "i _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Thaler",
+  "reason": "scartata da Claude: Sciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pierangeli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pier Angeli all'anagrafe, amore giovanile di James Dean",
+    "verification": {
+     "pattern": "p _ _ _ _ n g _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "François",
+  "reason": "scartata da Claude: Referente poco noto e ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Biot",
+  "reason": "scartata da Claude: Scienziato poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Arana",
+  "reason": "scartata da Claude: Politico poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Eleuthera",
+  "reason": "scartata da Claude: Isola poco nota al giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Guwahati",
+  "reason": "scartata da Claude: Città indiana poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Cuglieri",
+  "reason": "scartata da Claude: Comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Melloni",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Sebastiani",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Malvestiti",
+  "reason": "scartata da Claude: Vescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Blasetti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Con lui Ettore Fieramosca tornò a sfidare i francesi",
+    "verification": {
+     "pattern": "b _ a s _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Aleo",
+  "reason": "scartata da Claude: Personaggio mitologico troppo oscuro per un giocatore adulto medio",
+  "candidates": []
+ },
+ {
+  "word": "Puppo",
+  "reason": "scartata da Claude: Allenatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Visintin",
+  "reason": "scartata da Claude: Pugile poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mundo",
+  "reason": "scartata da Claude: Generale bizantino poco noto; il nome evoca altro",
+  "candidates": []
+ },
+ {
+  "word": "Massi",
+  "reason": "scartata da Claude: Ciclista poco noto, ambiguo col plurale di masso",
+  "candidates": []
+ },
+ {
+  "word": "Huber",
+  "reason": "scartata da Claude: Chimico non noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cesati",
+  "reason": "scartata da Claude: Botanico troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Hurst",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Segnò una tripletta nella finale mondiale del 1966",
+    "verification": {
+     "pattern": "h _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gimbutas",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Agliardi",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Lupoli",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Marr",
+  "reason": "scartata da Claude: Linguista noto solo a specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Capurso",
+  "reason": "scartata da Claude: Atleta poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Salani",
+  "reason": "scartata da Claude: Referente poco noto, omonimo dell'editore crea ambiguità",
+  "candidates": []
+ },
+ {
+  "word": "Fratini",
+  "reason": "scartata da Claude: Arcivescovo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Lazzarini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Fossati",
+  "reason": "scartata da Claude: Calciatore d'inizio Novecento poco noto; il cognome evoca soprattutto Ivano Fossati",
+  "candidates": []
+ },
+ {
+  "word": "Volpicelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Santa napoletana fondatrice delle Ancelle del Sacro Cuore",
+    "verification": {
+     "pattern": "v _ _ p _ _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Scocco",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Filippini",
+  "reason": "scartata da Claude: Pittore poco noto; il nome evoca piuttosto gli abitanti delle Filippine",
+  "candidates": []
+ },
+ {
+  "word": "Falconio",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Appennini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La spina dorsale dello Stivale",
+    "verification": {
+     "pattern": "a _ p _ _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "appennino"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Canestri",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Izzo",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Lorelei",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sirena del Reno che faceva naufragare i barcaioli",
+    "verification": {
+     "pattern": "l o _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "loreley"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Álvarez",
+  "reason": "scartata da Claude: Lilí de Álvarez è poco nota al pubblico italiano; il cognome è troppo generico",
+  "candidates": []
+ },
+ {
+  "word": "Bernardeschi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Segnò un rigore a Wembley nella finale di Euro 2020",
+    "verification": {
+     "pattern": "b e _ _ a _ _ _ s _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Saraceni",
+  "reason": "scartata da Claude: Carlo Saraceni è poco noto; il nome evoca piuttosto i pirati musulmani, plurale comune",
+  "candidates": []
+ },
+ {
+  "word": "Michetti",
+  "reason": "scartata da Claude: Architetto poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Coletti",
+  "reason": "scartata da Claude: Personaggio poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Norbello",
+  "reason": "scartata da Claude: Comune troppo piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Ottonello",
+  "reason": "scartata da Claude: Arcivescovo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Memmo",
+  "reason": "scartata da Claude: Doge poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Aram",
+  "reason": "scartata da Claude: Personaggio biblico poco noto, non definibile con facilità a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Barbo",
+  "reason": "scartata da Claude: Cardinale poco noto; il nome comune 'barbo' (pesce) non è un nome proprio",
+  "candidates": []
+ },
+ {
+  "word": "Giovannini",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mengoli",
+  "reason": "scartata da Claude: Matematico noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Giuly",
+  "reason": "scartata da Claude: Calciatore poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Cerri",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Katmandu",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La capitale ai piedi dell'Himalaya",
+    "verification": {
+     "pattern": "k a _ _ _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Elfman",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Compose la sigla dei Simpson e le musiche di Tim Burton",
+    "verification": {
+     "pattern": "e _ _ m _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Altobelli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "\"Spillo\", segnò il terzo gol nella finale del Mundial '82",
+    "verification": {
+     "pattern": "a _ _ _ _ e _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Araya",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Era lei \"La ragazza dalla pelle di luna\"",
+    "verification": {
+     "pattern": "a r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Cabello",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ex Fifth Harmony, ha cantato Havana",
+    "verification": {
+     "pattern": "c a _ _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Pellini",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dami",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La mamma di un topo che scrive bestseller",
+    "verification": {
+     "pattern": "d a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Zala",
+  "reason": "scartata da Claude: Referente non indicato e poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Romana",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto; il nome evoca piuttosto l'aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "Digne",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Scalvini",
+  "reason": "scartata da Claude: Calciatore giovane, poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Heilbronn",
+  "reason": "scartata da Claude: Città tedesca poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Jansen",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Genga",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Zotti",
+  "reason": "scartata da Claude: calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Rigamonti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Difensore del Grande Torino scomparso a Superga, a lui è intitolato lo stadio di Brescia",
+    "verification": {
+     "pattern": "r _ _ _ _ o _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "troppe parole"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Diab",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Gomes",
+  "reason": "scartata da Claude: André Gomes poco noto; il cognome è ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Aglientu",
+  "reason": "scartata da Claude: comune poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Saponara",
+  "reason": "scartata da Claude: calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Covi",
+  "reason": "scartata da Claude: ciclista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Lule",
+  "reason": "scartata da Claude: referente non identificabile",
+  "candidates": []
+ },
+ {
+  "word": "Janko",
+  "reason": "scartata da Claude: calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Nicora",
+  "reason": "scartata da Claude: Referente poco noto, impossibile una definizione di livello 1 leale",
+  "candidates": []
+ },
+ {
+  "word": "Under",
+  "reason": "scartata da Claude: Poetessa estone sconosciuta al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Bender",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Berrettini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Matteo, primo tennista italiano in finale a Wimbledon",
+    "verification": {
+     "pattern": "b e _ r _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Sculli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Giuseppe, attaccante del Genoa nipote del boss Morabito",
+    "verification": {
+     "pattern": "s c _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Caselli",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Casco d'oro di \"Nessuno mi può giudicare\"",
+    "verification": {
+     "pattern": "c a _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Caprile",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Padma",
+  "reason": "scartata da Claude: Referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Carfagna",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mara, dalle passerelle al ministero per le Pari opportunità",
+    "verification": {
+     "pattern": "c _ _ _ _ g n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Platter",
+  "reason": "scartata da Claude: Religioso poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mancinelli",
+  "reason": "scartata da Claude: Scrittrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Baselli",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Rovetta",
+  "reason": "scartata da Claude: Compositore barocco noto solo a specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Grava",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Vandelli",
+  "reason": "scartata da Claude: Ciclista poco noto; il cognome è più noto per Dodi Battaglia? no, per Maurizio Vandelli dell'Equipe 84, ma il referente indicato è sconosciuto",
+  "candidates": []
+ },
+ {
+  "word": "Villella",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Seal",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha dedicato un bacio a una rosa ed è stato il marito di Heidi Klum",
+    "verification": {
+     "pattern": "s e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "troppe parole"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bertini",
+  "reason": "scartata da Claude: Calciatore poco noto; il cognome evoca altri referenti (Francesca Bertini)",
+  "candidates": []
+ },
+ {
+  "word": "Kush",
+  "reason": "scartata da Claude: Regno antico poco noto al pubblico, impossibile a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Gambara",
+  "reason": "scartata da Claude: Generale poco noto a un giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Axelrod",
+  "reason": "scartata da Claude: Scienziato poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Favilli",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mogavero",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ramiro",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Busch",
+  "reason": "scartata da Claude: Pattinatrice poco nota",
+  "candidates": []
+ },
+ {
+  "word": "Pierini",
+  "reason": "scartata da Claude: Sollevatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Marcelli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Giannetti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Flory",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Ivanov",
+  "reason": "scartata da Claude: Cognome ambiguo, referente poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Marcel",
+  "reason": "scartata da Claude: Referente poco noto, nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Fitch",
+  "reason": "scartata da Claude: Referente poco noto, più famosa l'agenzia di rating",
+  "candidates": []
+ },
+ {
+  "word": "Sanfilippo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Biatleta altoatesina in staffetta con Wierer",
+    "verification": {
+     "pattern": "s _ _ _ i _ i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Riedel",
+  "reason": "scartata da Claude: referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Corti",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Busi",
+  "reason": "scartata da Claude: Referente aziendale poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Ghidini",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Serafini",
+  "reason": "scartata da Claude: Pilota poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Cori",
+  "reason": "scartata da Claude: Biochimica nota solo a specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Damiano",
+  "reason": "scartata da Claude: Ciclista poco noto; il nome evoca altri referenti",
+  "candidates": []
+ },
+ {
+  "word": "Escalante",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Foscarini",
+  "reason": "scartata da Claude: Doge noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Turri",
+  "reason": "scartata da Claude: Piccolo comune sconosciuto ai più",
+  "candidates": []
+ },
+ {
+  "word": "Saint",
+  "reason": "scartata da Claude: attrice pornografica poco nota al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Annese",
+  "reason": "scartata da Claude: allenatore poco noto al giocatore medio",
+  "candidates": []
+ },
+ {
+  "word": "Colli",
+  "reason": "scartata da Claude: Il cognome è Delli Colli: 'Colli' da solo non identifica il referente",
+  "candidates": []
+ },
+ {
+  "word": "Simi",
+  "reason": "scartata da Claude: referente non specificato e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Maria",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Stella del mare delle litanie",
+    "verification": {
+     "pattern": "m a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "maris"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Furno",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Poletti",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mezzadri",
+  "reason": "scartata da Claude: Vescovo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Ittiri",
+  "reason": "scartata da Claude: Comune sardo poco noto, difficile da definire in modo leale",
+  "candidates": []
+ },
+ {
+  "word": "Frezza",
+  "reason": "scartata da Claude: Cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Genovesi",
+  "reason": "scartata da Claude: referente poco noto; il nome evoca piuttosto gli abitanti di Genova",
+  "candidates": []
+ },
+ {
+  "word": "Tonelli",
+  "reason": "scartata da Claude: calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bartolucci",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Malori",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Sgambati",
+  "reason": "scartata da Claude: Compositore noto solo agli specialisti",
+  "candidates": []
+ },
+ {
+  "word": "Cahill",
+  "reason": "scartata da Claude: Calciatore australiano poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Pieroni",
+  "reason": "scartata da Claude: Giornalista poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Tornielli",
+  "reason": "scartata da Claude: Giornalista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Jade",
+  "reason": "scartata da Claude: Attrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Sela",
+  "reason": "scartata da Claude: Personaggio biblico minore, sconosciuto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Viviano",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Portiere fiorentino che difese la porta viola e della Samp",
+    "verification": {
+     "pattern": "v _ v i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Avril",
+  "reason": "scartata da Claude: Illustratore poco noto; il nome evoca piuttosto Avril Lavigne",
+  "candidates": []
+ },
+ {
+  "word": "Frassoni",
+  "reason": "scartata da Claude: Politica poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Alviti",
+  "reason": "scartata da Claude: Attrice poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Andreoli",
+  "reason": "scartata da Claude: Atleta poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rossitto",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Apicella",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tricomi",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Cabrini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il bell'Antonio che sbagliò un rigore nella finale del Mundial",
+    "verification": {
+     "pattern": "c _ b _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Benedetti",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Maestri",
+  "reason": "scartata da Claude: Ciclista poco noto; il cognome evoca più facilmente la parola comune",
+  "candidates": []
+ },
+ {
+  "word": "Canadian",
+  "reason": "scartata da Claude: Referente non specificato e parola non italiana",
+  "candidates": []
+ },
+ {
+  "word": "Hawthorne",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Scrisse La lettera scarlatta",
+    "verification": {
+     "pattern": "h a w _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Alletto",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dill",
+  "reason": "scartata da Claude: Attrice brasiliana poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Castelli",
+  "reason": "scartata da Claude: Velocista degli anni Trenta poco noto; il cognome è ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Gonella",
+  "reason": "scartata da Claude: Chitarrista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Usini",
+  "reason": "scartata da Claude: Piccolo comune sardo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Pimentel",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Paese sardo dal nome che sa di Spagna",
+    "verification": {
+     "pattern": "p _ _ e _ _ e _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Bosisio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [],
+  "alternatives": []
+ },
+ {
+  "word": "Nicoletto",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Mainland",
+  "reason": "scartata da Claude: Nome di isole scozzesi poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Zecchi",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gitto",
+  "reason": "scartata da Claude: Sportivo poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dixon",
+  "reason": "scartata da Claude: Personaggio poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Pileri",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Fiorio",
+  "reason": "scartata da Claude: referente poco noto e date non verificabili",
+  "candidates": []
+ },
+ {
+  "word": "Mores",
+  "reason": "scartata da Claude: comune poco noto, confondibile col latino mores",
+  "candidates": []
+ },
+ {
+  "word": "Maurer",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Adkins",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Berkman",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Antoniazzi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Panciera",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Filoni",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Firmo",
+  "reason": "scartata da Claude: Referente non definito e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Silvani",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Luzzatto",
+  "reason": "scartata da Claude: Referente troppo specialistico e cognome ambiguo con altri Luzzatto più noti",
+  "candidates": []
+ },
+ {
+  "word": "Marchetto",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Stroppa",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Moreno",
+  "reason": "scartata da Claude: Referente poco noto, nome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Kaplan",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Donatis",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tone",
+  "reason": "scartata da Claude: Fiume giapponese poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Barbieri",
+  "reason": "scartata da Claude: Fedora Barbieri poco nota; cognome ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Magnani",
+  "reason": "scartata da Claude: Vescovo poco noto; il cognome evoca Anna Magnani",
+  "candidates": []
+ },
+ {
+  "word": "Lovati",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Gasperi",
+  "reason": "scartata da Claude: Calciatore poco noto; il nome evoca De Gasperi",
+  "candidates": []
+ },
+ {
+  "word": "Tedeschini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Aidos",
+  "reason": "scartata da Claude: divinità troppo poco nota per un livello facile",
+  "candidates": []
+ },
+ {
+  "word": "Abbondi",
+  "reason": "scartata da Claude: referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Xiang",
+  "reason": "scartata da Claude: referente non identificato o ambiguo",
+  "candidates": []
+ },
+ {
+  "word": "Feroci",
+  "reason": "scartata da Claude: cardinale poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Sambo",
+  "reason": "scartata da Claude: canottiere poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Boli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Candiano",
+  "reason": "scartata da Claude: Referente troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Sedilo",
+  "reason": "scartata da Claude: Comune poco noto, impossibile da definire a livello 1",
+  "candidates": []
+ },
+ {
+  "word": "Nivola",
+  "reason": "scartata da Claude: Attore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Leoncini",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Brava",
+  "reason": "scartata da Claude: Isola poco nota, ambigua con l'aggettivo",
+  "candidates": []
+ },
+ {
+  "word": "Noda",
+  "reason": "scartata da Claude: Politico giapponese poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Bertaggia",
+  "reason": "scartata da Claude: Pilota poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Buratti",
+  "reason": "scartata da Claude: Scrittore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Cuccarini",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per gli spot di un tempo era la più amata dagli italiani",
+    "verification": {
+     "pattern": "c _ _ _ a _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Acker",
+  "reason": "scartata da Claude: Cestista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Belo",
+  "reason": "scartata da Claude: Figura mitologica troppo specialistica",
+  "candidates": []
+ },
+ {
+  "word": "Barison",
+  "reason": "scartata da Claude: Calciatore degli anni Sessanta poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Cocchi",
+  "reason": "scartata da Claude: Compositore settecentesco poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bosetti",
+  "reason": "scartata da Claude: Pallavolista poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Gonnesa",
+  "reason": "scartata da Claude: Comune troppo piccolo e poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Bhubaneswar",
+  "reason": "scartata da Claude: Città poco nota al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Menichelli",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Iquique",
+  "reason": "scartata da Claude: Città poco nota per un livello facile",
+  "candidates": []
+ },
+ {
+  "word": "Moseley",
+  "reason": "scartata da Claude: Fisico poco noto al pubblico generale",
+  "candidates": []
+ },
+ {
+  "word": "Hoppe",
+  "reason": "scartata da Claude: Economista troppo specialistico",
+  "candidates": []
+ },
+ {
+  "word": "Hanoi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ci si arrivava dal sentiero di Ho Chi Minh, ma al contrario",
+    "verification": {
+     "pattern": "h _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "Saigon"
+  ]
+ },
+ {
+  "word": "Rigoli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pellizzari",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Remondini",
+  "reason": "scartata da Claude: Referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dworkin",
+  "reason": "scartata da Claude: Referente poco noto in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Placidia",
+  "reason": "scartata da Claude: Referente oscuro, confondibile con Galla Placidia",
+  "candidates": []
+ },
+ {
+  "word": "Caldirola",
+  "reason": "scartata da Claude: Calciatore poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Tertenia",
+  "reason": "scartata da Claude: comune poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Luisi",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Barazzutti",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Con Panatta vinse la Davis del 1976",
+    "verification": {
+     "pattern": "b _ _ _ _ z _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Dixit",
+  "reason": "scartata da Claude: attrice poco nota in Italia",
+  "candidates": []
+ },
+ {
+  "word": "Pittella",
+  "reason": "scartata da Claude: politico poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Santin",
+  "reason": "scartata da Claude: sportivo poco noto",
+  "candidates": []
+ },
+ {
+  "word": "Irving",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fece perdere la testa al cavaliere di Sleepy Hollow",
+    "verification": {
+     "pattern": "i _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Gionta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Oro olimpico a Roma 1960 col Settebello",
+    "verification": {
+     "pattern": "g _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Semeraro",
+  "reason": "scartata da Claude: referente poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Montoya",
+  "reason": "scartata da Claude: il calciatore è poco noto; il nome evoca più il pilota Juan Pablo Montoya",
+  "candidates": []
+ },
+ {
+  "word": "Miko",
+  "reason": "scartata da Claude: cantautore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Rioni",
+  "reason": "scartata da Claude: Fiume georgiano poco noto; il nome evoca piuttosto i quartieri",
+  "candidates": []
+ },
+ {
+  "word": "Bydgoszcz",
+  "reason": "scartata da Claude: Città polacca poco nota a un giocatore italiano",
+  "candidates": []
+ },
+ {
+  "word": "Prim",
+  "reason": "scartata da Claude: Generale spagnolo poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Desai",
+  "reason": "scartata da Claude: Referente poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Marella",
+  "reason": "scartata da Claude: Cardinale poco noto; il nome evoca piuttosto Marella Agnelli",
+  "candidates": []
+ },
+ {
+  "word": "Vendrame",
+  "reason": "scartata da Claude: Ciclista poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Lanfranchi",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Pasquarelli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico adulto",
+  "candidates": []
+ },
+ {
+  "word": "Puliti",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Tilli",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Nocentini",
+  "reason": "scartata da Claude: Referente poco noto al pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Vendramin",
+  "reason": "scartata da Claude: Patriarca poco noto; il nome evoca la famiglia veneziana",
+  "candidates": []
+ },
+ {
+  "word": "Aras",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'Arasse degli antichi, fa da confine tra Iran e Armenia",
+    "verification": {
+     "pattern": "a r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Hussein",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Taha, il grande scrittore egiziano cieco",
+    "verification": {
+     "pattern": "h _ s _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Parise",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vicentino autore dei Sillabari e del Prete bello",
+    "verification": {
+     "pattern": "p a _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Frings",
+  "reason": "scartata da Claude: Calciatore poco noto al pubblico italiano",
+  "candidates": []
+ },
+ {
+  "word": "Straneo",
+  "reason": "scartata da Claude: Atleta poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Frassinetti",
+  "reason": "scartata da Claude: Religiosa poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Bordignon",
+  "reason": "scartata da Claude: Atleta poco nota al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Khartum",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Capitale del Sudan, dove si incontrano i due Nili",
+    "verification": {
+     "pattern": "k h a _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "Rinaudo",
+  "reason": "scartata da Claude: Calciatore poco noto al grande pubblico",
+  "candidates": []
+ },
+ {
+  "word": "Dnipro",
+  "reason": "fatto sbagliato: Fino al 2016 la città si chiamava Dnipropetrovs'k, non Petrovs'kyj.",
+  "candidates": [
+   {
+    "clue": "Città ucraina che fino al 2016 portava il nome di Petrovs'kyj",
+    "verification": {
+     "pattern": "d _ _ p _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Città ucraina che fino al 2016 si chiamava Dnipropetrovs'k",
+    "verification": {
+     "pattern": "d n _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "word": "Ande",
+  "reason": "fatto sbagliato (verifica media): Nel racconto di De Amicis Marco attraversa l'Argentina fino a Tucumán, ai piedi delle montagne, ma non le attraversa.",
+  "candidates": [
+   {
+    "clue": "Le attraversò Marco cercando la mamma",
+    "verification": {
+     "pattern": "a _ d _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ]
+ }
+]

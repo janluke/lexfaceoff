@@ -38,8 +38,18 @@ export function selectWords(
   seed: number,
   exclude: Set<string>,
   levels: number[] = [1, 2, 3, 4, 5],
+  spread = false,
 ): WordTask[] {
   const rnd = mulberry32(seed);
+  if (spread) {
+    // Target levels assigned in turn, regardless of lexical level: used when the remaining words are all
+    // rare or all proper names, so the batch does not pile up on the hardest levels.
+    const pool = shuffle(
+      lexicon.filter((e) => !exclude.has(e.norm)),
+      rnd,
+    ).slice(0, count);
+    return pool.map((entry, i) => ({ entry, target: levels[i % levels.length]! }));
+  }
   const byLevel = new Map<number, LexiconEntry[]>();
   for (const e of shuffle(lexicon, rnd)) {
     if (exclude.has(e.norm)) continue;
@@ -73,6 +83,35 @@ export function selectWords(
   return shuffle(out, rnd);
 }
 
+/**
+ * Second clues: picks words that already have exactly one quiz in the saved batches, so each gets a new,
+ * different clue. Commoner words first (a second clue is most useful where players meet the word often);
+ * target levels are assigned in turn from `levels`.
+ */
+export function selectSecondClues(
+  lexicon: LexiconEntry[],
+  existing: Quiz[],
+  count: number,
+  seed: number,
+  exclude: Set<string>,
+  levels: number[],
+): WordTask[] {
+  const byNorm = new Map<string, Quiz[]>();
+  for (const q of existing) (byNorm.get(q.norm) ?? byNorm.set(q.norm, []).get(q.norm)!).push(q);
+  const candidates = lexicon.filter((e) => {
+    const qs = byNorm.get(e.norm);
+    // Skip words whose clue is still awaiting Jan's review after the fact check.
+    return qs?.length === 1 && !qs[0]!.factcheck && !exclude.has(e.norm);
+  });
+  candidates.sort((a, b) => b.zipf - a.zipf || a.norm.localeCompare(b.norm));
+  const rnd = mulberry32(seed);
+  return shuffle(candidates.slice(0, count), rnd).map((entry, i) => ({
+    entry,
+    target: levels[i % levels.length]!,
+    existing: byNorm.get(entry.norm)!.map((q) => q.clue),
+  }));
+}
+
 function chunk<T>(a: T[], n: number): T[][] {
   const out: T[][] = [];
   for (let i = 0; i < a.length; i += n) out.push(a.slice(i, i + n));
@@ -94,6 +133,8 @@ export interface PipelineOptions {
   batchApi: boolean;
   /** Verifica dei fatti sui quiz accettati (default sì). */
   factcheck?: boolean;
+  /** Reasoning effort of the fact check (default: same as generation). */
+  factcheckEffort?: Effort;
   log: (msg: string) => void;
 }
 
@@ -153,6 +194,8 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
     g.clues.slice(0, o.clues).forEach((clue, ci) => {
       const id = `${wi}-${ci}`;
       const issues = checkClue(clue, w.word);
+      const prev = tasks[wi]!.existing ?? [];
+      if (prev.some((p) => p.trim().toLowerCase() === clue.trim().toLowerCase())) issues.push('uguale a una definizione esistente');
       ruleIssues.set(id, issues);
       if (issues.length === 0) solverInputs.push({ id, clue, pattern });
     });
@@ -216,6 +259,7 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
       deMauro: w.deMauro,
       verification: best.verification,
       sources: w.sources,
+      ...(w.referent ? { referent: w.referent } : {}),
       model: o.model,
       batch: o.batch,
       createdAt: now,
@@ -225,7 +269,7 @@ export async function runPipeline(tasks: WordTask[], o: PipelineOptions): Promis
     await applyFactcheck(
       quizzes,
       rejected,
-      runner(o.model, o.effort, factUsage, 'fatti'),
+      runner(o.model, o.factcheckEffort ?? o.effort, factUsage, 'fatti'),
       runner(o.solverModel, o.solverEffort, solverUsage, 'verifica correzioni'),
     );
   }
@@ -245,6 +289,8 @@ async function applyFactcheck(
   const facts = await runFactcheck(
     quizzes.map((q) => ({ id: q.id, word: q.word, sense: q.sense, clue: q.clue })),
     factRunner,
+    // With more reasoning, fewer quizzes per request (as in the medium recheck of 2026-12-11).
+    factRunner.effort === 'low' ? 25 : 5,
   );
   const errors = quizzes.filter((q) => facts.get(q.id)?.verdict === 'errore');
   const fixes = await verifyFixes(

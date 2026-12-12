@@ -1,0 +1,213 @@
+[
+ {
+  "id": "it-tutto-1f5637",
+  "lang": "it",
+  "word": "tutto",
+  "norm": "tutto",
+  "length": 5,
+  "pos": [
+   "adj",
+   "adv",
+   "noun"
+  ],
+  "clue": "Lo punta al casinò chi rischia ogni fiche",
+  "targetLevel": 1,
+  "sense": "l'intero, ogni cosa",
+  "difficulty": {
+   "level": 1,
+   "score": 0.006,
+   "lexical": 0.025,
+   "clueRating": 1
+  },
+  "zipf": 6.46,
+  "deMauro": true,
+  "verification": {
+   "pattern": "t _ _ t _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wikidata",
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ },
+ {
+  "id": "it-serata-de8ed3",
+  "lang": "it",
+  "word": "serata",
+  "norm": "serata",
+  "length": 6,
+  "pos": [
+   "noun"
+  ],
+  "clue": "A Sanremo ce n'è una dedicata alle cover",
+  "targetLevel": 1,
+  "sense": "periodo della sera, spettacolo serale",
+  "difficulty": {
+   "level": 1,
+   "score": 0.037,
+   "lexical": 0.149,
+   "clueRating": 1
+  },
+  "zipf": 4.96,
+  "deMauro": true,
+  "verification": {
+   "pattern": "s _ _ _ t _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wikidata",
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ },
+ {
+  "id": "it-dato-20c178",
+  "lang": "it",
+  "word": "dato",
+  "norm": "dato",
+  "length": 4,
+  "pos": [
+   "noun"
+  ],
+  "clue": "Si dice di fatto quando è certo e incontestabile",
+  "targetLevel": 1,
+  "sense": "informazione nota",
+  "difficulty": {
+   "level": 1,
+   "score": 0.188,
+   "lexical": 0,
+   "clueRating": 2
+  },
+  "zipf": 5.62,
+  "deMauro": true,
+  "verification": {
+   "pattern": "d _ t _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wikidata",
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ },
+ {
+  "id": "it-fatta-4052b7",
+  "lang": "it",
+  "word": "fatta",
+  "norm": "fatta",
+  "length": 5,
+  "pos": [
+   "noun"
+  ],
+  "clue": "Gente della stessa pasta: della stessa",
+  "targetLevel": 2,
+  "sense": "specie, genere (di persone)",
+  "difficulty": {
+   "level": 2,
+   "score": 0.2,
+   "lexical": 0.05,
+   "clueRating": 2
+  },
+  "zipf": 5.39,
+  "deMauro": false,
+  "verification": {
+   "pattern": "f _ t _ _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ },
+ {
+  "id": "it-passo-c1de41",
+  "lang": "it",
+  "word": "passo",
+  "norm": "passo",
+  "length": 5,
+  "pos": [
+   "adj",
+   "noun"
+  ],
+  "clue": "Lo Stelvio lo è, e collega due valli",
+  "targetLevel": 1,
+  "sense": "valico montano",
+  "difficulty": {
+   "level": 2,
+   "score": 0.211,
+   "lexical": 0.094,
+   "clueRating": 2
+  },
+  "zipf": 5.12,
+  "deMauro": true,
+  "verification": {
+   "pattern": "p a _ _ _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wikidata",
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ },
+ {
+  "id": "it-perdere-260802",
+  "lang": "it",
+  "word": "perdere",
+  "norm": "perdere",
+  "length": 7,
+  "pos": [
+   "verb"
+  ],
+  "clue": "Lo fa chi lascia per strada la testa o la pazienza",
+  "targetLevel": 2,
+  "sense": "non avere più, smarrire",
+  "difficulty": {
+   "level": 2,
+   "score": 0.215,
+   "lexical": 0.112,
+   "clueRating": 2
+  },
+  "zipf": 5.3,
+  "deMauro": true,
+  "verification": {
+   "pattern": "p _ r _ e _ _",
+   "solved": true,
+   "solvedFirst": true,
+   "otherFullAnswers": [],
+   "ruleIssues": []
+  },
+  "sources": [
+   "wiktionary"
+  ],
+  "model": "claude-opus-5-5",
+  "batch": "seconde-003",
+  "createdAt": "2026-12-12T04:33:02.146Z"
+ }
+]

@@ -1,0 +1,183 @@
+[
+ {
+  "word": "porta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La difende il portiere sul campo di calcio",
+    "verification": {
+     "pattern": "p _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "rete"
+  ]
+ },
+ {
+  "word": "sicuro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Mettere al ... i risparmi, o il campione in cassaforte",
+    "verification": {
+     "pattern": "s _ c _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "certo"
+  ]
+ },
+ {
+  "word": "lettera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'alfabeto italiano ne conta ventuno",
+    "verification": {
+     "pattern": "l _ _ t _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lettere"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "rispetto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Aretha Franklin lo chiedeva lettera per lettera",
+    "verification": {
+     "pattern": "r _ _ p _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "caro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Apre le lettere prima del nome del destinatario",
+    "verification": {
+     "pattern": "c a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "qualsiasi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo dice chi non ha preferenze: uno ...",
+    "verification": {
+     "pattern": "q _ _ _ s _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "qualunque"
+  ]
+ },
+ {
+  "word": "dolore",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Giovane Werther ne ha di famosi",
+    "verification": {
+     "pattern": "d o _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dolori"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "affanni"
+  ]
+ },
+ {
+  "word": "trovato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Detto di un'idea ben pensata, è ben",
+    "verification": {
+     "pattern": "t r _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "trovata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "pensato"
+  ]
+ },
+ {
+  "word": "solito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il ... ignoto, che non si sa mai chi sia",
+    "verification": {
+     "pattern": "s o _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ }
+]

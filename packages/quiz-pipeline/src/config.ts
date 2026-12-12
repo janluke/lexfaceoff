@@ -6,6 +6,7 @@ export const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..'
 export const DATA_DIR = join(PACKAGE_DIR, 'data');
 export const OUT_DIR = join(PACKAGE_DIR, 'out');
 export const LEXICON_PATH = join(DATA_DIR, 'lexicon-it.jsonl');
+export const NAMES_PATH = join(DATA_DIR, 'names-it.jsonl');
 
 /** Cartella dei dataset scaricati (vedi datasets/README.md nei file di progetto). */
 export function datasetsDir(cli?: string): string {
