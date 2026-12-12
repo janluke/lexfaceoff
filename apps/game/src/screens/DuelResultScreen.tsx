@@ -2,12 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Check, X } from 'lucide-react-native';
-import { quizzesByShortIds } from '@lexfaceoff/quiz-data';
-import type { EntryWord } from '@lexfaceoff/game-core';
 import { Button, Card, Label, Monogram, Muted, Notice, Screen, ScreenHeader } from '../components/ui';
 import { prefersReducedMotion } from '../components/motion';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
-import { getDuel, type DuelDetail } from '../game/duels';
+import { getDuel, type DuelDetail, type PlayedWord } from '../game/duels';
 import { signed } from './RandomOpponentSection';
 
 const secs = (ms: number) => (ms / 1000).toFixed(1);
@@ -42,16 +40,10 @@ export function DuelResultScreen({ id, name, saving, saveError, onAgain, onMatch
   }, [saving, load]);
 
   const words = useMemo(() => {
-    if (!d?.quizIds) return [];
-    const quizzes = quizzesByShortIds(d.quizIds);
-    const byId = new Map(d.quizIds.map((q, i) => [q, quizzes[i]]));
+    // The words come from the server once you have played, in the order they were played.
+    if (!d?.quizzes) return [];
     const n = Math.max(d.myWords?.length ?? 0, d.theirWords?.length ?? 0);
-    return Array.from({ length: n }, (_, i) => {
-      const mine = d.myWords?.[i];
-      const theirs = d.theirWords?.[i];
-      const q = byId.get(mine?.q ?? theirs?.q ?? '');
-      return { key: i, word: q?.word ?? '', mine, theirs };
-    });
+    return Array.from({ length: n }, (_, i) => ({ key: i, word: d.quizzes![i]?.word ?? '', mine: d.myWords?.[i], theirs: d.theirWords?.[i] }));
   }, [d]);
 
   const done = d?.status === 'finished';
@@ -140,7 +132,7 @@ function LevelChange({ delta, rating }: { delta: number; rating: number }) {
   );
 }
 
-function Mark({ w, right }: { w?: EntryWord; right?: boolean }) {
+function Mark({ w, right }: { w?: PlayedWord; right?: boolean }) {
   const content = !w ? <Text style={styles.time}> </Text>
     : w.outcome === 'solved' ? <><Check size={16} color={colors.good} strokeWidth={3} /><Text style={styles.time}>{secs(w.ms)} s</Text></>
       : <X size={16} color={colors.bad} strokeWidth={3} />;

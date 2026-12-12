@@ -20,11 +20,12 @@
 import { ratingsOf } from './duels';
 import type { Pool, PoolClient } from 'pg';
 import {
-  buildDeck, CHALLENGE_WORDS, createTournament, currentRound, decideMatch, DEFAULT_MATCH_RULES, playableMatches,
-  recordResult, scoreEntry, standings, TOURNAMENT_FORMATS, TOURNAMENT_MAX_PLAYERS, TOURNAMENT_MIN_PLAYERS,
+  buildDeck, CHALLENGE_WORDS, createTournament, currentRound, decideMatch, playableMatches,
+  recordResult, standings, TOURNAMENT_FORMATS, TOURNAMENT_MAX_PLAYERS, TOURNAMENT_MIN_PLAYERS,
   tournamentWinner, type Tournament, type TournamentFormat,
 } from '@lexfaceoff/game-core';
-import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
+import { getQuizzes } from '@lexfaceoff/quiz-data';
+import { existingRun, openRun, type RunOpener } from './runs';
 import type { User } from './challenges';
 import { areFriends } from './friends';
 import { isBlockedEitherWay } from './safety';
@@ -82,7 +83,8 @@ async function seedOrder(db: PoolClient, players: { id: string; name: string }[]
 function matchWords() {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0]! >>> 1;
   const deck = buildDeck(getQuizzes('it'), seed, 'progressiva');
-  return { seed, quizIds: Array.from({ length: CHALLENGE_WORDS }, (_, i) => shortId(deck(i).id)) };
+  // Full ids: they stay on the server (they contain the word).
+  return { seed, quizIds: Array.from({ length: CHALLENGE_WORDS }, (_, i) => deck(i).id) };
 }
 
 /**
@@ -98,7 +100,11 @@ async function settleLocked(c: PoolClient, id: string): Promise<void> {
   let changed = false;
 
   const open = await c.query(
-    `SELECT m.match_id, m.player_a, m.player_b, m.live_winner, m.deadline <= now() AS expired,
+    `SELECT m.match_id, m.player_a, m.player_b, m.live_winner,
+       -- a game started before the deadline may finish after it: the match waits for it (a few minutes)
+       m.deadline <= now() AND NOT EXISTS (SELECT 1 FROM game_run g WHERE g.kind = 'tournament'
+         AND g.ref = m.tournament_id || '/' || m.match_id AND g.finished_at IS NULL
+         AND g.created_at > now() - interval '6 minutes') AS expired,
        (SELECT json_object_agg(e.user_id, json_build_object('solved', e.solved, 'tiebreakMs', e.tiebreak_ms))
           FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id) AS entries
      FROM tournament_match m WHERE m.tournament_id = $1 AND m.decided_at IS NULL`, [id]);
@@ -364,7 +370,8 @@ export async function startLiveMatch(db: Pool, user: User, id: string, matchId: 
   await settle(db, id);
   const { rows } = await db.query(
     `SELECT m.*, t.status,
-       (SELECT count(*) FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id)::int AS entries
+       (SELECT count(*) FROM tournament_entry e WHERE e.tournament_id = m.tournament_id AND e.match_id = m.match_id)::int
+       + (SELECT count(*) FROM game_run g WHERE g.kind = 'tournament' AND g.ref = m.tournament_id || '/' || m.match_id)::int AS entries
      FROM tournament_match m JOIN tournament t ON t.id = m.tournament_id WHERE m.tournament_id = $1 AND m.match_id = $2`, [id, matchId]);
   const m = rows[0];
   if (!m || (m.player_a !== user.id && m.player_b !== user.id)) return fail(404, 'not-found');
@@ -413,31 +420,44 @@ export async function recordLiveResult(db: Pool, r: {
   });
 }
 
-/** The words to play a match (only for its players, only once, only before the deadline). */
-export async function getMatchToPlay(db: Pool, user: User, id: string, matchId: string): Promise<Reply> {
+/**
+ * Plays a match in differita (only its players, only once, only before the deadline): the words go to
+ * the server-run game (runs.ts), the client gets the run id. Opening it again resumes the same game.
+ */
+export async function playTournamentMatch(db: Pool, open: RunOpener, user: User, id: string, matchId: string): Promise<Reply> {
   await settle(db, id);
-  const { m, error } = await openMatchFor(db, user, id, matchId);
-  if (error) return error;
+  const ref = `${id}/${matchId}`;
+  const prev = await existingRun(db, user.id, 'tournament', ref);
+  if (prev?.finished) return fail(409, 'already-played');
+  let m;
+  if (prev) {
+    m = (await db.query('SELECT * FROM tournament_match WHERE tournament_id = $1 AND match_id = $2', [id, matchId])).rows[0];
+    if (!m) return fail(404, 'not-found');
+  } else {
+    const r = await openMatchFor(db, user, id, matchId);
+    if (r.error) return r.error;
+    m = r.m;
+  }
+  const runId = await openRun(db, open, user, 'tournament', ref, { quizIds: m.quiz_ids, seed: Number(m.seed), curve: 'progressiva' }, prev?.id);
   const other = m.player_a === user.id ? m.player_b : m.player_a;
   const opp = await db.query('SELECT id, name FROM "user" WHERE id = $1', [other]);
-  return {
-    status: 200,
-    body: { tournamentId: id, matchId, seed: Number(m.seed), quizIds: m.quiz_ids as string[], deadline: m.deadline, opponent: opp.rows[0] ?? null },
-  };
+  return { status: 200, body: { tournamentId: id, matchId, runId, deadline: m.deadline, opponent: opp.rows[0] ?? null } };
 }
 
-export async function submitMatchEntry(db: Pool, user: User, id: string, matchId: string, body: { words?: unknown }): Promise<Reply> {
-  const { m, error } = await openMatchFor(db, user, id, matchId);
-  if (error) return error;
-  const r = scoreEntry(body.words, m.quiz_ids, DEFAULT_MATCH_RULES.playerTimeMs);
-  if (!r.ok) return fail(400, r.error);
-  const ins = await db.query(
+/**
+ * Result of a match played in differita, reported by its server-run game. Ignored if the match was
+ * meanwhile decided (deadline passed, played live).
+ */
+export async function recordTournamentRun(db: Pool, user: User, id: string, matchId: string,
+  r: { solved: number; tiebreakMs: number; words: unknown[] }): Promise<void> {
+  const { rows } = await db.query('SELECT player_a, player_b, decided_at FROM tournament_match WHERE tournament_id = $1 AND match_id = $2', [id, matchId]);
+  const m = rows[0];
+  if (!m || m.decided_at || (m.player_a !== user.id && m.player_b !== user.id)) return;
+  await db.query(
     `INSERT INTO tournament_entry (tournament_id, match_id, user_id, solved, tiebreak_ms, words)
      VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING`,
     [id, matchId, user.id, r.solved, r.tiebreakMs, JSON.stringify(r.words)]);
-  if (!ins.rowCount) return fail(409, 'already-played');
   await settle(db, id);
-  return { status: 200, body: { solved: r.solved, tiebreakMs: r.tiebreakMs } };
 }
 
 // ---- Notifications (bell) ----

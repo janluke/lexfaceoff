@@ -167,3 +167,47 @@ describe('vista oscurata della stanza', () => {
     expect((vw.mask as (string | null)[]).filter(Boolean)).toHaveLength(1);
   });
 });
+
+describe('what the clients get and who owns a seat', () => {
+  const started = () => {
+    const room = Room.create(pool, 'X', 'progressiva', seededRandom(11));
+    room.join('a', 'A', 'ua'); room.join('b', 'B', 'ub');
+    room.ready('a', 0); room.ready('b', 0);
+    room.tick(3000);
+    return room;
+  };
+
+  it('the view never carries the seed of the deck', () => {
+    const room = started();
+    expect(room.snap.match!.word).not.toBeNull();
+    const sent = JSON.stringify(room.view(3000));
+    expect(sent).not.toContain('"seed"');
+    expect(sent).not.toContain('"deckSeed"');
+    expect(sent).not.toContain('"order"');
+    // The server keeps them.
+    expect(room.snap.deckSeed).toBe(room.snap.match!.seed);
+  });
+
+  it("the opponent can't take a seat with the other player's device id", () => {
+    const room = started();
+    expect(room.join('a', 'B', 'ub')).toBeNull();
+    expect(room.snap.players[0]!.uid).toBe('ua');
+    // Its own account reconnects as usual.
+    room.disconnect('a');
+    expect(room.join('a', 'A', 'ua')).toBe(0);
+    expect(room.snap.players[0]!.connected).toBe(true);
+  });
+
+  it('a tournament player cannot take both seats', () => {
+    const room = Room.create(pool, 'T', 'progressiva', seededRandom(3), { tournament: { id: 't', matchId: 'r0-0', uids: ['u1', 'u2'] } });
+    expect(room.join('a', 'A', 'u1')).toBe(0);
+    expect(room.join('a2', 'A', 'u1')).toBeNull();
+    expect(room.join('b', 'B', 'u2')).toBe(1);
+  });
+
+  it('attempts that are not text are ignored, not errors', () => {
+    const room = started();
+    const pid = room.snap.players[room.snap.match!.active]!.pid;
+    for (const junk of [null, 42, {}, [1, null, {}], undefined]) expect(room.submit(pid, junk, 3100, true)).toBe('ignored');
+  });
+});

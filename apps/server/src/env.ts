@@ -1,5 +1,7 @@
 export interface Env {
   DUEL_ROOM: DurableObjectNamespace;
+  /** One per game in differita played on the server (see runs.ts). */
+  SOLO_RUN: DurableObjectNamespace;
   /** Live random-opponent search (one instance). */
   MATCHMAKER: DurableObjectNamespace;
   /** One live hub per user: presence and real-time invites. */

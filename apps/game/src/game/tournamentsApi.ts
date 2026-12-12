@@ -81,8 +81,8 @@ export interface OnlineTournamentDetail {
 export interface MatchToPlay {
   tournamentId: string;
   matchId: string;
-  seed: number;
-  quizIds: string[];
+  /** The game played on the server (never the words). */
+  runId: string;
   deadline: string;
   opponent: { id: string; name: string } | null;
 }
@@ -98,9 +98,8 @@ export const startTournament = (id: string) => call(`/api/tournaments/${id}/star
 export const editTournament = (id: string, body: { name: string; format?: TournamentFormat; matchHours?: number; durationDays?: number }) =>
   call(`/api/tournaments/${id}/edit`, { method: 'POST', body });
 export const cancelTournament = (id: string) => call(`/api/tournaments/${id}/cancel`, { method: 'POST', body: {} });
-export const getMatchToPlay = (id: string, matchId: string) => call<MatchToPlay>(`/api/tournaments/${id}/matches/${matchId}`);
-export const submitMatchEntry = (id: string, matchId: string, words: unknown[]) =>
-  call<{ solved: number; tiebreakMs: number }>(`/api/tournaments/${id}/matches/${matchId}/entry`, { method: 'POST', body: { words } });
+/** Plays a match in differita (once): the game runs on the server, which also stores the result. */
+export const playMatch = (id: string, matchId: string) => call<MatchToPlay>(`/api/tournaments/${id}/matches/${matchId}/play`, { method: 'POST', body: {} });
 export const startLiveMatch = (id: string, matchId: string) =>
   call<{ code: string; opponent: { id: string; name: string }; created: boolean; inviteId?: number }>(
     `/api/tournaments/${id}/matches/${matchId}/live`, { method: 'POST', body: {} });

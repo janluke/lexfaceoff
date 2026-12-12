@@ -112,21 +112,29 @@ export const onlineStats = () => call<OnlineStats>('/api/me/stats');
 /** Creates a live duel room (needs an account). */
 export const createRoom = (curve: Curve) => call<{ code: string }>('/api/rooms', { method: 'POST', body: { curve } }).then((r) => r.code);
 
-export interface ChallengeEntry { name: string; solved: number; tiebreakMs: number; me: boolean; words?: EntryWord[] }
+export interface ChallengeEntry { name: string; solved: number; tiebreakMs: number; me: boolean; words?: { outcome: 'solved' | 'timeout'; ms: number }[] }
 export interface ServerChallenge {
-  id: string; curve: Curve; seed: number; quizIds: string[]; played: boolean;
+  id: string; curve: Curve; played: boolean;
   creator: { name: string; me: boolean }; entries: ChallengeEntry[];
+  /** The words, only once you have played. */
+  quizzes?: { word: string; clue: string }[];
 }
+/** A challenge to play: the game runs on the server, the client gets only its id. */
+export interface ChallengeStart { runId: string; curve: Curve; creator: { name: string } }
 export interface ChallengeSummary {
   id: string; curve: Curve; createdAt: string; creatorName: string; mine: boolean;
   my: Score | null; players: number; leader: { name: string; solved: number; tiebreakMs: number } | null;
 }
 
-export const createChallenge = (curve: Curve) => call<{ id: string; curve: Curve; seed: number; quizIds: string[] }>('/api/challenges', { method: 'POST', body: { curve } });
+/**
+ * Creates a challenge. With `words` (a game just played alone) its words open the challenge and its
+ * result enters the leaderboard; the link carries only the challenge id.
+ */
+export const createChallenge = (curve: Curve, words?: EntryWord[]) =>
+  call<{ id: string; curve: Curve }>('/api/challenges', { method: 'POST', body: { curve, words } });
 export const getChallenge = (id: string) => call<ServerChallenge>(`/api/challenges/${id}`);
-/** Saves the result of a server challenge (the leaderboard shows the account name). */
-export const submitEntry = (id: string, words: EntryWord[]) =>
-  call<{ solved: number; tiebreakMs: number }>(`/api/challenges/${id}/entries`, { method: 'POST', body: { words } });
+/** Plays a challenge (once): the game runs on the server. */
+export const playChallenge = (id: string) => call<ChallengeStart>(`/api/challenges/${id}/play`, { method: 'POST', body: {} });
 export const myChallenges = () => call<ChallengeSummary[]>('/api/me/challenges');
 
 // ---- Friends ----

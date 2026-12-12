@@ -1,18 +1,19 @@
 /**
  * Asynchronous 1-on-1 duels ("in differita") and the player level (Elo).
  *
- * Both players get the same words and play whenever they want; the server checks each game
- * with scoreEntry and, once both have played, updates the ratings. A random duel is created by
+ * Both players get the same words and play whenever they want. Each game is played on the server
+ * (runs.ts): the client never gets the words; once both have played, the ratings change. A random duel is created by
  * the first player and offered to the next player of a similar level; a friend duel names the
  * opponent from the start.
  */
 import type { Pool, PoolClient } from 'pg';
 import {
   ASYNC_RANGES, asyncCompatible, buildDeck, CHALLENGE_WORDS, curveForRating, DEFAULT_MATCH_RULES, DEFAULT_RATING,
-  duelOutcome, ratingDeltas, scoreEntry,
+  duelOutcome, ratingDeltas, type Curve,
 } from '@lexfaceoff/game-core';
-import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
+import { getQuizzes, quizzesByIds } from '@lexfaceoff/quiz-data';
 import type { User } from './challenges';
+import { existingRun, openRun, rankedExcluded, type RunOpener } from './runs';
 
 /** A game whose words were sent but whose result never arrived is abandoned after this time. */
 export const ABANDON_MS = DEFAULT_MATCH_RULES.playerTimeMs + 15 * 60_000;
@@ -30,7 +31,7 @@ type Kind = 'random' | 'friend' | 'challenge';
 type Res = { status: number; body: unknown };
 
 interface DuelRow {
-  id: string; kind: Kind; status: string; curve: string; quiz_ids: string[];
+  id: string; kind: Kind; status: string; curve: string; seed: string | number; quiz_ids: string[];
   player_a: string; player_b: string | null; a_rating: number;
   a_started_at: Date | null; b_started_at: Date | null;
   a_solved: number | null; a_tiebreak_ms: number | null; a_words: unknown; a_finished_at: Date | null;
@@ -70,7 +71,8 @@ function newWords(rating: number) {
   const curve = curveForRating(rating);
   const seed = crypto.getRandomValues(new Uint32Array(1))[0]! >>> 1;
   const deck = buildDeck(getQuizzes('it'), seed, curve);
-  return { curve, seed, quizIds: Array.from({ length: CHALLENGE_WORDS }, (_, i) => shortId(deck(i).id)) };
+  // Full ids: they stay on the server (they contain the word).
+  return { curve, seed, quizIds: Array.from({ length: CHALLENGE_WORDS }, (_, i) => deck(i).id) };
 }
 
 async function userName(db: Pool | PoolClient, id: string): Promise<string> {
@@ -90,6 +92,8 @@ export async function startRandomDuel(db: Pool, user: User, range: unknown, onPa
     return { status: 400, body: { error: 'bad-request' } };
   }
   await settleStale(db, user.id);
+  // Answers systematically too fast for the difficulty: out of ranked matchmaking.
+  if (await rankedExcluded(db, user.id)) return { status: 403, body: { error: 'ranked-excluded' } };
   const me = await getRating(db, user.id);
   await db.query(
     `INSERT INTO duel_seek (user_id, rating, range) VALUES ($1, $2, $3)
@@ -152,11 +156,15 @@ async function pairSeek(db: Pool, userId: string): Promise<{ id: string; other: 
 /** Retries the pairing of a player who is still waiting (when they look at their duels). */
 export async function retrySeek(db: Pool, userId: string): Promise<string | null> {
   if (!(await seekOf(db, userId))) return null;
+  if (await rankedExcluded(db, userId)) {
+    await db.query('DELETE FROM duel_seek WHERE user_id = $1', [userId]);
+    return null;
+  }
   return (await pairSeek(db, userId))?.other ?? null;
 }
 
 /** "Duello con amico, in differita": the creator plays now, the friend whenever they want. */
-export async function startFriendDuel(db: Pool, user: User, friendId: unknown): Promise<Res> {
+export async function startFriendDuel(db: Pool, open: RunOpener, user: User, friendId: unknown): Promise<Res> {
   if (typeof friendId !== 'string' || friendId === user.id) return { status: 400, body: { error: 'bad-request' } };
   const [a, b] = user.id < friendId ? [user.id, friendId] : [friendId, user.id];
   const f = await db.query(
@@ -171,9 +179,10 @@ export async function startFriendDuel(db: Pool, user: User, friendId: unknown): 
   await db.query(
     `INSERT INTO duel (id, kind, curve, seed, quiz_ids, player_a, player_b, a_rating, a_started_at)
      VALUES ($1, 'friend', $2, $3, $4, $5, $6, $7, now())`, [id, w.curve, w.seed, w.quizIds, user.id, friendId, me.rating]);
+  const runId = await openRun(db, open, user, 'duel', id, w);
   return {
     status: 200,
-    body: { id, kind: 'friend', curve: w.curve, quizIds: w.quizIds, opponent: { id: friendId, name: await userName(db, friendId), rating: them.rating } },
+    body: { id, kind: 'friend', curve: w.curve, runId, opponent: { id: friendId, name: await userName(db, friendId), rating: them.rating } },
   };
 }
 
@@ -216,28 +225,37 @@ export async function acceptChallenge(db: Pool, user: User, id: string, onAccept
 }
 
 /**
- * Starts your game in a duel where it's your turn: the words are sent once, and from now on the game counts.
+ * Starts your game in a duel where it's your turn: from now on the game counts. The words go to the
+ * server-run game only; the client gets the run id. Opening it again (e.g. after a reload) resumes it.
  * Random duels can be played by both sides in any order; in a friend duel the invited friend plays after the creator.
  */
-export async function playDuel(db: Pool, user: User, id: string): Promise<Res> {
+export async function playDuel(db: Pool, open: RunOpener, user: User, id: string): Promise<Res> {
   await settleStale(db, user.id);
-  const { rows } = await db.query(
-    `UPDATE duel SET
-       a_started_at = CASE WHEN player_a = $2 THEN now() ELSE a_started_at END,
-       b_started_at = CASE WHEN player_b = $2 THEN now() ELSE b_started_at END
-     WHERE id = $1 AND status = 'open' AND (
-       (player_a = $2 AND a_started_at IS NULL)
-       OR (player_b = $2 AND b_started_at IS NULL AND (kind <> 'friend' OR a_finished_at IS NOT NULL)))
-     RETURNING id, kind, curve, quiz_ids, player_a, player_b, a_solved, b_solved`, [id, user.id]);
+  const prev = await existingRun(db, user.id, 'duel', id);
+  if (prev?.finished) return { status: 409, body: { error: 'already-played' } };
+  const { rows } = prev
+    ? await db.query(
+      `SELECT id, kind, curve, seed, quiz_ids, player_a, player_b, a_solved, b_solved FROM duel
+       WHERE id = $1 AND status = 'open' AND (player_a = $2 OR player_b = $2)`, [id, user.id])
+    : await db.query(
+      `UPDATE duel SET
+         a_started_at = CASE WHEN player_a = $2 THEN now() ELSE a_started_at END,
+         b_started_at = CASE WHEN player_b = $2 THEN now() ELSE b_started_at END
+       WHERE id = $1 AND status = 'open' AND (
+         (player_a = $2 AND a_started_at IS NULL)
+         OR (player_b = $2 AND b_started_at IS NULL AND (kind <> 'friend' OR a_finished_at IS NOT NULL)))
+       RETURNING id, kind, curve, seed, quiz_ids, player_a, player_b, a_solved, b_solved`, [id, user.id]);
   const d = rows[0];
   if (!d) return { status: 409, body: { error: 'not-playable' } };
+  const runId = await openRun(db, open, user, 'duel', id,
+    { quizIds: d.quiz_ids, seed: Number(d.seed), curve: d.curve as Curve }, prev?.id);
   const oppId: string = d.player_a === user.id ? d.player_b : d.player_a;
   const solved = d.player_a === user.id ? d.b_solved : d.a_solved;
   const them = await getRating(db, oppId);
   return {
     status: 200,
     body: {
-      id: d.id, kind: d.kind, curve: d.curve, quizIds: d.quiz_ids,
+      id: d.id, kind: d.kind, curve: d.curve, runId,
       opponent: { id: oppId, name: await userName(db, oppId), rating: them.rating, solved },
     },
   };
@@ -262,26 +280,18 @@ export async function declineDuel(db: Pool, user: User, id: string, onClosed?: (
 }
 
 /**
- * Result of one game, or its abandonment (`abandoned: true`, words optional). When both players have a result,
- * the duel closes and the ratings change.
+ * Result of one game, reported by its server-run game (runs.ts recordRun). When both players have a
+ * result, the duel closes and the ratings change. Ignored if the duel meanwhile closed.
  */
-export async function submitDuelEntry(db: Pool, user: User, id: string, body: { words?: unknown; abandoned?: unknown }): Promise<Res> {
-  return tx(db, async (c) => {
+export async function recordDuelRun(db: Pool, user: User, id: string,
+  r: { solved: number; tiebreakMs: number; words: unknown[]; abandoned: boolean }): Promise<void> {
+  await tx(db, async (c) => {
     const { rows } = await c.query('SELECT * FROM duel WHERE id = $1 FOR UPDATE', [id]);
     const d = rows[0] as DuelRow | undefined;
-    if (!d) return { status: 404, body: { error: 'not-found' } };
+    if (!d) return;
     const side = d.player_a === user.id ? 'a' : d.player_b === user.id ? 'b' : null;
-    if (!side) return { status: 404, body: { error: 'not-found' } };
-    if (d.status !== 'open' || !d[`${side}_started_at`]) return { status: 409, body: { error: 'not-playable' } };
-    if (d[`${side}_finished_at`]) return { status: 409, body: { error: 'already-played' } };
-    const abandoned = body.abandoned === true;
-    const noWords = body.words === undefined || (Array.isArray(body.words) && body.words.length === 0);
-    const r = abandoned && noWords
-      ? { ok: true as const, solved: 0, tiebreakMs: 0, words: [] }
-      : scoreEntry(body.words, d.quiz_ids, DEFAULT_MATCH_RULES.playerTimeMs);
-    if (!r.ok) return { status: 400, body: { error: r.error } };
-    await finishSide(c, d, side, { solved: r.solved, tiebreakMs: r.tiebreakMs, words: r.words, abandoned });
-    return { status: 200, body: { solved: r.solved, tiebreakMs: r.tiebreakMs, abandoned } };
+    if (!side || d.status !== 'open' || !d[`${side}_started_at`] || d[`${side}_finished_at`]) return;
+    await finishSide(c, d, side, r);
   });
 }
 
@@ -514,6 +524,11 @@ export async function duelsToPlay(db: Pool, userId: string): Promise<DuelToPlay[
     .filter((d) => Date.parse(d.expiresAt) > Date.now())];
 }
 
+/** Outcome and time per word, without the quiz id: the client gets the words from `quizzes`, by position. */
+export function withoutIds(words: unknown): { outcome: string; ms: number }[] {
+  return Array.isArray(words) ? words.map((w: { outcome: string; ms: number }) => ({ outcome: w.outcome, ms: w.ms })) : [];
+}
+
 /** One duel, with both games word by word once you have played (for the results screen). */
 export async function getDuel(db: Pool, user: User, id: string): Promise<Res> {
   const { rows } = await db.query(listSql('d.id = $2'), [user.id, id]);
@@ -526,9 +541,10 @@ export async function getDuel(db: Pool, user: User, id: string): Promise<Res> {
     status: 200,
     body: {
       ...item,
-      quizIds: item.me ? r.quiz_ids : undefined,
-      myWords: item.me ? r[`${mine}_words`] : undefined,
-      theirWords: item.me && item.them ? r[`${theirs}_words`] : undefined,
+      // Word and clue of each word, only once you have played (ids stay on the server).
+      quizzes: item.me ? quizzesByIds(r.quiz_ids).map((q) => ({ word: q.word, clue: q.clue })) : undefined,
+      myWords: item.me ? withoutIds(r[`${mine}_words`]) : undefined,
+      theirWords: item.me && item.them ? withoutIds(r[`${theirs}_words`]) : undefined,
       rating: await getRating(db, user.id),
     },
   };

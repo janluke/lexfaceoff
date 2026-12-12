@@ -616,6 +616,7 @@
     "vsFriend": "In differita contro {{name}}",
     "vsOpponent": "In differita contro {{name}} ({{count}} parole)",
     "startError": "Non sono riuscito ad avviare il duello. Riprova.",
+    "rankedExcluded": "Le tue risposte recenti sono state troppo veloci per la difficoltà delle parole: per ora non puoi cercare avversari casuali. Puoi sempre giocare con gli amici.",
     "linkChallenges": "Sfide con link",
     "linkChallengesSub": "Più giocatori, stesse parole, classifica",
     "discarded": "Annullato: avete abbandonato entrambi",
