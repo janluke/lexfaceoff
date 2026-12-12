@@ -130,7 +130,7 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Vi
     }
   }, []);
 
-  const trySubmit = useCallback((text: string, fromVoice: boolean) => {
+  const trySubmit = useCallback((text: string | string[], fromVoice: boolean) => {
     const r = ctlRef.current.submit(text, fromVoice);
     if (r === 'correct') {
       if (Platform.OS !== 'web') void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -188,9 +188,8 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Vi
         if (!c.state.word || c.state.phase !== 'playing' || !c.local.includes(c.state.active)) return;
         // The answer is checked where the word is: locally offline, on the server online. We send the
         // raw transcript; a voice attempt that is not the answer is ignored, not counted as an error.
-        for (const text of texts) {
-          if (trySubmit(text, true)) return;
-        }
+        // All the recognizer's candidates go in one submit: the server verifies them in a single round-trip.
+        if (trySubmit(texts, true)) return;
         // Only a finished utterance that was not the answer is shown, in red.
         if (final && texts[0]?.trim()) setHeard((h) => ({ text: texts[0]!.trim(), nonce: h.nonce + 1 }));
       },

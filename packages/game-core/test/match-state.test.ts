@@ -298,4 +298,19 @@ describe('invio: testo scritto e voce', () => {
     expect(r.result).toBe('wrong');
     expect(r.state.word!.wrong).toBe(s.word!.wrong + 1);
   });
+
+  it('più candidati del riconoscitore: basta che uno sia la risposta', () => {
+    const s = started();
+    const word = s.word!.quiz.word;
+    const r = submit(s, deck, ['sbagliata', word, 'altra'], s.word!.startedAt + 100, s.active, true);
+    expect(r.result).toBe('correct');
+  });
+
+  it('più candidati vocali nessuno giusto: ignorato, niente errore', () => {
+    const s = started();
+    const before = s.word!.wrong;
+    const r = submit(s, deck, ['pippo', 'pluto', 'paperino'], s.word!.startedAt + 100, s.active, true);
+    expect(r.result).toBe('ignored');
+    expect(r.state.word!.wrong).toBe(before);
+  });
 });

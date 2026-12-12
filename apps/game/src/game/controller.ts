@@ -21,7 +21,8 @@ export interface MatchController {
   local: number[];
   /** True quando lo stato è oscurato (online): il client non ha la parola e il feedback arriva dal server. */
   online: boolean;
-  submit(text: string, voice?: boolean): SubmitFeedback;
+  /** Una stringa (digitata) o più candidati (riconoscitore vocale), verificati insieme dal server. */
+  submit(text: string | string[], voice?: boolean): SubmitFeedback;
   quit(): void;
   /** Riprende dopo la pausa prima della parola in più (duello sincrono). */
   resume(): void;

@@ -63,7 +63,7 @@ export function callActive(snap: RoomSnapshot | RedactedSnapshot): boolean {
 export type ClientMsg =
   | { t: 'hello'; pid: string; name: string; mic?: boolean }
   | { t: 'ready' }
-  | { t: 'submit'; text: string; voice?: boolean }
+  | { t: 'submit'; text: string | string[]; voice?: boolean }
   | { t: 'quit' }
   /** Duel stopped before the extra word: the player who gets it continues. */
   | { t: 'resume' }
@@ -186,10 +186,12 @@ export class Room {
     });
   }
 
-  submit(pid: string, text: string, now: number, voice = false): SubmitResult {
+  submit(pid: string, text: string | readonly string[], now: number, voice = false): SubmitResult {
     const m = this.snap.match;
     if (!m) return 'ignored';
-    const r = submit(m, this.deck, String(text).slice(0, 60), now, this.indexOf(pid), voice);
+    // Il riconoscitore vocale può dare più candidati: li verifichiamo tutti in un solo giro.
+    const candidates = (typeof text === 'string' ? [text] : text).slice(0, 5).map((c) => String(c).slice(0, 60));
+    const r = submit(m, this.deck, candidates, now, this.indexOf(pid), voice);
     this.snap.match = r.state;
     return r.result;
   }

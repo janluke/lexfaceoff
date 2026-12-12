@@ -342,15 +342,18 @@ export type SubmitResult = 'correct' | 'wrong' | 'ignored';
 
 /**
  * Il giocatore di turno propone una risposta: una parola scritta, oppure il testo riconosciuto dalla
- * voce (anche con più parole, es. "ehm pasticcino"). Il confronto cerca la risposta dentro il testo,
- * così online il client può mandare il trascritto grezzo e il controllo resta sul server.
- * `voice`: un testo dalla voce che non contiene la risposta viene ignorato, non conta come errore
- * (la voce ascolta di continuo); un testo scritto sbagliato invece conta.
+ * voce (anche con più parole, es. "ehm pasticcino"). `text` può essere più candidati: il riconoscitore
+ * ne dà spesso 2–3 e si verificano tutti in un colpo solo. Il confronto cerca la risposta dentro ogni
+ * candidato, così online il client manda il trascritto grezzo e il controllo resta sul server.
+ * `voice`: un tentativo dalla voce che non contiene la risposta viene ignorato, non conta come errore
+ * (la voce ascolta di continuo); un testo scritto sbagliato invece conta un errore (uno solo, non per candidato).
  */
-export function submit(s: MatchState, deck: Deck, text: string, now: number, player = s.active, voice = false): { state: MatchState; result: SubmitResult } {
+export function submit(s: MatchState, deck: Deck, text: string | readonly string[], now: number, player = s.active, voice = false): { state: MatchState; result: SubmitResult } {
   const cur = tick(s, deck, now);
   if (cur.phase !== 'playing' || !cur.word || player !== cur.active) return { state: cur, result: 'ignored' };
-  if (!findAnswerInTranscript(text, cur.word.quiz.word, { accepted: cur.word.quiz.accepted })) {
+  const candidates = typeof text === 'string' ? [text] : text;
+  const quiz = cur.word.quiz;
+  if (!candidates.some((c) => findAnswerInTranscript(c, quiz.word, { accepted: quiz.accepted }))) {
     if (voice) return { state: cur, result: 'ignored' };
     return { state: { ...cur, word: { ...cur.word, wrong: cur.word.wrong + 1 } }, result: 'wrong' };
   }
