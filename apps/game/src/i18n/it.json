@@ -53,6 +53,7 @@
       "title": "{{name}} gioca un'altra parola",
       "text": "{{first}} ha finito il tempo con le stesse parole indovinate di {{name}}, ma con più tempo rimasto all'ultima parola indovinata. Ora {{name}} gioca un'altra parola con il tempo rimasto: se la indovina vince, altrimenti vince {{first}}.",
       "textNone": "{{first}} ha finito il tempo e nessuno dei due ha ancora indovinato una parola. Ora {{name}} gioca un'altra parola con il tempo rimasto: se la indovina vince, altrimenti è pareggio.",
+      "textTie": "{{first}} ha finito il tempo con le stesse parole indovinate di {{name}} e con lo stesso tempo rimasto all'ultima parola indovinata. Ora {{name}} gioca un'altra parola con il tempo rimasto: se la indovina vince, altrimenti è pareggio.",
       "dontShow": "Non mostrare di nuovo questo messaggio",
       "continue": "Continua",
       "waiting": "{{name}} sta per continuare…"
@@ -84,6 +85,7 @@
     "winner": "Vince {{name}}!",
     "draw": "Pareggio",
     "drawWhy": "Nessuno dei due ha indovinato una parola",
+    "drawTieWhy": "Stesse parole e stesso tempo rimasto all'ultima parola indovinata",
     "tiebreakWhy": "Stesse parole: vince chi aveva più tempo all'ultima parola indovinata",
     "words": "Parole della partita",
     "share": "Sfida un amico con le stesse parole",

@@ -66,13 +66,15 @@ export function ExtraWordRule({ state, local, onContinue }: { state: MatchState;
   const name = state.players[player]!.name;
   const first = state.players[1 - player]!.name;
   const nothingSolved = state.players.every((p) => playerScore(p).solved === 0);
+  // Degenerate: both gave their last answer with exactly the same time left.
+  const tied = state.players[0]!.lastSolveRemainingMs === state.players[1]!.lastSolveRemainingMs;
   return (
     <Animated.View pointerEvents={visible ? 'auto' : 'none'} style={[s.backdrop, { opacity: a }]}>
       <Animated.View accessibilityViewIsModal accessibilityRole="alert" style={[s.dialog, {
         borderTopColor: PLAYER_COLORS[player], transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1] }) }],
       }]}>
         <Text style={s.title}>{t('game.extraWord.title', { name })}</Text>
-        <Text style={s.text}>{t(nothingSolved ? 'game.extraWord.textNone' : 'game.extraWord.text', { name, first })}</Text>
+        <Text style={s.text}>{t(nothingSolved ? 'game.extraWord.textNone' : tied ? 'game.extraWord.textTie' : 'game.extraWord.text', { name, first })}</Text>
         <Checkbox value={dontShow} onChange={setDontShow} label={t('game.extraWord.dontShow')} />
         {canContinue
           ? <Button label={t('game.extraWord.continue')} variant="primary" onPress={proceed} style={{ marginTop: space.sm }} />

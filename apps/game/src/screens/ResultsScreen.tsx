@@ -40,7 +40,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
     if (byTime) why = t('results.tiebreakWhy');
   } else if (duel && state.end === 'draw') {
     headline = t('results.draw');
-    why = t('results.drawWhy');
+    why = t(playerScore(state.players[0]!).solved === 0 ? 'results.drawWhy' : 'results.drawTieWhy');
   }
   else if (opponent) {
     const c = compareScores(me, opponent.score);

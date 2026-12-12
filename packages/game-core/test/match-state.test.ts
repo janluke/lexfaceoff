@@ -160,6 +160,15 @@ describe('partita', () => {
     expect(s.active).toBe(1);
   });
 
+  it('duello: stesse parole e stesso tempo all\'ultima parola, l\'altro gioca una parola in più; se non la indovina è pareggio', () => {
+    const { s: held } = bothSolveOne(4000, 4000);
+    expect(held.phase).toBe('hold');
+    let s = resume(held, deck, nextDeadline(held)! - 1);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.winner).toBeNull();
+    expect(s.end).toBe('draw');
+  });
+
   it('duello: nessuno indovina nulla, l\'altro gioca una parola in più; se non la indovina è pareggio', () => {
     let s = started(2);
     s = tick(s, deck, nextDeadline(s)!);
