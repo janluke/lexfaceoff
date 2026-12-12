@@ -181,7 +181,7 @@
       "closed": "Il tempo per questo incontro è scaduto.",
       "already-played": "Hai già giocato questo incontro.",
       "live-in-progress": "C'è una sala d'attesa aperta per questo incontro: entra da lì, oppure riprova tra mezz'ora per giocarlo in differita.",
-      "format-locked": "Il formato non si può più cambiare: è già stato giocato almeno un incontro.",
+      "format-locked": "Il torneo è già iniziato: il formato non si può più cambiare.",
       "cancelled": "Il torneo è stato annullato."
     },
     "duration": "Durata del torneo",
@@ -195,6 +195,6 @@
     "liveA11y": "Sfida {{name}} in diretta",
     "liveOpen": "Sala d'attesa aperta: tocca per entrare",
     "howToPlay": "Tocca un incontro per giocarlo in differita, quando vuoi. Con \"In diretta\" inviti l'avversario nella sala d'attesa e giocate insieme, con il video se volete.",
-    "formatRestart": "Il torneo riparte con il nuovo formato: gli incontri aperti finora vengono sostituiti, con nuove parole e nuove scadenze."
+    "formatLockedStarted": "Il torneo è già iniziato: il formato non si può più cambiare."
   }
 }

@@ -1,6 +1,6 @@
 /**
  * The organizer edits an online tournament: the name at any time, the format (with its
- * timing) while no match has been played. Players are usernames and are not edited here.
+ * timing) before the start. Players are usernames and are not edited here.
  */
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
@@ -86,7 +86,7 @@ export function EditOnlineTournamentScreen({ id, onBack, onSaved }: { id: string
           <>
             <ListRow icon={Lock} title={t(`tournaments.format.${d.format}`)} subtitle={t(`tournaments.formatHint.${d.format}`)} />
             <Muted style={{ fontSize: 13 }}>
-              {t(d.status === 'finished' ? 'tournaments.formatLockedEnded' : 'tournaments.formatLocked')}
+              {t(d.status === 'finished' ? 'tournaments.formatLockedEnded' : 'tournaments.online.formatLockedStarted')}
             </Muted>
           </>
         )}
@@ -108,7 +108,6 @@ export function EditOnlineTournamentScreen({ id, onBack, onSaved }: { id: string
           <Muted style={{ fontSize: 13 }}>{t('tournaments.online.durationHint')}</Muted>
         </View>
       ))}
-      {formatChanged && d.status === 'running' && <Notice>{t('tournaments.online.formatRestart')}</Notice>}
 
       {error && <Notice tone="error">{error}</Notice>}
     </Screen>
