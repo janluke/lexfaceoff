@@ -50,7 +50,7 @@ const STATIC: [Route['kind'], string][] = [
   ['home', '/'],
   ['offline', '/offline'],
   ['soloSetup', '/offline/solo'],
-  ['hotseatSetup', '/offline/two-players'],
+  ['hotseatSetup', '/offline/duel'],
   ['localTournaments', '/offline/tournaments'],
   ['localTournamentForm', '/offline/tournaments/new'],
   ['onlineMenu', '/online'],
