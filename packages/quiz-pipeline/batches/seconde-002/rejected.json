@@ -1,0 +1,2103 @@
+[
+ {
+  "word": "donare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Secondo un proverbio, a caval che si fa così non si guarda in bocca",
+    "verification": {
+     "pattern": "d _ n _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "donato"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "regalare"
+  ]
+ },
+ {
+  "word": "scordato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è la chitarra che stona prima ancora di suonarla",
+    "verification": {
+     "pattern": "s _ _ r d _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "scordata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "stonato"
+  ]
+ },
+ {
+  "word": "rimorchiare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo tenta il latin lover al bar della spiaggia",
+    "verification": {
+     "pattern": "r _ _ _ r c h _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "conquistare"
+  ]
+ },
+ {
+  "word": "bizzarro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Mondo di Superman ospita la sua versione al contrario",
+    "verification": {
+     "pattern": "b _ _ _ _ r r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "stranito"
+  ]
+ },
+ {
+  "word": "rispetto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Aretha Franklin lo chiedeva lettera per lettera",
+    "verification": {
+     "pattern": "r _ _ _ e _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sconosciuto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ai bambini si dice di non accettarne le caramelle",
+    "verification": {
+     "pattern": "s c o _ _ _ c _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sconosciuti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "passo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo Stelvio e il Brennero per chi viaggia in auto",
+    "verification": {
+     "pattern": "p a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "passi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "valico"
+  ]
+ },
+ {
+  "word": "tutto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per Pirandello si cambia perché nulla cambi? No, lo diceva Tancredi: «Se vogliamo che resti com'è»",
+    "verification": {
+     "pattern": "t _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "troppo lunga",
+      "troppe parole"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "centimetro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sul righello scolastico ne trovi trenta",
+    "verification": {
+     "pattern": "c _ _ t _ _ e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "centimetri"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "deputato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In Italia sono quattrocento dopo il taglio",
+    "verification": {
+     "pattern": "d _ _ u t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "deputati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "senatore"
+  ]
+ },
+ {
+  "word": "tenero",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "C'è del ... tra i due innamorati",
+    "verification": {
+     "pattern": "t e _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tartaruga",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ninja quelle dei fumetti, con nomi di pittori",
+    "verification": {
+     "pattern": "t _ r _ _ _ u _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "visitatore",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ai Musei Vaticani ne arrivano milioni ogni anno",
+    "verification": {
+     "pattern": "v _ _ _ t _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "visitatori"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "feroce",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il Saladino d'Italia? No: così era il Saladino... del Feroce Saladino figurine",
+    "verification": {
+     "pattern": "f e _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta",
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "fatta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gente della stessa, cioè dello stesso stampo",
+    "verification": {
+     "pattern": "f a _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "sorta",
+   "razza"
+  ]
+ },
+ {
+  "word": "potenza",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Stati Uniti e Cina lo sono, a livello mondiale",
+    "verification": {
+     "pattern": "p _ _ e _ z _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "potenze"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "spirituale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo sono gli esercizi di sant'Ignazio di Loyola",
+    "verification": {
+     "pattern": "s _ i _ _ _ u _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spirituali"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "perdere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Succede al treno se arrivi in ritardo",
+    "verification": {
+     "pattern": "p _ r d _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sporco",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono i soldi da riciclare",
+    "verification": {
+     "pattern": "s _ _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ritirare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si fa con le analisi in laboratorio",
+    "verification": {
+     "pattern": "r _ _ i r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "denunciare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa chi va in questura dopo un furto",
+    "verification": {
+     "pattern": "d _ _ _ _ c _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sicuro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Al ... sta chi mette i risparmi in cassaforte",
+    "verification": {
+     "pattern": "s _ c _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "certo"
+  ]
+ },
+ {
+  "word": "sociale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo sono i network come Facebook e Instagram",
+    "verification": {
+     "pattern": "s o _ i _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ovvio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è una risposta che sa chiunque",
+    "verification": {
+     "pattern": "o _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ovvia"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "chiaro"
+  ]
+ },
+ {
+  "word": "ottavo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Al Mondiale, quelli di finale precedono i quarti",
+    "verification": {
+     "pattern": "o _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "immortale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano gli dèi dell'Olimpo, a differenza degli eroi",
+    "verification": {
+     "pattern": "i _ m _ _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "immortali"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "canto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Divina Commedia ne conta cento",
+    "verification": {
+     "pattern": "c _ n _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "canti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "conquistare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fece Messner con tutti gli ottomila",
+    "verification": {
+     "pattern": "c _ _ q _ _ _ t a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "capro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ha la barba e fa da padre ai capretti",
+    "verification": {
+     "pattern": "c _ p _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "becco"
+  ]
+ },
+ {
+  "word": "perfino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Rafforza la sorpresa come \"addirittura\"",
+    "verification": {
+     "pattern": "p e r _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "persino"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "persino"
+  ]
+ },
+ {
+  "word": "sorta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Specie o genere, in \"una ... di\"",
+    "verification": {
+     "pattern": "s o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "specie"
+  ]
+ },
+ {
+  "word": "pressi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si trovano nelle vicinanze: \"nei ... della stazione\"",
+    "verification": {
+     "pattern": "p r _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "paragg"
+  ]
+ },
+ {
+  "word": "pescare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "San Pietro lo faceva sul lago di Tiberiade",
+    "verification": {
+     "pattern": "p e _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "pescava"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pollice",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Misura la diagonale del televisore",
+    "verification": {
+     "pattern": "p _ _ l i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "pollici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "spada",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nelle carte napoletane è il seme dei guerrieri",
+    "verification": {
+     "pattern": "s _ _ d _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "spade"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "coppe"
+  ]
+ },
+ {
+  "word": "irlandese",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano Joyce, Wilde e Beckett",
+    "verification": {
+     "pattern": "i _ _ a _ _ _ s _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "irlandesi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "pala",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ne ha tre la turbina eolica",
+    "verification": {
+     "pattern": "p _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "pale"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lesbica",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La L della sigla LGBT",
+    "verification": {
+     "pattern": "l _ _ b _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "trovato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Ben fatto, se l'idea è brillante e azzeccata",
+    "verification": {
+     "pattern": "t _ o v _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "trovata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "pensato"
+  ]
+ },
+ {
+  "word": "posseduto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come la Regan dell'Esorcista",
+    "verification": {
+     "pattern": "p _ s s _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "posseduta"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "indemoniato"
+  ]
+ },
+ {
+  "word": "cimitero",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Foscolo vi dedica i Sepolcri contro l'editto napoleonico",
+    "verification": {
+     "pattern": "c _ _ i t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "cimiteri"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "camposanto"
+  ]
+ },
+ {
+  "word": "nato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il neo di un neonato",
+    "verification": {
+     "pattern": "n a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cenere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quella del mercoledì segna l'inizio della Quaresima",
+    "verification": {
+     "pattern": "c _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ceneri"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "costume",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il buon ... che il comune senso del pudore difende",
+    "verification": {
+     "pattern": "c _ s t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "estrarre",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Re Artù riuscì a farlo con la spada dalla roccia",
+    "verification": {
+     "pattern": "e _ t r _ _ _ _",
+     "solved": true,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "estrarla"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sepoltura",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Foscolo nei Sepolcri ne difende il valore civile",
+    "verification": {
+     "pattern": "s e _ _ _ _ u _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sepolture"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "tumulazione"
+  ]
+ },
+ {
+  "word": "sterile",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così devono essere le garze in sala operatoria",
+    "verification": {
+     "pattern": "s t _ _ _ l _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sterili"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "asettico"
+  ]
+ },
+ {
+  "word": "banchiere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano i Medici prima di diventare signori di Firenze",
+    "verification": {
+     "pattern": "b _ n _ _ _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "banchieri"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "anima",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gogol' ne fece comprare di morte a Čičikov",
+    "verification": {
+     "pattern": "a _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "anime"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "solito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fu il più ignoto per Monicelli",
+    "verification": {
+     "pattern": "s o _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "soliti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "missile",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "A Cuba nel 1962 quelli sovietici fecero tremare il mondo",
+    "verification": {
+     "pattern": "m i _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "missili"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "traumatico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è un'esperienza che segna per anni",
+    "verification": {
+     "pattern": "t _ _ _ _ a _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "traumatica"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il problema lo fornisce, l'incognita no",
+    "verification": {
+     "pattern": "d a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "neve",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Biancaneve della fiaba ne prende il candore",
+    "verification": {
+     "pattern": "n _ v _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cassetta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quella delle lettere sta accanto al portone",
+    "verification": {
+     "pattern": "c a _ _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "leggendario",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è un'impresa che si racconterà per generazioni",
+    "verification": {
+     "pattern": "l e _ _ _ n _ _ _ i _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "leggendaria"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "moderno",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Charlie Chaplin ne girò i Tempi",
+    "verification": {
+     "pattern": "m _ _ e _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "moderni"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "bacchetta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Al ristorante cinese se ne usano due per il riso",
+    "verification": {
+     "pattern": "b _ _ c _ _ t _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "bacchette"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "addome",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Gli addominali scolpiti lo rendono a tartaruga",
+    "verification": {
+     "pattern": "a _ d _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "avanzato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è l'età di chi ha passato i novanta",
+    "verification": {
+     "pattern": "a v _ n _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "avanzata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "personaggio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Pirandello ne fece cercare sei un autore",
+    "verification": {
+     "pattern": "p _ _ s _ _ a g _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "secchio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il bambino lo riempie di sabbia insieme alla paletta",
+    "verification": {
+     "pattern": "s e _ _ h _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dolore",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il giovane Werther ne ebbe di famosi",
+    "verification": {
+     "pattern": "d _ _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dolori"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "porre",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Si fa con la prima pietra di un edificio",
+    "verification": {
+     "pattern": "p o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "posare"
+  ]
+ },
+ {
+  "word": "porta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il portiere la difende tra i pali",
+    "verification": {
+     "pattern": "p _ r _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "rete"
+  ]
+ },
+ {
+  "word": "innocente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Erode ne fece strage a Betlemme",
+    "verification": {
+     "pattern": "i n _ _ c _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "innocenti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "kappa",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La lettera di kiwi e karaoke",
+    "verification": {
+     "pattern": "k _ _ p _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "follia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fare una cosa così è pura pazzia, anzi pura...",
+    "verification": {
+     "pattern": "f _ _ l _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "pazzia"
+  ]
+ },
+ {
+  "word": "sudato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così si scende dal ring dopo dodici riprese",
+    "verification": {
+     "pattern": "s u _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "bagnato"
+  ]
+ },
+ {
+  "word": "scia",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La lascia il motoscafo sull'acqua calma",
+    "verification": {
+     "pattern": "s c _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "rovina",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Al plurale, quelle di Pompei attirano turisti",
+    "verification": {
+     "pattern": "r _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "rovine"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "macerie"
+  ]
+ },
+ {
+  "word": "serata",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sanremo ne ha cinque, l'ultima è la finale",
+    "verification": {
+     "pattern": "s _ r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "trofeo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il capitano lo alza al cielo dopo la finale",
+    "verification": {
+     "pattern": "t r _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lettera",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "L'alfabeto italiano ne conta ventuno",
+    "verification": {
+     "pattern": "l _ _ t e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lettere"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "agitare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "James Bond vuole il Martini così, non mescolato",
+    "verification": {
+     "pattern": "a _ i _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "scuotere"
+  ]
+ },
+ {
+  "word": "antenna",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La formica ne ha due per tastare il mondo",
+    "verification": {
+     "pattern": "a n _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "antenne"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "lavato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono i panni sporchi in famiglia, secondo il detto",
+    "verification": {
+     "pattern": "l _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "lavati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "pulito"
+  ]
+ },
+ {
+  "word": "accusa",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "J'..., gridava Zola sul caso Dreyfus",
+    "verification": {
+     "pattern": "a _ c _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "dentista",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quattro su cinque lo consigliavano nello spot del chewing-gum",
+    "verification": {
+     "pattern": "d _ n t _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "dentisti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ingrediente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo elenca la ricetta prima del procedimento",
+    "verification": {
+     "pattern": "i n _ _ _ d i _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ingredienti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "esercitare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo fa il pianista con le scale ogni mattina",
+    "verification": {
+     "pattern": "e _ _ r c _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "allenare"
+  ]
+ },
+ {
+  "word": "sporgere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Sul treno è pericoloso farlo dal finestrino",
+    "verification": {
+     "pattern": "s _ _ r _ _ r _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tentativo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nel salto in alto se ne hanno tre per ogni misura",
+    "verification": {
+     "pattern": "t _ n _ _ t _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "tentativi"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "compito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Quelli per le vacanze rovinano l'estate agli scolari",
+    "verification": {
+     "pattern": "c _ m _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "compiti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "bastone",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Seme delle carte napoletane accanto a denari e spade",
+    "verification": {
+     "pattern": "b _ s _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "bastoni"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "patetico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "La Sesta Sinfonia di Čajkovskij porta questo soprannome",
+    "verification": {
+     "pattern": "p a _ e _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "patetica"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "satellite",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così si chiamavano i Paesi dell'Est legati a Mosca",
+    "verification": {
+     "pattern": "s _ _ e l _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "satelliti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "assumere",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si fa con un'aria innocente o con un farmaco",
+    "verification": {
+     "pattern": "a _ _ u _ e _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "piccoletto",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In ogni foto di classe finisce in prima fila",
+    "verification": {
+     "pattern": "p _ _ _ _ l e _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "plastica",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Se ne fanno tante al naso nelle cliniche estetiche",
+    "verification": {
+     "pattern": "p l _ _ _ _ c _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "sdraiato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così stavano a tavola i Romani nei banchetti",
+    "verification": {
+     "pattern": "s _ _ a _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "sdraiati"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "disteso"
+  ]
+ },
+ {
+  "word": "appoggio",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo trova lo scalatore per mettere il piede",
+    "verification": {
+     "pattern": "a p _ _ _ g _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "riferito",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Il discorso indiretto lo rende tale",
+    "verification": {
+     "pattern": "r _ _ _ r _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ridotta",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Piccola opera fortificata dentro o accanto a un forte",
+    "verification": {
+     "pattern": "r _ d o _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ridotto"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "scontato",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo è il finale che si indovina dal primo minuto",
+    "verification": {
+     "pattern": "s c _ n _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "tesi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "In un teorema viene dopo l'ipotesi",
+    "verification": {
+     "pattern": "t _ s _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene la risposta"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cavo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Vuoto dentro come un tronco svuotato dal tarlo",
+    "verification": {
+     "pattern": "c a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "ambiente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Nell'annuncio immobiliare, il bilocale ne ha due",
+    "verification": {
+     "pattern": "a _ b _ _ _ t _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "ambienti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "cardinale",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Richelieu lo era, e anche Mazzarino",
+    "verification": {
+     "pattern": "c _ _ d _ _ a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "cardinali"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "puzzolente",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così sono i calzini dopo la partita di calcetto",
+    "verification": {
+     "pattern": "p u _ _ o _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "puzzolenti"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "maleodorante"
+  ]
+ },
+ {
+  "word": "zuccherino",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Per Mary Poppins aiuta la pillola ad andar giù",
+    "verification": {
+     "pattern": "z _ _ _ _ e r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "elettrico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così è l'auto che si ricarica alla colonnina",
+    "verification": {
+     "pattern": "e _ _ _ t r _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "elettrica"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "caro",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Così si apre una lettera affettuosa",
+    "verification": {
+     "pattern": "c a _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "gioca sulle lettere"
+     ]
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "esclusivo",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Come un'intervista concessa a una sola testata",
+    "verification": {
+     "pattern": "e _ _ _ _ s i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "esclusiva"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "limone",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Fiorisce nei giardini della costiera sorrentina e dà il limoncello",
+    "verification": {
+     "pattern": "l _ _ _ n _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "contiene una parola della stessa famiglia"
+     ]
+    }
+   }
+  ],
+  "alternatives": [
+   "cedrato"
+  ]
+ },
+ {
+  "word": "qualsiasi",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Un uomo così non si distingue dalla folla",
+    "verification": {
+     "pattern": "q _ _ _ _ i _ s _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "qualunque"
+  ]
+ },
+ {
+  "word": "passeggiare",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo si fa sul lungomare dopo cena, senza fretta",
+    "verification": {
+     "pattern": "p _ _ _ e g g _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "passeggiata"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": [
+   "camminare"
+  ]
+ },
+ {
+  "word": "fisico",
+  "reason": "nessuna definizione verificata",
+  "candidates": [
+   {
+    "clue": "Lo erano Fermi e Majorana in via Panisperna",
+    "verification": {
+     "pattern": "f _ _ i _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [
+      "fisici"
+     ],
+     "ruleIssues": []
+    }
+   }
+  ],
+  "alternatives": []
+ },
+ {
+  "word": "splendido",
+  "reason": "fatto sbagliato: \"Fa lo così\" non è italiano corretto: l'articolo \"lo\" richiede l'aggettivo sostantivato, non un avverbio.",
+  "candidates": [
+   {
+    "clue": "Fa lo così chi offre da bere a tutto il bar",
+    "verification": {
+     "pattern": "s p _ _ _ _ i _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   },
+   {
+    "clue": "Chi offre da bere a tutto il bar fa lo...",
+    "verification": {
+     "pattern": "s p l _ _ _ _ _ _",
+     "solved": false,
+     "solvedFirst": false,
+     "otherFullAnswers": [],
+     "ruleIssues": [
+      "puntini di sospensione"
+     ]
+    }
+   }
+  ]
+ }
+]
