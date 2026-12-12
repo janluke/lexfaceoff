@@ -226,6 +226,30 @@ export interface RedactedWord {
 export type RedactedMatch = Omit<MatchState, 'word'> & { word: RedactedWord | null };
 
 /**
+ * Vista della parola corrente che va bene sia per il client (stato locale completo) sia per
+ * l'online (stato oscurato): definizione, lunghezza e maschera, senza la parola. Le schermate
+ * leggono questa, non `word.quiz`, così lo stesso codice serve offline e online.
+ */
+export function wordView(s: MatchState | RedactedMatch, now: number): RedactedWord | null {
+  const w = s.word;
+  if (!w) return null;
+  if ('mask' in w) return w; // già oscurata (online)
+  const { order: _order, quiz, ...rest } = w;
+  return { ...rest, clue: quiz.clue, level: quiz.level, length: quiz.word.length, mask: currentMask(s as MatchState, now) ?? [] };
+}
+
+/**
+ * Candidati per il riconoscitore vocale a grammatica fissa (Vosk): parola e varianti accettate.
+ * Disponibili solo quando il client ha la parola (offline, stesso dispositivo). Online la parola
+ * non c'è, quindi è null: la grammatica va presa altrove (vocabolario aperto o candidati dal server).
+ */
+export function answerCandidates(s: MatchState | RedactedMatch): { word: string; accepted?: string[] } | null {
+  const w = s.word;
+  if (!w || 'mask' in w) return null;
+  return { word: w.quiz.word, accepted: w.quiz.accepted };
+}
+
+/**
  * Proietta lo stato nella vista oscurata da mandare ai client online. Le parole già chiuse (nei
  * `results` e in `last`) restano per intero: lì non c'è più niente da nascondere.
  */
