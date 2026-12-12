@@ -29,6 +29,15 @@ export function usedWords(dirs: string[]): Set<string> {
   return out;
 }
 
+/** All accepted quizzes of the saved batches. */
+export function savedQuizzes(dir: string): Quiz[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).flatMap((d) => {
+    const f = join(dir, d, 'quizzes.json');
+    return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Quiz[]) : [];
+  });
+}
+
 /** Nota della verifica dei fatti per il CSV di revisione. */
 export function factNote(q: Quiz): string {
   const f = q.factcheck;

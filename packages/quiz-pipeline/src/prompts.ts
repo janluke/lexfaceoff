@@ -6,6 +6,8 @@ export interface WordTask {
   entry: LexiconEntry;
   /** 1–5. */
   target: number;
+  /** Clues the word already has in the game: the new one must be different (second clue per word). */
+  existing?: string[];
 }
 
 export const LEVEL_GUIDE = `Livelli di difficoltà della definizione (target). Tra un livello e il successivo deve esserci un salto netto.
@@ -34,6 +36,8 @@ Regole:
 - Non usare la parola né parole della stessa famiglia (per "libertà" niente "libero", per "correre" niente "corsa").
 - Niente indizi sulle lettere o sulla forma della parola (iniziali, finali, "in mezzo a", anagrammi, sillabe, sigle), niente abbreviazioni da cruciverba, niente puntini di sospensione.
 - Deve essere leale: difficile non vuol dire sbagliata o vaga. Chi conosce la parola, una volta trovata, deve pensare "giusto!". Varia l'attacco delle frasi: "Il contrario di..." o "Lo è chi..." vanno bene ogni tanto, non come formula fissa.
+- Nomi propri (pos "name", con refersTo): la risposta è il nome così com'è (cognome, città, Paese, personaggio...) e la definizione parla del referente indicato in refersTo, con un fatto noto e verificabile, non con dettagli da specialisti se il livello non lo richiede. Se lo stesso nome indica in modo più famoso un altro referente (es. "Hopper" → Edward Hopper invece di un attore), definisci quello più famoso e scrivilo in sense. Se nessun referente sarebbe noto a un giocatore adulto italiano, metti skip = true.
+- Parole con existingClues: sono già nel gioco con quelle definizioni. Scrivine una nuova che arrivi alla parola da un'altra strada (un altro significato, un altro riferimento o un'altra immagine), non una parafrasi; non mettere skip solo perché la parola ha già una definizione.
 - Le glosse fornite servono solo come riferimento: non copiarle, riformula con parole tue.
 - difficulty: il livello (1–5) che pensi di aver davvero raggiunto, con la stessa scala.
 - sense: il significato scelto, in poche parole.
@@ -45,12 +49,14 @@ ${ex}`;
 }
 
 export function generationUser(tasks: WordTask[]): string {
-  const items = tasks.map(({ entry: w, target }) => ({
+  const items = tasks.map(({ entry: w, target, existing }) => ({
     word: w.word,
     letters: w.norm.length,
     target,
     pos: w.pos,
     glosses: w.glosses.slice(0, 4).map((g) => g.text),
+    ...(w.referent ? { refersTo: w.referent } : {}),
+    ...(existing?.length ? { existingClues: existing } : {}),
   }));
   return `Scrivi le definizioni per queste parole. Restituisci un elemento per ogni parola, nello stesso ordine, con "word" identica a quella ricevuta.\n\n${JSON.stringify(items, null, 1)}`;
 }
