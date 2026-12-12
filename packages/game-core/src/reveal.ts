@@ -29,13 +29,9 @@ export function planReveal(wordLength: number, random: () => number = Math.rando
   return { order };
 }
 
-/**
- * Positions visible after `elapsedMs`: the second letter appears at `firstDelayMs`
- * (defaults to `intervalMs`), then a new one every `intervalMs`.
- */
-export function visiblePositions(plan: RevealPlan, elapsedMs: number, intervalMs: number, firstDelayMs = intervalMs): Set<number> {
-  const steps = elapsedMs < firstDelayMs ? 0 : 1 + Math.floor((elapsedMs - firstDelayMs) / intervalMs);
-  const count = Math.min(plan.order.length, steps);
+/** Posizioni visibili dopo `elapsedMs`, con una nuova lettera ogni `intervalMs`. */
+export function visiblePositions(plan: RevealPlan, elapsedMs: number, intervalMs: number): Set<number> {
+  const count = Math.min(plan.order.length, Math.floor(elapsedMs / intervalMs));
   return new Set([0, ...plan.order.slice(0, count)]);
 }
 

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildDeck, createMatch, readingDelayMs, startMatch, submit, tick, type GameQuiz, type MatchState } from '@lexfaceoff/game-core';
+import { buildDeck, createMatch, startMatch, submit, tick, type GameQuiz, type MatchState } from '@lexfaceoff/game-core';
 import { encodeWav, FILE_SAMPLE_RATE, renderSound, SOUND_IDS } from '../src/sound/synth';
 import { matchSnapshot, matchSoundEvents } from '../src/sound/matchSounds';
 
@@ -66,11 +66,11 @@ describe('match sounds', () => {
   it('a soft tick for each new letter, none when the word appears', () => {
     const s = tick(fresh(), deck, 3000);
     const len = s.word!.quiz.word.length;
-    const first = 3000 + readingDelayMs(s.word!.quiz.clue, s.rules);
-    const { out } = heard(s, 3000, 3000 + 2000 * len);
-    // The first letter is there from the start, the second waits for the clue to be read,
-    // and the last one is never revealed.
-    expect(out.filter((e) => e.id === 'letter').map((e) => e.at)).toEqual(Array.from({ length: len - 2 }, (_, i) => first + 2000 * i));
+    // The clock and the reveal start after the reading time of the clue.
+    const start = s.word!.startedAt;
+    const { out } = heard(s, 3000, start + 2000 * len);
+    // The first letter is there from the start and the last one is never revealed.
+    expect(out.filter((e) => e.id === 'letter').map((e) => e.at)).toEqual(Array.from({ length: len - 2 }, (_, i) => start + 2000 * (i + 1)));
   });
 
   it('a chord for a solved word', () => {
@@ -81,10 +81,11 @@ describe('match sounds', () => {
 
   it('clock ticks every second of the last ten, then the end jingle', () => {
     const s = tick(fresh(), deck, 3000);
-    const { out } = heard(s, 3000, 3000 + 61_000);
+    const start = s.word!.startedAt;
+    const { out } = heard(s, 3000, start + 61_000);
     const clock = out.filter((e) => e.id === 'clock');
     expect(clock).toHaveLength(10);
-    expect(clock[0]!.at).toBe(3000 + 50_000);
+    expect(clock[0]!.at).toBe(start + 50_000);
     expect(out.filter((e) => e.id === 'end')).toHaveLength(1);
   });
 });

@@ -20,7 +20,7 @@
     "voice": "Risposte a voce",
     "voiceHint": "Puoi sempre scrivere la risposta con la tastiera.",
     "rules": "Come si gioca",
-    "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: all'inizio vedi solo la prima lettera, la seconda arriva dopo il tempo di leggere la definizione, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre.",
+    "rulesText": "Hai {{seconds}} secondi. Leggi la definizione e trova la parola: a ogni parola il tempo resta fermo mentre leggi (la barra sotto la definizione), poi riparte. All'inizio vedi solo la prima lettera, poi ne compare una ogni {{interval}} secondi, ma l'ultima resta nascosta. Rispondi a voce o scrivendo. Se sbagli non perdi niente, ma il tempo scorre.",
     "challenges": "Sfide con gli amici",
     "account": "Account",
     "friends": "Amici",
