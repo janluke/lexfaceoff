@@ -431,7 +431,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
               pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
                 solved={playerScore(s.players[i]!).solved} active={isActive} big={wide}
-                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} />}>
+                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} chipAlign={p === 0 ? 'left' : 'right'} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
           );
