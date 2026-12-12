@@ -12,4 +12,6 @@ export interface MatchController {
   local: number[];
   submit(text: string): SubmitResult;
   quit(): void;
+  /** Duel stopped before the extra word: the player who gets it continues. */
+  resume(): void;
 }

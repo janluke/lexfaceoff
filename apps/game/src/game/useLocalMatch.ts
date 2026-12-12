@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  createMatch, forfeit, startMatch, submit, tick,
+  createMatch, forfeit, resume, startMatch, submit, tick,
   type Deck, type MatchState, type SubmitResult,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from './controller';
@@ -36,6 +36,9 @@ export function useLocalMatch(opts: LocalMatchOptions): MatchController {
       const r = submit(ref.current, deck, text, Date.now());
       update(r.state);
       return r.result;
+    },
+    resume() {
+      update(resume(ref.current, deck, Date.now()));
     },
     quit() {
       update(forfeit(ref.current, ref.current.active));

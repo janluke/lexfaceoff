@@ -5,7 +5,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold } from '@expo-google-fonts/lexend';
-import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from '@expo-google-fonts/inter';
 import { useTranslation } from 'react-i18next';
 import { buildDeck, compareScores, decideMatch, playerScore, prefixDeck, type Curve, type MatchState } from '@lexfaceoff/game-core';
 import { getQuizzes, quizzesByShortIds } from '@lexfaceoff/quiz-data';
@@ -182,6 +182,7 @@ function Main() {
   // Fonts are bundled with the app; if loading fails we still render with system fonts.
   const [fontsLoaded, fontError] = useFonts({
     Lexend_600SemiBold, Lexend_700Bold, Lexend_800ExtraBold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold,
+    Inter_700Bold, Inter_800ExtraBold,
   });
 
   useEffect(() => {

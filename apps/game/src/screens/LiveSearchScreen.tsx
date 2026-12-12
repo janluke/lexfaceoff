@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   player: { alignItems: 'center', gap: 6, width: 120 },
   playerName: { color: colors.text, fontFamily: fonts.displaySemi, fontSize: 17, maxWidth: 120 },
   accepted: { color: colors.good, fontFamily: fonts.bodySemi, fontSize: 13 },
-  ringText: { color: colors.text, fontFamily: fonts.display, fontSize: 20, fontVariant: ['tabular-nums'] },
+  ringText: { color: colors.text, fontFamily: fonts.clockSmall, fontSize: 20, fontVariant: ['tabular-nums'] },
   ripples: { width: 200, height: 200, alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', width: 140, height: 140, borderRadius: 70, borderWidth: 2, borderColor: colors.accentLine },
 });
