@@ -48,6 +48,8 @@
     "score": "{{count}} parole",
     "score_one": "{{count}} parola",
     "score_other": "{{count}} parole",
+    "leading": "In vantaggio",
+    "lastAt": "ultima risposta a",
     "handOver": "Passa il dispositivo a {{name}}",
     "extraWord": {
       "title": "{{name}} gioca un'altra parola",

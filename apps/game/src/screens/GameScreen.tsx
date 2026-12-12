@@ -5,7 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
-  clockRunning, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
+  clockRunning, compareScores, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState, type Score,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
@@ -404,6 +404,12 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
     </View>
   ) : null;
 
+  // Who would win if the match ended now: more words, then more time left at the last solved word.
+  const leader = (() => {
+    const [a, b] = s.players.map((p) => playerScore(p)) as [Score, Score];
+    const c = compareScores(a, b);
+    return c > 0 ? 0 : c < 0 ? 1 : null;
+  })();
   const playing = s.phase === 'playing';
   const showBoard = s.phase !== 'countdown';
   const translate = pos.interpolate({ inputRange: [0, 1], outputRange: [0, (wide ? half.w : half.h) + gap] });
@@ -424,7 +430,8 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
               pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
-                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
+                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide}
+                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
           );
