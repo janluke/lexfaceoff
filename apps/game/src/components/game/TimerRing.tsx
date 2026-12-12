@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { colors, fonts } from '../../theme';
 import { nativeDriver, prefersReducedMotion } from '../motion';
+import { FixedDigits } from '../FixedDigits';
 
 /**
  * Ring that empties continuously, with seconds and smaller hundredths; under 10 s it turns red and
@@ -35,8 +36,8 @@ export function TimerRing({ ms: msProp, running = false, total, color, size = 15
       </Svg>
       <View style={[StyleSheet.absoluteFill, styles.center]}>
         <Animated.View style={[styles.digits, { transform: [{ scale: pulse }] }]}>
-          <Text style={[styles.num, { fontSize: size * 0.32, color: low ? colors.bad : colors.text }]}>{secs}</Text>
-          <Text style={[styles.num, styles.small, { fontSize: Math.max(11, size * 0.15), color: low ? colors.bad : colors.soft }]}>,{hundredths}</Text>
+          <FixedDigits text={String(secs)} fontSize={size * 0.32} style={[styles.num, { color: low ? colors.bad : colors.text }]} />
+          <FixedDigits text={`,${hundredths}`} fontSize={Math.max(11, size * 0.15)} style={[styles.num, styles.small, { color: low ? colors.bad : colors.soft }]} />
         </Animated.View>
         {!!caption && <Text style={styles.caption}>{caption}</Text>}
       </View>
@@ -62,7 +63,7 @@ function useLiveMs(ms: number, running: boolean): number {
 
 const styles = StyleSheet.create({
   digits: { flexDirection: 'row', alignItems: 'baseline' },
-  small: { fontFamily: fonts.display, fontVariant: ['tabular-nums'] },
+  small: { fontFamily: fonts.display },
   center: { alignItems: 'center', justifyContent: 'center' },
   num: { fontFamily: fonts.displayHeavy, lineHeight: undefined, includeFontPadding: false },
   caption: { color: colors.muted, fontFamily: fonts.body, fontSize: 12, marginTop: 2 },

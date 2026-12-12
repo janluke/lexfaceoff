@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ACCEPT_MS, liveRatingWindow, type MatchServerMsg } from '@lexfaceoff/game-core';
 import { Button, Monogram, Muted, Notice, Screen, ScreenHeader } from '../components/ui';
 import { nativeDriver, prefersReducedMotion } from '../components/motion';
+import { FixedDigits } from '../components/FixedDigits';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
 import { searchOpponent, type Search } from '../game/duels';
 import { playSound } from '../sound';
@@ -172,7 +173,7 @@ function CountdownRing({ fraction, label }: { fraction: number; label: string })
           strokeDasharray={`${CIRC} ${CIRC}`} strokeDashoffset={CIRC * (1 - Math.max(0, Math.min(1, fraction)))} strokeLinecap="round"
           transform={`rotate(-90 ${RING / 2} ${RING / 2})`} />
       </Svg>
-      <Text style={[styles.ringText, low && { color: colors.bad }]}>{label}</Text>
+      <FixedDigits text={label} fontSize={20} style={[styles.ringText, low && { color: colors.bad }]} />
     </View>
   );
 }
@@ -223,7 +224,7 @@ const styles = StyleSheet.create({
   player: { alignItems: 'center', gap: 6, width: 120 },
   playerName: { color: colors.text, fontFamily: fonts.displaySemi, fontSize: 17, maxWidth: 120 },
   accepted: { color: colors.good, fontFamily: fonts.bodySemi, fontSize: 13 },
-  ringText: { color: colors.text, fontFamily: fonts.display, fontSize: 20, fontVariant: ['tabular-nums'] },
+  ringText: { color: colors.text, fontFamily: fonts.display },
   ripples: { width: 200, height: 200, alignItems: 'center', justifyContent: 'center' },
   ring: { position: 'absolute', width: 140, height: 140, borderRadius: 70, borderWidth: 2, borderColor: colors.accentLine },
 });
