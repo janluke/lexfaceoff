@@ -9,7 +9,7 @@ import { Leaderboard } from '../components/Leaderboard';
 import { ShareButtons } from '../components/ShareButtons';
 import type { ChallengeEntry } from '../game/api';
 
-const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
+const secs = (ms: number) => (ms / 1000).toFixed(1);
 
 /** End of a match: score (or winner), record, ranking of a challenge, actions, words played. */
 export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, shareUrl, againLabel, footer, leaderboard }: {

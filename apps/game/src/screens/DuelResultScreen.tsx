@@ -10,7 +10,7 @@ import { colors, fonts, PLAYER_COLORS, space } from '../theme';
 import { getDuel, type DuelDetail } from '../game/duels';
 import { signed } from './RandomOpponentSection';
 
-const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
+const secs = (ms: number) => (ms / 1000).toFixed(1);
 
 /**
  * Result of a duel in differita: right after your game (the opponent may not have played yet)

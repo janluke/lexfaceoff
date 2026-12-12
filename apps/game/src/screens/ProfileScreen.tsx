@@ -82,7 +82,7 @@ export function ProfileScreen({ bests, onBack }: { bests: Bests; onBack: () => v
   }
 
   const adult = isAdult(me.birthDate);
-  const avg = stats?.avgSolveMs == null ? '—' : (stats.avgSolveMs / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 });
+  const avg = stats?.avgSolveMs == null ? '—' : (stats.avgSolveMs / 1000).toFixed(1);
   return (
     <Screen>
       <ScreenHeader title={t('profile.title')} onBack={onBack} />
