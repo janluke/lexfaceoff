@@ -3,9 +3,10 @@
  * Lo stesso codice gira nell'app (single player, duello sullo stesso dispositivo)
  * e sul server (duello online), così le regole restano una sola.
  *
- * Modello: ogni giocatore ha un orologio (60 s). Il turno ha una parola: la prima
- * lettera è visibile; la seconda compare dopo il tempo di lettura della definizione
- * (`readingDelayMs`), poi se ne rivela una ogni `revealIntervalMs`, l'ultima mai.
+ * Modello: ogni giocatore ha un orologio (60 s). Il turno ha una parola: compare con la
+ * prima lettera visibile e c'è un tempo di lettura della definizione (`readingDelayMs`)
+ * a orologio fermo, come in TV quando il presentatore la legge. Poi l'orologio riparte e
+ * si rivela una lettera ogni `revealIntervalMs`, l'ultima mai.
  * Risposta giusta: l'orologio si ferma, breve pausa che mostra la parola, poi il turno
  * passa all'avversario (in single player resta allo stesso giocatore) con una parola nuova.
  * Risposta sbagliata: nessuna penalità, il tempo continua a scorrere.
@@ -59,7 +60,9 @@ export interface CurrentWord {
   quiz: GameQuiz;
   /** Ordine di rivelazione delle lettere (esclusa la prima). */
   order: number[];
-  /** Istante (ms) in cui la parola è comparsa. */
+  /** Instant (ms) the word appeared, with its clue. */
+  shownAt: number;
+  /** Instant (ms) the reading time ends: the clock and the letter reveal start here. */
   startedAt: number;
   wrong: number;
 }
@@ -128,7 +131,20 @@ export function startMatch(s: MatchState, now: number): MatchState {
 export function remainingMs(s: MatchState, i: number, now: number): number {
   const p = s.players[i]!;
   if (s.phase !== 'playing' || i !== s.active || !s.word) return p.remainingMs;
-  return Math.max(0, p.remainingMs - (now - s.word.startedAt));
+  return Math.max(0, p.remainingMs - Math.max(0, now - s.word.startedAt));
+}
+
+/** Whether the clock of player `i` is counting down at `now` (not during the reading time). */
+export function clockRunning(s: MatchState, i: number, now: number): boolean {
+  return s.phase === 'playing' && i === s.active && !!s.word && now >= s.word.startedAt;
+}
+
+/** Progress (0–1) of the reading time of the current word, or null when it is not running. */
+export function readingProgress(s: MatchState, now: number): number | null {
+  const w = s.word;
+  if (s.phase !== 'playing' || !w || now >= w.startedAt) return null;
+  const total = w.startedAt - w.shownAt;
+  return total > 0 ? Math.max(0, (now - w.shownAt) / total) : null;
 }
 
 /** Tempo trascorso sulla parola corrente. */
@@ -141,12 +157,8 @@ export function wordElapsedMs(s: MatchState, now: number): number {
 export function currentMask(s: MatchState, now: number): (string | null)[] | null {
   if (!s.word) return null;
   if (s.phase !== 'playing') return [...s.word.quiz.word];
-  const vis = wordVisible(s.rules, s.word, wordElapsedMs(s, now));
+  const vis = visiblePositions({ order: s.word.order }, wordElapsedMs(s, now), s.rules.revealIntervalMs);
   return maskWord(s.word.quiz.word, vis);
-}
-
-function wordVisible(rules: MatchRules, w: CurrentWord, elapsedMs: number): Set<number> {
-  return visiblePositions({ order: w.order }, elapsedMs, rules.revealIntervalMs, readingDelayMs(w.quiz.clue, rules));
 }
 
 /** Prossimo istante in cui lo stato cambia da solo (per timer e allarmi del server). */
@@ -172,19 +184,21 @@ function beginWord(s: MatchState, deck: Deck, at: number): MatchState {
   const deckIndex = s.nextDeckIndex;
   const quiz = deck(deckIndex);
   const order = planReveal(quiz.word.length, seededRandom((s.seed ^ Math.imul(deckIndex + 1, 0x9e3779b1)) >>> 0)).order;
+  const startedAt = at + readingDelayMs(quiz.clue, s.rules);
   return {
     ...s,
     phase: 'playing',
     phaseUntil: null,
     nextDeckIndex: deckIndex + 1,
-    word: { deckIndex, quiz, order, startedAt: at, wrong: 0 },
+    word: { deckIndex, quiz, order, shownAt: at, startedAt, wrong: 0 },
   };
 }
 
 function closeWord(s: MatchState, outcome: WordOutcome, at: number): { s: MatchState; result: WordResult } {
   const w = s.word!;
-  const elapsed = Math.min(at - w.startedAt, s.players[s.active]!.remainingMs);
-  const revealed = wordVisible(s.rules, w, elapsed).size;
+  // An answer during the reading time costs no time.
+  const elapsed = Math.min(Math.max(0, at - w.startedAt), s.players[s.active]!.remainingMs);
+  const revealed = visiblePositions({ order: w.order }, elapsed, s.rules.revealIntervalMs).size;
   const result: WordResult = { quizId: w.quiz.id, word: w.quiz.word, outcome, ms: elapsed, revealed, wrong: w.wrong };
   const players = s.players.map((p, i) => {
     if (i !== s.active) return p;

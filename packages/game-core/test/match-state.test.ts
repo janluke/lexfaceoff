@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildDeck, compareScores, createMatch, currentMask, nextDeadline, playerScore, remainingMs,
+  buildDeck, clockRunning, compareScores, createMatch, currentMask, nextDeadline, playerScore, readingDelayMs, readingProgress, remainingMs,
   startMatch, submit, tick, type GameQuiz,
 } from '../src';
 
@@ -13,8 +13,11 @@ const pool: GameQuiz[] = [
 ];
 const deck = buildDeck(pool, 42);
 
+/** Match without reading time, so that the clock tests stay simple (reading has its own tests). */
+const NO_READING = { readingMsPerChar: 0, readingMinMs: 0 };
+
 function started(players = 1, now = 0) {
-  const s = createMatch({ players: Array.from({ length: players }, (_, i) => ({ id: `p${i}`, name: `P${i}` })), seed: 7 });
+  const s = createMatch({ players: Array.from({ length: players }, (_, i) => ({ id: `p${i}`, name: `P${i}` })), seed: 7, rules: NO_READING });
   return tick(startMatch(s, now), deck, now + 3000); // fine del countdown
 }
 
@@ -35,12 +38,32 @@ describe('partita', () => {
     expect(late[len - 1]).toBeNull();
   });
 
-  it('la seconda lettera compare dopo il tempo di lettura della definizione', () => {
+  it('tempo di lettura a orologio fermo, poi una lettera ogni 2 s', () => {
     const long: GameQuiz = { id: 'l', word: 'abate', clue: 'Guida una comunità di monaci benedettini', level: 2 };
     const s = tick(startMatch(createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }), 0), () => long, 3000);
-    expect(currentMask(s, 3000 + 1999)!.filter(Boolean)).toHaveLength(1);
-    expect(currentMask(s, 3000 + 2000)!.filter(Boolean)).toHaveLength(2);
-    expect(currentMask(s, 3000 + 4000)!.filter(Boolean)).toHaveLength(3);
+    const read = readingDelayMs(long.clue, s.rules);
+    expect(read).toBe(2000); // 40 characters × 50 ms
+    expect(clockRunning(s, 0, 3000 + read - 1)).toBe(false);
+    expect(remainingMs(s, 0, 3000 + read - 1)).toBe(60_000);
+    expect(readingProgress(s, 3000 + read / 2)).toBeCloseTo(0.5);
+    expect(readingProgress(s, 3000 + read)).toBeNull();
+    expect(clockRunning(s, 0, 3000 + read)).toBe(true);
+    expect(remainingMs(s, 0, 3000 + read + 1000)).toBe(59_000);
+    expect(currentMask(s, 3000 + read + 1999)!.filter(Boolean)).toHaveLength(1);
+    expect(currentMask(s, 3000 + read + 2000)!.filter(Boolean)).toHaveLength(2);
+  });
+
+  it('risposta durante la lettura: nessun tempo speso', () => {
+    const s0 = tick(startMatch(createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }), 0), deck, 3000);
+    const { state, result } = submit(s0, deck, s0.word!.quiz.word, 3500);
+    expect(result).toBe('correct');
+    expect(state.players[0]!.remainingMs).toBe(60_000);
+  });
+
+  it('lettura proporzionale alla definizione, con minimo e massimo', () => {
+    const rules = createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }).rules;
+    expect(readingDelayMs('Bisestile', rules)).toBe(1500);
+    expect(readingDelayMs('x'.repeat(200), rules)).toBe(4000);
   });
 
   it('errore senza penalità, il tempo scorre', () => {

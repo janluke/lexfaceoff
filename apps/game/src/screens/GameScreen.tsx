@@ -5,7 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
-  currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
+  clockRunning, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
@@ -248,8 +248,41 @@ function WordBoard({ s, now, width, compact, split, glow, fade }: {
       <View style={[styles.clueBox, split && styles.clueBoxSplit, { height: compact ? CLUE_BOX_COMPACT : CLUE_BOX }]}>
         <Animated.Text style={[styles.clue, { fontSize: size, lineHeight: Math.round(size * 1.34), opacity: fade ?? 1 }]} numberOfLines={3}
           accessibilityLiveRegion="polite">{clue}</Animated.Text>
+        {s.word && <ReadingBar s={s} now={now} color={glow} />}
       </View>
     </View>
+  );
+}
+
+/**
+ * Reading time of a new word (clock stopped, as when the TV host reads the definition):
+ * a thin bar along the bottom of the definition box fills up, then fades out as the clock starts.
+ */
+function ReadingBar({ s, now, color }: { s: MatchState; now: number; color: string }) {
+  const w = s.word!;
+  const reading = s.phase === 'playing' && now < w.startedAt;
+  const fill = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+  const total = w.startedAt - w.shownAt;
+  const left = reading ? w.startedAt - now : 0;
+  useEffect(() => {
+    if (!reading || total <= 0) return;
+    fill.setValue(Math.min(1, Math.max(0, 1 - left / total)));
+    opacity.setValue(1);
+    const run = Animated.sequence([
+      Animated.timing(fill, { toValue: 1, duration: left, easing: Easing.linear, useNativeDriver: false }),
+      Animated.timing(opacity, { toValue: 0, duration: prefersReducedMotion() ? 0 : 200, useNativeDriver: false }),
+    ]);
+    run.start();
+    return () => run.stop();
+    // One run per word: `now` moves every frame and the animation follows on its own,
+    // so the end of the reading time must not restart (or stop) it.
+  }, [w.deckIndex, w.startedAt]);
+  return (
+    <Animated.View pointerEvents="none" style={[styles.readingTrack, { opacity }]}
+      accessibilityRole="progressbar" accessibilityElementsHidden={!reading}>
+      <Animated.View style={[styles.readingFill, { backgroundColor: color, width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
+    </Animated.View>
   );
 }
 
@@ -285,7 +318,7 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
         </View>
       </View>
       <View style={{ alignItems: 'center' }}>
-        <TimerRing ms={remainingMs(s, 0, now)} running={s.phase === 'playing'} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
+        <TimerRing ms={remainingMs(s, 0, now)} running={clockRunning(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
       </View>
       {s.phase === 'countdown' ? (
         <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
@@ -375,7 +408,7 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               muted={i === me} topLeft={topLeft} pillLeft={wide && p === 0}
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
-              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={s.phase === 'playing' && i === s.active} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
+              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
                 solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
@@ -470,6 +503,8 @@ const styles = StyleSheet.create({
   countdown: { fontFamily: fonts.displayHeavy, fontSize: 72, textAlign: 'center' },
   board: { alignItems: 'center', gap: 14, alignSelf: 'stretch' },
   clueBox: { alignSelf: 'stretch', backgroundColor: colors.panel, borderRadius: radius.xl, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
+  readingTrack: { position: 'absolute', left: 18, right: 18, bottom: 10, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.10)', overflow: 'hidden' },
+  readingFill: { height: '100%', borderRadius: 2 },
   clueBoxSplit: { backgroundColor: 'rgba(13,11,30,0.92)' },
   clue: { color: colors.text, fontFamily: fonts.bodyMedium, textAlign: 'center' },
   note: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },
