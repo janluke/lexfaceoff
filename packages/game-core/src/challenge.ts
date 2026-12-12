@@ -1,12 +1,12 @@
 /**
- * Sfide asincrone: controllo e punteggio della partita inviata dal client.
- * Il server non vede la partita in diretta, quindi verifica almeno che le parole siano
- * quelle della sfida, nell'ordine giusto, e che i tempi stiano nei 60 secondi.
+ * Controllo e punteggio di una partita da solo giocata sul dispositivo e mandata dal client, quando
+ * diventa una sfida per gli amici ("Sfida un amico" dai risultati). Le partite in differita online
+ * (duelli, sfide, tornei) invece si giocano sul server e non passano di qui (vedi run.ts).
  */
 import type { WordOutcome } from './match-state';
 
 export interface EntryWord {
-  /** Id breve del quiz (vedi quiz-data shortId). */
+  /** Id del quiz (completo: resta sul server). */
   q: string;
   outcome: WordOutcome;
   ms: number;

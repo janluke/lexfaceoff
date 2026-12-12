@@ -26,3 +26,19 @@ export function quizzesByShortIds(ids: readonly string[], lang: Lang = 'it'): Ga
   const map = new Map(getQuizzes(lang).map((q) => [shortId(q.id), q]));
   return ids.map((s) => map.get(s)).filter((q): q is GameQuiz => !!q);
 }
+
+/**
+ * Quizzes by id, in order. Ids are full ids (they contain the word: server only); rows stored
+ * before full ids used the short id, still resolved here (first match, short ids can collide).
+ */
+export function quizzesByIds(ids: readonly string[], lang: Lang = 'it'): GameQuiz[] {
+  const all = getQuizzes(lang);
+  const full = new Map(all.map((q) => [q.id, q]));
+  let short: Map<string, GameQuiz> | null = null;
+  return ids.map((id) => {
+    const q = full.get(id);
+    if (q || id.includes('-')) return q;
+    short ??= new Map(all.map((x) => [shortId(x.id), x] as [string, GameQuiz]).reverse());
+    return short.get(id);
+  }).filter((q): q is GameQuiz => !!q);
+}

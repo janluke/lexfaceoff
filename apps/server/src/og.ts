@@ -42,11 +42,6 @@ export async function ogFor(url: URL, db: () => Pool | null): Promise<OgText> {
       const { rows } = await pool.query('SELECT u.name FROM profile p JOIN "user" u ON u.id = p.user_id WHERE p.friend_code = $1', [amico.toUpperCase()]);
       if (rows[0]) return { title: `${rows[0].name} ti invita su LexFaceOff`, description: 'Diventate amici e sfidatevi a colpi di parole. Si gioca nel browser, niente da installare.' };
     }
-    // Sfida senza server: nome e punteggio stanno nel link.
-    const n = q.get('n'), w = q.get('w');
-    if (n && w && q.get('q')) {
-      return { title: `${n.slice(0, 24)} ti sfida a LexFaceOff`, description: `Record da battere: ${parole(Number(w) || 0)} in 60 secondi. Stesse parole per te: riesci a fare meglio?` };
-    }
   } catch {
     /* anteprima generica */
   }

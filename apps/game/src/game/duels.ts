@@ -1,4 +1,4 @@
-import type { Curve, EntryWord, MatchClientMsg, MatchServerMsg } from '@lexfaceoff/game-core';
+import type { Curve, MatchClientMsg, MatchServerMsg } from '@lexfaceoff/game-core';
 import { call, getToken } from './api';
 import { serverUrl } from './online';
 
@@ -8,12 +8,13 @@ export interface Level { rating: number; games: number; wins: number; draws: num
 export interface DuelScore { solved: number; tiebreakMs: number; abandoned?: boolean }
 export interface DuelOpponent { id: string; name: string; rating: number; solved?: number | null }
 
-/** A duel you can play now: the words and, if known, who you are playing against. */
+/** A duel you can play now: the game on the server (never the words) and who you are playing against. */
 export interface DuelStart {
   id: string;
   kind: 'random' | 'friend' | 'challenge';
   curve: Curve;
-  quizIds: string[];
+  /** The game played on the server (see useRunMatch). */
+  runId: string;
   /** null while a random duel waits for someone to take it. */
   opponent: DuelOpponent | null;
 }
@@ -41,10 +42,14 @@ export interface DuelItem {
   inProgress: boolean;
 }
 
+/** Outcome and time of one word (the word itself is in `quizzes`, same position). */
+export interface PlayedWord { outcome: 'solved' | 'timeout'; ms: number }
+
 export interface DuelDetail extends DuelItem {
-  quizIds?: string[];
-  myWords?: EntryWord[];
-  theirWords?: EntryWord[];
+  /** The duel's words, once you have played. */
+  quizzes?: { word: string; clue: string }[];
+  myWords?: PlayedWord[];
+  theirWords?: PlayedWord[];
   rating: Omit<Level, 'week'>;
 }
 
@@ -82,9 +87,6 @@ export const startFriendDuel = (friendId: string) => call<DuelStart>('/api/duels
 export const playDuel = (id: string) => call<DuelStart>(`/api/duels/${id}/play`, { method: 'POST', body: {} });
 /** Declines a friend duel or a challenge, or withdraws a challenge you sent (before it's accepted). */
 export const declineDuel = (id: string) => call(`/api/duels/${id}/decline`, { method: 'POST', body: {} });
-/** Sends your game; `abandoned` when you left it before the end (you lose unless the opponent abandons too). */
-export const submitDuel = (id: string, words: EntryWord[], abandoned = false) =>
-  call<DuelScore>(`/api/duels/${id}/entry`, { method: 'POST', body: { words, abandoned } });
 
 export type SearchStatus = 'connecting' | 'searching' | 'found' | 'error';
 

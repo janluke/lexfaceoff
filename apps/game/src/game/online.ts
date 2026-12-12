@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import type { ClientMsg, Curve, ServerMsg } from '@lexfaceoff/game-core';
+import type { ClientMsg, RunClientMsg, RunServerMsg, ServerMsg } from '@lexfaceoff/game-core';
 
 /** Indirizzo del server dei duelli: EXPO_PUBLIC_SERVER_URL, o il server locale in sviluppo. */
 export function serverUrl(): string | null {
@@ -13,18 +13,24 @@ export function serverUrl(): string | null {
   return null;
 }
 
-export interface Connection {
-  send(msg: ClientMsg): void;
+export interface Connection<Out = ClientMsg> {
+  send(msg: Out): void;
   close(): void;
   /** Differenza stimata tra orologio del server e locale, in ms. */
   offset(): number;
 }
 
-/** Connessione WebSocket alla stanza, con riconnessione automatica e stima dello scarto di orologio. */
-export function connectRoom(code: string, pid: string, name: string, token: string | null, mic: boolean, handlers: {
-  onMessage(msg: ServerMsg): void;
+type Pong = { t: 'pong'; c: number; s: number };
+type Closing = { t: 'error'; code: string };
+
+/**
+ * WebSocket al server con riconnessione automatica e stima dello scarto di orologio (ping/pong).
+ * `hello` è il primo messaggio a ogni (ri)connessione, se serve.
+ */
+function connectSocket<In extends { t: string }, Out>(path: string, hello: Out | null, handlers: {
+  onMessage(msg: In): void;
   onStatus(s: 'connecting' | 'open' | 'closed' | 'error', detail?: string): void;
-}): Connection {
+}): Connection<Out> {
   const base = serverUrl()!.replace(/^http/, 'ws');
   let ws: WebSocket | null = null;
   let closed = false;
@@ -35,32 +41,35 @@ export function connectRoom(code: string, pid: string, name: string, token: stri
 
   const open = () => {
     handlers.onStatus('connecting');
-    ws = new WebSocket(`${base}/api/rooms/${code}/ws${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+    ws = new WebSocket(`${base}${path}`);
     ws.onopen = () => {
       retries = 0;
       handlers.onStatus('open');
-      ws!.send(JSON.stringify({ t: 'hello', pid, name, mic } satisfies ClientMsg));
-      const ping = () => ws?.readyState === 1 && ws.send(JSON.stringify({ t: 'ping', c: Date.now() } satisfies ClientMsg));
+      if (hello) ws!.send(JSON.stringify(hello));
+      const ping = () => ws?.readyState === 1 && ws.send(JSON.stringify({ t: 'ping', c: Date.now() }));
       ping();
       pingTimer = setInterval(ping, 5000);
     };
     ws.onmessage = (e) => {
-      const msg = JSON.parse(String(e.data)) as ServerMsg;
+      const msg = JSON.parse(String(e.data)) as In | Pong;
       if (msg.t === 'pong') {
+        const p = msg as Pong;
         const now = Date.now();
-        const rtt = now - msg.c;
+        const rtt = now - p.c;
         if (rtt <= bestRtt * 1.5) { // tieni le misure con il ritardo più basso
           bestRtt = Math.min(bestRtt, rtt);
-          offset = msg.s - (msg.c + rtt / 2);
+          offset = p.s - (p.c + rtt / 2);
         }
         return;
       }
-      if (msg.t === 'error' && (msg.code === 'full' || msg.code === 'not-found')) closed = true;
-      handlers.onMessage(msg);
+      const code = (msg as unknown as Closing).code;
+      if (msg.t === 'error' && (code === 'full' || code === 'not-found' || code === 'forbidden')) closed = true;
+      handlers.onMessage(msg as In);
     };
-    ws.onclose = () => {
+    ws.onclose = (e) => {
       if (pingTimer) clearInterval(pingTimer);
-      if (closed) return handlers.onStatus('closed');
+      // 4000: another connection replaced this one.
+      if (closed || e.code === 4000) return handlers.onStatus('closed');
       if (retries++ < 8) setTimeout(open, Math.min(4000, 500 * retries));
       else handlers.onStatus('error', 'disconnected');
     };
@@ -77,4 +86,22 @@ export function connectRoom(code: string, pid: string, name: string, token: stri
     },
     offset: () => offset,
   };
+}
+
+const tokenQuery = (token: string | null) => (token ? `?token=${encodeURIComponent(token)}` : '');
+
+/** Connessione WebSocket alla stanza di un duello dal vivo. */
+export function connectRoom(code: string, pid: string, name: string, token: string | null, mic: boolean, handlers: {
+  onMessage(msg: ServerMsg): void;
+  onStatus(s: 'connecting' | 'open' | 'closed' | 'error', detail?: string): void;
+}): Connection {
+  return connectSocket<ServerMsg, ClientMsg>(`/api/rooms/${code}/ws${tokenQuery(token)}`, { t: 'hello', pid, name, mic }, handlers);
+}
+
+/** Connessione WebSocket a una partita in differita giocata sul server (duello, sfida, torneo). */
+export function connectRun(runId: string, token: string | null, handlers: {
+  onMessage(msg: RunServerMsg): void;
+  onStatus(s: 'connecting' | 'open' | 'closed' | 'error', detail?: string): void;
+}): Connection<RunClientMsg> {
+  return connectSocket<RunServerMsg, RunClientMsg>(`/api/runs/${runId}/ws${tokenQuery(token)}`, null, handlers);
 }

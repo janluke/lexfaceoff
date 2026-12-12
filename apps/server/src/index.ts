@@ -4,12 +4,13 @@ import { normalizeUsername, roomCode, type Curve } from '@lexfaceoff/game-core';
 import type { Env } from './env';
 import { cors, json } from './http';
 import { authOptions } from './auth-config';
-import { createChallenge, getChallenge, myChallenges, submitEntry, type User } from './challenges';
+import { createChallenge, getChallenge, myChallenges, playChallenge, type User } from './challenges';
 import { guardAuthRequest, onlineStats, profileHooks, requireAccount, usernameAvailable, type SessionUser } from './account';
 import { blockUser, listBlocked, myVideoStatus, reportUser, unblockUser } from './safety';
 import { iceServers } from './turn';
 import { ogFor, rewriteOg } from './og';
-import { acceptChallenge, cancelSeek, declineDuel, getDuel, getRating, myDuels, playDuel, startChallenge, startFriendDuel, startRandomDuel, submitDuelEntry } from './duels';
+import { acceptChallenge, cancelSeek, declineDuel, getDuel, getRating, myDuels, playDuel, startChallenge, startFriendDuel, startRandomDuel } from './duels';
+import { runOpener, runOwner } from './runs';
 import { onlinePlayers } from './players';
 import {
   acceptFriend, addFriend, closeInvite, friendsOverview, markInviteSeen, removeFriend, sendInvites, setHidePresence,
@@ -17,11 +18,12 @@ import {
 import { hub, presenceMap, pushTo } from './live';
 import { dismissNotification, listNotifications, markNotificationsSeen } from './notifications';
 import {
-  cancelTournament, createTournamentFor, editTournament, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
-  submitMatchEntry,
+  cancelTournament, createTournamentFor, editTournament, getTournament, myTournaments, playTournamentMatch, respondToInvite, startLiveMatch,
+  startTournament,
 } from './tournaments';
 
 export { DuelRoom } from './duel-room';
+export { SoloRun } from './solo-run';
 export { UserHub } from './live';
 export { Matchmaker } from './matchmaker';
 
@@ -94,11 +96,22 @@ export default {
       const room = path.match(/^\/api\/rooms\/([A-Z2-9]{4,8})\/ws$/);
       const matchmaking = path === '/api/matchmaking/ws';
       const liveSocket = path === '/api/live';
-      const token = room || liveSocket || matchmaking ? url.searchParams.get('token') : null;
+      const runSocket = path.match(/^\/api\/runs\/([a-z0-9]{20})\/ws$/);
+      const token = room || liveSocket || matchmaking || runSocket ? url.searchParams.get('token') : null;
       const check = await requireAccount(auth, token ? new Headers({ Authorization: `Bearer ${token}` }) : req.headers);
       if (!check.ok) return json({ error: check.error }, { status: check.status }, h);
       const user: User = check.user;
       const send = (r: { status: number; body: unknown }) => json(r.body, { status: r.status }, h);
+      const openRun = runOpener(env);
+
+      // ---- Games in differita played on the server: only their owner may connect ----
+      if (runSocket) {
+        if (req.headers.get('Upgrade') !== 'websocket') return json({ error: 'websocket-expected' }, { status: 426 }, h);
+        if ((await runOwner(pool, runSocket[1]!)) !== user.id) return json({ error: 'not-found' }, { status: 404 }, h);
+        const headers = new Headers(req.headers);
+        headers.set('X-User-Id', user.id);
+        return env.SOLO_RUN.get(env.SOLO_RUN.idFromName(runSocket[1]!)).fetch(new Request(req, { headers }));
+      }
 
       // ---- Live channel: friends' presence and real-time invites (UserHub, one per user) ----
       if (liveSocket) {
@@ -234,16 +247,15 @@ export default {
           const body = await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
           if (body.mode === 'random') return send(await startRandomDuel(pool, user, body.range, paired));
           if (body.mode === 'challenge') return send(await startChallenge(pool, user, body.to, paired));
-          if (body.mode === 'friend') return send(await startFriendDuel(pool, user, body.friendId));
+          if (body.mode === 'friend') return send(await startFriendDuel(pool, openRun, user, body.friendId));
           return json({ error: 'bad-request' }, { status: 400 }, h);
         }
-        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|accept|decline|entry))?$/);
+        const d = path.match(/^\/api\/duels\/([a-z0-9]{12})(?:\/(play|accept|decline))?$/);
         if (d && !d[2] && req.method === 'GET') return send(await getDuel(pool, user, d[1]!));
         if (d && d[2] && req.method === 'POST') {
-          if (d[2] === 'play') return send(await playDuel(pool, user, d[1]!));
+          if (d[2] === 'play') return send(await playDuel(pool, openRun, user, d[1]!));
           if (d[2] === 'accept') return send(await acceptChallenge(pool, user, d[1]!, paired));
-          if (d[2] === 'decline') return send(await declineDuel(pool, user, d[1]!, paired));
-          return send(await submitDuelEntry(pool, user, d[1]!, await req.json<Record<string, unknown>>().catch(() => ({}))));
+          return send(await declineDuel(pool, user, d[1]!, paired));
         }
         return json({ error: 'not-found' }, { status: 404 }, h);
       }
@@ -253,7 +265,7 @@ export default {
         const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
         if (path === '/api/tournaments' && req.method === 'GET') return json(await myTournaments(pool, user), {}, h);
         if (path === '/api/tournaments' && req.method === 'POST') return send(await createTournamentFor(pool, user, body));
-        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel|edit)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry|\/live)?)?$/);
+        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel|edit)|\/matches\/(r\d{1,2}-\d{1,2})(\/play|\/live))?$/);
         if (!t) return json({ error: 'not-found' }, { status: 404 }, h);
         const [, id, action, matchId, entry] = t as unknown as [string, string, string?, string?, string?];
         if (!action && !matchId && req.method === 'GET') return send(await getTournament(pool, user, id));
@@ -263,8 +275,7 @@ export default {
           if (action === 'edit') return send(await editTournament(pool, user, id, body));
           return send(await cancelTournament(pool, user, id));
         }
-        if (matchId && !entry && req.method === 'GET') return send(await getMatchToPlay(pool, user, id, matchId));
-        if (matchId && entry === '/entry' && req.method === 'POST') return send(await submitMatchEntry(pool, user, id, matchId, body));
+        if (matchId && entry === '/play' && req.method === 'POST') return send(await playTournamentMatch(pool, openRun, user, id, matchId));
         if (matchId && entry === '/live' && req.method === 'POST') {
           // Live: a duel room reserved to the two players, then the usual live invite to the opponent.
           const r = await startLiveMatch(pool, user, id, matchId, async (uids) => {
@@ -296,18 +307,14 @@ export default {
         return json(await myChallenges(pool, user), {}, h);
       }
       if (path === '/api/challenges' && req.method === 'POST') {
-        const body = await req.json<{ curve?: string }>().catch(() => ({} as { curve?: string }));
-        return json(await createChallenge(pool, user, body.curve), {}, h);
+        return send(await createChallenge(pool, user, await req.json<Record<string, unknown>>().catch(() => ({}))));
       }
-      const m = path.match(/^\/api\/challenges\/([a-z0-9]{6,16})(\/entries)?$/);
+      const m = path.match(/^\/api\/challenges\/([a-z0-9]{6,16})(\/play)?$/);
       if (m && !m[2] && req.method === 'GET') {
         const c = await getChallenge(pool, m[1]!, user);
         return c ? json(c, {}, h) : json({ error: 'not-found' }, { status: 404 }, h);
       }
-      if (m && m[2] && req.method === 'POST') {
-        const r = await submitEntry(pool, m[1]!, user, await req.json<Record<string, unknown>>().catch(() => ({})));
-        return json(r.body, { status: r.status }, h);
-      }
+      if (m && m[2] && req.method === 'POST') return send(await playChallenge(pool, openRun, user, m[1]!));
       return json({ error: 'not-found' }, { status: 404 }, h);
     } catch (e) {
       // Internal error (e.g. database unreachable): JSON response with CORS, so the app can show it.

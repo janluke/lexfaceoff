@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Room, callActive, nextRevealDeadline, playerScore, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
-import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
+import { getQuizzes } from '@lexfaceoff/quiz-data';
 import { Pool } from 'pg';
 import type { Env } from './env';
 import { videoAllowed } from './safety';
@@ -204,7 +204,7 @@ export class DuelRoom extends DurableObject<Env> {
       const score = playerScore(m.players[i]!);
       return {
         uid: p.uid ?? '', solved: score.solved, tiebreakMs: score.tiebreakMs,
-        words: m.players[i]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: Math.round(r.ms) })),
+        words: m.players[i]!.results.map((r) => ({ q: r.quizId, outcome: r.outcome, ms: Math.round(r.ms) })),
       };
     });
     const winner = m.winner === null ? null : room.snap.players[m.winner]?.uid;

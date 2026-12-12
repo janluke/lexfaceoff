@@ -16,13 +16,15 @@
     "bindings": [
       { "name": "DUEL_ROOM", "class_name": "DuelRoom" },
       { "name": "MATCHMAKER", "class_name": "Matchmaker" },
-      { "name": "USER_HUB", "class_name": "UserHub" }
+      { "name": "USER_HUB", "class_name": "UserHub" },
+      { "name": "SOLO_RUN", "class_name": "SoloRun" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["DuelRoom"] },
     { "tag": "v2-user-hub", "new_sqlite_classes": ["UserHub"] },
-    { "tag": "v3-matchmaker", "new_sqlite_classes": ["Matchmaker"] }
+    { "tag": "v3-matchmaker", "new_sqlite_classes": ["Matchmaker"] },
+    { "tag": "v4-solo-run", "new_sqlite_classes": ["SoloRun"] }
   ],
   "hyperdrive": [
     {
