@@ -67394,40 +67394,6 @@
   "createdAt": "2026-12-10T05:51:16.906Z"
  },
  {
-  "id": "it-femminuccia-c32fc3",
-  "lang": "it",
-  "word": "femminuccia",
-  "norm": "femminuccia",
-  "length": 11,
-  "pos": [
-   "noun"
-  ],
-  "clue": "Si dà a un maschietto che piange per un graffio",
-  "targetLevel": 2,
-  "sense": "bambina; maschio pauroso (scherzoso)",
-  "difficulty": {
-   "level": 2,
-   "score": 0.32,
-   "lexical": 0.529,
-   "clueRating": 2
-  },
-  "zipf": 3.95,
-  "deMauro": false,
-  "verification": {
-   "pattern": "f _ _ m _ _ _ c _ i _",
-   "solved": true,
-   "solvedFirst": true,
-   "otherFullAnswers": [],
-   "ruleIssues": []
-  },
-  "sources": [
-   "wiktionary"
-  ],
-  "model": "claude-opus-5-5",
-  "batch": "lotto-002",
-  "createdAt": "2026-12-10T05:51:16.906Z"
- },
- {
   "id": "it-intensita-b5e033",
   "lang": "it",
   "word": "intensità",

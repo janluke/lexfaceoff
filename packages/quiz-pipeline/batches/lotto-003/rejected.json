@@ -9591,5 +9591,21 @@
    }
   ],
   "alternatives": []
+ },
+ {
+  "word": "lumaca",
+  "reason": "tolta: 'si dà a' usato al posto di 'si dà del/della' (sembra che si regali la cosa)",
+  "candidates": [
+   {
+    "clue": "La si dà a chi arriva sempre ultimo",
+    "verification": {
+     "pattern": "l _ _ a _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ]
  }
 ]

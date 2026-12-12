@@ -9605,5 +9605,21 @@
     }
    }
   ]
+ },
+ {
+  "word": "femminuccia",
+  "reason": "tolta: 'si dà a' usato al posto di 'si dà del/della' (sembra che si regali la cosa)",
+  "candidates": [
+   {
+    "clue": "Si dà a un maschietto che piange per un graffio",
+    "verification": {
+     "pattern": "f _ _ m _ _ _ c _ i _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ]
  }
 ]
