@@ -2,8 +2,8 @@
 // (janluke/puzzle-game-proto, src/speech.js): open vocabulary, and the answer counts only if one of the
 // alternatives (interim ones included) is exactly the word. No candidate list: whatever is said is
 // transcribed as itself, so similar or made-up words don't turn into the answer.
-// On Chrome/Edge the on-device model is used when its Italian pack is installed; otherwise the
-// browser's cloud service transcribes the audio.
+// By default the browser's cloud service transcribes the audio. On Chrome/Edge the player can download
+// the on-device Italian pack in the settings and choose it instead (see offlineState/installOffline).
 import type { VoiceCallbacks, VoiceSession } from './types';
 import { MIC_DENIED } from './types';
 
@@ -32,7 +32,11 @@ interface Recognition {
 interface RecognitionClass {
   new (): Recognition;
   available?(opts: { langs: string[]; processLocally: boolean }): Promise<string>;
+  install?(opts: { langs: string[]; processLocally: boolean }): Promise<boolean>;
 }
+
+/** State of the on-device recognizer for Italian: 'unsupported' where the browser can't run one. */
+export type OfflineVoiceState = 'unsupported' | 'unavailable' | 'downloadable' | 'downloading' | 'available';
 
 function recognitionClass(): RecognitionClass | null {
   if (typeof window === 'undefined') return null;
@@ -42,20 +46,35 @@ function recognitionClass(): RecognitionClass | null {
 
 export const webSpeechSupported = !!recognitionClass();
 
-/** True if the browser can recognize Italian on the device (no audio sent to a server). */
-async function localAvailable(cls: RecognitionClass): Promise<boolean> {
+const LOCAL_OPTS = { langs: [LANG], processLocally: true };
+
+/** Whether the Italian on-device pack can be used, downloaded or is being downloaded. */
+export async function offlineState(): Promise<OfflineVoiceState> {
+  const cls = recognitionClass();
+  if (!cls?.available || !cls.install) return 'unsupported';
   try {
-    return (await cls.available?.({ langs: [LANG], processLocally: true })) === 'available';
+    const state = await cls.available(LOCAL_OPTS);
+    return state === 'available' || state === 'downloadable' || state === 'downloading' ? state : 'unavailable';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+/** Downloads the Italian on-device pack (~60 MB). Must be called from a user gesture. */
+export async function installOffline(): Promise<boolean> {
+  try {
+    return (await recognitionClass()?.install?.(LOCAL_OPTS)) === true;
   } catch {
     return false;
   }
 }
 
-export async function openWebSpeech(cb: VoiceCallbacks): Promise<VoiceSession> {
+/** `offline`: use the on-device pack (the player chose it in the settings); falls back to the cloud if it's gone. */
+export async function openWebSpeech(cb: VoiceCallbacks, offline = false): Promise<VoiceSession> {
   const cls = recognitionClass();
   if (!cls) throw new Error('Web Speech API not supported');
   cb.onStatus('loading');
-  const local = await localAvailable(cls);
+  const local = offline && (await offlineState()) === 'available';
 
   let wanted = false; // listening requested (between listen() and pause()/close())
   let running = false; // the recognizer is started (between start() and onend)

@@ -1,12 +1,13 @@
 // Genera un lotto di quiz con Claude e li verifica.
 // Uso: pnpm generate --batch lotto-003 --count 400 [--seed 1] [--model claude-opus-5-5]
-//        [--solver-model <come --model>] [--effort low] [--solver-effort low] [--levels 1,2,3,4,5]
-//        [--clues 1] [--no-batch-api] [--no-factcheck] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
+//        [--solver-model <come --model>] [--effort low] [--solver-effort low] [--factcheck-effort medium] [--levels 1,2,3,4,5]
+//        [--clues 1] [--lexicon <file.jsonl>] [--spread] [--second-clue] [--vosk-vocab <file>] [--no-batch-api] [--no-factcheck] [--internal-examples 30] [--datasets <cartella>] [--out <cartella>] [--dry-run]
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createClient, type Effort } from '../claude';
 import { LEXICON_PATH, OUT_DIR, PACKAGE_DIR, datasetsDir, parseArgs } from '../config';
-import { readLexicon, usedWords, writeBatch } from '../output';
-import { runPipeline, selectWords } from '../pipeline';
+import { readLexicon, savedQuizzes, usedWords, writeBatch } from '../output';
+import { runPipeline, selectSecondClues, selectWords } from '../pipeline';
 import { generationSystem, generationUser } from '../prompts';
 import { HOUSE_EXAMPLES, loadInternalExamples } from '../style';
 
@@ -25,9 +26,20 @@ const levels = str('levels', '1,2,3,4,5').split(',').map(Number);
 const batchApi = args['no-batch-api'] !== true;
 const outDir = str('out', join(OUT_DIR, batch));
 
-const lexicon = readLexicon(LEXICON_PATH);
-const exclude = usedWords([join(PACKAGE_DIR, 'batches')]);
-const words = selectWords(lexicon, count, seed, exclude, levels);
+const lexicon = readLexicon(str('lexicon', LEXICON_PATH));
+const secondClue = args['second-clue'] === true;
+// New words skip every word already tried; second clues start from the words already in the game.
+const exclude = secondClue ? new Set<string>() : usedWords([join(PACKAGE_DIR, 'batches')]);
+// The game drops answers the offline voice model can't recognize (scripts/build-quiz-data.mjs):
+// skip them here so we don't pay for quizzes that would be thrown away.
+const vocabPath = str('vosk-vocab', join(PACKAGE_DIR, '../../data/vosk-small-it-vocab.txt'));
+if (existsSync(vocabPath)) {
+  const vocab = new Set(readFileSync(vocabPath, 'utf8').split('\n'));
+  for (const e of lexicon) if (!vocab.has(e.word.toLowerCase())) exclude.add(e.norm);
+} else console.warn(`Vosk vocabulary not found (${vocabPath}): run \`pnpm model\` to skip unrecognizable words`);
+const words = secondClue
+  ? selectSecondClues(lexicon, savedQuizzes(join(PACKAGE_DIR, 'batches')), count, seed, exclude, levels)
+  : selectWords(lexicon, count, seed, exclude, levels, args.spread === true);
 
 let datasets: string | undefined;
 try {
@@ -59,6 +71,8 @@ const res = await runPipeline(words, {
   clues,
   batchApi,
   factcheck: args['no-factcheck'] !== true,
+  // Jan 2026-12-12: the fact check runs with medium reasoning (low lets too many errors through).
+  factcheckEffort: str('factcheck-effort', 'medium') as Effort,
   log: (m) => console.log(m),
 });
 
@@ -69,8 +83,8 @@ const report = writeBatch({
   tried: words.length,
   startedAt: t0,
   details: [
-    `Origine: definizioni scritte da Claude, livelli richiesti ${levels.join(', ')} (seme ${seed})`,
-    `Modelli: ${model} effort ${effort}; verifica ${solverModel} effort ${solverEffort}; ${clues} definizioni per parola${batchApi ? '; API batch (metà prezzo)' : ''}`,
+    `Origine: ${secondClue ? 'seconde definizioni per parole già nel gioco, ' : ''}definizioni scritte da Claude, livelli richiesti ${levels.join(', ')} (seme ${seed})`,
+    `Modelli: ${model} effort ${effort}; verifica ${solverModel} effort ${solverEffort}; fatti effort ${str('factcheck-effort', 'medium')}; ${clues} definizioni per parola${batchApi ? '; API batch (metà prezzo)' : ''}`,
     `Esempi di stile: ${HOUSE_EXAMPLES.length} della casa + ${examples.length - HOUSE_EXAMPLES.length} interni (non salvati)`,
   ],
 });

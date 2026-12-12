@@ -1,5 +1,5 @@
-/** Parti del discorso ammesse nel gioco. */
-export type Pos = 'noun' | 'adj' | 'verb' | 'adv';
+/** Parts of speech allowed in the game ('name' = famous proper name: person, place, character...). */
+export type Pos = 'noun' | 'adj' | 'verb' | 'adv' | 'name';
 
 export interface Gloss {
   pos: Pos;
@@ -23,6 +23,10 @@ export interface LexiconEntry {
   /** Etichette di registro trovate nel Wikizionario (volgare, arcaico, regionale...). */
   flags: string[];
   sources: Array<'wiktionary' | 'wikidata'>;
+  /** Proper names only: who or what the name refers to (Wikidata label and description). */
+  referent?: string;
+  /** Proper names only: Wikidata item id, for attribution and deduplication. */
+  wikidata?: string;
 }
 
 export interface Difficulty {
@@ -55,6 +59,8 @@ export interface Quiz {
   verification: Verification;
   /** Fonti del lemma (per attribuzione). */
   sources: Array<'wiktionary' | 'wikidata'>;
+  /** Proper names only: who or what the name refers to. */
+  referent?: string;
   model: string;
   batch: string;
   createdAt: string;

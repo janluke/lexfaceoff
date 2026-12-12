@@ -19,6 +19,8 @@ export const BLOCKING_FLAGS = ['vulgar', 'offensive', 'derogatory'];
 const TRACKED_FLAGS = new Set([...BLOCKING_FLAGS, 'obsolete', 'archaic', 'rare', 'regional', 'dialectal', 'literary', 'slang']);
 
 const BAD_GLOSS = /definizione mancante|approfondimento|citazioni|aggiungila tu/i;
+/** Glosses that only point to another form ("plurale di ricciuto"): such entries are inflected forms. */
+const INFLECTION_GLOSS = /^(plurale|femminile|maschile|singolare|participio|gerundio|forma)\b[^,;]* di\b/i;
 
 export function cleanGloss(g: string): string {
   return g
@@ -171,6 +173,7 @@ export async function buildLexicon(opts: BuildOptions): Promise<{ entries: Lexic
   let blocked = 0;
   for (const a of map.values()) {
     if (a.glosses.length === 0) continue;
+    if (a.glosses.every((g) => INFLECTION_GLOSS.test(g.text))) continue;
     if (!a.hasCleanSense) {
       blocked++;
       continue;

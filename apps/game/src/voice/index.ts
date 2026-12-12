@@ -3,7 +3,18 @@
 import type { GameQuiz } from '@lexfaceoff/game-core';
 import { MIC_DENIED, type MicPermission, type VoiceCallbacks, type VoiceSession } from './types';
 import { openVosk, voskHintsForQuiz, voskHintsOpen, voskSupported } from './vosk';
-import { openWebSpeech, webSpeechSupported } from './webspeech';
+import { installOffline, offlineState, openWebSpeech, webSpeechSupported, type OfflineVoiceState } from './webspeech';
+
+export type { OfflineVoiceState };
+/** State of the on-device recognizer (Chrome/Edge): offered in the settings as an alternative to the cloud one. */
+export const offlineVoiceState = (): Promise<OfflineVoiceState> => offlineState();
+export const installOfflineVoice = installOffline;
+
+/** The player's choice in the settings: on-device recognizer instead of the browser's cloud one. */
+let useOffline = false;
+export function setOfflineVoice(enabled: boolean) {
+  useOffline = enabled;
+}
 
 export const voiceSupported = webSpeechSupported || voskSupported;
 /** Words to pass to listen(): only Vosk needs them (its vocabulary); the Web Speech API is open. */
@@ -61,7 +72,7 @@ export async function openVoice(cb: VoiceCallbacks): Promise<VoiceSession> {
   if (webSpeechSupported) {
     // The permission is granted for the origin; the Web Speech API opens the microphone itself.
     releaseMic();
-    return openWebSpeech(cb);
+    return openWebSpeech(cb, useOffline);
   }
   return openVosk(cb, takeStream);
 }

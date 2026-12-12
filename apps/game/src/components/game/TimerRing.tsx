@@ -4,13 +4,23 @@ import Svg, { Circle, Line } from 'react-native-svg';
 import { colors, fonts } from '../../theme';
 import { nativeDriver, prefersReducedMotion } from '../motion';
 
+/** Width of the hundredths tab outside the ring, as a share of the ring's size. */
+const TAB_OUT = 0.72;
+
+/** Total width of a TimerRing of this size: the ring plus the hundredths tab on its right. */
+export function timerWidth(size: number): number {
+  return size + Math.round(size * TAB_OUT);
+}
+
 /**
- * Ring that empties continuously, with seconds and smaller hundredths; under 10 s it turns red and
- * the number pulses each second. While `running`, the time counts down on its own every frame from
- * the last `ms` received, so the hundredths flow without redrawing the whole screen.
+ * Ring that empties continuously with only the seconds inside, as big as the ring allows; the
+ * hundredths sit in a tab that comes out of the ring's right side (as on the TV show). Under 10 s
+ * ring and digits turn red and the seconds pulse each second. While `running`, the time counts down
+ * on its own every frame from the last `ms` received, so the hundredths flow without redrawing the
+ * whole screen.
  */
-export function TimerRing({ ms: msProp, running = false, total, color, size = 150, stroke = 10, active = true, caption, markMs }: {
-  ms: number; running?: boolean; total: number; color: string; size?: number; stroke?: number; active?: boolean; caption?: string;
+export function TimerRing({ ms: msProp, running = false, total, color, size = 150, stroke = 10, active = true, markMs }: {
+  ms: number; running?: boolean; total: number; color: string; size?: number; stroke?: number; active?: boolean;
   /** A notch across the ring at this time (duel: time left at the last solved word). */
   markMs?: number | null;
 }) {
@@ -28,9 +38,16 @@ export function TimerRing({ ms: msProp, running = false, total, color, size = 15
     Animated.spring(pulse, { toValue: 1, useNativeDriver: nativeDriver, speed: 14, bounciness: 8 }).start();
   }, [secs, low, pulse]);
   const ringColor = low ? colors.bad : color;
+  const tabH = Math.round(size * 0.5);
+  const tabOut = Math.round(size * TAB_OUT);
   return (
-    <View style={{ width: size, height: size }} accessibilityRole="timer" accessibilityLabel={`${Math.ceil(ms / 1000)} s`}>
-      <Svg width={size} height={size} style={{ transform: [{ rotate: '-90deg' }] }}>
+    <View style={{ width: timerWidth(size), height: size }} accessibilityRole="timer" accessibilityLabel={`${Math.ceil(ms / 1000)} s`}>
+      <View style={[styles.tab, { left: size / 2, top: (size - tabH) / 2, width: size / 2 + tabOut, height: tabH,
+        borderTopRightRadius: tabH / 2, borderBottomRightRadius: tabH / 2, paddingRight: Math.round(tabH * 0.34) }]}>
+        <Text style={[styles.num, styles.small, { fontSize: Math.round(size * 0.27), color: low ? colors.bad : colors.soft }]}>.{hundredths}</Text>
+      </View>
+      <Svg width={size} height={size} style={{ position: 'absolute', left: 0, top: 0, transform: [{ rotate: '-90deg' }] }}>
+        <Circle cx={size / 2} cy={size / 2} r={size / 2 - 1} fill={colors.clockFace} />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.line} strokeWidth={stroke} fill="none" />
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={ringColor} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={`${circ} ${circ}`} strokeDashoffset={circ * (1 - frac)} opacity={active ? 1 : 0.55} />
@@ -42,12 +59,10 @@ export function TimerRing({ ms: msProp, running = false, total, color, size = 15
             stroke={colors.white} strokeWidth={2.5} strokeLinecap="round" />;
         })()}
       </Svg>
-      <View style={[StyleSheet.absoluteFill, styles.center]}>
-        <Animated.View style={[styles.digits, { transform: [{ scale: pulse }] }]}>
-          <Text style={[styles.num, { fontSize: size * 0.3, color: low ? colors.bad : colors.text }]}>{secs}</Text>
-          <Text style={[styles.num, styles.small, { fontSize: Math.max(10, size * 0.15), color: low ? colors.bad : colors.soft }]}>.{hundredths}</Text>
+      <View style={[styles.center, { position: 'absolute', left: 0, top: 0, width: size, height: size }]}>
+        <Animated.View style={{ transform: [{ scale: pulse }] }}>
+          <Text style={[styles.num, styles.secs, { fontSize: Math.round(size * (secs >= 10 ? 0.5 : 0.56)), color: low ? colors.bad : colors.text }]}>{secs}</Text>
         </Animated.View>
-        {!!caption && <Text style={styles.caption}>{caption}</Text>}
       </View>
     </View>
   );
@@ -70,9 +85,12 @@ function useLiveMs(ms: number, running: boolean): number {
 }
 
 const styles = StyleSheet.create({
-  digits: { flexDirection: 'row', alignItems: 'baseline' },
+  secs: { letterSpacing: -0.5 },
   small: { fontFamily: fonts.clockSmall },
+  tab: {
+    position: 'absolute', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end',
+    backgroundColor: colors.clockFace, borderWidth: 1.5, borderLeftWidth: 0, borderColor: colors.line,
+  },
   center: { alignItems: 'center', justifyContent: 'center' },
   num: { fontFamily: fonts.clock, fontVariant: ['tabular-nums'], lineHeight: undefined, includeFontPadding: false },
-  caption: { color: colors.muted, fontFamily: fonts.body, fontSize: 12, marginTop: 2 },
 });

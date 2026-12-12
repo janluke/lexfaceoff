@@ -1,0 +1,7 @@
+livello,parola,lettere,definizione,significato,livello_richiesto,livello_definizione,zipf,prima_risposta_giusta,id,verifica_fatti,nota_fatti
+1,tutto,5,Lo punta al casinò chi rischia ogni fiche,"l'intero, ogni cosa",1,1,6.46,true,it-tutto-1f5637,,
+1,serata,6,A Sanremo ce n'è una dedicata alle cover,"periodo della sera, spettacolo serale",1,1,4.96,true,it-serata-de8ed3,,
+1,dato,4,Si dice di fatto quando è certo e incontestabile,informazione nota,1,2,5.62,true,it-dato-20c178,,
+2,fatta,5,Gente della stessa pasta: della stessa,"specie, genere (di persone)",2,2,5.39,true,it-fatta-4052b7,,
+2,passo,5,"Lo Stelvio lo è, e collega due valli",valico montano,1,2,5.12,true,it-passo-c1de41,,
+2,perdere,7,Lo fa chi lascia per strada la testa o la pazienza,"non avere più, smarrire",2,2,5.3,true,it-perdere-260802,,

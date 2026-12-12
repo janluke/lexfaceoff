@@ -9,9 +9,15 @@ Genera i quiz di LexFaceOff (definizione + parola) con Claude, a partire da dati
    trattini né maiuscole, scarta forme flesse e voci solo volgari/offensive. Tiene le parole con frequenza
    Zipf ≥ 1,5 nei sottotitoli OpenSubtitles (FrequencyWords) o presenti nel Vocabolario di base De Mauro.
    Risultato: `data/lexicon-it.jsonl` (circa 24.500 parole, non versionato).
+   Con `--min-zipf 0` tiene anche le parole rare (usato dal lotto 006, quando le parole comuni erano finite).
+   Le voci che hanno solo glosse del tipo "plurale di..." vengono scartate come forme flesse.
 2. **Scelta delle parole**: ogni parola riceve un livello richiesto (1–5), lo stesso numero di parole per livello.
    Per il livello t si usano parole di difficoltà lessicale t o t-1, con seme fisso. Le parole già presenti
    in `batches/` non vengono riproposte.
+   Si scartano anche le parole che il modello vocale offline non conosce (`data/vosk-small-it-vocab.txt`, da `pnpm model`
+   nella radice): `pnpm quizzes` le toglierebbe comunque dall'archivio.
+   Con `--spread` i livelli richiesti (`--levels`) si assegnano a turno, senza guardare la difficoltà lessicale:
+   serve quando le parole rimaste sono tutte rare o tutte nomi propri, per non finire tutte ai livelli alti.
 3. **Generazione**: Claude riceve 20 parole per richiesta, con le glosse dei dizionari come riferimento
    (da non copiare), e scrive una definizione (due con `--clues 2`) in stile televisivo al livello richiesto,
    seguendo una scala con esempi (`LEVEL_GUIDE` in `src/prompts.ts`): dal livello 1 "chiara ma non scontata"
@@ -42,7 +48,7 @@ pnpm --filter @lexfaceoff/quiz-pipeline prepare-lexicon
 pnpm --filter @lexfaceoff/quiz-pipeline generate --batch prova --count 50
 ```
 
-Opzioni di `generate`: `--count`, `--seed`, `--model` (default `claude-opus-5-5`), `--solver-model`,
+Opzioni di `generate`: `--count`, `--lexicon`, `--spread`, `--second-clue`, `--vosk-vocab`, `--seed`, `--model` (default `claude-opus-5-5`), `--solver-model`,
 `--effort` e `--solver-effort` (default `low`), `--clues` (1 o 2, default 1), `--no-batch-api`, `--internal-examples` (default 30),
 `--concurrency` (default 4), `--out`, `--dry-run` (stampa il prompt senza chiamare l'API).
 
@@ -54,6 +60,30 @@ Ogni lotto scrive `quizzes.json`, `rejected.json` (con i motivi), `review.csv` (
 
 La chiave viene passata esplicitamente al client e l'indirizzo dell'API è fisso a `https://api.anthropic.com`
 (si può cambiare con `LEXFACEOFF_ANTHROPIC_BASE_URL`).
+
+## Nomi famosi
+
+`pnpm prepare-names` interroga Wikidata (CC0) per Paesi, città, comuni, fiumi, isole, mitologia, personaggi biblici e
+letterari e persone famose (italiane e di una quarantina di Paesi), e scrive `data/names-it.jsonl`. La notorietà si
+stima dal numero di edizioni di Wikipedia che hanno una voce (soglie in `NAME_CLASSES`, `src/names.ts`). Per le
+persone la risposta è il cognome; se più voci hanno lo stesso nome, il referente è la più nota. A Claude arriva il
+referente (`refersTo`) e scarta i nomi che un giocatore adulto italiano non conoscerebbe. Servono la rete verso
+query.wikidata.org (dietro un proxy: `NODE_USE_ENV_PROXY=1`); i risultati restano in cache in `data/wikidata/`.
+
+```bash
+pnpm --filter @lexfaceoff/quiz-pipeline prepare-names
+pnpm --filter @lexfaceoff/quiz-pipeline generate --batch nomi-001 --lexicon data/names-it.jsonl --spread --levels 1,2,3,4 --count 20000
+```
+
+## Seconde definizioni
+
+`generate --second-clue` sceglie parole che nei lotti hanno già esattamente un quiz (senza dubbi aperti della verifica
+dei fatti), prima le più comuni, e chiede a Claude una definizione nuova che arrivi alla parola da un'altra strada.
+Il quiz nuovo ha un id diverso ma la stessa parola: chi divide l'archivio deve tenere insieme i quiz della stessa parola.
+
+```bash
+pnpm --filter @lexfaceoff/quiz-pipeline generate --batch seconde-001 --second-clue --levels 1,2,3 --count 10000
+```
 
 ## Verifica dei fatti
 

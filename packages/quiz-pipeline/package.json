@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "prepare-lexicon": "tsx src/cli/prepare.ts",
+    "prepare-names": "tsx src/cli/prepare-names.ts",
     "generate": "tsx src/cli/generate.ts",
     "factcheck": "tsx src/cli/factcheck.ts",
     "apply-factcheck": "tsx src/cli/apply-factcheck.ts",

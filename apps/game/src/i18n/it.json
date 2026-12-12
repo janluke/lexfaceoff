@@ -49,7 +49,10 @@
     "score_one": "{{count}} parola",
     "score_other": "{{count}} parole",
     "leading": "In vantaggio",
-    "lastAt": "ultima risposta a",
+    "answersAt_one": "risposta a",
+    "answersAt_other": "risposte a",
+    "answersAtA11y_one": "{{count}} risposta, l'ultima a {{time}}",
+    "answersAtA11y_other": "{{count}} risposte, l'ultima a {{time}}",
     "handOver": "Passa il dispositivo a {{name}}",
     "extraWord": {
       "title": "{{name}} gioca un'altra parola",
@@ -60,9 +63,6 @@
       "continue": "Continua",
       "waiting": "{{name}} sta per continuare…"
     },
-    "words_one": "parola",
-    "words_other": "parole",
-    "seconds": "secondi",
     "voiceUnavailable": "Voce non disponibile: rispondi con la tastiera",
     "listeningPaused": "Microfono in pausa",
     "keyboard": "Tastiera",
@@ -365,7 +365,14 @@
     "sound": "Suoni",
     "soundHint": "Effetti brevi in partita, sui pulsanti e per le notifiche.",
     "account": "Account",
-    "accountSub": "Profilo, esci, elimina l'account"
+    "accountSub": "Profilo, esci, elimina l'account",
+    "offlineVoice": "Riconoscitore offline",
+    "offlineVoiceHint": "Riconosce la voce su questo dispositivo, senza inviare l'audio online. Va scaricato una volta (circa 60 MB).",
+    "offlineVoiceDownload": "Scarica",
+    "offlineVoiceDownloading": "Download in corso…",
+    "offlineVoiceReady": "Scaricato. Se lo disattivi si usa il riconoscitore online del browser.",
+    "offlineVoiceUnavailable": "Questo browser non ha un riconoscitore offline per l'italiano.",
+    "offlineVoiceFailed": "Download non riuscito. Riprova."
   },
   "profile": {
     "title": "Profilo",
