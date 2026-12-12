@@ -64,6 +64,8 @@ export interface OnlineTournamentDetail {
   /** Round robin: the deadline of every match, set when the tournament starts. */
   endsAt: string | null;
   status: OnlineTournamentStatus;
+  /** You organize it and no match has been played yet: the format can still change. */
+  formatEditable: boolean;
   organizer: { id: string; name: string; me: boolean };
   myStatus: 'invited' | 'joined' | 'declined';
   createdAt: string;
@@ -92,6 +94,9 @@ export const organizeTournament = (body: { name: string; format: TournamentForma
 export const joinTournament = (id: string) => call(`/api/tournaments/${id}/join`, { method: 'POST', body: {} });
 export const declineTournament = (id: string) => call(`/api/tournaments/${id}/decline`, { method: 'POST', body: {} });
 export const startTournament = (id: string) => call(`/api/tournaments/${id}/start`, { method: 'POST', body: {} });
+/** Organizer only: the name at any time, the format (with its timing) while no match has been played. */
+export const editTournament = (id: string, body: { name: string; format?: TournamentFormat; matchHours?: number; durationDays?: number }) =>
+  call(`/api/tournaments/${id}/edit`, { method: 'POST', body });
 export const cancelTournament = (id: string) => call(`/api/tournaments/${id}/cancel`, { method: 'POST', body: {} });
 export const getMatchToPlay = (id: string, matchId: string) => call<MatchToPlay>(`/api/tournaments/${id}/matches/${matchId}`);
 export const submitMatchEntry = (id: string, matchId: string, words: unknown[]) =>

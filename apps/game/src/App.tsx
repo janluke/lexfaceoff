@@ -52,6 +52,7 @@ import { LocalTournamentFormScreen } from './tournaments/LocalTournamentFormScre
 import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
 import { OrganizeTournamentScreen } from './tournaments/OrganizeTournamentScreen';
 import { OnlineTournamentScreen } from './tournaments/OnlineTournamentScreen';
+import { EditOnlineTournamentScreen } from './tournaments/EditOnlineTournamentScreen';
 import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
 import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
 import { setSoundEnabled } from './sound';
@@ -84,6 +85,7 @@ type Screen =
   | { kind: 'onlineTournaments' }
   | { kind: 'organizeTournament' }
   | { kind: 'onlineTournament'; id: string }
+  | { kind: 'editOnlineTournament'; id: string }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string; saved?: 'saving' | 'saved' | string };
 
@@ -418,8 +420,12 @@ function Main() {
   } else if (screen.kind === 'organizeTournament') {
     body = <OrganizeTournamentScreen onBack={() => setScreen({ kind: 'onlineTournaments' })}
       onCreated={(id) => setScreen({ kind: 'onlineTournament', id })} />;
+  } else if (screen.kind === 'editOnlineTournament') {
+    const back = () => setScreen({ kind: 'onlineTournament', id: screen.id });
+    body = <EditOnlineTournamentScreen id={screen.id} onBack={back} onSaved={back} />;
   } else if (screen.kind === 'onlineTournament') {
     body = <OnlineTournamentScreen id={screen.id} onBack={() => setScreen({ kind: 'onlineTournaments' })}
+      onEdit={(id) => setScreen({ kind: 'editOnlineTournament', id })}
       onPlay={(tid, mid) => startOnlineTournamentMatch(tid, mid)}
       onLive={async (tid, mid) => {
         const r = await startLiveMatch(tid, mid);

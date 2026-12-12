@@ -6,8 +6,8 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Check, Play, Radio, Trophy, X } from 'lucide-react-native';
-import { Body, Button, Card, Label, ListRow, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
+import { Check, Pencil, Play, Radio, Trophy, X } from 'lucide-react-native';
+import { Body, Button, Card, IconButton, Label, ListRow, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
 import { colors, space } from '../theme';
 import { ApiError, getMe } from '../game/api';
 import {
@@ -16,9 +16,11 @@ import {
 import { nameOf, roundLabel, Standings, TournamentView } from './TournamentView';
 import { timeLeft } from './OnlineTournamentsScreen';
 
-export function OnlineTournamentScreen({ id, onBack, onPlay, onLive }: {
+export function OnlineTournamentScreen({ id, onBack, onEdit, onPlay, onLive }: {
   id: string;
   onBack: () => void;
+  /** Organizer: change the name and, before the first match, the format. */
+  onEdit: (id: string) => void;
   /** Play one of your matches (in differita, on the match's words). */
   onPlay: (tournamentId: string, matchId: string) => Promise<void> | void;
   /** Play it live instead: waiting room with the opponent, who gets an invite. */
@@ -94,7 +96,8 @@ export function OnlineTournamentScreen({ id, onBack, onPlay, onLive }: {
 
   return (
     <Screen footer={footer}>
-      <ScreenHeader title={d.name} onBack={onBack} />
+      <ScreenHeader title={d.name} onBack={onBack} right={d.organizer.me && d.status !== 'cancelled'
+        ? <IconButton icon={Pencil} label={t('tournaments.edit')} size={40} onPress={() => onEdit(d.id)} /> : undefined} />
       <Muted>{sub}</Muted>
       {error && <Notice tone="error">{error}</Notice>}
 
