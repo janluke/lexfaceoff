@@ -100,7 +100,65 @@ describe('partita', () => {
     expect(s.last!.result.outcome).toBe('timeout');
   });
 
-  it('duello: il turno passa solo con la risposta giusta, chi finisce il tempo perde', () => {
+  it('duello: chi inizia finisce il tempo in parità, l\'altro ne indovina un\'altra e vince', () => {
+    let s = started(2);
+    s = submit(s, deck, s.word!.quiz.word, 5000).state; // P0: 58 s left
+    s = tick(s, deck, 5000 + s.rules.feedbackMs);
+    const t1 = 5000 + s.rules.feedbackMs;
+    s = submit(s, deck, s.word!.quiz.word, t1 + 10_000).state; // P1: 50 s left
+    s = tick(s, deck, t1 + 10_000 + s.rules.feedbackMs);
+    expect(s.active).toBe(0);
+    const end0 = nextDeadline(s)!;
+    s = tick(s, deck, end0);
+    // Equal words: P1 gets one more word, after the pause, with the time it has left.
+    expect(s.phase).toBe('feedback');
+    expect(s.overtime).toBe(true);
+    expect(s.active).toBe(1);
+    expect(s.winner).toBeNull();
+    expect(s.last!.result.outcome).toBe('timeout');
+    s = tick(s, deck, end0 + s.rules.feedbackMs);
+    expect(s.phase).toBe('playing');
+    expect(remainingMs(s, 1, end0 + s.rules.feedbackMs)).toBe(50_000);
+    const r = submit(s, deck, s.word!.quiz.word, end0 + s.rules.feedbackMs + 20_000);
+    expect(r.result).toBe('correct');
+    expect(r.state.phase).toBe('over');
+    expect(r.state.winner).toBe(1);
+    expect(playerScore(r.state.players[1]!).solved).toBe(2);
+  });
+
+  it('duello, spareggio: se l\'altro non indovina vince chi aveva più tempo all\'ultima parola', () => {
+    const play = (p0ms: number, p1ms: number) => {
+      let s = started(2);
+      s = submit(s, deck, s.word!.quiz.word, 3000 + p0ms).state;
+      let at = 3000 + p0ms + s.rules.feedbackMs;
+      s = tick(s, deck, at);
+      s = submit(s, deck, s.word!.quiz.word, at + p1ms).state;
+      at += p1ms + s.rules.feedbackMs;
+      s = tick(s, deck, at);
+      s = tick(s, deck, nextDeadline(s)!); // P0 runs out of time
+      s = tick(s, deck, nextDeadline(s)!); // pause, then P1's extra word
+      s = tick(s, deck, nextDeadline(s)!); // P1 runs out of time too
+      return s;
+    };
+    const faster0 = play(2000, 9000);
+    expect(faster0.phase).toBe('over');
+    expect(faster0.winner).toBe(0);
+    expect(faster0.players[1]!.remainingMs).toBe(0);
+    expect(play(9000, 2000).winner).toBe(1);
+  });
+
+  it('duello: nessuno indovina nulla = pareggio', () => {
+    let s = started(2);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.overtime).toBe(true);
+    s = tick(s, deck, nextDeadline(s)!);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.phase).toBe('over');
+    expect(s.winner).toBeNull();
+    expect(s.players.map((p) => p.remainingMs)).toEqual([0, 0]);
+  });
+
+  it('duello: il turno passa solo con la risposta giusta, chi finisce il tempo con una parola in meno perde', () => {
     let s = started(2);
     s = submit(s, deck, 'boh', 4000).state;
     expect(s.active).toBe(0);

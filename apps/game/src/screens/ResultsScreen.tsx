@@ -32,7 +32,16 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
   const rest = useEntrance(150);
 
   let headline = t('results.title');
-  if (duel && state.winner !== null) headline = t('results.winner', { name: state.players[state.winner]!.name });
+  // Duel decided on equal words (the extra word was not solved): say why, and show the times.
+  const level = duel && playerScore(state.players[0]!).solved === playerScore(state.players[1]!).solved;
+  let why: string | null = null;
+  if (duel && state.winner !== null) {
+    headline = t('results.winner', { name: state.players[state.winner]!.name });
+    if (level && state.overtime) why = t('results.tiebreakWhy');
+  } else if (duel && state.overtime) {
+    headline = t('results.draw');
+    why = t('results.drawWhy');
+  }
   else if (opponent) {
     const c = compareScores(me, opponent.score);
     headline = t(c > 0 ? 'results.challengeWin' : c < 0 ? 'results.challengeLose' : 'results.challengeTie', { name: opponent.name });
@@ -56,6 +65,7 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
         {sides ? (
           <>
             <Text style={styles.headline} accessibilityRole="header">{headline}</Text>
+            {why && <Text style={styles.why}>{why}</Text>}
             <View style={styles.versus}>
               {sides.map((x) => (
                 <View key={x.name} style={[styles.side, x.winner && { borderColor: x.color }]}>
@@ -63,6 +73,9 @@ export function ResultsScreen({ state, newBest, opponent, onAgain, onHome, share
                   <Text style={[styles.sideName, { color: x.color }]} numberOfLines={1}>{x.name}</Text>
                   <Text style={styles.sideScore}>{x.score.solved}</Text>
                   <Text style={styles.small}>{t('results.solved')}</Text>
+                  {duel && level && state.overtime && x.score.solved > 0 && (
+                    <Text style={styles.small} accessibilityLabel={`${t('results.tiebreak')}: ${secs(x.score.tiebreakMs)} s`}>{secs(x.score.tiebreakMs)} s</Text>
+                  )}
                 </View>
               ))}
             </View>
@@ -126,6 +139,7 @@ const styles = StyleSheet.create({
   hero: { alignItems: 'center', paddingTop: space.lg, paddingBottom: space.sm, gap: 4 },
   kicker: { color: colors.muted, fontFamily: fonts.bodySemi, fontSize: 13, letterSpacing: 1.4, textTransform: 'uppercase' },
   headline: { color: colors.text, fontFamily: fonts.display, fontSize: 28, textAlign: 'center', marginVertical: space.sm },
+  why: { color: colors.soft, fontFamily: fonts.body, fontSize: 15, textAlign: 'center', marginTop: -space.xs, marginBottom: space.sm },
   big: { color: colors.text, fontFamily: fonts.displayHeavy, fontSize: 96, lineHeight: 104 },
   sub: { color: colors.soft, fontFamily: fonts.body, fontSize: 16 },
   record: { marginTop: space.sm, height: 34, paddingHorizontal: 16, borderRadius: 17, overflow: 'hidden', justifyContent: 'center' },

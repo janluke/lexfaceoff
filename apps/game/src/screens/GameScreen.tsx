@@ -214,7 +214,8 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
 
 /** Tiles for the current word, or the full word during the pause after it. */
 function wordView(s: MatchState, now: number): { letters: (string | null)[]; tone: TileTone } | null {
-  if (s.phase === 'feedback' && s.last) {
+  // The duel can also end on a solved word (the extra word after a time-out on equal words).
+  if (s.last && (s.phase === 'feedback' || (s.phase === 'over' && s.last.result.outcome === 'solved'))) {
     return { letters: [...s.last.result.word], tone: s.last.result.outcome === 'solved' ? 'good' : 'timeout' };
   }
   const mask = currentMask(s, now);
@@ -430,6 +431,11 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
           <Animated.View pointerEvents="box-none" style={[styles.boardLayer, { width: half.w, height: half.h,
             transform: [wide ? { translateX: translate } : { translateY: translate }] }]}>
             <View style={{ gap: 4 }}>
+              {playing && s.overtime && (
+                <Text accessibilityLiveRegion="polite" style={[styles.overtime, { borderColor: ownerColor }]}>
+                  {t('game.overtime', { name: s.players[s.active]!.name })}
+                </Text>
+              )}
               {playing && localOwner && voice && !cameraOn && input.pill && <VoicePill status={input.pill} color={ownerColor} />}
               {playing && localOwner && voice && <HeardWord text={input.heard.text} nonce={input.heard.nonce} size={wide ? 34 : 26} />}
               {playing && localOwner && <TypedText text={input.typed} color={ownerColor} size={wide ? 30 : 24} wrong={input.typedWrong > 0} nonce={input.typedWrong} />}
@@ -526,5 +532,9 @@ const styles = StyleSheet.create({
   halfTop: { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
   wideControls: { position: 'absolute', top: 16, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 8 },
   halfBottom: { position: 'absolute', left: 10, right: 10, bottom: 10, alignItems: 'stretch' },
+  overtime: {
+    alignSelf: 'center', color: colors.text, fontFamily: fonts.bodySemi, fontSize: 14, textAlign: 'center',
+    paddingVertical: 6, paddingHorizontal: 14, borderRadius: radius.pill, borderWidth: 1.5, backgroundColor: 'rgba(13,11,30,0.7)', overflow: 'hidden',
+  },
   boardLayer: { position: 'absolute', left: 0, top: 0, justifyContent: 'flex-end', padding: 10 },
 });

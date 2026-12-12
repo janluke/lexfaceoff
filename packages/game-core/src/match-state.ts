@@ -10,7 +10,12 @@
  * Risposta giusta: l'orologio si ferma, breve pausa che mostra la parola, poi il turno
  * passa all'avversario (in single player resta allo stesso giocatore) con una parola nuova.
  * Risposta sbagliata: nessuna penalità, il tempo continua a scorrere.
- * Chi esaurisce il tempo ha finito: in single player la partita termina, in duello perde.
+ * Chi esaurisce il tempo ha finito: in single player la partita termina.
+ * In duello il turno passa solo su risposta giusta, quindi chi ha iniziato esaurisce il tempo
+ * sempre in parità di parole: per non svantaggiarlo l'altro gioca ancora col suo tempo
+ * (`overtime`). Se indovina un'altra parola vince lui, altrimenti vince chi aveva più tempo
+ * rimasto all'ultima parola indovinata; se nessuno ha indovinato nulla è pareggio.
+ * Chi esaurisce il tempo avendo una parola in meno dell'avversario perde.
  */
 import { DEFAULT_RULES, readingDelayMs, type GameRules } from './rules';
 import { isCorrect } from './match';
@@ -81,8 +86,13 @@ export interface MatchState {
   word: CurrentWord | null;
   /** Ultimo esito, per mostrare la parola durante la pausa. */
   last: { player: number; result: WordResult } | null;
-  /** In duello: indice del vincitore. In single player resta null. */
+  /** In duello: indice del vincitore, null se pareggio. In single player resta null. */
   winner: number | null;
+  /**
+   * Duel: whoever started ran out of time on equal words, so the other player gets one more
+   * word: solving it wins, otherwise the tiebreak decides. Optional for older snapshots.
+   */
+  overtime?: boolean;
 }
 
 export interface MatchRules extends GameRules {
@@ -118,6 +128,7 @@ export function createMatch(opts: {
     word: null,
     last: null,
     winner: null,
+    overtime: false,
   };
 }
 
@@ -213,10 +224,27 @@ function closeWord(s: MatchState, outcome: WordOutcome, at: number): { s: MatchS
   return { s: { ...s, players }, result };
 }
 
+function solvedCount(p: PlayerState): number {
+  return p.results.filter((r) => r.outcome === 'solved').length;
+}
+
 function timeout(s: MatchState, at: number): MatchState {
   const { s: closed, result } = closeWord(s, 'timeout', at);
-  const winner = s.players.length === 2 ? 1 - s.active : null;
-  return { ...closed, phase: 'over', phaseUntil: null, last: { player: s.active, result }, winner };
+  const last = { player: s.active, result };
+  if (s.players.length !== 2) return { ...closed, phase: 'over', phaseUntil: null, last, winner: null };
+  const other = 1 - s.active;
+  const [me, them] = [closed.players[s.active]!, closed.players[other]!];
+  if (!s.overtime && solvedCount(me) === solvedCount(them)) {
+    // Equal words: the other player still has time and gets one more word (after the usual pause).
+    return { ...closed, phase: 'feedback', phaseUntil: at + s.rules.feedbackMs, active: other, last, overtime: true };
+  }
+  return { ...closed, phase: 'over', phaseUntil: null, last, winner: s.overtime ? tiebreakWinner(closed) : other };
+}
+
+/** Equal words: more time left at the last solved word wins; nobody solved anything (or a perfect tie) is a draw. */
+function tiebreakWinner(s: MatchState): number | null {
+  const [a, b] = s.players.map((p) => p.lastSolveRemainingMs ?? -1) as [number, number];
+  return a > b ? 0 : b > a ? 1 : null;
 }
 
 export type SubmitResult = 'correct' | 'wrong' | 'ignored';
@@ -229,9 +257,12 @@ export function submit(s: MatchState, deck: Deck, text: string, now: number, pla
     return { state: { ...cur, word: { ...cur.word, wrong: cur.word.wrong + 1 } }, result: 'wrong' };
   }
   const { s: closed, result } = closeWord(cur, 'solved', now);
+  const last = { player: cur.active, result };
+  // Overtime: one more word solved wins the duel straight away.
+  if (cur.overtime) return { state: { ...closed, phase: 'over', phaseUntil: null, last, winner: cur.active }, result: 'correct' };
   const next = cur.players.length === 2 ? 1 - cur.active : cur.active;
   return {
-    state: { ...closed, phase: 'feedback', phaseUntil: now + cur.rules.feedbackMs, active: next, last: { player: cur.active, result } },
+    state: { ...closed, phase: 'feedback', phaseUntil: now + cur.rules.feedbackMs, active: next, last },
     result: 'correct',
   };
 }
