@@ -1,7 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator, Animated, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-  type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
+  type StyleProp, type TextInputInstance, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
@@ -232,11 +232,13 @@ export function Monogram({ name, color = colors.p1, size = 44 }: { name: string;
   );
 }
 
-export function TextField({ label, containerStyle, ...props }: TextInputProps & { label?: string; containerStyle?: StyleProp<ViewStyle> }) {
+export function TextField({ label, containerStyle, ref, ...props }: TextInputProps & {
+  label?: string; containerStyle?: StyleProp<ViewStyle>; ref?: Ref<TextInputInstance>;
+}) {
   return (
     <View style={[{ gap: 6 }, containerStyle]}>
       {!!label && <Text style={t.fieldLabel}>{label}</Text>}
-      <TextInput placeholderTextColor={colors.muted} {...props} style={[c.input, props.style]} />
+      <TextInput ref={ref} placeholderTextColor={colors.muted} {...props} style={[c.input, props.style]} />
     </View>
   );
 }
