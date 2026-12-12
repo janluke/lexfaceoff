@@ -18,7 +18,7 @@ La data di nascita si dichiara una volta sola e non si cambia più (il video è 
 ## App web e anteprime dei link
 
 Il Worker serve anche l'app web (`apps/game/dist`, cartella `assets` in `wrangler.jsonc`): un solo indirizzo per app e API.
-Per i link d'invito (`?sfida=`, `?amico=`, `?stanza=`, sfide via link) riscrive i meta Open Graph, così su WhatsApp e
+Per i link d'invito (`?challenge=`, `?friend=`, `?room=`, e i vecchi `?sfida=`, `?amico=`, `?stanza=`, sfide via link) riscrive i meta Open Graph, così su WhatsApp e
 Telegram l'anteprima dice per esempio "Anna ti sfida a LexFaceOff · Record da battere: 7 parole", con l'immagine `og.png`.
 Compila l'app con `EXPO_PUBLIC_SERVER_URL=/` per usare lo stesso indirizzo.
 

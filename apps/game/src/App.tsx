@@ -1,5 +1,5 @@
 import './i18n';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -56,6 +56,7 @@ import { EditOnlineTournamentScreen } from './tournaments/EditOnlineTournamentSc
 import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
 import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
 import { setSoundEnabled } from './sound';
+import { NavProvider, ONLINE_ROUTES, pathOf, routeOf, useNavigator, type Route } from './nav';
 import { addSeen, loadBests, loadSeen, loadSettings, saveBests, saveSettings, type Bests, type Settings } from './storage';
 
 type Screen =
@@ -80,6 +81,8 @@ type Screen =
   | { kind: 'duelResult'; id: string; saving: boolean; saveError?: string | null }
   | { kind: 'localTournaments' }
   | { kind: 'localTournament'; entry: LocalTournament }
+  /** Address of a tournament on this device opened after a reload: loads it, then shows it. */
+  | { kind: 'restoreLocalTournament'; id: string }
   /** New tournament on this device, or changes to `entry`. */
   | { kind: 'localTournamentForm'; entry?: LocalTournament }
   | { kind: 'onlineTournaments' }
@@ -110,6 +113,28 @@ interface LocalGameSpec {
 
 const newSeed = () => Math.floor(Math.random() * 2 ** 31);
 
+/** Address of a screen (see nav/routes.ts); null keeps the current one. */
+function screenPath(s: Screen): string | null {
+  if (s.kind === 'local') return pathOf({ kind: 'match' });
+  if (s.kind === 'localTournament') return pathOf({ kind: s.kind, id: s.entry.id });
+  if (s.kind === 'restoreLocalTournament') return pathOf({ kind: 'localTournament', id: s.id });
+  if (s.kind === 'localTournamentForm') return s.entry ? pathOf({ kind: 'editLocalTournament', id: s.entry.id }) : pathOf(s);
+  return pathOf(s);
+}
+
+/** The screen for an address. A match or its results can't be rebuilt: back to the menu. */
+function routeScreen(r: Route): Screen {
+  switch (r.kind) {
+    // Changes to a tournament on this device need it loaded: the tournament itself is shown.
+    case 'localTournament': case 'editLocalTournament': return { kind: 'restoreLocalTournament', id: r.id };
+    case 'duelResult': return { kind: 'duelResult', id: r.id, saving: false };
+    case 'match': case 'results': return { kind: 'home' };
+    default: return r;
+  }
+}
+
+const isOnlineScreen = (s: Screen): s is OnlineScreenSpec => ONLINE_ROUTES.has(s.kind as Route['kind']);
+
 export default function App() {
   return (
     <AccountProvider>
@@ -123,11 +148,33 @@ type OnlineScreenSpec = Extract<Screen, { kind: 'onlineMenu' | 'online' | 'chall
 
 function Main() {
   const { t } = useTranslation();
-  const [screen, setScreen] = useState<Screen>({ kind: 'loading' });
   const [settings, setSettings] = useState<Settings | null>(null);
   const [bests, setBests] = useState<Bests>({});
   const account = useAccount();
   const { requireAccount, takeResume } = account;
+  const accountRef = useRef(account);
+  accountRef.current = account;
+  // Screen history: browser back/forward and addresses on the web, the back button on Android.
+  const [screen, nav] = useNavigator<Screen>({
+    initial: { kind: 'loading' },
+    pathOf: screenPath,
+    // Never re-entered from history: a match, a live room (rejoining it by mistake would be
+    // confusing; its address still works after a reload) and the loading screen.
+    isTransient: (s) => s.kind === 'local' || s.kind === 'online' || s.kind === 'loading',
+    restore: () => {
+      // An entry from before a page reload: rebuild it from the address.
+      const target = routeScreen(routeOf(location.pathname) ?? { kind: 'home' });
+      if (!isOnlineScreen(target) || accountRef.current.ready) return target;
+      const placeholder: Screen = { kind: 'home' };
+      accountRef.current.requireAccount(() => nav.update((cur) => (cur === placeholder ? target : cur)));
+      return placeholder;
+    },
+  });
+  /** Opens a screen (a new history entry); the function form changes the current one in place. */
+  const setScreen = useCallback((next: Screen | ((cur: Screen) => Screen)) => {
+    if (typeof next === 'function') nav.update(next);
+    else nav.navigate(next);
+  }, [nav]);
   // Online sections ask for the account first; closing the sheet leaves the player where they were.
   const goOnline = useCallback((target: OnlineScreenSpec) => {
     requireAccount(() => setScreen(target), JSON.stringify(target));
@@ -143,9 +190,11 @@ function Main() {
       setBests(await loadBests());
       const search = Platform.OS === 'web' && typeof location !== 'undefined' ? location.search : '';
       const ch = parseChallenge(search);
-      const room = new URLSearchParams(search).get('stanza');
-      const sfida = new URLSearchParams(search).get('sfida');
-      const amico = new URLSearchParams(search).get('amico');
+      // Invite links: English parameters; the Italian ones of older links still work.
+      const q = new URLSearchParams(search);
+      const room = q.get('room') ?? q.get('stanza');
+      const sfida = q.get('challenge') ?? q.get('sfida');
+      const amico = q.get('friend') ?? q.get('amico');
       // Invite links open an online screen: the menu stays underneath, so closing the account sheet
       // lands on the menu. After a Google sign-in the page reloads and resumes the saved destination.
       const resume = takeResume();
@@ -156,9 +205,17 @@ function Main() {
       if (!target && amico && serverUrl()) target = { kind: 'friends', code: amico.toUpperCase() };
       else if (!target && sfida && serverUrl()) target = { kind: 'challengeDetail', id: sfida };
       else if (!target && room && serverUrl()) target = { kind: 'online', code: room.toUpperCase() };
+      // Otherwise the address itself (a reload, a bookmark): that screen, without the menu underneath.
+      const fromPath = !target && !ch && Platform.OS === 'web' && typeof location !== 'undefined'
+        ? routeScreen(routeOf(location.pathname) ?? { kind: 'home' }) : null;
       if (ch && !target) setScreen({ kind: 'challengeIntro', challenge: ch });
+      else if (fromPath && !isOnlineScreen(fromPath)) setScreen(fromPath);
       else setScreen({ kind: 'home' });
       if (target) goOnline(target);
+      else if (fromPath && isOnlineScreen(fromPath) && serverUrl()) {
+        const home = nav.current;
+        requireAccount(() => nav.update((cur) => (cur === home ? fromPath : cur)), JSON.stringify(fromPath));
+      }
     })();
   }, []); // runs once at startup
 
@@ -382,10 +439,7 @@ function Main() {
     setScreen(entry ? { kind: 'localTournament', entry } : { kind: 'localTournaments' });
   }, []);
 
-  const goHome = useCallback(() => {
-    if (Platform.OS === 'web' && typeof history !== 'undefined' && location.search) history.replaceState(null, '', location.pathname);
-    setScreen({ kind: 'home' });
-  }, []);
+  const goHome = useCallback(() => setScreen({ kind: 'home' }), [setScreen]);
 
   let body: React.ReactNode = null;
   if (screen.kind === 'loading' || !settings || !(fontsLoaded || fontError)) body = null;
@@ -405,6 +459,9 @@ function Main() {
   } else if (screen.kind === 'localTournaments') {
     body = <LocalTournamentsScreen onBack={() => setScreen({ kind: 'offline' })}
       onOpen={(entry) => setScreen({ kind: 'localTournament', entry })} onNew={() => setScreen({ kind: 'localTournamentForm' })} />;
+  } else if (screen.kind === 'restoreLocalTournament') {
+    body = <RestoreLocalTournament id={screen.id} onLoaded={(entry) => setScreen((cur) => (cur === screen
+      ? (entry ? { kind: 'localTournament', entry } : { kind: 'localTournaments' }) : cur))} />;
   } else if (screen.kind === 'localTournamentForm') {
     const editing = screen.entry;
     body = <LocalTournamentFormScreen entry={editing} initialNames={settings.names}
@@ -490,7 +547,7 @@ function Main() {
   } else if (screen.kind === 'challenges') {
     body = <ChallengesScreen curve={settings.curve} onOpen={(id) => setScreen({ kind: 'challengeDetail', id })} onPlay={startServerChallenge} onBack={goHome} />;
   } else if (screen.kind === 'challengeDetail') {
-    body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => { goHome(); goOnline({ kind: 'challenges' }); }} />;
+    body = <ChallengeDetail id={screen.id} onPlay={startServerChallenge} onBack={() => setScreen({ kind: 'challenges' })} />;
   } else if (screen.kind === 'friends') {
     body = <FriendsScreen initialCode={screen.code} onChallenge={(f) => setScreen({ kind: 'friendDuel', friend: f })} onBack={goHome} />;
   } else if (screen.kind === 'friendDuel') {
@@ -541,6 +598,7 @@ function Main() {
 
   return (
     <SafeAreaProvider>
+      <NavProvider nav={nav}>
       <SafeAreaView style={styles.root}>
         <StatusBar style="light" />
         {body}
@@ -549,8 +607,18 @@ function Main() {
             onAccept={(i) => setScreen({ kind: 'online', code: i.ref })} />
         )}
       </SafeAreaView>
+      </NavProvider>
     </SafeAreaProvider>
   );
+}
+
+function RestoreLocalTournament({ id, onLoaded }: { id: string; onLoaded: (entry: LocalTournament | null) => void }) {
+  useEffect(() => {
+    let live = true;
+    loadLocalTournament(id).then((e) => { if (live) onLoaded(e); }, () => { if (live) onLoaded(null); });
+    return () => { live = false; };
+  }, [id]); // onLoaded changes every render; the id decides what to load
+  return null;
 }
 
 function LocalGame({ game, voice, onFinished, onQuit }: {
