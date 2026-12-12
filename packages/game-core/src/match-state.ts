@@ -190,6 +190,61 @@ export function nextDeadline(s: MatchState): number | null {
   return s.phaseUntil;
 }
 
+/**
+ * Prossimo istante in cui compare una nuova lettera della parola corrente, o null se non ce ne sono
+ * altre (parola finita di rivelare, o fase non di gioco). Serve al server per risvegliarsi e mandare
+ * la lettera nuova: online il client non ha la parola, quindi le lettere le spinge il server.
+ */
+export function nextRevealDeadline(s: MatchState, now: number): number | null {
+  const w = s.word;
+  if (s.phase !== 'playing' || !w) return null;
+  const total = w.order.length; // lettere rivelabili oltre la prima (l'ultima non si rivela mai)
+  if (total === 0) return null;
+  const elapsed = Math.max(0, now - w.startedAt);
+  const shown = Math.floor(elapsed / s.rules.revealIntervalMs);
+  if (shown >= total) return null;
+  return w.startedAt + (shown + 1) * s.rules.revealIntervalMs;
+}
+
+/**
+ * Parola corrente senza i segreti, per il client online: niente parola, niente ordine, niente id
+ * (l'id contiene la parola). Resta la definizione, la lunghezza e la maschera delle lettere già
+ * rivelate, calcolata dal server a `now`.
+ */
+export interface RedactedWord {
+  deckIndex: number;
+  clue: string;
+  level: number;
+  length: number;
+  mask: (string | null)[];
+  shownAt: number;
+  startedAt: number;
+  wrong: number;
+}
+
+/** Partita vista dal client online: come MatchState ma con la parola corrente oscurata. */
+export type RedactedMatch = Omit<MatchState, 'word'> & { word: RedactedWord | null };
+
+/**
+ * Proietta lo stato nella vista oscurata da mandare ai client online. Le parole già chiuse (nei
+ * `results` e in `last`) restano per intero: lì non c'è più niente da nascondere.
+ */
+export function redactMatch(s: MatchState, now: number): RedactedMatch {
+  const w = s.word;
+  if (!w) return { ...s, word: null };
+  const { order: _order, quiz, ...rest } = w;
+  return {
+    ...s,
+    word: {
+      ...rest,
+      clue: quiz.clue,
+      level: quiz.level,
+      length: quiz.word.length,
+      mask: currentMask(s, now) ?? [],
+    },
+  };
+}
+
 /** Fa avanzare lo stato fino a `now`: fine del countdown, fine della pausa, tempo scaduto. */
 export function tick(s: MatchState, deck: Deck, now: number): MatchState {
   let cur = s;
