@@ -15,6 +15,7 @@ import { useLiveEvents } from '../live/live';
 import { useDuelMedia } from '../video/useDuelMedia';
 import { RemoteAudio } from '../video/RemoteAudio';
 import { prepareMic, releaseMic } from '../voice';
+import { useBackGuard } from '../nav';
 
 /** Invite sent to a friend for this room: cancelled if we leave before they arrive. */
 export interface SentInvite { id: number; friend: { id: string; name: string } }
@@ -116,6 +117,10 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
     releaseMic();
     onExit();
   };
+
+  // Back leaves the room cleanly (invite withdrawn, microphone released); during the match the
+  // match screen asks first.
+  useBackGuard(leave);
 
   const report = async (reason: string) => {
     if (!other?.uid) return;

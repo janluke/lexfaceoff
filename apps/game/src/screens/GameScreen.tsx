@@ -21,6 +21,8 @@ import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 import { playSound } from '../sound';
 import { useMatchSounds } from '../sound/matchSounds';
+import { useBackGuard } from '../nav';
+import { QuitConfirm } from '../components/game/QuitConfirm';
 
 export { PLAYER_COLORS };
 
@@ -63,7 +65,17 @@ export function GameScreen({ ctl, voice, onFinished, label, video }: {
   const input = useAnswerInput(ctl, voice, onFinished);
   useMatchSounds(ctl.state, ctl.now());
   const solo = ctl.state.players.length === 1;
-  return solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />;
+  // Back (browser, mouse, Android, TV remote) during the match asks before leaving it.
+  const [confirmQuit, setConfirmQuit] = useState(false);
+  const inMatch = ctl.state.phase !== 'over';
+  useBackGuard(inMatch && (() => setConfirmQuit(true)));
+  const stay = useCallback(() => setConfirmQuit(false), []);
+  return (
+    <View style={styles.fill}>
+      {solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />}
+      <QuitConfirm visible={confirmQuit && inMatch} onStay={stay} onQuit={() => { setConfirmQuit(false); ctl.quit(); }} />
+    </View>
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -494,6 +506,7 @@ function Half({ name, letter, color, active, hideMark, stream, mirror, muted, to
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   solo: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 12, paddingTop: 12, paddingBottom: 10, gap: 12 },
   soloHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   headerLabel: { flex: 1, textAlign: 'center', color: colors.muted, fontFamily: fonts.bodySemi, fontSize: 13, letterSpacing: 1.2, textTransform: 'uppercase' },

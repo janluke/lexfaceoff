@@ -58,7 +58,13 @@
     "showKeyboard": "Mostra la tastiera",
     "hideKeyboard": "Riduci la tastiera",
     "delete": "Cancella",
-    "confirm": "Conferma"
+    "confirm": "Conferma",
+    "quitConfirm": {
+      "title": "Abbandonare la partita?",
+      "text": "Il tempo continua a scorrere mentre decidi.",
+      "stay": "Continua",
+      "quit": "Abbandona"
+    }
   },
   "results": {
     "title": "Partita finita",
