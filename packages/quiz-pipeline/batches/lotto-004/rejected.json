@@ -10928,5 +10928,21 @@
   "word": "ritorta",
   "reason": "scartata da Claude: termine tecnico musicale o antiquato, poco noto",
   "candidates": []
+ },
+ {
+  "word": "sottrazione",
+  "reason": "tolta da Jan: il resto è della divisione, non della sottrazione; bassa qualità",
+  "candidates": [
+   {
+    "clue": "Ha un resto senza che nessuno abbia pagato",
+    "verification": {
+     "pattern": "s o _ _ _ a _ _ o _ _",
+     "solved": true,
+     "solvedFirst": true,
+     "otherFullAnswers": [],
+     "ruleIssues": []
+    }
+   }
+  ]
  }
 ]
