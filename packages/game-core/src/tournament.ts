@@ -329,6 +329,40 @@ export function tournamentWinner(t: Tournament): string | null {
   return s[1] && s[1].rank === 1 ? null : s[0]!.id;
 }
 
+/** Matches actually played so far (byes excluded). */
+export function playedMatches(t: Tournament): number {
+  return t.matches.filter((m) => m.result && !m.bye).length;
+}
+
+/** The format can still be changed while no match has been played (byes don't count). */
+export function canChangeFormat(t: Tournament): boolean {
+  return !t.ended && playedMatches(t) === 0;
+}
+
+/**
+ * Renames entrants (id → new name), always allowed, also after the end: ids, seeds and
+ * results stay as they are. Names are trimmed and must stay non-empty and distinct.
+ */
+export function renameEntrants(t: Tournament, names: Readonly<Record<string, string>>): Tournament {
+  const entrants = t.entrants.map((e) => {
+    const name = names[e.id]?.trim() ?? e.name;
+    if (!name) throw new Error('Empty player name');
+    return { ...e, name };
+  });
+  if (new Set(entrants.map((e) => e.name.toLocaleLowerCase())).size !== entrants.length) throw new Error('Duplicate player name');
+  return { ...t, entrants };
+}
+
+/**
+ * Switches format before any match is played: the schedule or bracket is rebuilt with
+ * the same entrants in the same seed order.
+ */
+export function changeFormat(t: Tournament, format: TournamentFormat): Tournament {
+  if (format === t.format) return t;
+  if (!canChangeFormat(t)) throw new Error('Matches already played');
+  return createTournament(format, t.entrants);
+}
+
 /** Shuffles entrants (Fisher–Yates) to draw the seeds of a tournament played on one device. */
 export function drawSeeds<T>(entrants: readonly T[], random: () => number = Math.random): T[] {
   const out = [...entrants];

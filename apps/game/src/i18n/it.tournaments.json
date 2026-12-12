@@ -24,6 +24,7 @@
   "minutes_other": "{{count}} minuti",
   "hoursMinutes": "{{h}} e {{m}}",
   "suspended": "Tornei in sospeso",
+  "noSuspended": "Nessun torneo in sospeso.",
   "suspendedRow": "{{format}} · {{players}} giocatori · {{played}} incontri su {{total}}",
   "resume": "Riprendi",
   "finished": "Tornei conclusi",
@@ -32,6 +33,13 @@
   "deleteConfirm": "Eliminare questo torneo? I risultati giocati finora si perdono.",
   "cancel": "Annulla",
   "new": "Nuovo torneo",
+  "edit": "Modifica il torneo",
+  "saveChanges": "Salva le modifiche",
+  "editPlayersHint": "Puoi cambiare i nomi, non aggiungere o togliere giocatori.",
+  "emptyName": "Ogni giocatore deve avere un nome.",
+  "formatLocked": "Il formato non si può più cambiare: è già stato giocato almeno un incontro.",
+  "formatLockedEnded": "Il torneo è concluso: il formato non si può più cambiare.",
+  "editError": "Non sono riuscito a salvare le modifiche. Riprova.",
   "players": "Giocatori",
   "playerN": "Giocatore {{n}}",
   "addPlayer": "Aggiungi giocatore",
@@ -172,7 +180,9 @@
       "too-few": "Servono almeno 3 partecipanti per iniziare.",
       "closed": "Il tempo per questo incontro è scaduto.",
       "already-played": "Hai già giocato questo incontro.",
-      "live-in-progress": "C'è una sala d'attesa aperta per questo incontro: entra da lì, oppure riprova tra mezz'ora per giocarlo in differita."
+      "live-in-progress": "C'è una sala d'attesa aperta per questo incontro: entra da lì, oppure riprova tra mezz'ora per giocarlo in differita.",
+      "format-locked": "Il torneo è già iniziato: il formato non si può più cambiare.",
+      "cancelled": "Il torneo è stato annullato."
     },
     "duration": "Durata del torneo",
     "durationHint": "Tutti gli incontri sono aperti da subito: ognuno li gioca quando vuole, nell'ordine che preferisce, entro la fine del torneo. Le giornate sono solo un piano consigliato.",
@@ -184,6 +194,7 @@
     "live": "In diretta",
     "liveA11y": "Sfida {{name}} in diretta",
     "liveOpen": "Sala d'attesa aperta: tocca per entrare",
-    "howToPlay": "Tocca un incontro per giocarlo in differita, quando vuoi. Con \"In diretta\" inviti l'avversario nella sala d'attesa e giocate insieme, con il video se volete."
+    "howToPlay": "Tocca un incontro per giocarlo in differita, quando vuoi. Con \"In diretta\" inviti l'avversario nella sala d'attesa e giocate insieme, con il video se volete.",
+    "formatLockedStarted": "Il torneo è già iniziato: il formato non si può più cambiare."
   }
 }

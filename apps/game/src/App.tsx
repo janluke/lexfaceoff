@@ -48,9 +48,11 @@ import { RandomOpponentSection } from './screens/RandomOpponentSection';
 import { myDuels, playDuel, seekRandomDuel, startChallenge, startFriendDuel, submitDuel, type DuelStart, type Level } from './game/duels';
 import { LocalTournamentsScreen } from './tournaments/LocalTournamentsScreen';
 import { LocalTournamentScreen } from './tournaments/LocalTournamentScreen';
+import { LocalTournamentFormScreen } from './tournaments/LocalTournamentFormScreen';
 import { OnlineTournamentsScreen } from './tournaments/OnlineTournamentsScreen';
 import { OrganizeTournamentScreen } from './tournaments/OrganizeTournamentScreen';
 import { OnlineTournamentScreen } from './tournaments/OnlineTournamentScreen';
+import { EditOnlineTournamentScreen } from './tournaments/EditOnlineTournamentScreen';
 import { loadLocalTournament, saveLocalResult, type LocalTournament } from './tournaments/local';
 import { getMatchToPlay, startLiveMatch, submitMatchEntry } from './game/tournamentsApi';
 import { setSoundEnabled } from './sound';
@@ -81,9 +83,12 @@ type Screen =
   | { kind: 'localTournament'; entry: LocalTournament }
   /** Address of a tournament on this device opened after a reload: loads it, then shows it. */
   | { kind: 'restoreLocalTournament'; id: string }
+  /** New tournament on this device, or changes to `entry`. */
+  | { kind: 'localTournamentForm'; entry?: LocalTournament }
   | { kind: 'onlineTournaments' }
   | { kind: 'organizeTournament' }
   | { kind: 'onlineTournament'; id: string }
+  | { kind: 'editOnlineTournament'; id: string }
   | { kind: 'local'; game: LocalGameSpec }
   | { kind: 'results'; game: LocalGameSpec; state: MatchState; newBest: boolean; leaderboard?: ChallengeEntry[] | null | string; saved?: 'saving' | 'saved' | string };
 
@@ -113,13 +118,15 @@ function screenPath(s: Screen): string | null {
   if (s.kind === 'local') return pathOf({ kind: 'match' });
   if (s.kind === 'localTournament') return pathOf({ kind: s.kind, id: s.entry.id });
   if (s.kind === 'restoreLocalTournament') return pathOf({ kind: 'localTournament', id: s.id });
+  if (s.kind === 'localTournamentForm') return s.entry ? pathOf({ kind: 'editLocalTournament', id: s.entry.id }) : pathOf(s);
   return pathOf(s);
 }
 
 /** The screen for an address. A match or its results can't be rebuilt: back to the menu. */
 function routeScreen(r: Route): Screen {
   switch (r.kind) {
-    case 'localTournament': return { kind: 'restoreLocalTournament', id: r.id };
+    // Changes to a tournament on this device need it loaded: the tournament itself is shown.
+    case 'localTournament': case 'editLocalTournament': return { kind: 'restoreLocalTournament', id: r.id };
     case 'duelResult': return { kind: 'duelResult', id: r.id, saving: false };
     case 'match': case 'results': return { kind: 'home' };
     default: return r;
@@ -450,13 +457,19 @@ function Main() {
     body = <OfflineScreen curve={settings.curve} bests={bests} onSolo={() => setScreen({ kind: 'soloSetup' })}
       onTwoPlayers={() => setScreen({ kind: 'hotseatSetup' })} onTournament={() => setScreen({ kind: 'localTournaments' })} onBack={goHome} />;
   } else if (screen.kind === 'localTournaments') {
-    body = <LocalTournamentsScreen initialNames={settings.names} onBack={() => setScreen({ kind: 'offline' })}
-      onOpen={(entry) => setScreen({ kind: 'localTournament', entry })} />;
+    body = <LocalTournamentsScreen onBack={() => setScreen({ kind: 'offline' })}
+      onOpen={(entry) => setScreen({ kind: 'localTournament', entry })} onNew={() => setScreen({ kind: 'localTournamentForm' })} />;
   } else if (screen.kind === 'restoreLocalTournament') {
     body = <RestoreLocalTournament id={screen.id} onLoaded={(entry) => setScreen((cur) => (cur === screen
       ? (entry ? { kind: 'localTournament', entry } : { kind: 'localTournaments' }) : cur))} />;
+  } else if (screen.kind === 'localTournamentForm') {
+    const editing = screen.entry;
+    body = <LocalTournamentFormScreen entry={editing} initialNames={settings.names}
+      onBack={() => setScreen(editing ? { kind: 'localTournament', entry: editing } : { kind: 'localTournaments' })}
+      onDone={(entry) => setScreen({ kind: 'localTournament', entry })} />;
   } else if (screen.kind === 'localTournament') {
     body = <LocalTournamentScreen entry={screen.entry} onChange={(entry) => setScreen({ kind: 'localTournament', entry })}
+      onEdit={(entry) => setScreen({ kind: 'localTournamentForm', entry })}
       onPlay={(entry, m) => void startLocalTournamentMatch(entry, m)} onBack={() => setScreen({ kind: 'localTournaments' })} onMenu={goHome} />;
   } else if (screen.kind === 'onlineTournaments') {
     body = <OnlineTournamentsScreen onBack={goHome} onOrganize={() => setScreen({ kind: 'organizeTournament' })}
@@ -464,8 +477,12 @@ function Main() {
   } else if (screen.kind === 'organizeTournament') {
     body = <OrganizeTournamentScreen onBack={() => setScreen({ kind: 'onlineTournaments' })}
       onCreated={(id) => setScreen({ kind: 'onlineTournament', id })} />;
+  } else if (screen.kind === 'editOnlineTournament') {
+    const back = () => setScreen({ kind: 'onlineTournament', id: screen.id });
+    body = <EditOnlineTournamentScreen id={screen.id} onBack={back} onSaved={back} />;
   } else if (screen.kind === 'onlineTournament') {
     body = <OnlineTournamentScreen id={screen.id} onBack={() => setScreen({ kind: 'onlineTournaments' })}
+      onEdit={(id) => setScreen({ kind: 'editOnlineTournament', id })}
       onPlay={(tid, mid) => startOnlineTournamentMatch(tid, mid)}
       onLive={async (tid, mid) => {
         const r = await startLiveMatch(tid, mid);

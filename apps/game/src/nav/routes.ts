@@ -16,6 +16,8 @@ export type Route =
   | { kind: 'hotseatSetup' }
   | { kind: 'localTournaments' }
   | { kind: 'localTournament'; id: string }
+  | { kind: 'localTournamentForm' }
+  | { kind: 'editLocalTournament'; id: string }
   | { kind: 'onlineMenu' }
   | { kind: 'matches' }
   | { kind: 'players' }
@@ -30,6 +32,7 @@ export type Route =
   | { kind: 'onlineTournaments' }
   | { kind: 'organizeTournament' }
   | { kind: 'onlineTournament'; id: string }
+  | { kind: 'editOnlineTournament'; id: string }
   | { kind: 'profile' }
   | { kind: 'settings' }
   /** A match or its results: not restorable, but it gets its own history entry. */
@@ -40,6 +43,7 @@ export type Route =
 export const ONLINE_ROUTES = new Set<Route['kind']>([
   'onlineMenu', 'matches', 'players', 'friendDuel', 'asyncSearch', 'liveSearch', 'duelResult', 'online',
   'challenges', 'challengeDetail', 'friends', 'onlineTournaments', 'organizeTournament', 'onlineTournament',
+  'editOnlineTournament',
 ]);
 
 const STATIC: [Route['kind'], string][] = [
@@ -48,6 +52,7 @@ const STATIC: [Route['kind'], string][] = [
   ['soloSetup', '/offline/solo'],
   ['hotseatSetup', '/offline/two-players'],
   ['localTournaments', '/offline/tournaments'],
+  ['localTournamentForm', '/offline/tournaments/new'],
   ['onlineMenu', '/online'],
   ['matches', '/online/matches'],
   ['players', '/online/players'],
@@ -66,8 +71,10 @@ const STATIC: [Route['kind'], string][] = [
 const PATH_OF = new Map(STATIC);
 const KIND_OF = new Map(STATIC.map(([k, p]) => [p, k]));
 
-/** Screens that carry an id in the address. */
-const WITH_ID: [Route['kind'], string][] = [
+/** Screens that carry an id in the address (an optional suffix after it). */
+const WITH_ID: [Route['kind'], string, string?][] = [
+  ['editLocalTournament', '/offline/tournaments/', '/edit'],
+  ['editOnlineTournament', '/tournaments/', '/edit'],
   ['localTournament', '/offline/tournaments/'],
   ['duelResult', '/online/duels/'],
   ['online', '/online/room/'],
@@ -84,8 +91,8 @@ const enc = encodeURIComponent;
 export function pathOf(screen: { kind: string; id?: unknown; code?: unknown }): string | null {
   const kind = screen.kind as Route['kind'];
   if (kind === 'online') return typeof screen.code === 'string' && screen.code ? `/online/room/${enc(screen.code)}` : '/online/room';
-  const prefix = WITH_ID.find(([k]) => k === kind)?.[1];
-  if (prefix) return typeof screen.id === 'string' && screen.id ? prefix + enc(screen.id) : null;
+  const withId = WITH_ID.find(([k]) => k === kind);
+  if (withId) return typeof screen.id === 'string' && screen.id ? withId[1] + enc(screen.id) + (withId[2] ?? '') : null;
   return PATH_OF.get(kind) ?? null;
 }
 
@@ -95,9 +102,9 @@ export function routeOf(pathname: string): Route | null {
   const kind = KIND_OF.get(path);
   if (kind) return { kind } as Route;
   if (path === '/online/room') return { kind: 'online' };
-  for (const [k, prefix] of WITH_ID) {
-    if (!path.startsWith(prefix)) continue;
-    const rest = path.slice(prefix.length);
+  for (const [k, prefix, suffix = ''] of WITH_ID) {
+    if (!path.startsWith(prefix) || !path.endsWith(suffix)) continue;
+    const rest = path.slice(prefix.length, path.length - suffix.length);
     if (!rest || rest.includes('/')) continue;
     let id: string;
     try { id = decodeURIComponent(rest); } catch { return null; }

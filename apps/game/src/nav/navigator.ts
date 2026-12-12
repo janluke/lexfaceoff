@@ -76,7 +76,8 @@ export class Navigator<S> {
       this.cfg.host.back();
       return;
     }
-    if (opts.replace || this.cfg.isTransient(this.current)) {
+    // Same address as now (the same screen with new data): changed in place.
+    if (opts.replace || this.cfg.isTransient(this.current) || (path !== null && path === this.cfg.pathOf(this.current))) {
       this.entries[this.index] = next;
       this.cfg.host.replace(this.index, path);
       this.cfg.onChange(next);

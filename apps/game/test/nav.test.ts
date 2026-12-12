@@ -13,6 +13,9 @@ describe('routes', () => {
     [{ kind: 'online', code: 'ABCD' }, '/online/room/ABCD'],
     [{ kind: 'online' }, '/online/room'],
     [{ kind: 'duelResult', id: '7' }, '/online/duels/7'],
+    [{ kind: 'localTournamentForm' }, '/offline/tournaments/new'],
+    [{ kind: 'editLocalTournament', id: 'x1' }, '/offline/tournaments/x1/edit'],
+    [{ kind: 'editOnlineTournament', id: '42' }, '/tournaments/42/edit'],
   ] as const)('%o <-> %s', (route, path) => {
     expect(pathOf(route)).toBe(path);
     expect(routeOf(path)).toEqual(route);
@@ -85,6 +88,15 @@ describe('navigator', () => {
     expect(t.cursor()).toBe(0);
     expect(t.nav.current).toEqual({ kind: 'home', n: 2 });
     expect(t.nav.canGoBack).toBe(false);
+  });
+
+  it('the same screen with new data is changed in place', () => {
+    const t = setup();
+    t.nav.navigate({ kind: 'home' });
+    t.nav.navigate({ kind: 'tour', n: 1 });
+    t.nav.navigate({ kind: 'tour', n: 2 });
+    expect(t.stack).toEqual(['/home', '/tour']);
+    expect(t.nav.current).toEqual({ kind: 'tour', n: 2 });
   });
 
   it('a match leaves no entry behind: what follows it replaces it', () => {
