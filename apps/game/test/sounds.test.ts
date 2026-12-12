@@ -66,9 +66,11 @@ describe('match sounds', () => {
   it('a soft tick for each new letter, none when the word appears', () => {
     const s = tick(fresh(), deck, 3000);
     const len = s.word!.quiz.word.length;
-    const { out } = heard(s, 3000, 3000 + 2000 * len);
+    // The clock and the reveal start after the reading time of the clue.
+    const start = s.word!.startedAt;
+    const { out } = heard(s, 3000, start + 2000 * len);
     // The first letter is there from the start and the last one is never revealed.
-    expect(out.filter((e) => e.id === 'letter').map((e) => e.at)).toEqual(Array.from({ length: len - 2 }, (_, i) => 5000 + 2000 * i));
+    expect(out.filter((e) => e.id === 'letter').map((e) => e.at)).toEqual(Array.from({ length: len - 2 }, (_, i) => start + 2000 * (i + 1)));
   });
 
   it('a chord for a solved word', () => {
@@ -79,10 +81,11 @@ describe('match sounds', () => {
 
   it('clock ticks every second of the last ten, then the end jingle', () => {
     const s = tick(fresh(), deck, 3000);
-    const { out } = heard(s, 3000, 3000 + 61_000);
+    const start = s.word!.startedAt;
+    const { out } = heard(s, 3000, start + 61_000);
     const clock = out.filter((e) => e.id === 'clock');
     expect(clock).toHaveLength(10);
-    expect(clock[0]!.at).toBe(3000 + 50_000);
+    expect(clock[0]!.at).toBe(start + 50_000);
     expect(out.filter((e) => e.id === 'end')).toHaveLength(1);
   });
 });

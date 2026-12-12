@@ -216,6 +216,40 @@ export async function cancelTournament(db: Pool, user: User, id: string): Promis
   return r.rowCount ? { status: 200, body: { ok: true } } : fail(404, 'not-found');
 }
 
+/**
+ * The organizer edits a tournament: the name at any time (unless cancelled), the format
+ * (with its timing) only before the start.
+ */
+export async function editTournament(db: Pool, user: User, id: string, body: Record<string, unknown>): Promise<Reply> {
+  return inTransaction(db, async (c) => {
+    const { rows } = await c.query('SELECT organizer_id, name, format, status FROM tournament WHERE id = $1 FOR UPDATE', [id]);
+    const row = rows[0];
+    if (!row) return fail(404, 'not-found');
+    if (row.organizer_id !== user.id) return fail(403, 'not-organizer');
+    if (row.status === 'cancelled') return fail(409, 'cancelled');
+
+    const name = body.name === undefined ? row.name as string
+      : typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ').slice(0, NAME_MAX) : '';
+    if (!name) return fail(400, 'name');
+    const format = (body.format ?? row.format) as TournamentFormat;
+    const changeFormat = format !== row.format;
+    // Everything is checked before writing: a refused request changes nothing.
+    const hours = format === 'knockout' ? Number(body.matchHours ?? DEFAULT_MATCH_HOURS) : null;
+    const days = format === 'round-robin' ? Number(body.durationDays ?? DEFAULT_DURATION_DAYS) : null;
+    if (changeFormat) {
+      if (!TOURNAMENT_FORMATS.includes(format)) return fail(400, 'format');
+      if (hours !== null && !(MATCH_HOURS as readonly number[]).includes(hours)) return fail(400, 'match-hours');
+      if (days !== null && !(DURATION_DAYS as readonly number[]).includes(days)) return fail(400, 'duration');
+      if (row.status !== 'open') return fail(409, 'format-locked');
+    }
+
+    if (name !== row.name) await c.query('UPDATE tournament SET name = $2 WHERE id = $1', [id, name]);
+    if (!changeFormat) return { status: 200, body: { ok: true } };
+    await c.query('UPDATE tournament SET format = $2, match_hours = $3, duration_days = $4 WHERE id = $1', [id, format, hours, days]);
+    return { status: 200, body: { ok: true } };
+  });
+}
+
 // ---- Reading ----
 
 async function membership(db: Pool, id: string, user: User): Promise<string | null> {
@@ -244,6 +278,7 @@ export async function getTournament(db: Pool, user: User, id: string): Promise<R
     body: {
       id: t.id, name: t.name, format: t.format, matchHours: t.match_hours, durationDays: t.duration_days, endsAt: t.ends_at,
       status: t.status as Status,
+      formatEditable: t.organizer_id === user.id && t.status === 'open',
       organizer: { id: t.organizer_id, name: t.organizer_name, me: t.organizer_id === user.id },
       myStatus: mine,
       createdAt: t.created_at, startedAt: t.started_at, endedAt: t.ended_at,
@@ -350,7 +385,9 @@ export async function startLiveMatch(db: Pool, user: User, id: string, matchId: 
  * decided or played in differita. Returns true once recorded (or nothing is left to record).
  */
 export async function recordLiveResult(db: Pool, r: {
-  tournamentId: string; matchId: string; code: string; winner: string;
+  tournamentId: string; matchId: string; code: string;
+  /** Null for a draw: the scores are stored and the tournament decides the match from them. */
+  winner: string | null;
   players: { uid: string; solved: number; tiebreakMs: number; words: unknown[] }[];
 }): Promise<boolean> {
   return inTransaction(db, async (c) => {
@@ -361,14 +398,16 @@ export async function recordLiveResult(db: Pool, r: {
        FROM tournament_match m WHERE tournament_id = $1 AND match_id = $2`, [r.tournamentId, r.matchId]);
     const m = rows[0];
     if (!m || m.decided_at || m.entries > 0 || m.live_room !== r.code) return true;
-    if (![m.player_a, m.player_b].includes(r.winner)) return true;
+    if (r.winner !== null && ![m.player_a, m.player_b].includes(r.winner)) return true;
     for (const p of r.players) {
       if (p.uid !== m.player_a && p.uid !== m.player_b) continue;
       await c.query(
         `INSERT INTO tournament_entry (tournament_id, match_id, user_id, solved, tiebreak_ms, words) VALUES ($1, $2, $3, $4, $5, $6)`,
         [r.tournamentId, r.matchId, p.uid, p.solved, p.tiebreakMs, JSON.stringify(p.words)]);
     }
-    await c.query('UPDATE tournament_match SET live_winner = $3 WHERE tournament_id = $1 AND match_id = $2', [r.tournamentId, r.matchId, r.winner]);
+    if (r.winner !== null) {
+      await c.query('UPDATE tournament_match SET live_winner = $3 WHERE tournament_id = $1 AND match_id = $2', [r.tournamentId, r.matchId, r.winner]);
+    }
     await settleLocked(c, r.tournamentId);
     return true;
   });

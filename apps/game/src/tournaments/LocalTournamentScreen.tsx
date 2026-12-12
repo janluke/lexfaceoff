@@ -6,17 +6,19 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Flag, Play, Trophy } from 'lucide-react-native';
-import { nextMatch, standings, totalMatches, tournamentWinner } from '@lexfaceoff/game-core';
-import { Body, Button, Card, Label, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
+import { Flag, Pencil, Play, Trophy } from 'lucide-react-native';
+import { nextMatch, playedMatches, standings, totalMatches, tournamentWinner } from '@lexfaceoff/game-core';
+import { Body, Button, Card, IconButton, Label, Monogram, Muted, Notice, Screen, ScreenHeader, Title } from '../components/ui';
 import { colors, fonts, PLAYER_COLORS, space } from '../theme';
 import { endLocalTournament, type LocalTournament } from './local';
 import { nameOf, roundLabel, Standings, TournamentView } from './TournamentView';
 
-export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu }: {
+export function LocalTournamentScreen({ entry, onChange, onEdit, onPlay, onBack, onMenu }: {
   entry: LocalTournament;
   /** The tournament was saved with a change (ended early). */
   onChange: (entry: LocalTournament) => void;
+  /** Opens the form to change names and, before the first match, the format. */
+  onEdit: (entry: LocalTournament) => void;
   /** Play the match between `a` (starts, player 1 colour) and `b`. */
   onPlay: (entry: LocalTournament, match: { id: string; a: { id: string; name: string }; b: { id: string; name: string } }) => void;
   onBack: () => void;
@@ -26,16 +28,17 @@ export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu 
   const [confirmEnd, setConfirmEnd] = useState(false);
   const tour = entry.t;
   const next = nextMatch(tour);
-  const played = tour.matches.filter((m) => m.result && !m.bye).length;
+  const played = playedMatches(tour);
   const total = totalMatches(tour.format, tour.entrants.length);
   const title = t(`tournaments.format.${tour.format}`);
+  const edit = <IconButton icon={Pencil} label={t('tournaments.edit')} size={40} onPress={() => onEdit(entry)} />;
 
   if (tour.ended) {
     const winner = tournamentWinner(tour);
     const rows = standings(tour);
     return (
       <Screen footer={<Button variant="primary" size="lg" label={t('tournaments.backToMenu')} onPress={onMenu} />}>
-        <ScreenHeader title={title} onBack={onBack} />
+        <ScreenHeader title={title} onBack={onBack} right={edit} />
         <Card style={st.hero}>
           <Trophy size={40} color={colors.accentText} />
           <Title style={{ textAlign: 'center' }}>
@@ -63,7 +66,7 @@ export function LocalTournamentScreen({ entry, onChange, onPlay, onBack, onMenu 
           b: { id: next.b!, name: nameOf(tour, next.b) },
         })} />
     )}>
-      <ScreenHeader title={title} onBack={onBack} />
+      <ScreenHeader title={title} onBack={onBack} right={edit} />
       {next && (
         <Card style={st.hero} accessibilityLabel={`${t('tournaments.next')}: ${t('tournaments.versus', { a: nameOf(tour, next.a), b: nameOf(tour, next.b) })}`}>
           <Label style={{ marginTop: 0 }}>{`${t('tournaments.next')} · ${roundLabel(t, tour, next.round)}`}</Label>

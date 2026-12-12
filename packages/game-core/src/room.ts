@@ -4,7 +4,7 @@
  */
 import { buildDeck, type Curve } from './deck';
 import {
-  createMatch, forfeit, nextDeadline, startMatch, submit, tick,
+  createMatch, forfeit, nextDeadline, resume, startMatch, submit, tick,
   type Deck, type GameQuiz, type MatchState, type SubmitResult,
 } from './match-state';
 
@@ -59,6 +59,8 @@ export type ClientMsg =
   | { t: 'ready' }
   | { t: 'submit'; text: string }
   | { t: 'quit' }
+  /** Duel stopped before the extra word: the player who gets it continues. */
+  | { t: 'resume' }
   | { t: 'ping'; c: number }
   /** Turns the own camera and/or microphone on or off. */
   | { t: 'media'; camera?: boolean; mic?: boolean }
@@ -184,6 +186,12 @@ export class Room {
     const r = submit(m, this.deck, String(text).slice(0, 40), now, this.indexOf(pid));
     this.snap.match = r.state;
     return r.result;
+  }
+
+  /** The player who gets the extra word continues after the stop that explains the rule. */
+  resume(pid: string, now: number) {
+    const m = this.snap.match;
+    if (m) this.snap.match = resume(m, this.deck, now, this.indexOf(pid));
   }
 
   quit(pid: string) {

@@ -5,7 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
-  currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
+  clockRunning, compareScores, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState, type Score,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
@@ -21,6 +21,9 @@ import { hintsForQuiz, openVoice, voiceSupported } from '../voice';
 import { MIC_DENIED, type VoiceSession, type VoiceStatus } from '../voice/types';
 import { playSound } from '../sound';
 import { useMatchSounds } from '../sound/matchSounds';
+import { useBackGuard } from '../nav';
+import { QuitConfirm } from '../components/game/QuitConfirm';
+import { ExtraWordRule } from '../components/game/ExtraWordRule';
 
 export { PLAYER_COLORS };
 
@@ -63,7 +66,18 @@ export function GameScreen({ ctl, voice, onFinished, label, video }: {
   const input = useAnswerInput(ctl, voice, onFinished);
   useMatchSounds(ctl.state, ctl.now());
   const solo = ctl.state.players.length === 1;
-  return solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />;
+  // Back (browser, mouse, Android, TV remote) during the match asks before leaving it.
+  const [confirmQuit, setConfirmQuit] = useState(false);
+  const inMatch = ctl.state.phase !== 'over';
+  useBackGuard(inMatch && (() => setConfirmQuit(true)));
+  const stay = useCallback(() => setConfirmQuit(false), []);
+  return (
+    <View style={styles.fill}>
+      {solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />}
+      {!solo && <ExtraWordRule state={ctl.state} local={ctl.local} onContinue={ctl.resume} />}
+      <QuitConfirm visible={confirmQuit && inMatch} onStay={stay} onQuit={() => { setConfirmQuit(false); ctl.quit(); }} />
+    </View>
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -202,7 +216,8 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
 
 /** Tiles for the current word, or the full word during the pause after it. */
 function wordView(s: MatchState, now: number): { letters: (string | null)[]; tone: TileTone } | null {
-  if (s.phase === 'feedback' && s.last) {
+  // The duel can also end on a solved word (the extra word after a time-out on equal words).
+  if (s.last && (s.phase === 'feedback' || s.phase === 'hold' || (s.phase === 'over' && s.last.result.outcome === 'solved'))) {
     return { letters: [...s.last.result.word], tone: s.last.result.outcome === 'solved' ? 'good' : 'timeout' };
   }
   const mask = currentMask(s, now);
@@ -248,8 +263,41 @@ function WordBoard({ s, now, width, compact, split, glow, fade }: {
       <View style={[styles.clueBox, split && styles.clueBoxSplit, { height: compact ? CLUE_BOX_COMPACT : CLUE_BOX }]}>
         <Animated.Text style={[styles.clue, { fontSize: size, lineHeight: Math.round(size * 1.34), opacity: fade ?? 1 }]} numberOfLines={3}
           accessibilityLiveRegion="polite">{clue}</Animated.Text>
+        {s.word && <ReadingBar s={s} now={now} color={glow} />}
       </View>
     </View>
+  );
+}
+
+/**
+ * Reading time of a new word (clock stopped, as when the TV host reads the definition):
+ * a thin bar along the bottom of the definition box fills up, then fades out as the clock starts.
+ */
+function ReadingBar({ s, now, color }: { s: MatchState; now: number; color: string }) {
+  const w = s.word!;
+  const reading = s.phase === 'playing' && now < w.startedAt;
+  const fill = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(0)).current;
+  const total = w.startedAt - w.shownAt;
+  const left = reading ? w.startedAt - now : 0;
+  useEffect(() => {
+    if (!reading || total <= 0) return;
+    fill.setValue(Math.min(1, Math.max(0, 1 - left / total)));
+    opacity.setValue(1);
+    const run = Animated.sequence([
+      Animated.timing(fill, { toValue: 1, duration: left, easing: Easing.linear, useNativeDriver: false }),
+      Animated.timing(opacity, { toValue: 0, duration: prefersReducedMotion() ? 0 : 200, useNativeDriver: false }),
+    ]);
+    run.start();
+    return () => run.stop();
+    // One run per word: `now` moves every frame and the animation follows on its own,
+    // so the end of the reading time must not restart (or stop) it.
+  }, [w.deckIndex, w.startedAt]);
+  return (
+    <Animated.View pointerEvents="none" style={[styles.readingTrack, { opacity }]}
+      accessibilityRole="progressbar" accessibilityElementsHidden={!reading}>
+      <Animated.View style={[styles.readingFill, { backgroundColor: color, width: fill.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />
+    </Animated.View>
   );
 }
 
@@ -285,7 +333,7 @@ function SoloLayout({ ctl, input, label, voice }: { ctl: MatchController; input:
         </View>
       </View>
       <View style={{ alignItems: 'center' }}>
-        <TimerRing ms={remainingMs(s, 0, now)} running={s.phase === 'playing'} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
+        <TimerRing ms={remainingMs(s, 0, now)} running={clockRunning(s, 0, now)} total={s.rules.playerTimeMs} color={color} size={w < 380 ? 132 : 150} caption={t('game.seconds')} />
       </View>
       {s.phase === 'countdown' ? (
         <View style={styles.countdownBox}><Countdown s={s} now={now} color={color} /></View>
@@ -356,6 +404,12 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
     </View>
   ) : null;
 
+  // Who would win if the match ended now: more words, then more time left at the last solved word.
+  const leader = (() => {
+    const [a, b] = s.players.map((p) => playerScore(p)) as [Score, Score];
+    const c = compareScores(a, b);
+    return c > 0 ? 0 : c < 0 ? 1 : null;
+  })();
   const playing = s.phase === 'playing';
   const showBoard = s.phase !== 'countdown';
   const translate = pos.interpolate({ inputRange: [0, 1], outputRange: [0, (wide ? half.w : half.h) + gap] });
@@ -375,8 +429,9 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               muted={i === me} topLeft={topLeft} pillLeft={wide && p === 0}
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
-              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={s.phase === 'playing' && i === s.active} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
-                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
+              pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
+                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide}
+                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} chipAlign={p === 0 ? 'left' : 'right'} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
           );
@@ -411,7 +466,8 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
  * the solved word first stays with who found it for SOLVED_HOLD_MS; then the box moves on.
  */
 function useTurnHandover(s: MatchState): { owner: number; moving: boolean } {
-  const solver = s.phase === 'feedback' && s.last ? s.last.player : null;
+  // Also after a time-out that gives the other player an extra word (phase hold).
+  const solver = (s.phase === 'feedback' || s.phase === 'hold') && s.last ? s.last.player : null;
   const handover = solver !== null && solver !== s.active;
   const key = handover ? `${s.last!.result.quizId}:${solver}` : '';
   const [released, setReleased] = useState('');
@@ -461,6 +517,7 @@ function Half({ name, letter, color, active, hideMark, stream, mirror, muted, to
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   solo: { flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center', paddingHorizontal: 12, paddingTop: 12, paddingBottom: 10, gap: 12 },
   soloHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   headerLabel: { flex: 1, textAlign: 'center', color: colors.muted, fontFamily: fonts.bodySemi, fontSize: 13, letterSpacing: 1.2, textTransform: 'uppercase' },
@@ -470,6 +527,8 @@ const styles = StyleSheet.create({
   countdown: { fontFamily: fonts.displayHeavy, fontSize: 72, textAlign: 'center' },
   board: { alignItems: 'center', gap: 14, alignSelf: 'stretch' },
   clueBox: { alignSelf: 'stretch', backgroundColor: colors.panel, borderRadius: radius.xl, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
+  readingTrack: { position: 'absolute', left: 18, right: 18, bottom: 10, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.10)', overflow: 'hidden' },
+  readingFill: { height: '100%', borderRadius: 2 },
   clueBoxSplit: { backgroundColor: 'rgba(13,11,30,0.92)' },
   clue: { color: colors.text, fontFamily: fonts.bodyMedium, textAlign: 'center' },
   note: { color: colors.muted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },

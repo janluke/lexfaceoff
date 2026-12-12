@@ -61,6 +61,12 @@ export const fonts = {
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemi: 'Inter_600SemiBold',
+  /**
+   * Inter for running clocks, always with `fontVariant: ['tabular-nums']`: Lexend has no tabular
+   * figures, so its digits would shift at every hundredth.
+   */
+  clock: 'Inter_800ExtraBold',
+  clockSmall: 'Inter_700Bold',
 };
 
 export const radius = { sm: 9, md: 14, lg: 18, xl: 20, pill: 999 };

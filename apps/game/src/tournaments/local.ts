@@ -4,7 +4,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
-  createTournament, drawSeeds, endEarly, recordResult, type Tournament, type TournamentFormat, type TournamentMatchResult,
+  changeFormat, createTournament, drawSeeds, endEarly, recordResult, renameEntrants, type Tournament, type TournamentFormat, type TournamentMatchResult,
 } from '@lexfaceoff/game-core';
 
 const KEY = 'lfo.tournaments';
@@ -42,8 +42,9 @@ export async function loadLocalTournament(id: string): Promise<LocalTournament |
   return (await readAll()).find((x) => x.id === id) ?? null;
 }
 
-async function save(entry: LocalTournament): Promise<LocalTournament> {
-  const next = { ...entry, updatedAt: new Date().toISOString() };
+/** `touch` = false keeps `updatedAt` (the date shown for a finished tournament). */
+async function save(entry: LocalTournament, touch = true): Promise<LocalTournament> {
+  const next = touch ? { ...entry, updatedAt: new Date().toISOString() } : entry;
   const list = await readAll();
   await writeAll([...list.filter((x) => x.id !== entry.id), next]);
   return next;
@@ -55,6 +56,11 @@ export async function startLocalTournament(format: TournamentFormat, names: stri
   const now = new Date().toISOString();
   const id = `${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`;
   return save({ id, createdAt: now, updatedAt: now, t: createTournament(format, entrants) });
+}
+
+/** Saves changes: new names (id → name) and, while no match has been played, the format. */
+export async function editLocalTournament(entry: LocalTournament, names: Record<string, string>, format: TournamentFormat) {
+  return save({ ...entry, t: changeFormat(renameEntrants(entry.t, names), format) }, !entry.t.ended);
 }
 
 export async function saveLocalResult(entry: LocalTournament, matchId: string, result: TournamentMatchResult) {

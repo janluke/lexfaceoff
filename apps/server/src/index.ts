@@ -17,7 +17,7 @@ import {
 import { hub, presenceMap, pushTo } from './live';
 import { dismissNotification, listNotifications, markNotificationsSeen } from './notifications';
 import {
-  cancelTournament, createTournamentFor, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
+  cancelTournament, createTournamentFor, editTournament, getMatchToPlay, getTournament, myTournaments, respondToInvite, startLiveMatch, startTournament,
   submitMatchEntry,
 } from './tournaments';
 
@@ -253,13 +253,14 @@ export default {
         const body = req.method === 'POST' ? await req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>)) : {};
         if (path === '/api/tournaments' && req.method === 'GET') return json(await myTournaments(pool, user), {}, h);
         if (path === '/api/tournaments' && req.method === 'POST') return send(await createTournamentFor(pool, user, body));
-        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry|\/live)?)?$/);
+        const t = path.match(/^\/api\/tournaments\/([a-z0-9]{6,16})(?:\/(join|decline|start|cancel|edit)|\/matches\/(r\d{1,2}-\d{1,2})(\/entry|\/live)?)?$/);
         if (!t) return json({ error: 'not-found' }, { status: 404 }, h);
         const [, id, action, matchId, entry] = t as unknown as [string, string, string?, string?, string?];
         if (!action && !matchId && req.method === 'GET') return send(await getTournament(pool, user, id));
         if (action && req.method === 'POST') {
           if (action === 'join' || action === 'decline') return send(await respondToInvite(pool, user, id, action === 'join'));
           if (action === 'start') return send(await startTournament(pool, user, id));
+          if (action === 'edit') return send(await editTournament(pool, user, id, body));
           return send(await cancelTournament(pool, user, id));
         }
         if (matchId && !entry && req.method === 'GET') return send(await getMatchToPlay(pool, user, id, matchId));

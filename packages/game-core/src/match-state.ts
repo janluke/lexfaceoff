@@ -3,14 +3,23 @@
  * Lo stesso codice gira nell'app (single player, duello sullo stesso dispositivo)
  * e sul server (duello online), così le regole restano una sola.
  *
- * Modello: ogni giocatore ha un orologio (60 s). Il turno ha una parola: la prima
- * lettera è visibile, poi se ne rivela una ogni `revealIntervalMs`, l'ultima mai.
+ * Modello: ogni giocatore ha un orologio (60 s). Il turno ha una parola: compare con la
+ * prima lettera visibile e c'è un tempo di lettura della definizione (`readingDelayMs`)
+ * a orologio fermo, come in TV quando il presentatore la legge. Poi l'orologio riparte e
+ * si rivela una lettera ogni `revealIntervalMs`, l'ultima mai.
  * Risposta giusta: l'orologio si ferma, breve pausa che mostra la parola, poi il turno
  * passa all'avversario (in single player resta allo stesso giocatore) con una parola nuova.
  * Risposta sbagliata: nessuna penalità, il tempo continua a scorrere.
- * Chi esaurisce il tempo ha finito: in single player la partita termina, in duello perde.
+ * Chi esaurisce il tempo ha finito: in single player la partita termina.
+ * In duello il turno passa solo su risposta giusta, quindi chi ha iniziato esaurisce il tempo
+ * sempre in parità di parole. A parità vince chi aveva più tempo rimasto all'ultima parola
+ * indovinata: se è l'altro, ha già vinto. Se invece è indietro (o nessuno ha indovinato nulla)
+ * il gioco si ferma (`hold`, per spiegare la regola) e poi l'altro gioca una parola in più col
+ * suo tempo (`overtime`): se la indovina vince, altrimenti vince chi era avanti, o è pareggio
+ * se nessuno aveva indovinato nulla.
+ * Chi esaurisce il tempo avendo una parola in meno dell'avversario perde.
  */
-import { DEFAULT_RULES, type GameRules } from './rules';
+import { DEFAULT_RULES, readingDelayMs, type GameRules } from './rules';
 import { isCorrect } from './match';
 import { maskWord, planReveal, seededRandom, visiblePositions } from './reveal';
 
@@ -50,7 +59,11 @@ export interface PlayerState {
   lastSolveRemainingMs: number | null;
 }
 
-export type Phase = 'countdown' | 'playing' | 'feedback' | 'over';
+/** `hold`: duel stopped before the extra word, until the player who gets it continues (or `holdMaxMs` passes). */
+export type Phase = 'countdown' | 'playing' | 'feedback' | 'hold' | 'over';
+
+/** How a duel ended. */
+export type MatchEnd = 'timeout' | 'tiebreak' | 'extraWord' | 'draw' | 'forfeit';
 
 export interface CurrentWord {
   /** Posizione nel mazzo. */
@@ -58,7 +71,9 @@ export interface CurrentWord {
   quiz: GameQuiz;
   /** Ordine di rivelazione delle lettere (esclusa la prima). */
   order: number[];
-  /** Istante (ms) in cui la parola è comparsa. */
+  /** Instant (ms) the word appeared, with its clue. */
+  shownAt: number;
+  /** Instant (ms) the reading time ends: the clock and the letter reveal start here. */
   startedAt: number;
   wrong: number;
 }
@@ -70,15 +85,22 @@ export interface MatchState {
   /** Indice del giocatore di turno. */
   active: number;
   phase: Phase;
-  /** Fine della fase corrente se a tempo (countdown, feedback). */
+  /** Fine della fase corrente se a tempo (countdown, feedback, hold). */
   phaseUntil: number | null;
   /** Prossima posizione libera nel mazzo. */
   nextDeckIndex: number;
   word: CurrentWord | null;
   /** Ultimo esito, per mostrare la parola durante la pausa. */
   last: { player: number; result: WordResult } | null;
-  /** In duello: indice del vincitore. In single player resta null. */
+  /** In duello: indice del vincitore, null se pareggio. In single player resta null. */
   winner: number | null;
+  /**
+   * Duel: whoever started ran out of time on equal words while ahead on the tiebreak (or with
+   * nothing solved), so the other player gets one more word. Optional for older snapshots.
+   */
+  overtime?: boolean;
+  /** Duel over: how it was decided. */
+  end?: MatchEnd;
 }
 
 export interface MatchRules extends GameRules {
@@ -86,12 +108,15 @@ export interface MatchRules extends GameRules {
   feedbackMs: number;
   /** Conto alla rovescia iniziale, in ms. */
   countdownMs: number;
+  /** Longest stop before the extra word of a duel, if nobody continues (a player may be gone), in ms. */
+  holdMaxMs: number;
 }
 
 export const DEFAULT_MATCH_RULES: MatchRules = {
   ...DEFAULT_RULES,
   feedbackMs: 600,
   countdownMs: 3000,
+  holdMaxMs: 30_000,
 };
 
 export function createMatch(opts: {
@@ -114,6 +139,7 @@ export function createMatch(opts: {
     word: null,
     last: null,
     winner: null,
+    overtime: false,
   };
 }
 
@@ -127,7 +153,20 @@ export function startMatch(s: MatchState, now: number): MatchState {
 export function remainingMs(s: MatchState, i: number, now: number): number {
   const p = s.players[i]!;
   if (s.phase !== 'playing' || i !== s.active || !s.word) return p.remainingMs;
-  return Math.max(0, p.remainingMs - (now - s.word.startedAt));
+  return Math.max(0, p.remainingMs - Math.max(0, now - s.word.startedAt));
+}
+
+/** Whether the clock of player `i` is counting down at `now` (not during the reading time). */
+export function clockRunning(s: MatchState, i: number, now: number): boolean {
+  return s.phase === 'playing' && i === s.active && !!s.word && now >= s.word.startedAt;
+}
+
+/** Progress (0–1) of the reading time of the current word, or null when it is not running. */
+export function readingProgress(s: MatchState, now: number): number | null {
+  const w = s.word;
+  if (s.phase !== 'playing' || !w || now >= w.startedAt) return null;
+  const total = w.startedAt - w.shownAt;
+  return total > 0 ? Math.max(0, (now - w.shownAt) / total) : null;
 }
 
 /** Tempo trascorso sulla parola corrente. */
@@ -157,7 +196,7 @@ export function tick(s: MatchState, deck: Deck, now: number): MatchState {
   for (let guard = 0; guard < 8; guard++) {
     const due = nextDeadline(cur);
     if (due === null || now < due) return cur;
-    if (cur.phase === 'countdown' || cur.phase === 'feedback') cur = beginWord(cur, deck, due);
+    if (cur.phase === 'countdown' || cur.phase === 'feedback' || cur.phase === 'hold') cur = beginWord(cur, deck, due);
     else if (cur.phase === 'playing') cur = timeout(cur, due);
   }
   return cur;
@@ -167,18 +206,20 @@ function beginWord(s: MatchState, deck: Deck, at: number): MatchState {
   const deckIndex = s.nextDeckIndex;
   const quiz = deck(deckIndex);
   const order = planReveal(quiz.word.length, seededRandom((s.seed ^ Math.imul(deckIndex + 1, 0x9e3779b1)) >>> 0)).order;
+  const startedAt = at + readingDelayMs(quiz.clue, s.rules);
   return {
     ...s,
     phase: 'playing',
     phaseUntil: null,
     nextDeckIndex: deckIndex + 1,
-    word: { deckIndex, quiz, order, startedAt: at, wrong: 0 },
+    word: { deckIndex, quiz, order, shownAt: at, startedAt, wrong: 0 },
   };
 }
 
 function closeWord(s: MatchState, outcome: WordOutcome, at: number): { s: MatchState; result: WordResult } {
   const w = s.word!;
-  const elapsed = Math.min(at - w.startedAt, s.players[s.active]!.remainingMs);
+  // An answer during the reading time costs no time.
+  const elapsed = Math.min(Math.max(0, at - w.startedAt), s.players[s.active]!.remainingMs);
   const revealed = visiblePositions({ order: w.order }, elapsed, s.rules.revealIntervalMs).size;
   const result: WordResult = { quizId: w.quiz.id, word: w.quiz.word, outcome, ms: elapsed, revealed, wrong: w.wrong };
   const players = s.players.map((p, i) => {
@@ -194,10 +235,38 @@ function closeWord(s: MatchState, outcome: WordOutcome, at: number): { s: MatchS
   return { s: { ...s, players }, result };
 }
 
+function solvedCount(p: PlayerState): number {
+  return p.results.filter((r) => r.outcome === 'solved').length;
+}
+
 function timeout(s: MatchState, at: number): MatchState {
   const { s: closed, result } = closeWord(s, 'timeout', at);
-  const winner = s.players.length === 2 ? 1 - s.active : null;
-  return { ...closed, phase: 'over', phaseUntil: null, last: { player: s.active, result }, winner };
+  const last = { player: s.active, result };
+  const over = (winner: number | null, end: MatchEnd): MatchState => ({ ...closed, phase: 'over', phaseUntil: null, last, winner, end });
+  if (s.players.length !== 2) return { ...closed, phase: 'over', phaseUntil: null, last, winner: null };
+  const other = 1 - s.active;
+  if (s.overtime) {
+    // The extra word was not solved: whoever was ahead on the tiebreak wins (nobody, if nothing was solved).
+    const w = tiebreakWinner(closed);
+    return over(w, w === null ? 'draw' : 'tiebreak');
+  }
+  if (solvedCount(closed.players[s.active]!) !== solvedCount(closed.players[other]!)) return over(other, 'timeout');
+  // Equal words: the other player wins if ahead on the tiebreak, otherwise gets one more word.
+  if (tiebreakWinner(closed) === other) return over(other, 'tiebreak');
+  return { ...closed, phase: 'hold', phaseUntil: at + s.rules.holdMaxMs, active: other, last, overtime: true };
+}
+
+/** Equal words: more time left at the last solved word wins; nothing solved (or a perfect tie) is null. */
+function tiebreakWinner(s: MatchState): number | null {
+  const [a, b] = s.players.map((p) => p.lastSolveRemainingMs ?? -1) as [number, number];
+  return a > b ? 0 : b > a ? 1 : null;
+}
+
+/** The player who gets the extra word of a duel continues after the stop that explains it. */
+export function resume(s: MatchState, deck: Deck, now: number, player = s.active): MatchState {
+  const cur = tick(s, deck, now);
+  if (cur.phase !== 'hold' || player !== cur.active) return cur;
+  return beginWord(cur, deck, now);
 }
 
 export type SubmitResult = 'correct' | 'wrong' | 'ignored';
@@ -210,9 +279,12 @@ export function submit(s: MatchState, deck: Deck, text: string, now: number, pla
     return { state: { ...cur, word: { ...cur.word, wrong: cur.word.wrong + 1 } }, result: 'wrong' };
   }
   const { s: closed, result } = closeWord(cur, 'solved', now);
+  const last = { player: cur.active, result };
+  // Overtime: one more word solved wins the duel straight away.
+  if (cur.overtime) return { state: { ...closed, phase: 'over', phaseUntil: null, last, winner: cur.active, end: 'extraWord' }, result: 'correct' };
   const next = cur.players.length === 2 ? 1 - cur.active : cur.active;
   return {
-    state: { ...closed, phase: 'feedback', phaseUntil: now + cur.rules.feedbackMs, active: next, last: { player: cur.active, result } },
+    state: { ...closed, phase: 'feedback', phaseUntil: now + cur.rules.feedbackMs, active: next, last },
     result: 'correct',
   };
 }
@@ -220,7 +292,7 @@ export function submit(s: MatchState, deck: Deck, text: string, now: number, pla
 /** Un giocatore abbandona: in duello vince l'altro, in single player la partita finisce. */
 export function forfeit(s: MatchState, player: number): MatchState {
   if (s.phase === 'over') return s;
-  return { ...s, phase: 'over', phaseUntil: null, winner: s.players.length === 2 ? 1 - player : null };
+  return { ...s, phase: 'over', phaseUntil: null, winner: s.players.length === 2 ? 1 - player : null, end: 'forfeit' };
 }
 
 export interface Score {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildDeck, compareScores, createMatch, currentMask, nextDeadline, playerScore, remainingMs,
-  startMatch, submit, tick, type GameQuiz,
+  buildDeck, clockRunning, compareScores, createMatch, currentMask, nextDeadline, playerScore, readingDelayMs, readingProgress, remainingMs,
+  resume, startMatch, submit, tick, type GameQuiz,
 } from '../src';
 
 const pool: GameQuiz[] = [
@@ -13,8 +13,11 @@ const pool: GameQuiz[] = [
 ];
 const deck = buildDeck(pool, 42);
 
+/** Match without reading time, so that the clock tests stay simple (reading has its own tests). */
+const NO_READING = { readingMsPerChar: 0, readingMinMs: 0 };
+
 function started(players = 1, now = 0) {
-  const s = createMatch({ players: Array.from({ length: players }, (_, i) => ({ id: `p${i}`, name: `P${i}` })), seed: 7 });
+  const s = createMatch({ players: Array.from({ length: players }, (_, i) => ({ id: `p${i}`, name: `P${i}` })), seed: 7, rules: NO_READING });
   return tick(startMatch(s, now), deck, now + 3000); // fine del countdown
 }
 
@@ -33,6 +36,34 @@ describe('partita', () => {
     expect(currentMask(s, 3000 + 2100)!.filter(Boolean)).toHaveLength(2);
     const late = currentMask(s, 3000 + 59_000)!;
     expect(late[len - 1]).toBeNull();
+  });
+
+  it('tempo di lettura a orologio fermo, poi una lettera ogni 2 s', () => {
+    const long: GameQuiz = { id: 'l', word: 'abate', clue: 'Guida una comunità di monaci benedettini', level: 2 };
+    const s = tick(startMatch(createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }), 0), () => long, 3000);
+    const read = readingDelayMs(long.clue, s.rules);
+    expect(read).toBe(2000); // 40 characters × 50 ms
+    expect(clockRunning(s, 0, 3000 + read - 1)).toBe(false);
+    expect(remainingMs(s, 0, 3000 + read - 1)).toBe(60_000);
+    expect(readingProgress(s, 3000 + read / 2)).toBeCloseTo(0.5);
+    expect(readingProgress(s, 3000 + read)).toBeNull();
+    expect(clockRunning(s, 0, 3000 + read)).toBe(true);
+    expect(remainingMs(s, 0, 3000 + read + 1000)).toBe(59_000);
+    expect(currentMask(s, 3000 + read + 1999)!.filter(Boolean)).toHaveLength(1);
+    expect(currentMask(s, 3000 + read + 2000)!.filter(Boolean)).toHaveLength(2);
+  });
+
+  it('risposta durante la lettura: nessun tempo speso', () => {
+    const s0 = tick(startMatch(createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }), 0), deck, 3000);
+    const { state, result } = submit(s0, deck, s0.word!.quiz.word, 3500);
+    expect(result).toBe('correct');
+    expect(state.players[0]!.remainingMs).toBe(60_000);
+  });
+
+  it('lettura proporzionale alla definizione, con minimo e massimo', () => {
+    const rules = createMatch({ players: [{ id: 'p', name: 'P' }], seed: 1 }).rules;
+    expect(readingDelayMs('Bisestile', rules)).toBe(1500);
+    expect(readingDelayMs('x'.repeat(200), rules)).toBe(4000);
   });
 
   it('errore senza penalità, il tempo scorre', () => {
@@ -69,7 +100,88 @@ describe('partita', () => {
     expect(s.last!.result.outcome).toBe('timeout');
   });
 
-  it('duello: il turno passa solo con la risposta giusta, chi finisce il tempo perde', () => {
+  /** Duel where P0 and P1 each solve one word, after `p0ms` and `p1ms`, then P0 runs out of time. */
+  function bothSolveOne(p0ms: number, p1ms: number) {
+    let s = started(2);
+    s = submit(s, deck, s.word!.quiz.word, 3000 + p0ms).state;
+    let at = 3000 + p0ms + s.rules.feedbackMs;
+    s = tick(s, deck, at);
+    s = submit(s, deck, s.word!.quiz.word, at + p1ms).state;
+    at += p1ms + s.rules.feedbackMs;
+    s = tick(s, deck, at);
+    expect(s.active).toBe(0);
+    const end = nextDeadline(s)!;
+    return { s: tick(s, deck, end), end };
+  }
+
+  it('duello: chi inizia finisce il tempo in parità ma l\'altro è avanti sul tempo, e ha già vinto', () => {
+    const { s } = bothSolveOne(9000, 2000);
+    expect(s.phase).toBe('over');
+    expect(s.winner).toBe(1);
+    expect(s.end).toBe('tiebreak');
+  });
+
+  it('duello: l\'altro è indietro sul tempo, il gioco si ferma prima della sua parola in più', () => {
+    const { s: held, end } = bothSolveOne(2000, 9000);
+    expect(held.phase).toBe('hold');
+    expect(held.overtime).toBe(true);
+    expect(held.active).toBe(1);
+    expect(held.last!.result.outcome).toBe('timeout');
+    expect(held.word!.deckIndex).toBe(2); // the next word (and its clue) is not shown yet
+    expect(remainingMs(held, 1, end + 10_000)).toBe(51_000); // clock stopped
+    expect(resume(held, deck, end + 5000, 0)).toBe(held); // only who plays the extra word continues
+    const s = resume(held, deck, end + 5000);
+    expect(s.phase).toBe('playing');
+    expect(s.word!.deckIndex).toBe(3);
+    expect(s.word!.shownAt).toBe(end + 5000);
+    expect(remainingMs(s, 1, end + 5000)).toBe(51_000);
+    const r = submit(s, deck, s.word!.quiz.word, end + 15_000);
+    expect(r.result).toBe('correct');
+    expect(r.state.phase).toBe('over');
+    expect(r.state.winner).toBe(1);
+    expect(r.state.end).toBe('extraWord');
+  });
+
+  it('duello: se l\'altro non indovina la parola in più vince chi era avanti sul tempo', () => {
+    const { s: held, end } = bothSolveOne(2000, 9000);
+    let s = resume(held, deck, end + 1000);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.phase).toBe('over');
+    expect(s.winner).toBe(0);
+    expect(s.end).toBe('tiebreak');
+    expect(s.players[1]!.remainingMs).toBe(0);
+  });
+
+  it('duello: la sosta prima della parola in più finisce da sola dopo holdMaxMs', () => {
+    const { s: held, end } = bothSolveOne(2000, 9000);
+    expect(nextDeadline(held)).toBe(end + held.rules.holdMaxMs);
+    const s = tick(held, deck, end + held.rules.holdMaxMs);
+    expect(s.phase).toBe('playing');
+    expect(s.active).toBe(1);
+  });
+
+  it('duello: stesse parole e stesso tempo all\'ultima parola, l\'altro gioca una parola in più; se non la indovina è pareggio', () => {
+    const { s: held } = bothSolveOne(4000, 4000);
+    expect(held.phase).toBe('hold');
+    let s = resume(held, deck, nextDeadline(held)! - 1);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.winner).toBeNull();
+    expect(s.end).toBe('draw');
+  });
+
+  it('duello: nessuno indovina nulla, l\'altro gioca una parola in più; se non la indovina è pareggio', () => {
+    let s = started(2);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.phase).toBe('hold');
+    s = tick(s, deck, nextDeadline(s)!);
+    s = tick(s, deck, nextDeadline(s)!);
+    expect(s.phase).toBe('over');
+    expect(s.winner).toBeNull();
+    expect(s.end).toBe('draw');
+    expect(s.players.map((p) => p.remainingMs)).toEqual([0, 0]);
+  });
+
+  it('duello: il turno passa solo con la risposta giusta, chi finisce il tempo con una parola in meno perde', () => {
     let s = started(2);
     s = submit(s, deck, 'boh', 4000).state;
     expect(s.active).toBe(0);

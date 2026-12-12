@@ -16,12 +16,12 @@ const parole = (n: number) => (n === 1 ? '1 parola' : `${n} parole`);
 export async function ogFor(url: URL, db: () => Pool | null): Promise<OgText> {
   const q = url.searchParams;
   try {
-    const stanza = q.get('stanza');
+    const stanza = q.get('room') ?? q.get('stanza');
     if (stanza && /^[A-Z2-9]{4,8}$/i.test(stanza)) {
       return { title: 'Duello a LexFaceOff, adesso!', description: `Entra nella stanza ${stanza.toUpperCase()} e sfida chi ti ha invitato. Si gioca nel browser, niente da installare.` };
     }
-    const sfida = q.get('sfida');
-    const pool = sfida || q.get('amico') ? db() : null;
+    const sfida = q.get('challenge') ?? q.get('sfida');
+    const pool = sfida || q.get('friend') || q.get('amico') ? db() : null;
     if (sfida && pool && /^[a-z0-9]{6,16}$/.test(sfida)) {
       const { rows } = await pool.query(
         `SELECT u.name, (SELECT max(solved) FROM challenge_entry e WHERE e.challenge_id = c.id) AS best,
@@ -37,7 +37,7 @@ export async function ogFor(url: URL, db: () => Pool | null): Promise<OgText> {
         };
       }
     }
-    const amico = q.get('amico');
+    const amico = q.get('friend') ?? q.get('amico');
     if (amico && pool && /^[A-Z2-9]{5,10}$/i.test(amico)) {
       const { rows } = await pool.query('SELECT u.name FROM profile p JOIN "user" u ON u.id = p.user_id WHERE p.friend_code = $1', [amico.toUpperCase()]);
       if (rows[0]) return { title: `${rows[0].name} ti invita su LexFaceOff`, description: 'Diventate amici e sfidatevi a colpi di parole. Si gioca nel browser, niente da installare.' };

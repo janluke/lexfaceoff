@@ -1,10 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator, Animated, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
-  type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
+  type StyleProp, type TextInputInstance, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
+import { Check, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { accentGradient, colors, CONTENT_MAX_WIDTH, fonts, radius, space } from '../theme';
 import { playSound } from '../sound';
@@ -183,6 +183,17 @@ export function Toggle({ value, onChange, label, disabled }: { value: boolean; o
   );
 }
 
+/** Checkbox with its label; the whole row is the target. */
+export function Checkbox({ value, onChange, label }: { value: boolean; onChange: (v: boolean) => void; label: string }) {
+  return (
+    <Pressable onPress={() => onChange(!value)} accessibilityRole="checkbox" accessibilityState={{ checked: value }} hitSlop={6}
+      style={({ pressed }) => [c.checkRow, pressed && { opacity: 0.8 }]}>
+      <View style={[c.checkBox, value && c.checkBoxOn]}>{value && <Check size={16} color={colors.white} strokeWidth={3} />}</View>
+      <Text style={c.checkLabel}>{label}</Text>
+    </Pressable>
+  );
+}
+
 /** Two or three mutually exclusive options. */
 export function Segmented<T extends string>({ options, value, onChange }: {
   options: { value: T; label: string }[]; value: T; onChange: (v: T) => void;
@@ -232,11 +243,13 @@ export function Monogram({ name, color = colors.p1, size = 44 }: { name: string;
   );
 }
 
-export function TextField({ label, containerStyle, ...props }: TextInputProps & { label?: string; containerStyle?: StyleProp<ViewStyle> }) {
+export function TextField({ label, containerStyle, ref, ...props }: TextInputProps & {
+  label?: string; containerStyle?: StyleProp<ViewStyle>; ref?: Ref<TextInputInstance>;
+}) {
   return (
     <View style={[{ gap: 6 }, containerStyle]}>
       {!!label && <Text style={t.fieldLabel}>{label}</Text>}
-      <TextInput placeholderTextColor={colors.muted} {...props} style={[c.input, props.style]} />
+      <TextInput ref={ref} placeholderTextColor={colors.muted} {...props} style={[c.input, props.style]} />
     </View>
   );
 }
@@ -322,6 +335,10 @@ const c = StyleSheet.create({
   badgeText: { color: colors.white, fontFamily: fonts.display, fontSize: 12 },
   track: { width: 52, height: 32, borderRadius: 16, padding: 3 },
   knob: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.bg },
+  checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, alignSelf: 'flex-start', paddingVertical: 4 },
+  checkBox: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.line, alignItems: 'center', justifyContent: 'center' },
+  checkBoxOn: { backgroundColor: colors.accent, borderColor: colors.accent },
+  checkLabel: { color: colors.soft, fontFamily: fonts.body, fontSize: 14, flexShrink: 1 },
   seg: { flexDirection: 'row', backgroundColor: colors.panel, borderRadius: radius.md, padding: 4, gap: 4 },
   segItem: { flex: 1, minHeight: 40, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: colors.panelHigh, borderWidth: 1, borderColor: colors.accentLine },
