@@ -2,8 +2,8 @@
  * New tournament on this device (players, format, how long it will take), or changes to
  * an existing one: names can always be changed, the format only until the first match.
  */
-import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Check, Lock, Plus, Trophy, X } from 'lucide-react-native';
 import {
@@ -36,6 +36,14 @@ export function LocalTournamentFormScreen({ entry, initialNames = [], onBack, on
   const [format, setFormat] = useState<TournamentFormat>(entry?.t.format ?? 'round-robin');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const inputs = useRef<(TextInputInstance | null)[]>([]);
+  // Index of the field to focus after the next render ("Aggiungi giocatore" adds an empty one).
+  const [focusIndex, setFocusIndex] = useState<number | null>(null);
+  useEffect(() => {
+    if (focusIndex === null) return;
+    inputs.current[focusIndex]?.focus();
+    setFocusIndex(null);
+  }, [focusIndex]);
   const formatLocked = !!entry && !canChangeFormat(entry.t);
 
   const trimmed = names.map((n) => n.trim());
@@ -88,6 +96,7 @@ export function LocalTournamentFormScreen({ entry, initialNames = [], onBack, on
           <View key={i} style={st.row}>
             <View style={{ flex: 1 }}>
               <TextField
+                ref={(el) => { inputs.current[i] = el; }}
                 value={name}
                 onChangeText={(v) => setNames((list) => list.map((x, j) => (j === i ? v.slice(0, NAME_MAX) : x)))}
                 placeholder={t('tournaments.playerN', { n: i + 1 })}
@@ -103,7 +112,10 @@ export function LocalTournamentFormScreen({ entry, initialNames = [], onBack, on
           </View>
         ))}
         {!editing && names.length < TOURNAMENT_MAX_PLAYERS && (
-          <Button variant="ghost" icon={Plus} label={t('tournaments.addPlayer')} onPress={() => setNames((list) => [...list, ''])} />
+          <Button variant="ghost" icon={Plus} label={t('tournaments.addPlayer')} onPress={() => {
+            setNames((list) => [...list, '']);
+            setFocusIndex(names.length);
+          }} />
         )}
         {editing && <Muted style={{ fontSize: 13 }}>{t('tournaments.editPlayersHint')}</Muted>}
         {duplicates && <Notice tone="error">{t('tournaments.duplicateNames')}</Notice>}
