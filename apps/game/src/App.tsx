@@ -644,7 +644,7 @@ function LocalGame({ game, voice, onFinished, onQuit }: {
   return (
     // A duel in differita has already handed out its words: leaving, even during the countdown, is an abandonment.
     <GameScreen ctl={{ ...ctl, quit: () => (ctl.state.phase === 'countdown' && !game.duel ? onQuit() : ctl.quit()) }} voice={voice}
-      onFinished={(s) => onFinished(game, s)} label={label} />
+      onFinished={(s) => onFinished(game, s as MatchState)} label={label} />
   );
 }
 

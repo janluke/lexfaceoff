@@ -13,6 +13,8 @@ const lexicon = toLexicon(rawLexicon as [string, number][]);
 
 export const voiceSupported = true;
 export const hintsForQuiz = (q: GameQuiz) => hintsFor(lexicon, near, q, MAX_HINTS);
+/** Vocabolario generico senza la risposta (online, quando il client non ha la parola). */
+export const hintsOpen = () => lexicon.slice(0, MAX_HINTS).map((e) => e.word);
 
 let micDenied = false;
 

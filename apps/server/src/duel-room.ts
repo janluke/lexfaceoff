@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Room, callActive, playerScore, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
+import { Room, callActive, nextRevealDeadline, playerScore, type ClientMsg, type RoomSnapshot, type ServerMsg } from '@lexfaceoff/game-core';
 import { getQuizzes, shortId } from '@lexfaceoff/quiz-data';
 import { Pool } from 'pg';
 import type { Env } from './env';
@@ -19,6 +19,8 @@ interface Attachment { pid: string; userId?: string; name?: string }
  */
 export class DuelRoom extends DurableObject<Env> {
   private room: Room | null = null;
+  /** Istante dell'ultimo broadcast, per sapere quando è comparsa una nuova lettera da mandare. */
+  private lastBroadcast = 0;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -105,7 +107,7 @@ export class DuelRoom extends DurableObject<Env> {
       else if (msg.t === 'quit') room.quit(pid);
       else if (msg.t === 'resume') room.resume(pid, now);
       else if (msg.t === 'submit') {
-        const result = room.submit(pid, msg.text, now);
+        const result = room.submit(pid, msg.text, now, msg.voice);
         this.send(ws, { t: 'answer', result, serverNow: now });
         if (result === 'wrong' || result === 'ignored') return void (await this.save()); // nothing visible to the others changed
       }
@@ -142,8 +144,19 @@ export class DuelRoom extends DurableObject<Env> {
       this.room = null;
       return;
     }
-    if (room.tick(now)) this.broadcast();
+    // Un cambio di fase (countdown finito, tempo scaduto) o la comparsa di una nuova lettera: in
+    // entrambi i casi si ribroadcasta, perché online le lettere le spinge il server con la vista oscurata.
+    const changed = room.tick(now);
+    if (changed || this.letterDue(now)) this.broadcast();
     await this.save(false);
+  }
+
+  /** Vero se tra l'ultimo broadcast e ora è comparsa una nuova lettera da mandare. */
+  private letterDue(now: number): boolean {
+    const m = this.room?.snap.match;
+    if (!m || m.phase !== 'playing' || !m.word) return false;
+    const reveal = nextRevealDeadline(m, this.lastBroadcast);
+    return reveal !== null && now >= reveal;
   }
 
   /** Asks the database whether the two players may see and hear each other (adult friends, no block). */
@@ -214,7 +227,7 @@ export class DuelRoom extends DurableObject<Env> {
     await this.reportTournament();
     await this.ctx.storage.put('snap', this.room.snap);
     if (touch) await this.ctx.storage.put('touched', Date.now());
-    const next = this.room.nextAlarm() ?? Date.now() + IDLE_TTL_MS;
+    const next = this.room.nextAlarm(Date.now()) ?? Date.now() + IDLE_TTL_MS;
     await this.ctx.storage.setAlarm(next);
   }
 
@@ -222,10 +235,13 @@ export class DuelRoom extends DurableObject<Env> {
     const room = this.room;
     if (!room) return;
     const now = Date.now();
+    this.lastBroadcast = now;
+    // Vista oscurata: i client non ricevono mai parola e ordine delle lettere.
+    const view = room.view(now);
     for (const ws of this.ctx.getWebSockets()) {
       const pid = (ws.deserializeAttachment() as Attachment | null)?.pid;
       if (!pid) continue;
-      this.send(ws, { t: 'room', room: room.snap, you: room.indexOf(pid), serverNow: now });
+      this.send(ws, { t: 'room', room: view, you: room.indexOf(pid), serverNow: now });
     }
   }
 

@@ -32,8 +32,9 @@ export function useLocalMatch(opts: LocalMatchOptions): MatchController {
     state,
     now: Date.now,
     local: opts.players.map((_, i) => i),
-    submit(text): SubmitResult {
-      const r = submit(ref.current, deck, text, Date.now());
+    online: false,
+    submit(text, voice = false): SubmitResult {
+      const r = submit(ref.current, deck, text, Date.now(), undefined, voice);
       update(r.state);
       return r.result;
     },

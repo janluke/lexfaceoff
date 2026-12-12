@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { playerScore, type MatchState } from '@lexfaceoff/game-core';
+import { playerScore, type MatchState, type RedactedMatch } from '@lexfaceoff/game-core';
 import { Button, Checkbox } from '../ui';
 import { nativeDriver, prefersReducedMotion } from '../motion';
 import { colors, fonts, overlay, PLAYER_COLORS, radius, space } from '../../theme';
@@ -13,7 +13,7 @@ import { loadHideExtraWordRule, saveHideExtraWordRule } from '../../storage';
  * the rule. Whoever plays the word continues; the other player just reads it. "Non mostrare di
  * nuovo" skips it on this device: the player who continues then does so straight away.
  */
-export function ExtraWordRule({ state, local, onContinue }: { state: MatchState; local: number[]; onContinue: () => void }) {
+export function ExtraWordRule({ state, local, onContinue }: { state: MatchState | RedactedMatch; local: number[]; onContinue: () => void }) {
   const { t } = useTranslation();
   const holding = state.phase === 'hold';
   const player = state.active;

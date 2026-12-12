@@ -4,8 +4,8 @@
  */
 import { buildDeck, type Curve } from './deck';
 import {
-  createMatch, forfeit, nextDeadline, resume, startMatch, submit, tick,
-  type Deck, type GameQuiz, type MatchState, type SubmitResult,
+  createMatch, forfeit, nextDeadline, nextRevealDeadline, redactMatch, resume, startMatch, submit, tick,
+  type Deck, type GameQuiz, type MatchState, type RedactedMatch, type SubmitResult,
 } from './match-state';
 
 export interface RoomPlayer {
@@ -47,8 +47,14 @@ export interface RoomSnapshot {
   tournament?: { id: string; matchId: string; uids: string[] };
 }
 
+/**
+ * Istantanea mandata ai client online: come RoomSnapshot ma con la partita oscurata (vedi redactMatch).
+ * Il server tiene RoomSnapshot con lo stato completo; i client non ricevono mai parola e ordine.
+ */
+export type RedactedSnapshot = Omit<RoomSnapshot, 'match'> & { match: RedactedMatch | null };
+
 /** Who can see and hear whom: the call is up when it is allowed, both are connected and at least one camera is on. */
-export function callActive(snap: RoomSnapshot): boolean {
+export function callActive(snap: RoomSnapshot | RedactedSnapshot): boolean {
   return !!snap.avAllowed && snap.players.length === 2
     && snap.players.every((p) => p.connected) && snap.players.some((p) => p.camera);
 }
@@ -57,7 +63,7 @@ export function callActive(snap: RoomSnapshot): boolean {
 export type ClientMsg =
   | { t: 'hello'; pid: string; name: string; mic?: boolean }
   | { t: 'ready' }
-  | { t: 'submit'; text: string }
+  | { t: 'submit'; text: string | string[]; voice?: boolean }
   | { t: 'quit' }
   /** Duel stopped before the extra word: the player who gets it continues. */
   | { t: 'resume' }
@@ -69,7 +75,7 @@ export type ClientMsg =
 
 /** Messaggi dal server al client. */
 export type ServerMsg =
-  | { t: 'room'; room: RoomSnapshot; you: number; serverNow: number }
+  | { t: 'room'; room: RedactedSnapshot; you: number; serverNow: number }
   | { t: 'answer'; result: SubmitResult; serverNow: number }
   | { t: 'pong'; c: number; s: number }
   | { t: 'rtc'; data: unknown }
@@ -180,10 +186,12 @@ export class Room {
     });
   }
 
-  submit(pid: string, text: string, now: number): SubmitResult {
+  submit(pid: string, text: string | readonly string[], now: number, voice = false): SubmitResult {
     const m = this.snap.match;
     if (!m) return 'ignored';
-    const r = submit(m, this.deck, String(text).slice(0, 40), now, this.indexOf(pid));
+    // Il riconoscitore vocale può dare più candidati: li verifichiamo tutti in un solo giro.
+    const candidates = (typeof text === 'string' ? [text] : text).slice(0, 5).map((c) => String(c).slice(0, 60));
+    const r = submit(m, this.deck, candidates, now, this.indexOf(pid), voice);
     this.snap.match = r.state;
     return r.result;
   }
@@ -208,9 +216,20 @@ export class Room {
     return next !== m;
   }
 
-  /** Quando il server deve risvegliarsi per far avanzare la partita. */
-  nextAlarm(): number | null {
-    return this.snap.match ? nextDeadline(this.snap.match) : null;
+  /** Quando il server deve risvegliarsi: fine di una fase, tempo scaduto, o la prossima lettera da rivelare. */
+  nextAlarm(now = Date.now()): number | null {
+    const m = this.snap.match;
+    if (!m) return null;
+    const deadline = nextDeadline(m);
+    const reveal = nextRevealDeadline(m, now);
+    if (deadline === null) return reveal;
+    if (reveal === null) return deadline;
+    return Math.min(deadline, reveal);
+  }
+
+  /** Vista oscurata della stanza da mandare ai client (parola e ordine esclusi). */
+  view(now: number): RedactedSnapshot {
+    return { ...this.snap, match: this.snap.match ? redactMatch(this.snap.match, now) : null };
   }
 }
 

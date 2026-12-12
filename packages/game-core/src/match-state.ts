@@ -20,7 +20,7 @@
  * Chi esaurisce il tempo avendo una parola in meno dell'avversario perde.
  */
 import { DEFAULT_RULES, readingDelayMs, type GameRules } from './rules';
-import { isCorrect } from './match';
+import { findAnswerInTranscript } from './match';
 import { maskWord, planReveal, seededRandom, visiblePositions } from './reveal';
 
 export interface GameQuiz {
@@ -149,15 +149,15 @@ export function startMatch(s: MatchState, now: number): MatchState {
   return { ...s, phaseUntil: now + s.rules.countdownMs };
 }
 
-/** Tempo residuo del giocatore `i` all'istante `now`. */
-export function remainingMs(s: MatchState, i: number, now: number): number {
+/** Tempo residuo del giocatore `i` all'istante `now`. Va bene anche sulla vista oscurata (online). */
+export function remainingMs(s: MatchState | RedactedMatch, i: number, now: number): number {
   const p = s.players[i]!;
   if (s.phase !== 'playing' || i !== s.active || !s.word) return p.remainingMs;
   return Math.max(0, p.remainingMs - Math.max(0, now - s.word.startedAt));
 }
 
 /** Whether the clock of player `i` is counting down at `now` (not during the reading time). */
-export function clockRunning(s: MatchState, i: number, now: number): boolean {
+export function clockRunning(s: MatchState | RedactedMatch, i: number, now: number): boolean {
   return s.phase === 'playing' && i === s.active && !!s.word && now >= s.word.startedAt;
 }
 
@@ -188,6 +188,75 @@ export function nextDeadline(s: MatchState): number | null {
   if (s.phase === 'over') return null;
   if (s.phase === 'playing' && s.word) return s.word.startedAt + s.players[s.active]!.remainingMs;
   return s.phaseUntil;
+}
+
+/**
+ * Prossimo istante in cui compare una nuova lettera della parola corrente, o null se non ce ne sono
+ * altre (parola finita di rivelare, o fase non di gioco). Serve al server per risvegliarsi e mandare
+ * la lettera nuova: online il client non ha la parola, quindi le lettere le spinge il server.
+ */
+export function nextRevealDeadline(s: MatchState, now: number): number | null {
+  const w = s.word;
+  if (s.phase !== 'playing' || !w) return null;
+  const total = w.order.length; // lettere rivelabili oltre la prima (l'ultima non si rivela mai)
+  if (total === 0) return null;
+  const elapsed = Math.max(0, now - w.startedAt);
+  const shown = Math.floor(elapsed / s.rules.revealIntervalMs);
+  if (shown >= total) return null;
+  return w.startedAt + (shown + 1) * s.rules.revealIntervalMs;
+}
+
+/**
+ * Parola corrente senza i segreti, per il client online: niente parola, niente ordine, niente id
+ * (l'id contiene la parola). Resta la definizione, la lunghezza e la maschera delle lettere già
+ * rivelate, calcolata dal server a `now`.
+ */
+export interface RedactedWord {
+  deckIndex: number;
+  clue: string;
+  level: number;
+  length: number;
+  mask: (string | null)[];
+  shownAt: number;
+  startedAt: number;
+  wrong: number;
+}
+
+/** Partita vista dal client online: come MatchState ma con la parola corrente oscurata. */
+export type RedactedMatch = Omit<MatchState, 'word'> & { word: RedactedWord | null };
+
+/**
+ * Vista della parola corrente che va bene sia per il client (stato locale completo) sia per
+ * l'online (stato oscurato): definizione, lunghezza e maschera, senza la parola. Le schermate
+ * leggono questa, non `word.quiz`, così lo stesso codice serve offline e online.
+ */
+export function wordView(s: MatchState | RedactedMatch, now: number): RedactedWord | null {
+  const w = s.word;
+  if (!w) return null;
+  if ('mask' in w) return w; // già oscurata (online)
+  const { order: _order, quiz, ...rest } = w;
+  return { ...rest, clue: quiz.clue, level: quiz.level, length: quiz.word.length, mask: currentMask(s as MatchState, now) ?? [] };
+}
+
+
+/**
+ * Proietta lo stato nella vista oscurata da mandare ai client online. Le parole già chiuse (nei
+ * `results` e in `last`) restano per intero: lì non c'è più niente da nascondere.
+ */
+export function redactMatch(s: MatchState, now: number): RedactedMatch {
+  const w = s.word;
+  if (!w) return { ...s, word: null };
+  const { order: _order, quiz, ...rest } = w;
+  return {
+    ...s,
+    word: {
+      ...rest,
+      clue: quiz.clue,
+      level: quiz.level,
+      length: quiz.word.length,
+      mask: currentMask(s, now) ?? [],
+    },
+  };
 }
 
 /** Fa avanzare lo stato fino a `now`: fine del countdown, fine della pausa, tempo scaduto. */
@@ -271,11 +340,21 @@ export function resume(s: MatchState, deck: Deck, now: number, player = s.active
 
 export type SubmitResult = 'correct' | 'wrong' | 'ignored';
 
-/** Il giocatore di turno propone una risposta (scritta o riconosciuta dalla voce). */
-export function submit(s: MatchState, deck: Deck, text: string, now: number, player = s.active): { state: MatchState; result: SubmitResult } {
+/**
+ * Il giocatore di turno propone una risposta: una parola scritta, oppure il testo riconosciuto dalla
+ * voce (anche con più parole, es. "ehm pasticcino"). `text` può essere più candidati: il riconoscitore
+ * ne dà spesso 2–3 e si verificano tutti in un colpo solo. Il confronto cerca la risposta dentro ogni
+ * candidato, così online il client manda il trascritto grezzo e il controllo resta sul server.
+ * `voice`: un tentativo dalla voce che non contiene la risposta viene ignorato, non conta come errore
+ * (la voce ascolta di continuo); un testo scritto sbagliato invece conta un errore (uno solo, non per candidato).
+ */
+export function submit(s: MatchState, deck: Deck, text: string | readonly string[], now: number, player = s.active, voice = false): { state: MatchState; result: SubmitResult } {
   const cur = tick(s, deck, now);
   if (cur.phase !== 'playing' || !cur.word || player !== cur.active) return { state: cur, result: 'ignored' };
-  if (!isCorrect(text, cur.word.quiz.word, { accepted: cur.word.quiz.accepted })) {
+  const candidates = typeof text === 'string' ? [text] : text;
+  const quiz = cur.word.quiz;
+  if (!candidates.some((c) => findAnswerInTranscript(c, quiz.word, { accepted: quiz.accepted }))) {
+    if (voice) return { state: cur, result: 'ignored' };
     return { state: { ...cur, word: { ...cur.word, wrong: cur.word.wrong + 1 } }, result: 'wrong' };
   }
   const { s: closed, result } = closeWord(cur, 'solved', now);

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Check, Flag, Mic, MicOff, Video, VideoOff } from 'lucide-react-native';
-import type { RoomPlayer, RoomSnapshot } from '@lexfaceoff/game-core';
+import type { RedactedSnapshot, RoomPlayer, RoomSnapshot } from '@lexfaceoff/game-core';
 import { Button, Card, Monogram, Notice, Screen, ScreenHeader, Toggle } from '../components/ui';
 import { MicMeter } from '../components/MicMeter';
 import { ShareButtons } from '../components/ShareButtons';
@@ -20,7 +20,7 @@ export type AwayReason = 'invited' | 'declined' | 'waiting' | 'left';
  * (with a camera preview and a microphone level meter), then "Sono pronto". The match starts when both are ready.
  */
 export function LobbyScreen({ room, you, media, otherName, away, shareUrl, status, onReady, onReport, onLeave }: {
-  room: RoomSnapshot;
+  room: RoomSnapshot | RedactedSnapshot;
   you: number;
   media: DuelMedia;
   /** Name of the invited friend, before they join. */

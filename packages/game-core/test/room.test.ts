@@ -147,3 +147,23 @@ describe('random room', () => {
     expect(room.snap.players.some((p) => p.camera)).toBe(false);
   });
 });
+
+describe('vista oscurata della stanza', () => {
+  it('la vista non contiene la parola né l’ordine, ma ha la maschera', () => {
+    const room = Room.create(pool, 'X', 'progressiva', seededRandom(5));
+    room.join('a', 'A'); room.join('b', 'B');
+    room.ready('a', 0); room.ready('b', 0);
+    room.tick(3000);
+    const now = room.snap.match!.word!.startedAt;
+    const view = room.view(now);
+    const word = room.snap.match!.word!.quiz.word; // la clue nel pool di test coincide con la parola, quindi non uso il JSON
+    expect(view.match!.word).not.toBeNull();
+    const vw = view.match!.word as unknown as Record<string, unknown>;
+    expect(vw.quiz).toBeUndefined();
+    expect(vw.order).toBeUndefined();
+    expect(vw.word).toBeUndefined();
+    expect(vw.mask as unknown[]).toHaveLength([...word].length);
+    // Oltre alla prima lettera, la maschera non rivela il resto della parola all'avvio.
+    expect((vw.mask as (string | null)[]).filter(Boolean)).toHaveLength(1);
+  });
+});
