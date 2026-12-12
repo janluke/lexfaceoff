@@ -3,8 +3,9 @@
  * reloading and bookmarks work. Only screens that can be rebuilt from the address alone have
  * one; a match and its results live in memory, so after a reload they fall back to the menu.
  *
- * Paths are part of the product (people see and share them), so they are in Italian like the
- * invite links (?stanza=, ?sfida=, ?amico=), which keep working as they are.
+ * Paths are in English whatever the interface language: one set of addresses, so a shared link
+ * works for everyone. Invite links use query parameters (?room=, ?challenge=, ?friend=), read at
+ * startup by App.tsx.
  */
 
 /** A screen as it can be described by an address. */
@@ -44,34 +45,34 @@ export const ONLINE_ROUTES = new Set<Route['kind']>([
 const STATIC: [Route['kind'], string][] = [
   ['home', '/'],
   ['offline', '/offline'],
-  ['soloSetup', '/offline/da-solo'],
-  ['hotseatSetup', '/offline/due-giocatori'],
-  ['localTournaments', '/offline/tornei'],
+  ['soloSetup', '/offline/solo'],
+  ['hotseatSetup', '/offline/two-players'],
+  ['localTournaments', '/offline/tournaments'],
   ['onlineMenu', '/online'],
-  ['matches', '/online/partite'],
-  ['players', '/online/giocatori'],
-  ['friendDuel', '/online/amico'],
-  ['asyncSearch', '/online/casuale-differita'],
-  ['liveSearch', '/online/casuale-diretta'],
-  ['challenges', '/online/sfide'],
-  ['friends', '/amici'],
-  ['onlineTournaments', '/tornei'],
-  ['organizeTournament', '/tornei/nuovo'],
-  ['profile', '/profilo'],
-  ['settings', '/impostazioni'],
-  ['match', '/partita'],
-  ['results', '/risultati'],
+  ['matches', '/online/matches'],
+  ['players', '/online/players'],
+  ['friendDuel', '/online/friend-duel'],
+  ['asyncSearch', '/online/random-async'],
+  ['liveSearch', '/online/random-live'],
+  ['challenges', '/online/challenges'],
+  ['friends', '/friends'],
+  ['onlineTournaments', '/tournaments'],
+  ['organizeTournament', '/tournaments/new'],
+  ['profile', '/profile'],
+  ['settings', '/settings'],
+  ['match', '/match'],
+  ['results', '/results'],
 ];
 const PATH_OF = new Map(STATIC);
 const KIND_OF = new Map(STATIC.map(([k, p]) => [p, k]));
 
 /** Screens that carry an id in the address. */
 const WITH_ID: [Route['kind'], string][] = [
-  ['localTournament', '/offline/tornei/'],
-  ['duelResult', '/online/duelli/'],
-  ['online', '/online/stanza/'],
-  ['challengeDetail', '/online/sfide/'],
-  ['onlineTournament', '/tornei/'],
+  ['localTournament', '/offline/tournaments/'],
+  ['duelResult', '/online/duels/'],
+  ['online', '/online/room/'],
+  ['challengeDetail', '/online/challenges/'],
+  ['onlineTournament', '/tournaments/'],
 ];
 
 const enc = encodeURIComponent;
@@ -82,7 +83,7 @@ const enc = encodeURIComponent;
  */
 export function pathOf(screen: { kind: string; id?: unknown; code?: unknown }): string | null {
   const kind = screen.kind as Route['kind'];
-  if (kind === 'online') return typeof screen.code === 'string' && screen.code ? `/online/stanza/${enc(screen.code)}` : '/online/stanza';
+  if (kind === 'online') return typeof screen.code === 'string' && screen.code ? `/online/room/${enc(screen.code)}` : '/online/room';
   const prefix = WITH_ID.find(([k]) => k === kind)?.[1];
   if (prefix) return typeof screen.id === 'string' && screen.id ? prefix + enc(screen.id) : null;
   return PATH_OF.get(kind) ?? null;
@@ -93,7 +94,7 @@ export function routeOf(pathname: string): Route | null {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const kind = KIND_OF.get(path);
   if (kind) return { kind } as Route;
-  if (path === '/online/stanza') return { kind: 'online' };
+  if (path === '/online/room') return { kind: 'online' };
   for (const [k, prefix] of WITH_ID) {
     if (!path.startsWith(prefix)) continue;
     const rest = path.slice(prefix.length);

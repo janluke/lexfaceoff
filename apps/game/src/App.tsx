@@ -183,9 +183,11 @@ function Main() {
       setBests(await loadBests());
       const search = Platform.OS === 'web' && typeof location !== 'undefined' ? location.search : '';
       const ch = parseChallenge(search);
-      const room = new URLSearchParams(search).get('stanza');
-      const sfida = new URLSearchParams(search).get('sfida');
-      const amico = new URLSearchParams(search).get('amico');
+      // Invite links: English parameters; the Italian ones of older links still work.
+      const q = new URLSearchParams(search);
+      const room = q.get('room') ?? q.get('stanza');
+      const sfida = q.get('challenge') ?? q.get('sfida');
+      const amico = q.get('friend') ?? q.get('amico');
       // Invite links open an online screen: the menu stays underneath, so closing the account sheet
       // lands on the menu. After a Google sign-in the page reloads and resumes the saved destination.
       const resume = takeResume();

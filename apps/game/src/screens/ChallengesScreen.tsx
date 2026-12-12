@@ -9,7 +9,7 @@ import { createChallenge, getChallenge, myChallenges, type ChallengeSummary, typ
 import { webBaseUrl } from '../game/challenge';
 import { ShareButtons } from '../components/ShareButtons';
 
-export const challengeLink = (id: string) => `${webBaseUrl()}?sfida=${id}`;
+export const challengeLink = (id: string) => `${webBaseUrl()}?challenge=${id}`;
 
 /** Elenco delle sfide create o giocate, e creazione di una nuova. */
 export function ChallengesScreen({ curve, onOpen, onPlay, onBack }: {

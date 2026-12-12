@@ -5,14 +5,14 @@ import { Navigator, type HistoryHost } from '../src/nav/navigator';
 describe('routes', () => {
   it.each([
     [{ kind: 'home' }, '/'],
-    [{ kind: 'soloSetup' }, '/offline/da-solo'],
-    [{ kind: 'matches' }, '/online/partite'],
-    [{ kind: 'organizeTournament' }, '/tornei/nuovo'],
-    [{ kind: 'onlineTournament', id: '42' }, '/tornei/42'],
-    [{ kind: 'localTournament', id: 'a b' }, '/offline/tornei/a%20b'],
-    [{ kind: 'online', code: 'ABCD' }, '/online/stanza/ABCD'],
-    [{ kind: 'online' }, '/online/stanza'],
-    [{ kind: 'duelResult', id: '7' }, '/online/duelli/7'],
+    [{ kind: 'soloSetup' }, '/offline/solo'],
+    [{ kind: 'matches' }, '/online/matches'],
+    [{ kind: 'organizeTournament' }, '/tournaments/new'],
+    [{ kind: 'onlineTournament', id: '42' }, '/tournaments/42'],
+    [{ kind: 'localTournament', id: 'a b' }, '/offline/tournaments/a%20b'],
+    [{ kind: 'online', code: 'ABCD' }, '/online/room/ABCD'],
+    [{ kind: 'online' }, '/online/room'],
+    [{ kind: 'duelResult', id: '7' }, '/online/duels/7'],
   ] as const)('%o <-> %s', (route, path) => {
     expect(pathOf(route)).toBe(path);
     expect(routeOf(path)).toEqual(route);
@@ -25,10 +25,10 @@ describe('routes', () => {
 
   it('reads trailing slashes, room codes in any case, rejects unknown addresses', () => {
     expect(routeOf('/offline/')).toEqual({ kind: 'offline' });
-    expect(routeOf('/online/stanza/abcd')).toEqual({ kind: 'online', code: 'ABCD' });
+    expect(routeOf('/online/room/abcd')).toEqual({ kind: 'online', code: 'ABCD' });
     expect(routeOf('/nope')).toBeNull();
-    expect(routeOf('/tornei/1/2')).toBeNull();
-    expect(routeOf('/tornei/%E0')).toBeNull();
+    expect(routeOf('/tournaments/1/2')).toBeNull();
+    expect(routeOf('/tournaments/%E0')).toBeNull();
   });
 });
 

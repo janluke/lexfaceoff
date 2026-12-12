@@ -15,14 +15,14 @@ import {
 import { webBaseUrl } from '../game/challenge';
 import { live, useLiveEvents, usePresence } from '../live/live';
 
-export const friendLink = (code: string) => `${webBaseUrl()}?amico=${code}`;
+export const friendLink = (code: string) => `${webBaseUrl()}?friend=${code}`;
 
 /**
  * Amici: requests to accept, friends online (or in a live duel) and offline with when they were last seen,
  * "Sfida" on each friend, and "Invita amici" (own code and link, or a friend's code).
  */
 export function FriendsScreen({ initialCode, onChallenge, onBack }: {
-  /** Friend code from an invite link (?amico=…): opens the invite panel with it filled in. */
+  /** Friend code from an invite link (?friend=…): opens the invite panel with it filled in. */
   initialCode?: string;
   onChallenge: (f: Friend) => void;
   onBack: () => void;

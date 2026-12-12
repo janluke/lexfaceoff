@@ -176,7 +176,7 @@ export function OnlineScreen({ name, curve, voice, initialCode, invite, onExit }
       <>
         {audio}
         <LobbyScreen room={room} you={you} media={media} otherName={invite?.friend.name} away={away}
-          shareUrl={invite ? undefined : `${webBaseUrl()}?stanza=${joined}`} status={status}
+          shareUrl={invite ? undefined : `${webBaseUrl()}?room=${joined}`} status={status}
           onReady={() => void sendReady()} onReport={report} onLeave={leave} />
       </>
     );
