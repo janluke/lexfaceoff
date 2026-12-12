@@ -4,7 +4,7 @@ import type { ChallengeEntry } from '../game/api';
 import { colors, fonts, radius } from '../theme';
 import { Muted } from './ui';
 
-const secs = (ms: number) => (ms / 1000).toFixed(1).replace('.', ',');
+const secs = (ms: number) => (ms / 1000).toFixed(1);
 
 export function Leaderboard({ entries }: { entries: ChallengeEntry[] }) {
   const { t } = useTranslation();

@@ -103,6 +103,7 @@ export class DuelRoom extends DurableObject<Env> {
       room.tick(now);
       if (msg.t === 'ready') room.ready(pid, now);
       else if (msg.t === 'quit') room.quit(pid);
+      else if (msg.t === 'resume') room.resume(pid, now);
       else if (msg.t === 'submit') {
         const result = room.submit(pid, msg.text, now);
         this.send(ws, { t: 'answer', result, serverNow: now });
@@ -176,12 +177,15 @@ export class DuelRoom extends DurableObject<Env> {
     }
   }
 
-  /** Tournament room: once the duel is over, its result goes into the tournament (retried until it is stored). */
+  /**
+   * Tournament room: once the duel is over, its result goes into the tournament (retried until it is stored).
+   * A draw (nobody solved anything) has no winner: the tournament decides it from the two scores.
+   */
   private async reportTournament() {
     const room = this.room;
     const tour = room?.snap.tournament;
     const m = room?.snap.match;
-    if (!room || !tour || !m || m.phase !== 'over' || m.winner === null) return;
+    if (!room || !tour || !m || m.phase !== 'over') return;
     if (await this.ctx.storage.get<boolean>('reported')) return;
     const players = room.snap.players.map((p, i) => {
       const score = playerScore(m.players[i]!);
@@ -190,8 +194,8 @@ export class DuelRoom extends DurableObject<Env> {
         words: m.players[i]!.results.map((r) => ({ q: shortId(r.quizId), outcome: r.outcome, ms: Math.round(r.ms) })),
       };
     });
-    const winner = room.snap.players[m.winner]?.uid;
-    if (!winner) return;
+    const winner = m.winner === null ? null : room.snap.players[m.winner]?.uid;
+    if (winner === undefined) return;
     const pool = new Pool({ connectionString: this.env.HYPERDRIVE.connectionString, max: 1 });
     try {
       if (await recordLiveResult(pool, { tournamentId: tour.id, matchId: tour.matchId, code: room.snap.code, winner, players })) {

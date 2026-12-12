@@ -5,7 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { Check, Flag, Mic, MicOff, Video, VideoOff, X } from 'lucide-react-native';
 import {
-  clockRunning, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState,
+  clockRunning, compareScores, currentMask, findAnswerInTranscript, normalizeWord, playerScore, remainingMs, type MatchState, type Score,
 } from '@lexfaceoff/game-core';
 import type { MatchController } from '../game/controller';
 import { Keyboard, needsOnScreenKeyboard } from '../components/game/Keyboard';
@@ -23,6 +23,7 @@ import { playSound } from '../sound';
 import { useMatchSounds } from '../sound/matchSounds';
 import { useBackGuard } from '../nav';
 import { QuitConfirm } from '../components/game/QuitConfirm';
+import { ExtraWordRule } from '../components/game/ExtraWordRule';
 
 export { PLAYER_COLORS };
 
@@ -73,6 +74,7 @@ export function GameScreen({ ctl, voice, onFinished, label, video }: {
   return (
     <View style={styles.fill}>
       {solo ? <SoloLayout ctl={ctl} input={input} label={label} voice={voice} /> : <SplitLayout ctl={ctl} input={input} voice={voice} video={video} />}
+      {!solo && <ExtraWordRule state={ctl.state} local={ctl.local} onContinue={ctl.resume} />}
       <QuitConfirm visible={confirmQuit && inMatch} onStay={stay} onQuit={() => { setConfirmQuit(false); ctl.quit(); }} />
     </View>
   );
@@ -214,7 +216,8 @@ function useAnswerInput(ctl: MatchController, voice: boolean, onFinished: (s: Ma
 
 /** Tiles for the current word, or the full word during the pause after it. */
 function wordView(s: MatchState, now: number): { letters: (string | null)[]; tone: TileTone } | null {
-  if (s.phase === 'feedback' && s.last) {
+  // The duel can also end on a solved word (the extra word after a time-out on equal words).
+  if (s.last && (s.phase === 'feedback' || s.phase === 'hold' || (s.phase === 'over' && s.last.result.outcome === 'solved'))) {
     return { letters: [...s.last.result.word], tone: s.last.result.outcome === 'solved' ? 'good' : 'timeout' };
   }
   const mask = currentMask(s, now);
@@ -401,6 +404,12 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
     </View>
   ) : null;
 
+  // Who would win if the match ended now: more words, then more time left at the last solved word.
+  const leader = (() => {
+    const [a, b] = s.players.map((p) => playerScore(p)) as [Score, Score];
+    const c = compareScores(a, b);
+    return c > 0 ? 0 : c < 0 ? 1 : null;
+  })();
   const playing = s.phase === 'playing';
   const showBoard = s.phase !== 'countdown';
   const translate = pos.interpolate({ inputRange: [0, 1], outputRange: [0, (wide ? half.w : half.h) + gap] });
@@ -421,7 +430,8 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
               letter={s.players[i]!.name === defaultName ? String(i + 1) : undefined}
               onReport={!localHalf && video?.remote ? video.onReport : undefined}
               pill={<PlayerPill name={s.players[i]!.name} ms={remainingMs(s, i, now)} running={clockRunning(s, i, now)} total={s.rules.playerTimeMs} color={PLAYER_COLORS[i]!}
-                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide} />}>
+                solved={playerScore(s.players[i]!).solved} active={isActive} big={wide}
+                lastMs={s.players[i]!.lastSolveRemainingMs} leading={leader === i} chipAlign={p === 0 ? 'left' : 'right'} />}>
               {s.phase === 'countdown' && isActive && <Countdown s={s} now={now} color={PLAYER_COLORS[i]!} />}
             </Half>
           );
@@ -456,7 +466,8 @@ function SplitLayout({ ctl, input, voice, video }: { ctl: MatchController; input
  * the solved word first stays with who found it for SOLVED_HOLD_MS; then the box moves on.
  */
 function useTurnHandover(s: MatchState): { owner: number; moving: boolean } {
-  const solver = s.phase === 'feedback' && s.last ? s.last.player : null;
+  // Also after a time-out that gives the other player an extra word (phase hold).
+  const solver = (s.phase === 'feedback' || s.phase === 'hold') && s.last ? s.last.player : null;
   const handover = solver !== null && solver !== s.active;
   const key = handover ? `${s.last!.result.quizId}:${solver}` : '';
   const [released, setReleased] = useState('');

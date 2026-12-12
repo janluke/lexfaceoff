@@ -385,7 +385,9 @@ export async function startLiveMatch(db: Pool, user: User, id: string, matchId: 
  * decided or played in differita. Returns true once recorded (or nothing is left to record).
  */
 export async function recordLiveResult(db: Pool, r: {
-  tournamentId: string; matchId: string; code: string; winner: string;
+  tournamentId: string; matchId: string; code: string;
+  /** Null for a draw: the scores are stored and the tournament decides the match from them. */
+  winner: string | null;
   players: { uid: string; solved: number; tiebreakMs: number; words: unknown[] }[];
 }): Promise<boolean> {
   return inTransaction(db, async (c) => {
@@ -396,14 +398,16 @@ export async function recordLiveResult(db: Pool, r: {
        FROM tournament_match m WHERE tournament_id = $1 AND match_id = $2`, [r.tournamentId, r.matchId]);
     const m = rows[0];
     if (!m || m.decided_at || m.entries > 0 || m.live_room !== r.code) return true;
-    if (![m.player_a, m.player_b].includes(r.winner)) return true;
+    if (r.winner !== null && ![m.player_a, m.player_b].includes(r.winner)) return true;
     for (const p of r.players) {
       if (p.uid !== m.player_a && p.uid !== m.player_b) continue;
       await c.query(
         `INSERT INTO tournament_entry (tournament_id, match_id, user_id, solved, tiebreak_ms, words) VALUES ($1, $2, $3, $4, $5, $6)`,
         [r.tournamentId, r.matchId, p.uid, p.solved, p.tiebreakMs, JSON.stringify(p.words)]);
     }
-    await c.query('UPDATE tournament_match SET live_winner = $3 WHERE tournament_id = $1 AND match_id = $2', [r.tournamentId, r.matchId, r.winner]);
+    if (r.winner !== null) {
+      await c.query('UPDATE tournament_match SET live_winner = $3 WHERE tournament_id = $1 AND match_id = $2', [r.tournamentId, r.matchId, r.winner]);
+    }
     await settleLocked(c, r.tournamentId);
     return true;
   });
